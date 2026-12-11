@@ -41,7 +41,7 @@ function derive() {
     p.bs = {}; const add = (st, s, v) => { const o = p.bs[st] || (p.bs[st] = { b: 0, u: 0, p: 0 }); o[s] += v; };
     for (const g of p.segs) { g.km = g.d * f; for (let i = 1; i < g.pts.length; i++) { const a = g.pts[i - 1], b = g.pts[i], v = hav(a, b) * f; if (a.state === b.state) add(a.state, g.s, v); else { add(a.state, g.s, v / 2); add(b.state, g.s, v / 2); } } }
     const ss = new Set(p.segs.map(g => g.s)); p.st = ss.size === 1 ? [...ss][0] : 'u'; if (p.st === 'b') p.pr = 100;
-    p.kb = p.segs.filter(g => g.s === 'b').reduce((t, g) => t + g.km, 0);
+    p.kb = r.open_km ?? p.segs.filter(g => g.s === 'b').reduce((t, g) => t + g.km, 0); // sourced open km when known
     p.states = Object.keys(p.bs); ALL.push(p);
   }
   // metro systems

@@ -744,6 +744,1332 @@
    "lon": 72.93,
    "lat": 20,
    "state": "MH"
+  },
+  "kannauj": {
+   "name": "Kannauj",
+   "lon": 79.92,
+   "lat": 27.05,
+   "state": "UP"
+  },
+  "banda": {
+   "name": "Banda",
+   "lon": 80.33,
+   "lat": 25.48,
+   "state": "UP"
+  },
+  "jalaun": {
+   "name": "Jalaun",
+   "lon": 79.42,
+   "lat": 26.14,
+   "state": "UP"
+  },
+  "hardoi": {
+   "name": "Hardoi",
+   "lon": 80.13,
+   "lat": 27.4,
+   "state": "UP"
+  },
+  "greaternoida": {
+   "name": "Greater Noida (Pari Chowk)",
+   "lon": 77.5,
+   "lat": 28.47,
+   "state": "UP"
+  },
+  "noida": {
+   "name": "Noida (Mahamaya Flyover)",
+   "lon": 77.34,
+   "lat": 28.56,
+   "state": "UP"
+  },
+  "gbmch34": {
+   "name": "Ghazipur–Ballia km 34",
+   "lon": 83.86,
+   "lat": 25.69,
+   "state": "UP"
+  },
+  "ballia": {
+   "name": "Ballia",
+   "lon": 84.15,
+   "lat": 25.76,
+   "state": "UP"
+  },
+  "manjhighat": {
+   "name": "Manjhighat (Ghaghara bridge)",
+   "lon": 84.52,
+   "lat": 25.8,
+   "state": "BR"
+  },
+  "vnsramnagar": {
+   "name": "Ramnagar (Varanasi)",
+   "lon": 83.03,
+   "lat": 25.27,
+   "state": "UP"
+  },
+  "alelko": {
+   "name": "Agra–Lucknow Expwy terminal (Lucknow)",
+   "lon": 80.84,
+   "lat": 26.87,
+   "state": "UP"
+  },
+  "chandsarai": {
+   "name": "Chand Sarai (Purvanchal start)",
+   "lon": 81.06,
+   "lat": 26.8,
+   "state": "UP"
+  },
+  "farrukhabad": {
+   "name": "Farrukhabad",
+   "lon": 79.58,
+   "lat": 27.39,
+   "state": "UP"
+  },
+  "jewar": {
+   "name": "Jewar (Noida Intl Airport)",
+   "lon": 77.61,
+   "lat": 28.17,
+   "state": "UP"
+  },
+  "siyana": {
+   "name": "Siyana (Ganga Expwy, Bulandshahr)",
+   "lon": 78.06,
+   "lat": 28.63,
+   "state": "UP"
+  },
+  "jhansi": {
+   "name": "Jhansi",
+   "lon": 78.57,
+   "lat": 25.45,
+   "state": "UP"
+  },
+  "haridwar": {
+   "name": "Haridwar",
+   "lon": 78.16,
+   "lat": 29.95,
+   "state": "UK"
+  },
+  "mirzapur": {
+   "name": "Mirzapur",
+   "lon": 82.57,
+   "lat": 25.15,
+   "state": "UP"
+  },
+  "robertsganj": {
+   "name": "Robertsganj (Sonbhadra)",
+   "lon": 83.07,
+   "lat": 24.69,
+   "state": "UP"
+  },
+  "shamli": {
+   "name": "Shamli",
+   "lon": 77.31,
+   "lat": 29.45,
+   "state": "UP"
+  },
+  "moradabad": {
+   "name": "Moradabad",
+   "lon": 78.78,
+   "lat": 28.84,
+   "state": "UP"
+  },
+  "bareilly": {
+   "name": "Bareilly",
+   "lon": 79.43,
+   "lat": 28.37,
+   "state": "UP"
+  },
+  "sitapur": {
+   "name": "Sitapur",
+   "lon": 80.68,
+   "lat": 27.57,
+   "state": "UP"
+  },
+  "patran": {
+   "name": "Patran",
+   "lon": 76.05,
+   "lat": 30.03,
+   "state": "PB"
+  },
+  "sangrur": {
+   "name": "Sangrur",
+   "lon": 75.84,
+   "lat": 30.25,
+   "state": "PB"
+  },
+  "nakodar": {
+   "name": "Nakodar",
+   "lon": 75.48,
+   "lat": 31.13,
+   "state": "PB"
+  },
+  "gurdaspur": {
+   "name": "Gurdaspur",
+   "lon": 75.4,
+   "lat": 32.04,
+   "state": "PB"
+  },
+  "balsua": {
+   "name": "Balsua (Dinanagar)",
+   "lon": 75.47,
+   "lat": 32.14,
+   "state": "PB"
+  },
+  "kathua": {
+   "name": "Kathua",
+   "lon": 75.52,
+   "lat": 32.37,
+   "state": "JK"
+  },
+  "rayamorh": {
+   "name": "Raya Morh (Samba)",
+   "lon": 74.99,
+   "lat": 32.6,
+   "state": "JK"
+  },
+  "jammu": {
+   "name": "Jammu",
+   "lon": 74.86,
+   "lat": 32.73,
+   "state": "JK"
+  },
+  "shivmurti": {
+   "name": "Shiv Murti (Mahipalpur)",
+   "lon": 77.12,
+   "lat": 28.53,
+   "state": "DL"
+  },
+  "dwarka": {
+   "name": "Dwarka Sector 25 (Delhi–Haryana border)",
+   "lon": 77.04,
+   "lat": 28.56,
+   "state": "DL"
+  },
+  "kherkidaula": {
+   "name": "Kherki Daula (NH-48)",
+   "lon": 76.99,
+   "lat": 28.4,
+   "state": "HR"
+  },
+  "alipur": {
+   "name": "Alipur (NH-44)",
+   "lon": 77.13,
+   "lat": 28.8,
+   "state": "DL"
+  },
+  "bawana": {
+   "name": "Bawana",
+   "lon": 77.03,
+   "lat": 28.8,
+   "state": "DL"
+  },
+  "dichaonkalan": {
+   "name": "Dichaon Kalan",
+   "lon": 76.94,
+   "lat": 28.62,
+   "state": "DL"
+  },
+  "sonipat": {
+   "name": "Sonipat",
+   "lon": 77.02,
+   "lat": 28.99,
+   "state": "HR"
+  },
+  "dndflyway": {
+   "name": "DND Flyway (Maharani Bagh)",
+   "lon": 77.26,
+   "lat": 28.58,
+   "state": "DL"
+  },
+  "jaitpur": {
+   "name": "Jaitpur",
+   "lon": 77.31,
+   "lat": 28.5,
+   "state": "DL"
+  },
+  "faridabad": {
+   "name": "Faridabad Sec 65",
+   "lon": 77.36,
+   "lat": 28.36,
+   "state": "HR"
+  },
+  "khalilpur": {
+   "name": "Khalilpur (KMP interchange)",
+   "lon": 77.08,
+   "lat": 28.2,
+   "state": "HR"
+  },
+  "kundli": {
+   "name": "Kundli",
+   "lon": 77.13,
+   "lat": 28.88,
+   "state": "HR"
+  },
+  "palwal": {
+   "name": "Palwal",
+   "lon": 77.33,
+   "lat": 28.14,
+   "state": "HR"
+  },
+  "manesar": {
+   "name": "Manesar",
+   "lon": 76.94,
+   "lat": 28.36,
+   "state": "HR"
+  },
+  "ismailabad": {
+   "name": "Ismailabad (Gangheri)",
+   "lon": 76.38,
+   "lat": 30.1,
+   "state": "HR"
+  },
+  "jind": {
+   "name": "Jind",
+   "lon": 76.32,
+   "lat": 29.32,
+   "state": "HR"
+  },
+  "charkhidadri": {
+   "name": "Charkhi Dadri",
+   "lon": 76.27,
+   "lat": 28.59,
+   "state": "HR"
+  },
+  "narnaul": {
+   "name": "Narnaul",
+   "lon": 76.11,
+   "lat": 28.04,
+   "state": "HR"
+  },
+  "ambala": {
+   "name": "Ambala (Sadopur)",
+   "lon": 76.83,
+   "lat": 30.35,
+   "state": "HR"
+  },
+  "radaur": {
+   "name": "Radaur",
+   "lon": 77.15,
+   "lat": 30.03,
+   "state": "HR"
+  },
+  "devinagar": {
+   "name": "Devinagar (Ambala–Hisar road)",
+   "lon": 76.77,
+   "lat": 30.43,
+   "state": "HR"
+  },
+  "itcity": {
+   "name": "IT City Chowk, Mohali",
+   "lon": 76.73,
+   "lat": 30.66,
+   "state": "PB"
+  },
+  "kurali": {
+   "name": "Kurali",
+   "lon": 76.58,
+   "lat": 30.83,
+   "state": "PB"
+  },
+  "rupnagar": {
+   "name": "Rupnagar (Bheora)",
+   "lon": 76.53,
+   "lat": 30.97,
+   "state": "PB"
+  },
+  "pipalmajra": {
+   "name": "Pipal Majra",
+   "lon": 76.25,
+   "lat": 30.86,
+   "state": "PB"
+  },
+  "kharar": {
+   "name": "Kharar",
+   "lon": 76.65,
+   "lat": 30.75,
+   "state": "PB"
+  },
+  "kheri": {
+   "name": "Kheri (near Jagti)",
+   "lon": 74.8,
+   "lat": 32.79,
+   "state": "JK"
+  },
+  "jagti": {
+   "name": "Jagti (Nagrota)",
+   "lon": 74.8,
+   "lat": 32.82,
+   "state": "JK"
+  },
+  "halgoya": {
+   "name": "Halgoya (Saharanpur)",
+   "lon": 77.68,
+   "lat": 29.88,
+   "state": "UP"
+  },
+  "roorkee": {
+   "name": "Roorkee",
+   "lon": 77.89,
+   "lat": 29.87,
+   "state": "UK"
+  },
+  "bahadarabad": {
+   "name": "Bahadarabad (Haridwar)",
+   "lon": 78.04,
+   "lat": 29.92,
+   "state": "UK"
+  },
+  "dmempgj": {
+   "name": "MP–Gujarat border",
+   "lon": 74.25,
+   "lat": 22.98,
+   "state": "GJ"
+  },
+  "morbe": {
+   "name": "Morbe (Panvel)",
+   "lon": 73.17,
+   "lat": 18.97,
+   "state": "MH"
+  },
+  "sangaria": {
+   "name": "Sangaria",
+   "lon": 74.47,
+   "lat": 29.79,
+   "state": "RJ"
+  },
+  "bandikui": {
+   "name": "Bandikui",
+   "lon": 76.57,
+   "lat": 27.05,
+   "state": "RJ"
+  },
+  "tharad": {
+   "name": "Tharad",
+   "lon": 71.63,
+   "lat": 24.39,
+   "state": "GJ"
+  },
+  "mehsana": {
+   "name": "Mehsana",
+   "lon": 72.39,
+   "lat": 23.6,
+   "state": "GJ"
+  },
+  "kotputli": {
+   "name": "Kotputli",
+   "lon": 76.2,
+   "lat": 27.7,
+   "state": "RJ"
+  },
+  "kishangarh": {
+   "name": "Kishangarh",
+   "lon": 74.86,
+   "lat": 26.59,
+   "state": "RJ"
+  },
+  "beawar": {
+   "name": "Beawar",
+   "lon": 74.32,
+   "lat": 26.1,
+   "state": "RJ"
+  },
+  "bharatpur": {
+   "name": "Bharatpur",
+   "lon": 77.49,
+   "lat": 27.22,
+   "state": "RJ"
+  },
+  "pachpadra": {
+   "name": "Pachpadra",
+   "lon": 72.25,
+   "lat": 25.92,
+   "state": "RJ"
+  },
+  "deesa": {
+   "name": "Deesa",
+   "lon": 72.19,
+   "lat": 24.26,
+   "state": "GJ"
+  },
+  "pipavav": {
+   "name": "Pipavav Port",
+   "lon": 71.53,
+   "lat": 20.97,
+   "state": "GJ"
+  },
+  "somnath": {
+   "name": "Somnath",
+   "lon": 70.4,
+   "lat": 20.89,
+   "state": "GJ"
+  },
+  "porbandar": {
+   "name": "Porbandar",
+   "lon": 69.61,
+   "lat": 21.64,
+   "state": "GJ"
+  },
+  "dwarkagj": {
+   "name": "Dwarka",
+   "lon": 68.97,
+   "lat": 22.24,
+   "state": "GJ"
+  },
+  "gwalior": {
+   "name": "Gwalior",
+   "lon": 78.18,
+   "lat": 26.22,
+   "state": "MP"
+  },
+  "ujjain": {
+   "name": "Ujjain",
+   "lon": 75.78,
+   "lat": 23.18,
+   "state": "MP"
+  },
+  "amane": {
+   "name": "Amane (Bhiwandi)",
+   "lon": 73.1,
+   "lat": 19.31,
+   "state": "MH"
+  },
+  "kanjale": {
+   "name": "Kanjale (Pune Ring Road)",
+   "lon": 73.89,
+   "lat": 18.27,
+   "state": "MH"
+  },
+  "sangli": {
+   "name": "Sangli",
+   "lon": 74.57,
+   "lat": 16.85,
+   "state": "MH"
+  },
+  "gadag": {
+   "name": "Gadag",
+   "lon": 75.63,
+   "lat": 15.43,
+   "state": "KA"
+  },
+  "chitradurga": {
+   "name": "Chitradurga",
+   "lon": 76.4,
+   "lat": 14.23,
+   "state": "KA"
+  },
+  "tumakuru": {
+   "name": "Tumakuru",
+   "lon": 77.1,
+   "lat": 13.34,
+   "state": "KA"
+  },
+  "yavatmal": {
+   "name": "Yavatmal",
+   "lon": 78.12,
+   "lat": 20.39,
+   "state": "MH"
+  },
+  "latur": {
+   "name": "Latur",
+   "lon": 76.56,
+   "lat": 18.4,
+   "state": "MH"
+  },
+  "solapur": {
+   "name": "Solapur",
+   "lon": 75.91,
+   "lat": 17.66,
+   "state": "MH"
+  },
+  "patradevi": {
+   "name": "Patradevi (MH–Goa border)",
+   "lon": 73.83,
+   "lat": 15.73,
+   "state": "MH"
+  },
+  "kalamboli": {
+   "name": "Kalamboli",
+   "lon": 73.1,
+   "lat": 19.03,
+   "state": "MH"
+  },
+  "khalapur": {
+   "name": "Khalapur",
+   "lon": 73.28,
+   "lat": 18.83,
+   "state": "MH"
+  },
+  "lonavala": {
+   "name": "Lonavala",
+   "lon": 73.41,
+   "lat": 18.75,
+   "state": "MH"
+  },
+  "kiwale": {
+   "name": "Kiwale (Dehu Road)",
+   "lon": 73.73,
+   "lat": 18.66,
+   "state": "MH"
+  },
+  "sewri": {
+   "name": "Sewri",
+   "lon": 72.86,
+   "lat": 19.0,
+   "state": "MH"
+  },
+  "chirle": {
+   "name": "Chirle (Nhava Sheva)",
+   "lon": 73.03,
+   "lat": 18.93,
+   "state": "MH"
+  },
+  "marinedrive": {
+   "name": "Marine Drive",
+   "lon": 72.82,
+   "lat": 18.94,
+   "state": "MH"
+  },
+  "worli": {
+   "name": "Worli",
+   "lon": 72.81,
+   "lat": 19.01,
+   "state": "MH"
+  },
+  "versova": {
+   "name": "Versova",
+   "lon": 72.81,
+   "lat": 19.13,
+   "state": "MH"
+  },
+  "dahisar": {
+   "name": "Dahisar",
+   "lon": 72.85,
+   "lat": 19.25,
+   "state": "MH"
+  },
+  "bhayandar": {
+   "name": "Bhayandar",
+   "lon": 72.84,
+   "lat": 19.3,
+   "state": "MH"
+  },
+  "urse": {
+   "name": "Urse",
+   "lon": 73.67,
+   "lat": 18.73,
+   "state": "MH"
+  },
+  "pirangut": {
+   "name": "Pirangut",
+   "lon": 73.68,
+   "lat": 18.51,
+   "state": "MH"
+  },
+  "chakan": {
+   "name": "Chakan",
+   "lon": 73.86,
+   "lat": 18.76,
+   "state": "MH"
+  },
+  "uruli": {
+   "name": "Uruli Kanchan",
+   "lon": 74.14,
+   "lat": 18.49,
+   "state": "MH"
+  },
+  "saswad": {
+   "name": "Saswad",
+   "lon": 74.03,
+   "lat": 18.35,
+   "state": "MH"
+  },
+  "navghar": {
+   "name": "Navghar (Vasai)",
+   "lon": 72.85,
+   "lat": 19.39,
+   "state": "MH"
+  },
+  "bhiwandi": {
+   "name": "Bhiwandi",
+   "lon": 73.06,
+   "lat": 19.28,
+   "state": "MH"
+  },
+  "taloja": {
+   "name": "Taloja",
+   "lon": 73.12,
+   "lat": 19.07,
+   "state": "MH"
+  },
+  "balavali": {
+   "name": "Balavali (Pen)",
+   "lon": 73.08,
+   "lat": 18.72,
+   "state": "MH"
+  },
+  "alibaug": {
+   "name": "Alibaug",
+   "lon": 72.87,
+   "lat": 18.64,
+   "state": "MH"
+  },
+  "jalna": {
+   "name": "Jalna",
+   "lon": 75.88,
+   "lat": 19.84,
+   "state": "MH"
+  },
+  "parbhani": {
+   "name": "Parbhani",
+   "lon": 76.77,
+   "lat": 19.27,
+   "state": "MH"
+  },
+  "dobbaspet": {
+   "name": "Dobbaspet",
+   "lon": 77.24,
+   "lat": 13.24,
+   "state": "KA"
+  },
+  "doddaballapura": {
+   "name": "Doddaballapura",
+   "lon": 77.54,
+   "lat": 13.29,
+   "state": "KA"
+  },
+  "devanahalli": {
+   "name": "Devanahalli",
+   "lon": 77.71,
+   "lat": 13.25,
+   "state": "KA"
+  },
+  "anekalborder": {
+   "name": "KA–TN border (Anekal)",
+   "lon": 77.83,
+   "lat": 12.76,
+   "state": "KA"
+  },
+  "belagondapalli": {
+   "name": "Belagondapalli",
+   "lon": 77.9,
+   "lat": 12.66,
+   "state": "TN"
+  },
+  "wagholi": {
+   "name": "Wagholi",
+   "lon": 73.98,
+   "lat": 18.58,
+   "state": "MH"
+  },
+  "shirur": {
+   "name": "Shirur",
+   "lon": 74.38,
+   "lat": 18.83,
+   "state": "MH"
+  },
+  "hadapsar": {
+   "name": "Hadapsar",
+   "lon": 73.93,
+   "lat": 18.5,
+   "state": "MH"
+  },
+  "yavat": {
+   "name": "Yavat",
+   "lon": 74.27,
+   "lat": 18.47,
+   "state": "MH"
+  },
+  "talegaon": {
+   "name": "Talegaon Dabhade",
+   "lon": 73.68,
+   "lat": 18.73,
+   "state": "MH"
+  },
+  "shikrapur": {
+   "name": "Shikrapur",
+   "lon": 74.13,
+   "lat": 18.69,
+   "state": "MH"
+  },
+  "borivali": {
+   "name": "Borivali",
+   "lon": 72.86,
+   "lat": 19.23,
+   "state": "MH"
+  },
+  "tumkurroad": {
+   "name": "Madavara (Tumakuru Rd)",
+   "lon": 77.47,
+   "lat": 13.06,
+   "state": "KA"
+  },
+  "ballariroad": {
+   "name": "PRR at Ballari Rd (Yelahanka)",
+   "lon": 77.6,
+   "lat": 13.12,
+   "state": "KA"
+  },
+  "hennur": {
+   "name": "Hennur",
+   "lon": 77.66,
+   "lat": 13.06,
+   "state": "KA"
+  },
+  "hosurroad": {
+   "name": "Hosur Rd (Electronic City)",
+   "lon": 77.69,
+   "lat": 12.84,
+   "state": "KA"
+  },
+  "bhandara": {
+   "name": "Bhandara",
+   "lon": 79.65,
+   "lat": 21.17,
+   "state": "MH"
+  },
+  "gondia": {
+   "name": "Gondia",
+   "lon": 80.2,
+   "lat": 21.46,
+   "state": "MH"
+  },
+  "gadchiroli": {
+   "name": "Gadchiroli",
+   "lon": 80.0,
+   "lat": 20.18,
+   "state": "MH"
+  },
+  "chandrapur": {
+   "name": "Chandrapur",
+   "lon": 79.3,
+   "lat": 19.96,
+   "state": "MH"
+  },
+  "ahilyanagar": {
+   "name": "Ahilyanagar",
+   "lon": 74.74,
+   "lat": 19.09,
+   "state": "MH"
+  },
+  "akkalkot": {
+   "name": "Akkalkot",
+   "lon": 76.21,
+   "lat": 17.52,
+   "state": "MH"
+  },
+  "kalaburagi": {
+   "name": "Kalaburagi",
+   "lon": 76.83,
+   "lat": 17.33,
+   "state": "KA"
+  },
+  "kurnool": {
+   "name": "Kurnool",
+   "lon": 78.04,
+   "lat": 15.83,
+   "state": "AP"
+  },
+  "kadapa": {
+   "name": "Kadapa",
+   "lon": 78.82,
+   "lat": 14.47,
+   "state": "AP"
+  },
+  "baireddipalle": {
+   "name": "Baireddipalle",
+   "lon": 78.55,
+   "lat": 13.04,
+   "state": "AP"
+  },
+  "walajapet": {
+   "name": "Walajapet",
+   "lon": 79.37,
+   "lat": 12.93,
+   "state": "TN"
+  },
+  "wyra": {
+   "name": "Wyra",
+   "lon": 80.36,
+   "lat": 17.19,
+   "state": "TS"
+  },
+  "jangareddygudem": {
+   "name": "Jangareddygudem",
+   "lon": 81.3,
+   "lat": 17.12,
+   "state": "AP"
+  },
+  "koyyalagudem": {
+   "name": "Koyyalagudem",
+   "lon": 81.38,
+   "lat": 17.11,
+   "state": "AP"
+  },
+  "devarapalle": {
+   "name": "Devarapalle",
+   "lon": 81.56,
+   "lat": 17.03,
+   "state": "AP"
+  },
+  "kodikonda": {
+   "name": "Kodikonda",
+   "lon": 77.62,
+   "lat": 13.85,
+   "state": "AP"
+  },
+  "badvel": {
+   "name": "Badvel",
+   "lon": 79.06,
+   "lat": 14.74,
+   "state": "AP"
+  },
+  "muppavaram": {
+   "name": "Muppavaram",
+   "lon": 80.06,
+   "lat": 15.78,
+   "state": "AP"
+  },
+  "uthukottai": {
+   "name": "Uthukottai",
+   "lon": 79.92,
+   "lat": 13.33,
+   "state": "TN"
+  },
+  "thatchur": {
+   "name": "Thatchur",
+   "lon": 80.22,
+   "lat": 13.33,
+   "state": "TN"
+  },
+  "chennaiport": {
+   "name": "Chennai Port",
+   "lon": 80.29,
+   "lat": 13.1,
+   "state": "TN"
+  },
+  "maduravoyal": {
+   "name": "Maduravoyal",
+   "lon": 80.17,
+   "lat": 13.07,
+   "state": "TN"
+  },
+  "ennoreport": {
+   "name": "Ennore Port",
+   "lon": 80.33,
+   "lat": 13.25,
+   "state": "TN"
+  },
+  "thiruvallur": {
+   "name": "Thiruvallur",
+   "lon": 79.91,
+   "lat": 13.14,
+   "state": "TN"
+  },
+  "singaperumalkoil": {
+   "name": "Singaperumalkoil",
+   "lon": 79.99,
+   "lat": 12.76,
+   "state": "TN"
+  },
+  "mamallapuram": {
+   "name": "Mamallapuram (Poonjeri)",
+   "lon": 80.19,
+   "lat": 12.62,
+   "state": "TN"
+  },
+  "sangareddy": {
+   "name": "Sangareddy",
+   "lon": 78.08,
+   "lat": 17.62,
+   "state": "TS"
+  },
+  "narsapur": {
+   "name": "Narsapur",
+   "lon": 78.29,
+   "lat": 17.74,
+   "state": "TS"
+  },
+  "toopran": {
+   "name": "Toopran",
+   "lon": 78.48,
+   "lat": 17.84,
+   "state": "TS"
+  },
+  "gajwel": {
+   "name": "Gajwel",
+   "lon": 78.68,
+   "lat": 17.85,
+   "state": "TS"
+  },
+  "bhongir": {
+   "name": "Bhongir",
+   "lon": 78.89,
+   "lat": 17.51,
+   "state": "TS"
+  },
+  "choutuppal": {
+   "name": "Choutuppal",
+   "lon": 78.9,
+   "lat": 17.25,
+   "state": "TS"
+  },
+  "gachibowli": {
+   "name": "Gachibowli",
+   "lon": 78.35,
+   "lat": 17.44,
+   "state": "TS"
+  },
+  "shamshabad": {
+   "name": "Shamshabad",
+   "lon": 78.4,
+   "lat": 17.26,
+   "state": "TS"
+  },
+  "pedda_amberpet": {
+   "name": "Pedda Amberpet",
+   "lon": 78.65,
+   "lat": 17.32,
+   "state": "TS"
+  },
+  "ghatkesar": {
+   "name": "Ghatkesar",
+   "lon": 78.68,
+   "lat": 17.45,
+   "state": "TS"
+  },
+  "medchal": {
+   "name": "Medchal",
+   "lon": 78.48,
+   "lat": 17.63,
+   "state": "TS"
+  },
+  "patancheru": {
+   "name": "Patancheru",
+   "lon": 78.26,
+   "lat": 17.53,
+   "state": "TS"
+  },
+  "nuzvid": {
+   "name": "Nuzvid",
+   "lon": 80.85,
+   "lat": 16.79,
+   "state": "AP"
+  },
+  "gudivada": {
+   "name": "Gudivada",
+   "lon": 81.0,
+   "lat": 16.43,
+   "state": "AP"
+  },
+  "tenali": {
+   "name": "Tenali",
+   "lon": 80.64,
+   "lat": 16.24,
+   "state": "AP"
+  },
+  "guntur": {
+   "name": "Guntur",
+   "lon": 80.44,
+   "lat": 16.31,
+   "state": "AP"
+  },
+  "sattenapalli": {
+   "name": "Sattenapalli",
+   "lon": 80.15,
+   "lat": 16.39,
+   "state": "AP"
+  },
+  "nandigama": {
+   "name": "Nandigama",
+   "lon": 80.29,
+   "lat": 16.77,
+   "state": "AP"
+  },
+  "ranchi": {
+   "name": "Ranchi",
+   "lon": 85.33,
+   "lat": 23.36,
+   "state": "JH"
+  },
+  "purulia": {
+   "name": "Purulia",
+   "lon": 86.36,
+   "lat": 23.33,
+   "state": "WB"
+  },
+  "bankura": {
+   "name": "Bankura",
+   "lon": 87.07,
+   "lat": 23.23,
+   "state": "WB"
+  },
+  "uluberia": {
+   "name": "Uluberia",
+   "lon": 88.11,
+   "lat": 22.47,
+   "state": "WB"
+  },
+  "kushinagar": {
+   "name": "Kushinagar",
+   "lon": 83.89,
+   "lat": 26.74,
+   "state": "UP"
+  },
+  "bettiah": {
+   "name": "Bettiah",
+   "lon": 84.5,
+   "lat": 26.8,
+   "state": "BR"
+  },
+  "sitamarhi": {
+   "name": "Sitamarhi",
+   "lon": 85.48,
+   "lat": 26.59,
+   "state": "BR"
+  },
+  "araria": {
+   "name": "Araria",
+   "lon": 87.47,
+   "lat": 26.15,
+   "state": "BR"
+  },
+  "hajipur": {
+   "name": "Hajipur",
+   "lon": 85.21,
+   "lat": 25.69,
+   "state": "BR"
+  },
+  "samastipur": {
+   "name": "Samastipur",
+   "lon": 85.78,
+   "lat": 25.86,
+   "state": "BR"
+  },
+  "saharsa": {
+   "name": "Saharsa",
+   "lon": 86.6,
+   "lat": 25.88,
+   "state": "BR"
+  },
+  "purnia": {
+   "name": "Purnia",
+   "lon": 87.47,
+   "lat": 25.78,
+   "state": "BR"
+  },
+  "raxaul": {
+   "name": "Raxaul",
+   "lon": 84.85,
+   "lat": 26.98,
+   "state": "BR"
+  },
+  "banka": {
+   "name": "Banka",
+   "lon": 86.92,
+   "lat": 24.88,
+   "state": "BR"
+  },
+  "haldia": {
+   "name": "Haldia",
+   "lon": 88.06,
+   "lat": 22.03,
+   "state": "WB"
+  },
+  "mokama": {
+   "name": "Mokama",
+   "lon": 85.92,
+   "lat": 25.4,
+   "state": "BR"
+  },
+  "munger": {
+   "name": "Munger",
+   "lon": 86.47,
+   "lat": 25.37,
+   "state": "BR"
+  },
+  "buxar": {
+   "name": "Buxar",
+   "lon": 83.98,
+   "lat": 25.56,
+   "state": "BR"
+  },
+  "bhagalpur": {
+   "name": "Bhagalpur",
+   "lon": 87.0,
+   "lat": 25.25,
+   "state": "BR"
+  },
+  "amas": {
+   "name": "Amas",
+   "lon": 84.73,
+   "lat": 24.62,
+   "state": "BR"
+  },
+  "jehanabad": {
+   "name": "Jehanabad",
+   "lon": 84.99,
+   "lat": 25.21,
+   "state": "BR"
+  },
+  "bidupur": {
+   "name": "Bidupur",
+   "lon": 85.33,
+   "lat": 25.65,
+   "state": "BR"
+  },
+  "bishnupur": {
+   "name": "Bishnupur",
+   "lon": 87.32,
+   "lat": 23.07,
+   "state": "WB"
+  },
+  "moregram": {
+   "name": "Moregram",
+   "lon": 88.07,
+   "lat": 24.37,
+   "state": "WB"
+  },
+  "rameshwar": {
+   "name": "Rameshwar",
+   "lon": 85.68,
+   "lat": 20.09,
+   "state": "OD"
+  },
+  "barang": {
+   "name": "Barang",
+   "lon": 85.73,
+   "lat": 20.38,
+   "state": "OD"
+  },
+  "tangi": {
+   "name": "Tangi",
+   "lon": 85.94,
+   "lat": 20.6,
+   "state": "OD"
+  },
+  "durg": {
+   "name": "Durg",
+   "lon": 81.28,
+   "lat": 21.19,
+   "state": "CG"
+  },
+  "arang": {
+   "name": "Arang",
+   "lon": 81.97,
+   "lat": 21.2,
+   "state": "CG"
+  },
+  "bilaspur": {
+   "name": "Bilaspur",
+   "lon": 82.15,
+   "lat": 22.08,
+   "state": "CG"
+  },
+  "urga": {
+   "name": "Urga",
+   "lon": 82.65,
+   "lat": 22.32,
+   "state": "CG"
+  },
+  "pathalgaon": {
+   "name": "Pathalgaon",
+   "lon": 83.47,
+   "lat": 22.56,
+   "state": "CG"
+  },
+  "gumla": {
+   "name": "Gumla",
+   "lon": 84.54,
+   "lat": 23.04,
+   "state": "JH"
+  },
+  "dhanbad": {
+   "name": "Dhanbad",
+   "lon": 86.43,
+   "lat": 23.8,
+   "state": "JH"
+  },
+  "mawlyngkhung": {
+   "name": "Mawlyngkhung (near Shillong)",
+   "lon": 91.92,
+   "lat": 25.66,
+   "state": "ML"
+  },
+  "jowai": {
+   "name": "Jowai",
+   "lon": 92.2,
+   "lat": 25.45,
+   "state": "ML"
+  },
+  "panchgram": {
+   "name": "Panchgram (near Silchar)",
+   "lon": 92.68,
+   "lat": 24.85,
+   "state": "AS"
+  },
+  "baihata": {
+   "name": "Baihata Chariali",
+   "lon": 91.72,
+   "lat": 26.35,
+   "state": "AS"
+  },
+  "kurua": {
+   "name": "Kurua",
+   "lon": 91.83,
+   "lat": 26.23,
+   "state": "AS"
+  },
+  "sonapur": {
+   "name": "Sonapur",
+   "lon": 91.98,
+   "lat": 26.12,
+   "state": "AS"
+  },
+  "jorabat": {
+   "name": "Jorabat",
+   "lon": 91.88,
+   "lat": 26.12,
+   "state": "AS"
+  },
+  "jalukbari": {
+   "name": "Jalukbari",
+   "lon": 91.67,
+   "lat": 26.15,
+   "state": "AS"
+  },
+  "chandrapuras": {
+   "name": "Chandrapur (Kamrup Metro)",
+   "lon": 91.95,
+   "lat": 26.2,
+   "state": "AS"
+  },
+  "gohpur": {
+   "name": "Gohpur",
+   "lon": 93.55,
+   "lat": 26.88,
+   "state": "AS"
+  },
+  "numaligarh": {
+   "name": "Numaligarh",
+   "lon": 93.73,
+   "lat": 26.62,
+   "state": "AS"
+  },
+  "mangaldoi": {
+   "name": "Mangaldoi",
+   "lon": 92.03,
+   "lat": 26.44,
+   "state": "AS"
+  },
+  "dhekiajuli": {
+   "name": "Dhekiajuli",
+   "lon": 92.48,
+   "lat": 26.7,
+   "state": "AS"
+  },
+  "tezpur": {
+   "name": "Tezpur",
+   "lon": 92.8,
+   "lat": 26.63,
+   "state": "AS"
   }
  }
 }
