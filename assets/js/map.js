@@ -56,7 +56,7 @@ function mapInto(fig, o) {
     container: el, style: baseStyle(K), bounds: IND, fitBoundsOptions: { padding: 18 },
     minZoom: 2.5, maxZoom: base ? 17 : 11, maxBounds: [[45, -12], [121, 50]],
     cooperativeGestures: true, dragRotate: false, pitchWithRotate: false, touchPitch: false,
-    attributionControl: { compact: true, customAttribution: 'Boundaries <a href="https://github.com/datameet/maps">DataMeet</a> (Survey of India based) · Routes approximate · <a href="#terms">Credits</a>' },
+    attributionControl: { compact: true, customAttribution: 'Boundaries <a href="https://github.com/datameet/maps">DataMeet</a> (Survey of India based) · Routes © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors · <a href="#terms">Credits</a>' },
   });
   map.touchZoomRotate.disableRotation();
   LMAP = map;
@@ -87,19 +87,33 @@ function mapInto(fig, o) {
     const routes = [], labels = new Map();
     for (const p of items) {
       if (!p.segs) continue;
+      for (const g of p.segs) for (const kk of g.k) if (o.show[g.s] && inSt(PL[kk])) labels.set(kk, [PL[kk].lon, PL[kk].lat, NM(kk)]);
+      const head = `<b>${esc(p.n)}</b><br>` + (p.kb ? `${fmt(p.kb)} of ${fmt(p.km)} km open` : `${fmt(p.km)} km`);
+      if (RT[p.id]) { // real shapes from OpenStreetMap, plus straight lines where OSM has nothing yet
+        for (const f of RT[p.id]) {
+          const { s, a } = f.properties; if (!o.show[s]) continue;
+          routes.push({ type: 'Feature', geometry: f.geometry, properties: { id: p.id, s, a,
+            tip: `${head}<br>This line: ${LBL[s].toLowerCase()}` + (a ? '<br><i>Rough line between towns: road not yet mapped in OpenStreetMap</i>' : '') } });
+        }
+        continue;
+      }
       for (const g of p.segs) {
         if (!o.show[g.s]) continue;
-        routes.push({ type: 'Feature', properties: { id: p.id, s: g.s, tip: `<b>${esc(p.n)}</b><br>${LBL[g.s]} · ${fmt(g.km)} km<br>${g.k.map(NM).join(' → ')}` },
+        routes.push({ type: 'Feature', properties: { id: p.id, s: g.s, a: 1, tip: `<b>${esc(p.n)}</b><br>${LBL[g.s]} · ${fmt(g.km)} km<br>${g.k.map(NM).join(' → ')}` },
           geometry: { type: 'LineString', coordinates: g.pts.map(c => [c.lon, c.lat]) } });
-        for (const kk of g.k) if (inSt(PL[kk])) labels.set(kk, [PL[kk].lon, PL[kk].lat, NM(kk)]);
       }
     }
     map.addSource('rt', { type: 'geojson', data: fc(routes) });
     const W = (a, b) => ['interpolate', ['linear'], ['zoom'], 4, a, 11, b];
-    if (base) map.addLayer({ id: 'rt-halo', type: 'line', source: 'rt', filter: ['!=', ['get', 's'], 'p'], layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#000', 'line-opacity': ['interpolate', ['linear'], ['zoom'], 6, 0, 9, .6], 'line-width': W(6, 10) } });
-    for (const s of ['p', 'u', 'b']) map.addLayer({ id: 'rt-' + s, type: 'line', source: 'rt', filter: ['==', ['get', 's'], s],
+    const REAL = ['!=', ['get', 'a'], 1], SKETCH = ['==', ['get', 'a'], 1];
+    if (base) map.addLayer({ id: 'rt-halo', type: 'line', source: 'rt', filter: ['all', REAL, ['!=', ['get', 's'], 'p']], layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#000', 'line-opacity': ['interpolate', ['linear'], ['zoom'], 6, 0, 9, .6], 'line-width': W(6, 10) } });
+    // rough straight lines (road not in OpenStreetMap yet): same colours, thinner and faint
+    for (const s of ['p', 'u', 'b']) map.addLayer({ id: 'rt-a' + s, type: 'line', source: 'rt', filter: ['all', SKETCH, ['==', ['get', 's'], s]],
+      layout: { 'line-cap': 'butt', 'line-join': 'round' },
+      paint: { 'line-color': K[s], 'line-opacity': .55, 'line-width': W(1.8, 3), 'line-dasharray': s === 'b' ? [3, 1.5] : s === 'u' ? [2, 1.25] : [.6, 1.8] } });
+    for (const s of ['p', 'u', 'b']) map.addLayer({ id: 'rt-' + s, type: 'line', source: 'rt', filter: ['all', REAL, ['==', ['get', 's'], s]],
       layout: { 'line-cap': s === 'b' ? 'round' : 'butt', 'line-join': 'round' },
-      paint: { 'line-color': K[s], 'line-width': s === 'p' ? W(2.6, 4.5) : W(3.6, 6.5), ...(s === 'u' ? { 'line-dasharray': [2, 1.25] } : s === 'p' ? { 'line-dasharray': [.6, 1.8] } : {}) } });
+      paint: { 'line-color': K[s], 'line-width': s === 'p' ? W(2, 4) : W(2.6, 6), ...(s === 'u' ? { 'line-dasharray': [2, 1.25] } : s === 'p' ? { 'line-dasharray': [.6, 1.8] } : {}) } });
     map.addLayer({ id: 'rt-hit', type: 'line', source: 'rt', paint: { 'line-color': '#fff', 'line-opacity': 0, 'line-width': 18 } });
 
     // 4. metro systems: nested circles (proposed, + under construction, built); airports collected for pins

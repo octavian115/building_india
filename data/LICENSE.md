@@ -13,7 +13,10 @@ Third-party data inside this folder keeps its own terms:
 - `macro.json`: income figures from the World Bank (CC BY 4.0). Credit the World Bank too.
 - `news.json`: headlines and links from the Press Information Bureau and News On AIR. Each item
   links to its original release.
-- `geo/`: simplified from DataMeet's state boundaries (https://github.com/datameet/maps, States/Admin2),
+- `geo/routes.json`: expressway shapes from OpenStreetMap, © OpenStreetMap contributors, available
+  under the Open Database License (ODbL 1.0, https://opendatacommons.org/licenses/odbl/). Made by
+  `scripts/build_routes.py` from Geofabrik's India extract. Credit: "© OpenStreetMap contributors".
+- `geo/states.json`, `geo/mask.json`: simplified from DataMeet's state boundaries (https://github.com/datameet/maps, States/Admin2),
   CC BY 4.0. Credit: "Boundaries: DataMeet India community, CC BY 4.0".
 - The street base map (not in this repository) is © OpenStreetMap contributors, ODbL.
 
