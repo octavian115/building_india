@@ -3,7 +3,7 @@
 'use strict';
 const DATA_BASE = 'data/';
 const D = {}; // raw files: meta, places, projects, metro, airports, news, macro, states (geo)
-let ALL = [], BY = {}, STATES = [], SN = {}, CAT = {}, PL = {};
+let ALL = [], BY = {}, RT = {}, STATES = [], SN = {}, CAT = {}, PL = {};
 const CC = { ex: '#f7a873', me: '#6fc9ea', fr: '#f3e67c', ra: '#a99af5', ai: '#f590c6' };
 const LBL = { b: 'Built', u: 'Under construction', p: 'Proposed' };
 const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -24,6 +24,8 @@ async function loadAll() {
   const files = ['meta', 'places', 'projects', 'metro', 'airports', 'news', 'macro', 'geo/states'];
   const got = await Promise.all(files.map(f => fetch(DATA_BASE + f + '.json').then(r => { if (!r.ok) throw new Error(f + ' ' + r.status); return r.json(); })));
   files.forEach((f, i) => D[f.replace('geo/', '')] = got[i]);
+  // real road shapes from OpenStreetMap (scripts/build_routes.py); optional, maps fall back to straight lines
+  D.routes = await fetch(DATA_BASE + 'geo/routes.json').then(r => r.ok ? r.json() : null).catch(() => null);
   derive();
 }
 
@@ -59,6 +61,7 @@ function derive() {
     p.states = [a.state]; ALL.push(p);
   }
   BY = {}; for (const p of ALL) BY[p.id] = p;
+  RT = {}; for (const f of D.routes?.features || []) (RT[f.properties.id] ||= []).push(f);
 }
 
 const inState = (p, st) => !st || p.states.some(c => stName(c) === st);

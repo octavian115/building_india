@@ -27,7 +27,7 @@ jobs:
       - name: Install osmium
         run: |
           sudo apt-get update -q && sudo apt-get install -y -q osmium-tool
-          pip install -q osmium
+          pip install -q osmium shapely
       - name: Download India from Geofabrik
         run: |
           curl -fsSL --retry 3 -o india.osm.pbf https://download.geofabrik.de/asia/india-latest.osm.pbf

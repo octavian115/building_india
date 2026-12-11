@@ -32,7 +32,7 @@ assets/js/app.js         routing (#expressways, #p-dme ...), events, story scrol
 data/                    all content (see "Data" below)
 data/geo/                state outlines and the "outside India" mask (DataMeet)
 scripts/                 refresh and check the data
-.github/workflows/       daily data refresh (opens a PR) and deploy to GitHub Pages
+.github/workflows/       daily data refresh and monthly route refresh (open PRs), deploy to GitHub Pages
 llms.txt                 a guide for AI agents to the open data ("agent-ready", first step)
 ```
 
@@ -61,15 +61,25 @@ llms.txt                 a guide for AI agents to the open data ("agent-ready", 
 | `macro.json` | GNI per person, World Bank thresholds, capex, indicators, multiplier | `scripts/fetch_worldbank.py` monthly; thresholds by hand each July |
 | `places.json` | Towns used to draw routes (lon, lat, state) | By hand when a new route needs one |
 | `meta.json` | State codes and category names | Rarely |
-| `geo/*.json` | State outlines and outside-India mask, from DataMeet (CC BY 4.0) | `scripts/build_geo.sh` |
+| `geo/states.json`, `geo/mask.json` | State outlines and outside-India mask, from DataMeet (CC BY 4.0) | `scripts/build_geo.sh` |
+| `geo/routes.json` | Real expressway shapes from OpenStreetMap (ODbL), by status | `scripts/build_routes.py`, monthly PR |
 
 Status codes: `b` built, `u` under construction, `p` proposed. Dates are `YYYY-MM`.
 
-**Route lengths by state.** A route is drawn as straight lines between named towns. The
-script measures each piece, then scales the pieces so they add up to the official length.
-A piece that crosses a state border is split half and half. This is good for state totals
-but not exact; `scripts/fetch_osm_routes.py` can fetch real alignments from OpenStreetMap
-for projects that have an `osm_relation` id.
+**Route lengths by state.** Each project's `segments` list the towns it passes. The
+script measures the straight pieces between them, then scales the pieces so they add up to the
+official length. A piece that crosses a state border is split half and half. This is good for
+state totals but not exact.
+
+**Route shapes on the map** come from OpenStreetMap. The "Expressway routes" workflow
+(`.github/workflows/routes.yml`) downloads Geofabrik's India extract on GitHub's machine, keeps
+only big roads, and runs `scripts/build_routes.py`. `scripts/routes_config.json` lists, per
+project, the OSM road names and numbers that belong to it; only roads near the project's own
+towns count. Each piece is coloured by OSM's status (open, `highway=construction`,
+`highway=proposed`), capped by the project's status in `projects.json`. Stretches with no OSM
+road nearby are drawn as faint straight lines between towns. The workflow runs on the 2nd of
+each month and opens a pull request; `routes-report.md` (attached to the `osm-roads` release)
+shows what matched. To add a project, add a rule to `routes_config.json`.
 
 ### Check before you publish
 
@@ -142,8 +152,9 @@ General → Workflow permissions → "Allow GitHub Actions to create and approve
   `fetch_worldbank.py` (needs internet access to api.worldbank.org) for exact values; the
   threshold history comes from the World Bank's OGHIST file.
 - **Capital spending FY15–FY25 is approximate**; FY26–FY27 are budget estimates.
-- **Routes are approximate** (straight lines between towns). The Delhi–Mumbai Expressway
-  section split is our reading of reports, not an official map.
+- **About 30 expressways are not in OpenStreetMap yet** (mostly proposed ones) and are still
+  drawn as faint straight lines between towns. Each month's refresh picks up newly mapped roads
+  if their names match `scripts/routes_config.json`.
 - **The 2.45 multiplier is from a 2013 study**; newer RBI work gives similar or higher
   figures. Cite carefully.
 - **Map outline paths in `build_geo.sh`** were not re-tested; check the source repo's file
@@ -157,7 +168,7 @@ General → Workflow permissions → "Allow GitHub Actions to create and approve
 1. Verify the remaining entries; add `keywords` to projects to improve news matching.
 2. Real, credited photos on project pages (Wikimedia Commons, PIB photos, contributors).
 3. Email alerts for followed projects.
-4. Real alignments from OpenStreetMap; a Mappls or Google base map as an option.
+4. Real shapes for metro lines and rail corridors too; a Mappls or Google base map as an option.
 5. Agent-ready: `llms.txt` is in place; next, a small JSON API and an MCP server so
    assistants can answer "what opened in Maharashtra this month?".
 6. Hindi and other Indian languages.
