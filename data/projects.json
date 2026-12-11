@@ -1,13 +1,14 @@
 {
- "_about": "Linear projects: expressways (ex), freight corridors (fr), rail (ra). Segments run through named places in order. progress is physical progress %, due is YYYY-MM. verified is the date a person last checked the entry against its sources (null = not yet checked).",
- "updated": "2026-12-10",
+ "_about": "Linear projects: expressways (ex), freight corridors (fr), rail (ra). Segments run through named places in order. open_km is km open to traffic (null = unknown). progress is physical progress % (null = no sourced figure), due is YYYY-MM. verified is the date a person last checked the entry against its sources (null = not yet checked).",
+ "updated": "2026-12-11",
  "projects": [
   {
    "id": "dme",
    "category": "ex",
    "name": "Delhi–Mumbai Expressway",
    "length_km": 1386,
-   "cost": "₹1 lakh cr",
+   "open_km": 1100,
+   "cost": "₹96,547 cr",
    "agency": "NHAI",
    "approved": 2018,
    "started": 2019,
@@ -22,28 +23,17 @@
       "delhi",
       "sohna",
       "dausa",
-      "kota"
-     ]
-    },
-    {
-     "status": "u",
-     "via": [
       "kota",
-      "garoth"
-     ]
-    },
-    {
-     "status": "b",
-     "via": [
       "garoth",
       "ratlam",
-      "jhabua"
+      "jhabua",
+      "dmempgj"
      ]
     },
     {
      "status": "u",
      "via": [
-      "jhabua",
+      "dmempgj",
       "limkheda"
      ]
     },
@@ -63,6 +53,13 @@
       "kharel",
       "talasari",
       "virar",
+      "morbe"
+     ]
+    },
+    {
+     "status": "p",
+     "via": [
+      "morbe",
       "jnpt"
      ]
     }
@@ -75,7 +72,7 @@
     },
     {
      "date": "Feb 2023",
-     "text": "Sohna–Dausa section opens",
+     "text": "Sohna–Dausa–Lalsot (246 km) opens",
      "state": "done"
     },
     {
@@ -85,31 +82,56 @@
     },
     {
      "date": "Feb 2024",
-     "text": "Vadodara–Bharuch opens",
+     "text": "Vadodara–Bharuch (87 km) opens",
+     "state": "done"
+    },
+    {
+     "date": "Dec 2024",
+     "text": "Kota (Gopalpura)–Laban opens",
+     "state": "done"
+    },
+    {
+     "date": "Aug 2026",
+     "text": "Delhi spur complete: last 9 km DND–Jaitpur opens for trial runs",
      "state": "done"
     },
     {
      "date": "Jan 2026",
-     "text": "Bharuch–Kharel opens",
+     "text": "Bharuch–Kharel opens (Kim–Ena and Gandeva–Ena formally inaugurated 5 Jun 2026)",
+     "state": "done"
+    },
+    {
+     "date": "Feb 2026",
+     "text": "PM inaugurates Rajasthan Package 14",
+     "state": "done"
+    },
+    {
+     "date": "Apr 2026",
+     "text": "Vadodara–Godhra opens on trial basis",
+     "state": "done"
+    },
+    {
+     "date": "Jul 2026",
+     "text": "Mukundra Hills tunnel (first tube) opens near Kota",
      "state": "done"
     },
     {
      "date": "Oct 2026",
-     "text": "Limkheda–Godhra opens",
+     "text": "Limkheda–Godhra (55 km, Pkgs 27–28) formally opens",
      "state": "done"
     },
     {
-     "date": "Jan 2027",
-     "text": "Limkheda–MP border package due",
+     "date": "Dec 2026–Jan 2027",
+     "text": "Package 26 Limkheda–MP border (30 km) expected; completes Delhi–Kharel",
      "state": "next"
     },
     {
      "date": "Mar 2028",
-     "text": "Gujarat–Maharashtra packages due",
+     "text": "Gujarat Packages 8–10 (Gandeva–Maharashtra border) due; Talasari–Morbe also pending",
      "state": "future"
     }
    ],
-   "note": "About 929 km of the 1,445 km alignment was open in March 2026 (Rajya Sabha reply); more sections have opened since. Limkheda–MP border package expected Dec 2026–Jan 2027; Gujarat–Maharashtra packages target March 2028.",
+   "note": "Delhi to Thandla (MP) and Limkheda to Kharel (Navsari) are open; the last Delhi–Vadodara gap is Package 26 (Limkheda–MP border, ~30 km), expected Dec 2026–Jan 2027. South of Kharel, Gujarat Packages 8–10 (5–43% done) slip to March 2028; the ~156 km Talasari–Morbe stretch in Maharashtra is largely built but unopened, and the JNPA end needs a new 15 km Morbe–Kalamboli link after the MSRDC Virar–Alibaug corridor stalled. The 59 km DND–Faridabad–Sohna (KMP) spur in Delhi NCR is part of this project and is fully open. Lengths: 1,386 km is MoRTH's figure for the expressway; 1,445 km (Rajya Sabha, Mar 2026) is the full sanctioned scope including links.",
    "sources": [
     {
      "label": "PIB, MoRTH (Mar 2026)",
@@ -118,15 +140,60 @@
     {
      "label": "Business Today, Nov 2026",
      "url": "https://www.businesstoday.in/latest/trends/photo/delhi-mumbai-expressway-whats-open-what-isnt-and-when-it-may-finish-565752-2026-11-04"
+    },
+    {
+     "label": "APAC News Network, Nov 2026",
+     "url": "https://apacnewsnetwork.com/2026/11/delhi-mumbai-expressway-update-whats-open-and-what-remains/"
+    },
+    {
+     "label": "DeshGujarat, Oct 2026 (Limkheda–Godhra)",
+     "url": "https://deshgujarat.com/2026/10/13/delhi-mumbai-expressway-limkheda-godhra-section-opens-officially/"
+    },
+    {
+     "label": "DeshGujarat, Jan 2026 (Gujarat packages)",
+     "url": "https://deshgujarat.com/2026/01/26/delhi-mumbai-expressway-latest-package-wise-update-on-gujarat-section/"
+    },
+    {
+     "label": "DeshGujarat, Jan 2026 (Virar–Talasari)",
+     "url": "https://deshgujarat.com/2026/01/21/delhi-mumbai-expressway-latest-progress-update-on-virar-talasari-section-in-maharashtra/"
+    },
+    {
+     "label": "Free Press Journal, Dec 2025 (Morbe–JNPA link)",
+     "url": "https://www.freepressjournal.in/mumbai/delhi-mumbai-expressway-nears-completion-new-15-km-missing-link-to-cut-morbe-jnpa-travel-time-to-25-minutes"
+    },
+    {
+     "label": "NewKerala/IANS, Jul 2026 (Mukundra tunnel)",
+     "url": "https://www.newkerala.com/news/a/traffic-from-mumbai-delhi-starts-via-rajasthans-widest-595.htm"
+    },
+    {
+     "label": "News24, Jul 2026 (Rajasthan 373 km, 12 km left)",
+     "url": "https://news24online.com/photos/india/delhi-mumbai-expressway-news-only-12-km-of-work-left-in-rajasthan-when-will-mukundra-hills-tunnel-open-882643"
+    },
+    {
+     "label": "PM India, Feb 2026 (Ajmer projects)",
+     "url": "https://www.pmindia.gov.in/en/news_updates/pm-to-visit-rajasthan-on-28th-february/"
+    },
+    {
+     "label": "Wikipedia (length breakdown, package table)",
+     "url": "https://en.wikipedia.org/wiki/Delhi%E2%80%93Mumbai_Expressway"
+    },
+    {
+     "label": "Business Standard (Aug 2026)",
+     "url": "https://www.business-standard.com/india-news/9-km-dnd-flyway-jaitpur-stretch-opens-on-trial-all-you-need-to-know-126082600176_1.html"
+    },
+    {
+     "label": "Wikipedia: DND–KMP Expressway",
+     "url": "https://en.wikipedia.org/wiki/DND%E2%80%93KMP_Expressway"
     }
    ],
-   "verified": "2026-12-10"
+   "verified": "2026-12-11"
   },
   {
    "id": "samruddhi",
    "category": "ex",
    "name": "Samruddhi Mahamarg (Mumbai–Nagpur)",
    "length_km": 701,
+   "open_km": 701,
    "cost": "₹55,000 cr",
    "agency": "MSRDC",
    "approved": 2016,
@@ -143,42 +210,52 @@
       "aurangabad",
       "shirdi",
       "igatpuri",
-      "thane"
+      "amane"
      ]
     }
    ],
    "timeline": [
     {
      "date": "Dec 2022",
-     "text": "Nagpur–Shirdi opens",
+     "text": "Nagpur–Shirdi (520 km) opens",
      "state": "done"
     },
     {
      "date": "May 2023",
-     "text": "Shirdi–Bharvir opens",
+     "text": "Shirdi–Bharvir (80 km) opens",
      "state": "done"
     },
     {
      "date": "Mar 2024",
-     "text": "Bharvir–Igatpuri opens",
+     "text": "Bharvir–Igatpuri (25 km) opens",
      "state": "done"
     },
     {
      "date": "Jun 2025",
-     "text": "Igatpuri–Amane completes the corridor",
+     "text": "Igatpuri–Amane (76 km) opens; full 701 km operational",
      "state": "done"
     }
    ],
-   "note": null,
-   "sources": [],
-   "verified": null
+   "note": "Fully open since 5 June 2025, when the last 76 km from Igatpuri to Amane (Bhiwandi, Thane district) was inaugurated. The corridor ends at Amane, where it meets the Mumbai–Nashik highway, not in Thane city.",
+   "sources": [
+    {
+     "label": "Nagpur Today (Jun 2025)",
+     "url": "https://www.nagpurtoday.in/samruddhi-mahamarg-fully-operational-as-cm-fadnavis-inaugurates-final-stretch/"
+    },
+    {
+     "label": "Construction World (Jun 2025)",
+     "url": "https://www.constructionworld.in/transport-infrastructure/highways-and-roads-infrastructure/cm-fadnavis-opens-last-stretch-of-701-km-samruddhi-mahamarg-/74660"
+    }
+   ],
+   "verified": "2026-12-11"
   },
   {
    "id": "purvanchal",
    "category": "ex",
    "name": "Purvanchal Expressway",
    "length_km": 341,
-   "cost": "₹22,500 cr",
+   "open_km": 341,
+   "cost": "₹22,495 cr",
    "agency": "UPEIDA",
    "approved": 2017,
    "started": 2018,
@@ -196,20 +273,41 @@
      ]
     }
    ],
-   "timeline": null,
-   "note": null,
-   "sources": [],
-   "verified": null
+   "timeline": [
+    {
+     "date": "Oct 2018",
+     "text": "Construction contracts effective",
+     "state": "done"
+    },
+    {
+     "date": "16 Nov 2021",
+     "text": "Inaugurated by PM at Kurebhar airstrip, Sultanpur",
+     "state": "done"
+    }
+   ],
+   "note": "Fully open since 16 Nov 2021: 340.8 km, six-lane, from Chand Sarai (Lucknow) to Haidaria on NH-19 (Ghazipur), about 18 km short of the Bihar border.",
+   "sources": [
+    {
+     "label": "UPEIDA, Purvanchal Expressway page",
+     "url": "https://upeida.up.gov.in/en/page/the-purvanchal-expressway"
+    },
+    {
+     "label": "ThePrint (2026), UP expressways overview",
+     "url": "https://theprint.in/india/as-ganga-joins-yamuna-expressways-set-to-drive-ups-economy-and-politics-ahead-of-2027/2926661/"
+    }
+   ],
+   "verified": "2026-12-11"
   },
   {
    "id": "agralko",
    "category": "ex",
    "name": "Agra–Lucknow Expressway",
    "length_km": 302,
-   "cost": "₹13,200 cr",
+   "open_km": 302,
+   "cost": "₹11,527 cr",
    "agency": "UPEIDA",
    "approved": 2013,
-   "started": 2014,
+   "started": 2015,
    "due": "2016-11",
    "opening": null,
    "progress": 100,
@@ -220,22 +318,43 @@
      "via": [
       "agra",
       "etawah",
-      "kanpur",
+      "kannauj",
       "lucknow"
      ]
     }
    ],
-   "timeline": null,
-   "note": null,
-   "sources": [],
-   "verified": null
+   "timeline": [
+    {
+     "date": "Early 2015",
+     "text": "Construction work started",
+     "state": "done"
+    },
+    {
+     "date": "21 Nov 2016",
+     "text": "Inaugurated",
+     "state": "done"
+    }
+   ],
+   "note": "302.2 km six-lane access-controlled expressway (structures built for eight lanes), from the Agra inner ring road to SH-40 in Lucknow. Inaugurated 21 Nov 2016.",
+   "sources": [
+    {
+     "label": "UPEIDA, Agra–Lucknow Expressway page",
+     "url": "https://upeida.up.gov.in/en/page/agra-lucknow-expressway"
+    },
+    {
+     "label": "ThePrint (2026), UP expressways overview",
+     "url": "https://theprint.in/india/as-ganga-joins-yamuna-expressways-set-to-drive-ups-economy-and-politics-ahead-of-2027/2926661/"
+    }
+   ],
+   "verified": "2026-12-11"
   },
   {
    "id": "bundelkhand",
    "category": "ex",
    "name": "Bundelkhand Expressway",
    "length_km": 296,
-   "cost": "₹14,850 cr",
+   "open_km": 296,
+   "cost": "₹14,849 cr",
    "agency": "UPEIDA",
    "approved": 2019,
    "started": 2020,
@@ -248,21 +367,39 @@
      "status": "b",
      "via": [
       "chitrakoot",
+      "banda",
+      "jalaun",
       "etawah"
      ]
     }
    ],
-   "timeline": null,
-   "note": null,
-   "sources": [],
-   "verified": null
+   "timeline": [
+    {
+     "date": "16 Jul 2022",
+     "text": "Inaugurated by PM at Katheri, Jalaun",
+     "state": "done"
+    }
+   ],
+   "note": "296 km four-lane expressway (structures for six lanes), from Bharatkoop on NH-35 (Chitrakoot) to Kudrail (Etawah) on the Agra–Lucknow Expressway. Open since 16 Jul 2022.",
+   "sources": [
+    {
+     "label": "UPEIDA, Bundelkhand Expressway page",
+     "url": "https://upeida.up.gov.in/en/page/bundelkhand-expressway"
+    },
+    {
+     "label": "ThePrint (2026), UP expressways overview",
+     "url": "https://theprint.in/india/as-ganga-joins-yamuna-expressways-set-to-drive-ups-economy-and-politics-ahead-of-2027/2926661/"
+    }
+   ],
+   "verified": "2026-12-11"
   },
   {
    "id": "gorakhlink",
    "category": "ex",
    "name": "Gorakhpur Link Expressway",
    "length_km": 91,
-   "cost": "₹7,280 cr",
+   "open_km": 91,
+   "cost": "₹7,283 cr",
    "agency": "UPEIDA",
    "approved": 2019,
    "started": 2020,
@@ -279,16 +416,37 @@
      ]
     }
    ],
-   "timeline": null,
-   "note": null,
-   "sources": [],
-   "verified": null
+   "timeline": [
+    {
+     "date": "10 Feb 2020",
+     "text": "Construction work started",
+     "state": "done"
+    },
+    {
+     "date": "20 Jun 2025",
+     "text": "Inaugurated by CM Yogi Adityanath",
+     "state": "done"
+    }
+   ],
+   "note": "91.35 km four-lane access-controlled link, from Jaitpur on the Gorakhpur bypass (NH-27) to Salarpur (Azamgarh) on the Purvanchal Expressway. Opened 20 Jun 2025.",
+   "sources": [
+    {
+     "label": "UPEIDA, Gorakhpur Link Expressway page",
+     "url": "https://upeida.up.gov.in/en/page/gorakhpur-link-expressway"
+    },
+    {
+     "label": "Outlook Business, 21 Jun 2025",
+     "url": "https://www.outlookbusiness.com/news/cm-adityanath-inaugurates-rs-7283-crore-gorakhpur-link-expressway"
+    }
+   ],
+   "verified": "2026-12-11"
   },
   {
    "id": "ganga",
    "category": "ex",
    "name": "Ganga Expressway",
    "length_km": 594,
+   "open_km": 594,
    "cost": "₹36,230 cr",
    "agency": "UPEIDA",
    "approved": 2020,
@@ -303,155 +461,252 @@
      "via": [
       "meerut",
       "badaun",
+      "hardoi",
       "prayagraj"
      ]
     }
    ],
    "timeline": [
     {
-     "date": "Dec 2021",
-     "text": "Foundation stone laid",
-     "state": "done"
-    },
-    {
-     "date": "2023",
-     "text": "All civil packages mobilised",
+     "date": "18 Dec 2021",
+     "text": "Foundation stone laid by PM in Shahjahanpur",
      "state": "done"
     },
     {
      "date": "29 Apr 2026",
-     "text": "Inaugurated",
+     "text": "Inaugurated by PM at Shyampur, Hardoi",
      "state": "done"
     }
    ],
-   "note": "Inaugurated 29 April 2026. 594 km, Meerut to Prayagraj, through 12 districts.",
+   "note": "Fully open since 29 Apr 2026: 594 km six-lane (expandable to eight) from Meerut to the Prayagraj bypass, through 12 districts. Built under PPP by IRB (Group I) and Adani Enterprises (Groups II–IV). Planned extensions (Meerut–Haridwar, Farrukhabad and Jewar links) are listed separately.",
    "sources": [
+    {
+     "label": "UPEIDA, Ganga Expressway page",
+     "url": "https://upeida.up.gov.in/en/page/ganga-expressway"
+    },
     {
      "label": "News On AIR, 29 Apr 2026",
      "url": "https://newsonair.gov.in/pm-modi-inaugurates-594-km-long-ganga-expressway-connecting-meerut-to-prayagraj/"
+    },
+    {
+     "label": "PMIndia, Apr 2026",
+     "url": "https://www.pmindia.gov.in/?p=16835640"
+    },
+    {
+     "label": "ThePrint (2026), UP expressways overview",
+     "url": "https://theprint.in/india/as-ganga-joins-yamuna-expressways-set-to-drive-ups-economy-and-politics-ahead-of-2027/2926661/"
     }
    ],
-   "verified": "2026-12-10"
+   "verified": "2026-12-11"
   },
   {
    "id": "dak",
    "category": "ex",
    "name": "Delhi–Amritsar–Katra Expressway",
    "length_km": 669,
+   "open_km": 189,
    "cost": "₹40,000 cr",
    "agency": "NHAI",
    "approved": 2020,
    "started": 2021,
-   "due": "2027-03",
-   "opening": "2027-03",
-   "progress": 72,
+   "due": "2027-08",
+   "opening": "2026-12",
+   "progress": null,
    "featured": true,
    "segments": [
     {
      "status": "b",
      "via": [
       "bahadurgarh",
-      "kaithal"
+      "kaithal",
+      "patran"
      ]
     },
     {
      "status": "u",
      "via": [
-      "kaithal",
-      "jalandhar",
+      "patran",
+      "sangrur",
+      "ludhiana",
+      "nakodar",
+      "gurdaspur",
+      "balsua"
+     ]
+    },
+    {
+     "status": "u",
+     "via": [
+      "nakodar",
       "amritsar"
      ]
     },
     {
      "status": "u",
      "via": [
-      "jalandhar",
-      "pathankot",
+      "balsua",
+      "kathua",
+      "rayamorh"
+     ]
+    },
+    {
+     "status": "u",
+     "via": [
+      "rayamorh",
+      "jammu",
       "katra"
      ]
     }
    ],
    "timeline": [
     {
-     "date": "2021",
-     "text": "Work starts on Haryana packages",
+     "date": "Apr 2021",
+     "text": "Construction starts",
      "state": "done"
     },
     {
-     "date": "2024",
-     "text": "Bahadurgarh–Kaithal opens",
+     "date": "Jul 2026",
+     "text": "PM dedicates Packages 1–5 (157.92 km, Haryana–Punjab) and Package 6 (30.9 km, Punjab)",
      "state": "done"
     },
     {
-     "date": "2026",
-     "text": "Punjab land handover largely complete",
-     "state": "done"
-    },
-    {
-     "date": "2027",
-     "text": "Jalandhar–Amritsar spur due",
+     "date": "Dec 2026",
+     "text": "Pathankot–Dayalachak (~40 km, Punjab–J&K) expected to open",
      "state": "next"
     },
     {
-     "date": "Jun 2028",
-     "text": "Katra section due",
+     "date": "Mar 2027",
+     "text": "NHAI target for main corridor",
+     "state": "future"
+    },
+    {
+     "date": "Aug 2027",
+     "text": "J&K stretch (143 km) target",
      "state": "future"
     }
    ],
-   "note": "NHAI says the corridor will be completed by March 2027 (J&K stretch by Aug 2027). A 157.9 km stretch was inaugurated earlier; Punjab is the slowest section.",
+   "note": "About 189 km (Packages 1–6, from Jasaur Kheri near Delhi into Punjab) was dedicated on 17 July 2026; the Pathankot–Dayalachak stretch is expected in December 2026. NHAI targets March 2027 for the corridor and August 2027 for the 143 km J&K stretch; Punjab land and Katra-end issues remain.",
    "sources": [
     {
-     "label": "The Tribune",
+     "label": "Swarajya (Jul 2026)",
+     "url": "https://swarajyamag.com/infrastructure/delhi-katra-expressway-advances-as-pm-modi-inaugurates-15792-km-stretch-of-the-corridor"
+    },
+    {
+     "label": "GKToday (Jul 2026)",
+     "url": "https://www.gktoday.in/delhi-amritsar-katra-expressway-stretch-inaugurated/"
+    },
+    {
+     "label": "NewKerala/IANS (17 Jul 2026)",
+     "url": "https://www.newkerala.com/news/a/punjab-pm-modi-inaugurates-lays-foundation-stone-infrastructure-760.htm"
+    },
+    {
+     "label": "NBM&CW (Oct 2026)",
+     "url": "https://www.nbmcw.com/news/roads-highways/delhi-amritsar-katra-expressways-40-km-stretch-between-pathankot-and-dayalachak-to-open-in-december-2026.html"
+    },
+    {
+     "label": "The Tribune/PTI (Feb 2026)",
      "url": "https://www.tribuneindia.com/news/j-k/delhi-katra-expressway-construction-on-track-will-be-completed-by-march-2027-nhai/"
+    },
+    {
+     "label": "Tribune via Newswav (Jun 2026)",
+     "url": "https://newswav.com/article/143-km-delhi-katra-expressway-stretch-in-j-k-to-be-ready-by-august-2027-A2606_kzWUgI"
+    },
+    {
+     "label": "Construction World (2026)",
+     "url": "https://www.constructionworld.in/transport-infrastructure/highways-and-roads-infrastructure/delhi-amritsar-katra-expressway-ready-from-balsua-to-raya/89808"
+    },
+    {
+     "label": "The Tribune (Aug 2024)",
+     "url": "https://www.tribuneindia.com/news/punjab/barring-punjab-669-km-delhi-katra-e-way-almost-complete-in-most-states/amp"
     }
    ],
-   "verified": "2026-12-10"
+   "verified": "2026-12-11"
   },
   {
    "id": "bce",
    "category": "ex",
    "name": "Bengaluru–Chennai Expressway",
-   "length_km": 262,
+   "length_km": 258,
+   "open_km": 96,
    "cost": "₹17,930 cr",
    "agency": "NHAI",
    "approved": 2020,
    "started": 2021,
    "due": "2028-03",
    "opening": null,
-   "progress": 75,
+   "progress": null,
    "featured": false,
    "segments": [
     {
      "status": "b",
      "via": [
       "hoskote",
-      "bethamangala"
+      "bethamangala",
+      "baireddipalle"
      ]
     },
     {
      "status": "u",
      "via": [
-      "bethamangala",
+      "baireddipalle",
       "chittoor",
+      "walajapet",
       "sriperumbudur"
      ]
     }
    ],
-   "timeline": null,
-   "note": "About 100 km open (Karnataka side). Full opening has slipped; reports suggest it may not be ready before 2028.",
-   "sources": [
+   "timeline": [
     {
-     "label": "OneIndia",
-     "url": "https://www.oneindia.com/chennai/chennai-bengaluru-in-3-hours-expressway-may-not-be-fully-ready-before-2028-8200183.html"
+     "date": "Dec 2024",
+     "text": "71 km Karnataka stretch Hoskote–Bethamangala opened to traffic (toll-free)",
+     "state": "done"
+    },
+    {
+     "date": "Jun 2026",
+     "text": "25 km Bethamangala–Baireddipalle (AP) opened; ~96–100 km continuous",
+     "state": "done"
+    },
+    {
+     "date": "Jul 2026",
+     "text": "Target for three Phase-III TN packages (80.2 km, ~90% done in Jan 2026)",
+     "state": "done"
+    },
+    {
+     "date": "2028",
+     "text": "Full completion expected after re-tender of stalled 25 km Kanchipuram–Arakkonam package",
+     "state": "future"
     }
    ],
-   "verified": "2026-12-10"
+   "note": "About 96 km is open: Hoskote–Bethamangala (Karnataka, Dec 2024) and Bethamangala–Baireddipalle (AP, Jun 2026). Most AP/TN packages are 90–99% complete, but the 25 km Kanchipuram–Arakkonam package (contractor exited May 2025, re-tendered at ₹633 cr) pushes full opening to early 2028.",
+   "sources": [
+    {
+     "label": "PIB, MoRTH Lok Sabha reply (Jan 2026)",
+     "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2220130"
+    },
+    {
+     "label": "The Hans India (Jun 2026)",
+     "url": "https://www.thehansindia.com/karnataka/100-km-of-bengaluruchennai-expressway-now-open-to-traffic-1091562"
+    },
+    {
+     "label": "OneIndia (Sep 2026)",
+     "url": "https://www.oneindia.com/chennai/chennai-bengaluru-in-3-hours-expressway-may-not-be-fully-ready-before-2028-8200183.html"
+    },
+    {
+     "label": "Constro Facilitator (Dec 2024)",
+     "url": "https://constrofacilitator.com/?p=107951"
+    },
+    {
+     "label": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Bengaluru%E2%80%93Chennai_Expressway"
+    }
+   ],
+   "verified": null
   },
   {
    "id": "dde",
    "category": "ex",
    "name": "Delhi–Dehradun Expressway",
    "length_km": 213,
+   "open_km": 213,
    "cost": "₹12,000 cr",
    "agency": "NHAI",
    "approved": 2020,
@@ -466,46 +721,73 @@
      "via": [
       "delhi",
       "baghpat",
+      "shamli",
       "saharanpur",
       "dehradun"
      ]
     }
    ],
-   "timeline": null,
-   "note": "Opened 14 April 2026. Cuts Delhi–Dehradun from over 6 hours to about 2.5, with a 12 km elevated wildlife corridor.",
-   "sources": [
+   "timeline": [
     {
-     "label": "PIB, MoRTH",
-     "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2272639"
+     "date": "May 2025",
+     "text": "Gadkari inspects full 210 km stretch",
+     "state": "done"
+    },
+    {
+     "date": "14 Apr 2026",
+     "text": "PM inaugurates the Delhi–Dehradun Economic Corridor",
+     "state": "done"
+    },
+    {
+     "date": "TBD",
+     "text": "50.7 km Haridwar spur under construction (separate entry)",
+     "state": "future"
     }
    ],
-   "verified": "2026-12-10"
+   "note": "Opened 14 April 2026 from Akshardham (Delhi) via Baghpat, Baraut, Shamli and Saharanpur to Dehradun; cuts the trip from over 6 hours to about 2.5, with a 12 km elevated wildlife corridor through Rajaji. The 50.7 km Haridwar spur is still under construction.",
+   "sources": [
+    {
+     "label": "PIB, MoRTH (Jun 2026)",
+     "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2272639"
+    },
+    {
+     "label": "PMIndia (14 Apr 2026)",
+     "url": "https://www.pmindia.gov.in/en/news_updates/pm-inaugurates-delhi-dehradun-economic-corridor/"
+    },
+    {
+     "label": "PIB, MoRTH (May 2025)",
+     "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2129319"
+    }
+   ],
+   "verified": "2026-12-11"
   },
   {
    "id": "ajm",
    "category": "ex",
    "name": "Amritsar–Jamnagar Economic Corridor",
    "length_km": 1257,
-   "cost": "₹26,000 cr",
+   "open_km": 762,
+   "cost": "₹80,000 cr",
    "agency": "NHAI",
    "approved": 2018,
-   "started": 2019,
-   "due": "2027-12",
+   "started": 2021,
+   "due": null,
    "opening": null,
-   "progress": 80,
+   "progress": null,
    "featured": false,
    "segments": [
     {
      "status": "u",
      "via": [
       "amritsar",
-      "bathinda"
+      "bathinda",
+      "sangaria"
      ]
     },
     {
      "status": "b",
      "via": [
-      "bathinda",
+      "sangaria",
       "bikaner",
       "jodhpur",
       "sanchore",
@@ -520,23 +802,58 @@
      ]
     }
    ],
-   "timeline": null,
-   "note": null,
-   "sources": [],
+   "timeline": [
+    {
+     "date": "Apr 2021",
+     "text": "Construction begins",
+     "state": "done"
+    },
+    {
+     "date": "Jul 2023",
+     "text": "PM inaugurates Rajasthan stretch (Jakhrawali–Khetlawas)",
+     "state": "done"
+    },
+    {
+     "date": "Feb 2026",
+     "text": "PM dedicates Package 7 (Deogarh–Rajasthan/Gujarat border, 27.1 km), completing the Rajasthan stretch; NHAI opening reported by India Shipping News (article dated Jul 2026)",
+     "state": "done"
+    },
+    {
+     "date": "TBD",
+     "text": "Punjab (Amritsar–Bathinda–Sangaria) greenfield section",
+     "state": "future"
+    }
+   ],
+   "note": "The 762 km greenfield Sangaria (Rajasthan/Haryana border)–Santalpur (Gujarat) stretch is fully open after the last Rajasthan package was inaugurated in February 2026. The Punjab/Haryana end has been held up by land acquisition; the Santalpur–Jamnagar part is largely an upgrade of existing NH-27/NH-947.",
+   "sources": [
+    {
+     "label": "Wikipedia (lengths, cost, sections)",
+     "url": "https://en.wikipedia.org/wiki/Amritsar%E2%80%93Jamnagar_Expressway"
+    },
+    {
+     "label": "PM India, Feb 2026 (Package 7 inauguration)",
+     "url": "https://www.pmindia.gov.in/en/news_updates/pm-to-visit-rajasthan-on-28th-february/"
+    },
+    {
+     "label": "India Shipping News (27.1 km Deogarh–border stretch)",
+     "url": "https://indiashippingnews.com/global-trade/nhai-opens-27-1-km-deogarh-gujarat-border-stretch-on-amritsar-jamnagar-corridor/"
+    }
+   ],
    "verified": null
   },
   {
    "id": "rvx",
    "category": "ex",
-   "name": "Raipur–Visakhapatnam Expressway",
+   "name": "Raipur–Visakhapatnam Economic Corridor",
    "length_km": 464,
-   "cost": "₹16,500 cr",
+   "open_km": null,
+   "cost": "₹16,491 cr",
    "agency": "NHAI",
    "approved": 2020,
    "started": 2022,
-   "due": "2027-09",
+   "due": "2026-12",
    "opening": null,
-   "progress": 62,
+   "progress": null,
    "featured": false,
    "segments": [
     {
@@ -549,16 +866,51 @@
      ]
     }
    ],
-   "timeline": null,
-   "note": null,
-   "sources": [],
+   "timeline": [
+    {
+     "date": "2022",
+     "text": "Construction begins on Chhattisgarh/AP packages",
+     "state": "done"
+    },
+    {
+     "date": "2025",
+     "text": "Chhattisgarh's first NH tunnel (2.79 km twin tube, Udanti-Sitanadi) bored through",
+     "state": "done"
+    },
+    {
+     "date": "Apr–Nov 2026",
+     "text": "Chhattisgarh packages (Jhanki–Marangpuri, 125 km) projected for completion",
+     "state": "next"
+    },
+    {
+     "date": "Dec 2026",
+     "text": "Stated target for full corridor completion",
+     "state": "next"
+    }
+   ],
+   "note": "464 km six-lane access-controlled greenfield corridor (125 km in Chhattisgarh) under construction in ~15 packages; PIB (Jan 2026) projected Chhattisgarh packages to finish Apr–Nov 2026 and the whole corridor was targeted for Dec 2026, but no official opening of any section could be confirmed.",
+   "sources": [
+    {
+     "label": "PIB Raipur, MoRTH (28 Jan 2026)",
+     "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2219527"
+    },
+    {
+     "label": "Hindusthan Samachar (7 Dec 2025)",
+     "url": "https://english.hindusthansamachar.in/Encyc/2025/12/7/Travel-Time-to-Drop-from-12-Hours-to-5.php"
+    },
+    {
+     "label": "PIB, MoRTH Rajya Sabha reply: National High-Speed Corridors state-wise (22 Jul 2026)",
+     "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2287761&reg=1&lang=1"
+    }
+   ],
    "verified": null
   },
   {
    "id": "klx",
    "category": "ex",
-   "name": "Kanpur–Lucknow Expressway",
+   "name": "Lucknow–Kanpur Expressway",
    "length_km": 63,
+   "open_km": 63,
    "cost": "₹4,700 cr",
    "agency": "NHAI",
    "approved": 2019,
@@ -576,34 +928,51 @@
      ]
     }
    ],
-   "timeline": null,
-   "note": "Inaugurated 13 July 2026.",
-   "sources": [
+   "timeline": [
     {
-     "label": "GKToday",
-     "url": "https://www.gktoday.in/lucknow-kanpur-expressway-inaugurated-on-july-13/"
+     "date": "13 Jul 2026",
+     "text": "Inaugurated by Rajnath Singh, Nitin Gadkari and Yogi Adityanath at km 49, Unnao",
+     "state": "done"
     }
    ],
-   "verified": "2026-12-10"
+   "note": "63 km six-lane access-controlled expressway parallel to NH-27, including a long elevated section on the Lucknow end. Opened 13 Jul 2026.",
+   "sources": [
+    {
+     "label": "News On AIR, 13 Jul 2026",
+     "url": "https://newsonair.gov.in/lucknow-kanpur-expressway-to-be-inaugurated-today/"
+    },
+    {
+     "label": "Construction World, Jul 2026",
+     "url": "https://www.constructionworld.in/amp/transport-infrastructure/highways-and-roads-infrastructure/rajnath-singh-and-nitin-gadkari-inaugurate-lucknow-kanpur-expressway/94906"
+    }
+   ],
+   "verified": "2026-12-11"
   },
   {
    "id": "nve",
    "category": "ex",
-   "name": "Nagpur–Vijayawada Corridor",
+   "name": "Nagpur–Vijayawada Economic Corridor",
    "length_km": 405,
-   "cost": "₹14,000 cr",
+   "open_km": 0,
+   "cost": "₹14,666 cr",
    "agency": "NHAI",
    "approved": 2021,
    "started": 2023,
-   "due": "2028-03",
+   "due": "2027-12",
    "opening": null,
-   "progress": 35,
+   "progress": null,
    "featured": false,
    "segments": [
     {
      "status": "u",
      "via": [
       "nagpur",
+      "mancherial"
+     ]
+    },
+    {
+     "status": "u",
+     "via": [
       "mancherial",
       "warangal",
       "khammam",
@@ -611,23 +980,61 @@
      ]
     }
    ],
-   "timeline": null,
-   "note": null,
-   "sources": [],
+   "timeline": [
+    {
+     "date": "Mar 2023",
+     "text": "Letters of award issued for greenfield Mancherial–Warangal–Khammam–Vijayawada packages",
+     "state": "done"
+    },
+    {
+     "date": "Oct 2023",
+     "text": "PM lays foundation stone for Telangana sections",
+     "state": "done"
+    },
+    {
+     "date": "Dec 2027",
+     "text": "Telangana govt target to complete and open the 310 km greenfield (NH-163G)",
+     "state": "future"
+    }
+   ],
+   "note": "Corridor = ~95 km brownfield upgrade Nagpur–Mancherial plus a ~310 km access-controlled greenfield (NH-163G) Mancherial–Warangal–Khammam–Vijayawada (280 km in Telangana). No greenfield section is open; Telangana's R&B minister told the Council in Sep 2026 it will open by 31 Dec 2027.",
+   "sources": [
+    {
+     "label": "Swarajya (Sep 2026)",
+     "url": "https://swarajyamag.com/news-brief/telangana-minister-confirms-nagpur-warangal-vijayawada-highway-will-open-by-end-of-2027"
+    },
+    {
+     "label": "UNI (Sep 2026)",
+     "url": "https://www.uniindia.com/south-india/council-telangana-highway-komatireddy/177239"
+    },
+    {
+     "label": "The Metro Rail Guy (Jul 2024)",
+     "url": "https://themetrorailguy.com/nhai-nagpur-vijayawada-economic-corridor-information-route-map-status/"
+    },
+    {
+     "label": "Telangana Today (Mar 2023)",
+     "url": "https://telanganatoday.com/khammam-vijayawada-greenfield-highway-work-to-begin-soon-nitin-gadkari"
+    },
+    {
+     "label": "narendramodi.in (Oct 2023)",
+     "url": "https://www.narendramodi.in/prime-minister-narendra-modi-lays-the-foundation-stone-of-various-projects-in-mahabubnagar-telangana"
+    }
+   ],
    "verified": null
   },
   {
    "id": "vke",
    "category": "ex",
-   "name": "Varanasi–Kolkata Expressway",
+   "name": "Varanasi–Ranchi–Kolkata Expressway",
    "length_km": 610,
+   "open_km": 0,
    "cost": "₹35,000 cr",
    "agency": "NHAI",
-   "approved": 2022,
-   "started": 2025,
-   "due": "2029-03",
+   "approved": 2023,
+   "started": 2024,
+   "due": "2028-03",
    "opening": null,
-   "progress": 8,
+   "progress": null,
    "featured": false,
    "segments": [
     {
@@ -638,29 +1045,82 @@
      ]
     },
     {
-     "status": "p",
+     "status": "u",
      "via": [
       "gaya",
       "hazaribagh",
-      "kolkata"
+      "ranchi"
+     ]
+    },
+    {
+     "status": "p",
+     "via": [
+      "ranchi",
+      "purulia",
+      "bankura",
+      "uluberia"
      ]
     }
    ],
-   "timeline": null,
-   "note": null,
-   "sources": [],
-   "verified": null
+   "timeline": [
+    {
+     "date": "Jan 2023",
+     "text": "Alignment approved by Centre with West Bengal consent",
+     "state": "done"
+    },
+    {
+     "date": "Feb 2024",
+     "text": "PM lays foundation stone (23 Feb)",
+     "state": "done"
+    },
+    {
+     "date": "Oct 2024",
+     "text": "Revised West Bengal alignment approved",
+     "state": "done"
+    },
+    {
+     "date": "Aug 2025",
+     "text": "Works awarded in UP, Bihar, Jharkhand; WB DPR awarded",
+     "state": "done"
+    },
+    {
+     "date": "Mar 2028",
+     "text": "Target completion of entire corridor",
+     "state": "future"
+    }
+   ],
+   "note": "610 km six-lane greenfield corridor; works awarded in UP, Bihar and Jharkhand (UP stretch ~50% by May 2026) while West Bengal stretch is still at DPR/land-acquisition stage after alignment revision. No section open: PIB shows 0 km completed in Bihar, Jharkhand and West Bengal as of Jul 2026.",
+   "sources": [
+    {
+     "label": "Business Today (11 May 2026)",
+     "url": "https://www.businesstoday.in/india/story/kashi-bengal-expressway-put-on-fast-track-centre-may-tweak-bengal-stretch-over-wildlife-concerns-530742-2026-05-11"
+    },
+    {
+     "label": "Swarajya, on Gadkari Rajya Sabha reply (Aug 2025)",
+     "url": "https://swarajyamag.com/amp/story/news-brief/varanasikolkata-expressway-progress-slows-in-west-bengal-as-alignment-revision-stalls-work"
+    },
+    {
+     "label": "PIB, MoRTH Rajya Sabha reply: National High-Speed Corridors state-wise (22 Jul 2026)",
+     "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2287761&reg=1&lang=1"
+    },
+    {
+     "label": "Wikipedia (state lengths, Dec 2025 RS reply summary)",
+     "url": "https://en.wikipedia.org/wiki/Varanasi%E2%80%93Kolkata_Expressway"
+    }
+   ],
+   "verified": "2026-12-11"
   },
   {
    "id": "gse",
    "category": "ex",
    "name": "Gorakhpur–Siliguri Expressway",
-   "length_km": 519,
-   "cost": "₹32,000 cr",
+   "length_km": 568,
+   "open_km": 0,
+   "cost": "₹73,000 cr",
    "agency": "NHAI",
-   "approved": 2023,
+   "approved": null,
    "started": null,
-   "due": "2030-12",
+   "due": null,
    "opening": null,
    "progress": 0,
    "featured": false,
@@ -669,27 +1129,61 @@
      "status": "p",
      "via": [
       "gorakhpur",
-      "darbhanga",
+      "kushinagar",
+      "bettiah",
+      "sitamarhi",
+      "araria",
       "kishanganj",
       "siliguri"
      ]
     }
    ],
-   "timeline": null,
-   "note": null,
-   "sources": [],
-   "verified": null
+   "timeline": [
+    {
+     "date": "2024",
+     "text": "568 km alignment approved by MoRTH",
+     "state": "done"
+    },
+    {
+     "date": "2026",
+     "text": "Land acquisition begins in Bihar; project included in Centre's 2026-27 annual plan",
+     "state": "done"
+    },
+    {
+     "date": "Nov 2026",
+     "text": "NHAI prepares revised ~₹73,000 cr estimate for PPPAC",
+     "state": "done"
+    },
+    {
+     "date": "TBD",
+     "text": "PPPAC and Union Cabinet approval",
+     "state": "next"
+    }
+   ],
+   "note": "Proposed ~568 km four-lane access-controlled greenfield corridor (about 417 km in Bihar via West/East Champaran, Sitamarhi, Sheohar, Madhubani, Supaul, Araria, Kishanganj). Land acquisition has begun in Bihar but PPPAC/Cabinet approval is still pending (Nov 2026).",
+   "sources": [
+    {
+     "label": "Construction World (Nov 2026)",
+     "url": "https://www.constructionworld.in/transport-infrastructure/highways-and-roads-infrastructure/nhai-revises-gorakhpur-siliguri-expressway-estimate-to-rs.-730-bn/100199"
+    },
+    {
+     "label": "Construction World: 568-km route gets approval",
+     "url": "https://www.constructionworld.in/transport-infrastructure/highways-and-roads-infrastructure/new-568-km-gorakhpur-siliguri-expressway-route-gets-approval/70325"
+    }
+   ],
+   "verified": "2026-12-11"
   },
   {
    "id": "pbe",
    "category": "ex",
-   "name": "Pune–Bengaluru Expressway",
-   "length_km": 700,
-   "cost": "₹40,000 cr",
+   "name": "Pune–Bengaluru Greenfield Expressway",
+   "length_km": 745,
+   "open_km": 0,
+   "cost": "₹50,000 cr",
    "agency": "NHAI",
-   "approved": 2022,
+   "approved": null,
    "started": null,
-   "due": "2030-12",
+   "due": null,
    "opening": null,
    "progress": 0,
    "featured": false,
@@ -697,27 +1191,57 @@
     {
      "status": "p",
      "via": [
-      "pune",
+      "kanjale",
+      "sangli",
       "belagavi",
+      "gadag",
+      "chitradurga",
+      "tumakuru",
       "bengaluru"
      ]
     }
    ],
-   "timeline": null,
-   "note": null,
-   "sources": [],
+   "timeline": [
+    {
+     "date": "Jul 2025",
+     "text": "NHAI's DPR approved by Maharashtra and Karnataka; awaiting Centre's final clearance",
+     "state": "done"
+    },
+    {
+     "date": "Apr 2026",
+     "text": "Centre's approval reported to be in final stages",
+     "state": "done"
+    },
+    {
+     "date": "TBD",
+     "text": "Central approval, then land acquisition",
+     "state": "future"
+    }
+   ],
+   "note": "Eight-lane greenfield corridor of about 745 km from Kanjale on the Pune Ring Road through Satara, Sangli, Belagavi, Bagalkot, Gadag, Koppal, Vijayanagara, Davanagere, Chitradurga and Tumakuru to Bengaluru. As of April 2026 it still awaited the Centre's final approval; land acquisition has not started.",
+   "sources": [
+    {
+     "label": "Construction World (Jul 2025)",
+     "url": "https://www.constructionworld.in/transport-infrastructure/highways-and-roads-infrastructure/pune-bengaluru-expressway-awaits-centre---s-final-nod/76004"
+    },
+    {
+     "label": "Inshorts (Apr 2026)",
+     "url": "https://inshorts.com/en/news/pune-bengaluru-expressway-project-moves-closer-to-approval-1776260560205"
+    }
+   ],
    "verified": null
   },
   {
    "id": "shakti",
    "category": "ex",
-   "name": "Shaktipeeth Expressway (Wardha–Goa)",
+   "name": "Maharashtra Shaktipeeth Expressway (Wardha–Sindhudurg)",
    "length_km": 802,
-   "cost": "₹86,000 cr",
+   "open_km": 0,
+   "cost": "₹86,300 cr",
    "agency": "MSRDC",
-   "approved": 2024,
+   "approved": 2025,
    "started": null,
-   "due": "2030-12",
+   "due": null,
    "opening": null,
    "progress": 0,
    "featured": false,
@@ -726,27 +1250,56 @@
      "status": "p",
      "via": [
       "wardha",
+      "yavatmal",
       "nanded",
+      "latur",
+      "solapur",
       "kolhapur",
-      "goa"
+      "patradevi"
      ]
     }
    ],
-   "timeline": null,
-   "note": null,
-   "sources": [],
-   "verified": null
+   "timeline": [
+    {
+     "date": "Jun 2025",
+     "text": "State cabinet approves 802-km, ₹86,300-cr project and ₹20,787 cr for land acquisition",
+     "state": "done"
+    },
+    {
+     "date": "Jun 2026",
+     "text": "Final land-acquisition notification issued; joint surveys across 298 villages",
+     "state": "done"
+    },
+    {
+     "date": "TBD",
+     "text": "Construction start",
+     "state": "future"
+    }
+   ],
+   "note": "Access-controlled greenfield expressway from Wardha district to the Maharashtra–Goa border in Sindhudurg, linking Shaktipeeth shrines across Marathwada and western Maharashtra. Approved by the state cabinet in June 2025; as of mid-2026 it was in land acquisition with farmer opposition in Kolhapur, and no construction had started.",
+   "sources": [
+    {
+     "label": "The Hitavada (Jun 2025)",
+     "url": "https://www.thehitavada.com/Encyc/2025/6/25/Shaktipeeth-gets-State-Cabinet-nod;-802-km-project-to-cost-Rs-86_300-crore.html"
+    },
+    {
+     "label": "Swarajya (Jun 2026)",
+     "url": "https://swarajyamag.com/amp/story/news-brief/maharashtra-government-issues-final-notification-for-nagpurgoa-shaktipeeth-expressway-land-surveys-to-begin-across-298-villages"
+    }
+   ],
+   "verified": "2026-12-11"
   },
   {
    "id": "chambal",
    "category": "ex",
-   "name": "Chambal Progress-Way",
+   "name": "Atal Progress-Way (Chambal Expressway)",
    "length_km": 404,
-   "cost": "₹15,000 cr",
-   "agency": "MPRDC",
-   "approved": 2023,
+   "open_km": 0,
+   "cost": "₹23,645 cr",
+   "agency": "NHAI",
+   "approved": null,
    "started": null,
-   "due": "2030-06",
+   "due": null,
    "opening": null,
    "progress": 0,
    "featured": false,
@@ -761,16 +1314,42 @@
      ]
     }
    ],
-   "timeline": null,
-   "note": null,
-   "sources": [],
+   "timeline": [
+    {
+     "date": "Apr 2023",
+     "text": "Land acquisition halted after farmer opposition",
+     "state": "done"
+    },
+    {
+     "date": "Mar 2026",
+     "text": "Project revived on old alignment; land re-verification in Sheopur, Morena, Bhind",
+     "state": "done"
+    },
+    {
+     "date": "Jul 2026",
+     "text": "Gadkari: DPR under preparation",
+     "state": "done"
+    }
+   ],
+   "note": "404 km greenfield corridor from the Rajasthan border (Simalya, near Kota) through Sheopur, Morena and Bhind to Nanwa near Etawah, joining the Bundelkhand Expressway. Revived in 2026 after a three-year halt; DPR and land acquisition still under way, no construction yet.",
+   "sources": [
+    {
+     "label": "Patrika, Mar 2026",
+     "url": "https://www.patrika.com/en/bhopal-news/kotaetawah-to-get-404-km-atal-progress-way-landowners-in-3-districts-to-receive-double-compensation-20452670"
+    },
+    {
+     "label": "Business Today, Jul 2026",
+     "url": "https://www.businesstoday.in/amp/india/story/delhi-to-mumbai-in-just-12-hours-nitin-gadkari-shares-big-update-on-expressway-541906-2026-07-09"
+    }
+   ],
    "verified": null
   },
   {
    "id": "bmx",
    "category": "ex",
-   "name": "Bengaluru–Mysuru Expressway",
+   "name": "Bengaluru–Mysuru Expressway (NH-275)",
    "length_km": 118,
+   "open_km": 118,
    "cost": "₹8,480 cr",
    "agency": "NHAI",
    "approved": 2018,
@@ -788,37 +1367,74 @@
      ]
     }
    ],
-   "timeline": null,
-   "note": null,
-   "sources": [],
-   "verified": null
+   "timeline": [
+    {
+     "date": "Mar 2023",
+     "text": "PM dedicates the 118-km expressway to the nation at Mandya",
+     "state": "done"
+    }
+   ],
+   "note": "The 118-km Bengaluru–Nidaghatta–Mysuru section of NH-275 was dedicated to the nation on 12 March 2023, at a cost of about ₹8,480 crore.",
+   "sources": [
+    {
+     "label": "PMIndia (Mar 2023)",
+     "url": "https://www.pmindia.gov.in/?p=14729031"
+    }
+   ],
+   "verified": "2026-12-11"
   },
   {
    "id": "adh",
    "category": "ex",
    "name": "Ahmedabad–Dholera Expressway",
    "length_km": 109,
-   "cost": "₹4,000 cr",
+   "open_km": 109,
+   "cost": "₹5,100 cr",
    "agency": "NHAI",
    "approved": 2020,
    "started": 2021,
-   "due": "2027-01",
+   "due": "2026-03",
    "opening": null,
-   "progress": 97,
+   "progress": 100,
    "featured": false,
    "segments": [
     {
-     "status": "u",
+     "status": "b",
      "via": [
       "ahmedabad",
       "dholera"
      ]
     }
    ],
-   "timeline": null,
-   "note": null,
-   "sources": [],
-   "verified": null
+   "timeline": [
+    {
+     "date": "Aug 2020",
+     "text": "Contracts awarded",
+     "state": "done"
+    },
+    {
+     "date": "Feb 2026",
+     "text": "Opened for public testing",
+     "state": "done"
+    },
+    {
+     "date": "31 Mar 2026",
+     "text": "Inaugurated by PM Modi",
+     "state": "done"
+    }
+   ],
+   "note": "The 109 km four-lane access-controlled expressway (expandable to eight lanes) opened for trial traffic in February 2026 and was inaugurated by the PM on 31 March 2026.",
+   "sources": [
+    {
+     "label": "PIB (30 Mar 2026)",
+     "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2246772&reg=3&lang=1"
+    },
+    {
+     "label": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Ahmedabad%E2%80%93Dholera_Expressway"
+    }
+   ],
+   "verified": "2026-12-11"
   },
   {
    "id": "wdfc",
@@ -1408,6 +2024,3468 @@
    "note": null,
    "sources": [],
    "verified": null
+  },
+  {
+   "id": "yamuna",
+   "category": "ex",
+   "name": "Yamuna Expressway (Greater Noida–Agra)",
+   "length_km": 165,
+   "open_km": 165,
+   "cost": "₹12,839 cr",
+   "agency": "YEIDA (concessionaire Jaypee Infratech)",
+   "approved": null,
+   "started": null,
+   "due": "2012-08",
+   "opening": null,
+   "progress": 100,
+   "featured": false,
+   "segments": [
+    {
+     "status": "b",
+     "via": [
+      "greaternoida",
+      "agra"
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "date": "9 Aug 2012",
+     "text": "Opened to traffic",
+     "state": "done"
+    }
+   ],
+   "note": "Six-lane access-controlled expressway, about 165 km from Greater Noida to Agra, open since August 2012. It now also serves Noida International Airport at Jewar.",
+   "sources": [
+    {
+     "label": "ThePrint (2026), UP expressways overview",
+     "url": "https://theprint.in/india/as-ganga-joins-yamuna-expressways-set-to-drive-ups-economy-and-politics-ahead-of-2027/2926661/"
+    },
+    {
+     "label": "Indian Infrastructure, 6 May 2026",
+     "url": "https://indianinfrastructure.com/2026/05/06/critical-links-uttar-pradesh-emerges-as-a-front-runner-in-expressway-expansion/"
+    }
+   ],
+   "verified": null
+  },
+  {
+   "id": "noidagn",
+   "category": "ex",
+   "name": "Noida–Greater Noida Expressway",
+   "length_km": 25,
+   "open_km": 25,
+   "cost": "₹400 cr",
+   "agency": "Noida Authority / Greater Noida Authority",
+   "approved": null,
+   "started": null,
+   "due": "2002-01",
+   "opening": null,
+   "progress": 100,
+   "featured": false,
+   "segments": [
+    {
+     "status": "b",
+     "via": [
+      "noida",
+      "greaternoida"
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "date": "2002",
+     "text": "Opened",
+     "state": "done"
+    }
+   ],
+   "note": "Six-lane, 25 km expressway from Noida (Mahamaya Flyover) to Greater Noida, open since 2002.",
+   "sources": [
+    {
+     "label": "Indian Infrastructure, 6 May 2026",
+     "url": "https://indianinfrastructure.com/2026/05/06/critical-links-uttar-pradesh-emerges-as-a-front-runner-in-expressway-expansion/"
+    },
+    {
+     "label": "ThePrint (2026), UP expressways overview",
+     "url": "https://theprint.in/india/as-ganga-joins-yamuna-expressways-set-to-drive-ups-economy-and-politics-ahead-of-2027/2926661/"
+    }
+   ],
+   "verified": null
+  },
+  {
+   "id": "gbm",
+   "category": "ex",
+   "name": "Ghazipur–Ballia–Manjhighat Greenfield Highway (NH-31)",
+   "length_km": 115,
+   "open_km": 34,
+   "cost": "₹5,300 cr",
+   "agency": "NHAI",
+   "approved": null,
+   "started": null,
+   "due": null,
+   "opening": null,
+   "progress": 88,
+   "featured": false,
+   "segments": [
+    {
+     "status": "b",
+     "via": [
+      "ghazipur",
+      "gbmch34"
+     ]
+    },
+    {
+     "status": "u",
+     "via": [
+      "gbmch34",
+      "ballia",
+      "manjhighat"
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "date": "1 Oct 2026",
+     "text": "34 km of Package I opened for trial run",
+     "state": "done"
+    }
+   ],
+   "note": "Four-lane greenfield corridor from Hridaypur (Ghazipur, near the end of the Purvanchal Expressway) through Ballia to a Ghaghara bridge at Manjhighat on the Bihar border. Package I (34 km) opened for a trial run on 1 Oct 2026; the rest was about 88% complete in July 2026.",
+   "sources": [
+    {
+     "label": "Construction World, 30 Sep 2026",
+     "url": "https://www.constructionworld.in/transport-infrastructure/highways-and-roads-infrastructure/nhai-to-open-34-km-ghazipur-ballia-highway-stretch-for-trial-run/97927"
+    },
+    {
+     "label": "Swarajya, Sep 2026",
+     "url": "https://swarajyamag.com/news-brief/nhai-to-open-34-km-package-i-of-ghazipur-ballia-greenfield-highway-for-trial-run-from-1-october"
+    },
+    {
+     "label": "News24, 22 Jul 2026",
+     "url": "https://news24online.com/india/good-news-for-up-bihar-commuters-ghazipur-ballia-manjhighat-expressway-nears-completion-to-boost-delhi-ncr-connectivity-chhapra-to-delhi-in-just-11-12-hours-check-details-here/890297/"
+    },
+    {
+     "label": "NBM&CW, Apr 2022",
+     "url": "https://www.nbmcw.com/news/roads-highways/nhai-unveils-115-km-long-greenfield-highway-in-up.html"
+    }
+   ],
+   "verified": null
+  },
+  {
+   "id": "gangaelev",
+   "category": "ex",
+   "name": "Ganga Elevated Corridor, Varanasi",
+   "length_km": 46,
+   "open_km": 0,
+   "cost": "₹14,448 cr",
+   "agency": "NHAI (MoRTH, HAM)",
+   "approved": 2026,
+   "started": null,
+   "due": null,
+   "opening": null,
+   "progress": null,
+   "featured": false,
+   "segments": [
+    {
+     "status": "p",
+     "via": [
+      "varanasi",
+      "vnsramnagar"
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "date": "15 Jul 2026",
+     "text": "Approved by CCEA (₹14,447.64 cr, HAM)",
+     "state": "done"
+    }
+   ],
+   "note": "A 46 km six-lane greenfield elevated corridor along the Ganga, linking NH-19 with the Varanasi Ring Road (NH-135B). It includes a 910 m cable-stayed bridge and serves Kashi station, BHU and Ramnagar. The Cabinet approved it in July 2026; construction had not been reported as of December 2026.",
+   "sources": [
+    {
+     "label": "PIB, CCEA decision, 15 Jul 2026",
+     "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2284783"
+    }
+   ],
+   "verified": null
+  },
+  {
+   "id": "lkolink",
+   "category": "ex",
+   "name": "Lucknow Link Expressway (Agra–Lucknow Expressway–Purvanchal Expressway)",
+   "length_km": 50,
+   "open_km": 0,
+   "cost": "₹4,775 cr",
+   "agency": "UPEIDA",
+   "approved": 2026,
+   "started": null,
+   "due": null,
+   "opening": null,
+   "progress": null,
+   "featured": false,
+   "segments": [
+    {
+     "status": "p",
+     "via": [
+      "alelko",
+      "chandsarai"
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "date": "Jul 2026",
+     "text": "Tender issued",
+     "state": "done"
+    },
+    {
+     "date": "Late 2026",
+     "text": "Award / start of works",
+     "state": "next"
+    }
+   ],
+   "note": "A 49.96 km six-lane link around Lucknow joining the Agra–Lucknow and Purvanchal expressways, which would make the Delhi–Ghazipur route continuous. UP has approved it and tendered it in 2026; awards were reported in late 2026.",
+   "sources": [
+    {
+     "label": "ThePrint (2026), UP expressways overview",
+     "url": "https://theprint.in/india/as-ganga-joins-yamuna-expressways-set-to-drive-ups-economy-and-politics-ahead-of-2027/2926661/"
+    },
+    {
+     "label": "Indian Infrastructure, 6 May 2026",
+     "url": "https://indianinfrastructure.com/2026/05/06/critical-links-uttar-pradesh-emerges-as-a-front-runner-in-expressway-expansion/"
+    },
+    {
+     "label": "UPEIDA, Upcoming expressways",
+     "url": "https://upeida.up.gov.in/en/page/upcomming"
+    }
+   ],
+   "verified": null
+  },
+  {
+   "id": "fkdlink",
+   "category": "ex",
+   "name": "Farrukhabad Link Expressway (Agra–Lucknow Expressway–Ganga Expressway)",
+   "length_km": 91,
+   "open_km": 0,
+   "cost": "₹7,488 cr",
+   "agency": "UPEIDA",
+   "approved": 2026,
+   "started": null,
+   "due": null,
+   "opening": null,
+   "progress": null,
+   "featured": false,
+   "segments": [
+    {
+     "status": "p",
+     "via": [
+      "kannauj",
+      "farrukhabad"
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "date": "2026",
+     "text": "Approved by UP Cabinet; tendered",
+     "state": "done"
+    }
+   ],
+   "note": "A 90.84 km six-lane greenfield link from the Agra–Lucknow Expressway via Farrukhabad to the Ganga Expressway. Bidding was under way in 2026.",
+   "sources": [
+    {
+     "label": "ThePrint (2026), UP expressways overview",
+     "url": "https://theprint.in/india/as-ganga-joins-yamuna-expressways-set-to-drive-ups-economy-and-politics-ahead-of-2027/2926661/"
+    },
+    {
+     "label": "Indian Infrastructure, 6 May 2026",
+     "url": "https://indianinfrastructure.com/2026/05/06/critical-links-uttar-pradesh-emerges-as-a-front-runner-in-expressway-expansion/"
+    },
+    {
+     "label": "UPEIDA, Upcoming expressways",
+     "url": "https://upeida.up.gov.in/en/page/upcomming"
+    }
+   ],
+   "verified": null
+  },
+  {
+   "id": "jewarlink",
+   "category": "ex",
+   "name": "Jewar Link Expressway (Yamuna Expressway/Noida Airport–Ganga Expressway)",
+   "length_km": 74,
+   "open_km": 0,
+   "cost": null,
+   "agency": "UPEIDA / YEIDA",
+   "approved": 2026,
+   "started": 2026,
+   "due": null,
+   "opening": null,
+   "progress": null,
+   "featured": false,
+   "segments": [
+    {
+     "status": "u",
+     "via": [
+      "jewar",
+      "siyana"
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "date": "2026",
+     "text": "Approved by UP Cabinet",
+     "state": "done"
+    },
+    {
+     "date": "late 2026",
+     "text": "Afcons awarded ₹2,086 cr package (24.5 km)",
+     "state": "done"
+    }
+   ],
+   "note": "A 74.3 km six-lane access-controlled link from the Yamuna Expressway near Noida International Airport, through Bulandshahr, to the Ganga Expressway. The first civil package (24.5 km, ₹2,086 cr) was awarded to Afcons in late 2026.",
+   "sources": [
+    {
+     "label": "ThePrint (2026), UP expressways overview",
+     "url": "https://theprint.in/india/as-ganga-joins-yamuna-expressways-set-to-drive-ups-economy-and-politics-ahead-of-2027/2926661/"
+    },
+    {
+     "label": "Indian Infrastructure, 6 May 2026",
+     "url": "https://indianinfrastructure.com/2026/05/06/critical-links-uttar-pradesh-emerges-as-a-front-runner-in-expressway-expansion/"
+    }
+   ],
+   "verified": null
+  },
+  {
+   "id": "jhansilink",
+   "category": "ex",
+   "name": "Jhansi Link Expressway",
+   "length_km": 106,
+   "open_km": 0,
+   "cost": null,
+   "agency": "UPEIDA",
+   "approved": null,
+   "started": null,
+   "due": null,
+   "opening": null,
+   "progress": null,
+   "featured": false,
+   "segments": [
+    {
+     "status": "p",
+     "via": [
+      "jalaun",
+      "jhansi"
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "date": "2026",
+     "text": "DPR stage",
+     "state": "done"
+    }
+   ],
+   "note": "A proposed six-lane link from the Bundelkhand Expressway to Jhansi; DPR stage in May 2026.",
+   "sources": [
+    {
+     "label": "Indian Infrastructure, 6 May 2026",
+     "url": "https://indianinfrastructure.com/2026/05/06/critical-links-uttar-pradesh-emerges-as-a-front-runner-in-expressway-expansion/"
+    },
+    {
+     "label": "ThePrint (2026), UP expressways overview",
+     "url": "https://theprint.in/india/as-ganga-joins-yamuna-expressways-set-to-drive-ups-economy-and-politics-ahead-of-2027/2926661/"
+    }
+   ],
+   "verified": null
+  },
+  {
+   "id": "meerutharidwar",
+   "category": "ex",
+   "name": "Meerut–Haridwar Link Expressway (Ganga Expressway extension)",
+   "length_km": 130,
+   "open_km": 0,
+   "cost": null,
+   "agency": "UPEIDA",
+   "approved": null,
+   "started": null,
+   "due": null,
+   "opening": null,
+   "progress": null,
+   "featured": false,
+   "segments": [
+    {
+     "status": "p",
+     "via": [
+      "meerut",
+      "haridwar"
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "date": "2026",
+     "text": "DPR stage",
+     "state": "done"
+    }
+   ],
+   "note": "A proposed extension of the Ganga Expressway from Meerut north to Haridwar; about 25 km of it would be in Uttarakhand. DPR stage as of May 2026.",
+   "sources": [
+    {
+     "label": "Indian Infrastructure, 6 May 2026",
+     "url": "https://indianinfrastructure.com/2026/05/06/critical-links-uttar-pradesh-emerges-as-a-front-runner-in-expressway-expansion/"
+    },
+    {
+     "label": "ThePrint (2026), UP expressways overview",
+     "url": "https://theprint.in/india/as-ganga-joins-yamuna-expressways-set-to-drive-ups-economy-and-politics-ahead-of-2027/2926661/"
+    }
+   ],
+   "verified": null
+  },
+  {
+   "id": "vindhya",
+   "category": "ex",
+   "name": "Vindhya Expressway (Prayagraj–Sonbhadra)",
+   "length_km": 320,
+   "open_km": 0,
+   "cost": null,
+   "agency": "UPEIDA",
+   "approved": 2026,
+   "started": null,
+   "due": null,
+   "opening": null,
+   "progress": null,
+   "featured": false,
+   "segments": [
+    {
+     "status": "p",
+     "via": [
+      "prayagraj",
+      "mirzapur",
+      "robertsganj"
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "date": "2026",
+     "text": "Alignment cleared by UP Cabinet (per headlines)",
+     "state": "done"
+    }
+   ],
+   "note": "A proposed six-lane UPEIDA expressway from Prayagraj through the Vindhya region (Mirzapur, Varanasi/Chandauli) to Sonbhadra, with a separate Vindhya–Purvanchal link of about 107–117 km.",
+   "sources": [
+    {
+     "label": "Indian Infrastructure, 6 May 2026",
+     "url": "https://indianinfrastructure.com/2026/05/06/critical-links-uttar-pradesh-emerges-as-a-front-runner-in-expressway-expansion/"
+    },
+    {
+     "label": "ThePrint (2026), UP expressways overview",
+     "url": "https://theprint.in/india/as-ganga-joins-yamuna-expressways-set-to-drive-ups-economy-and-politics-ahead-of-2027/2926661/"
+    }
+   ],
+   "verified": null
+  },
+  {
+   "id": "dwarka",
+   "category": "ex",
+   "name": "Dwarka Expressway (Delhi–Gurugram)",
+   "length_km": 29,
+   "open_km": 29,
+   "cost": "₹9,000 cr",
+   "agency": "NHAI",
+   "approved": null,
+   "started": null,
+   "due": "2025-08",
+   "opening": null,
+   "progress": 100,
+   "featured": false,
+   "segments": [
+    {
+     "status": "b",
+     "via": [
+      "shivmurti",
+      "dwarka",
+      "kherkidaula"
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "date": "Mar 2024",
+     "text": "19 km Haryana section inaugurated",
+     "state": "done"
+    },
+    {
+     "date": "Aug 2025",
+     "text": "10.1 km Delhi section inaugurated (₹5,360 cr)",
+     "state": "done"
+    }
+   ],
+   "note": "Fully open: the 19 km Haryana section opened in March 2024 and the 10.1 km Delhi section (Shiv Murti–Dwarka Sec 21–border) in August 2025, linking to UER-II. Largely elevated, access-controlled 8-lane corridor.",
+   "sources": [
+    {
+     "label": "PIB, MoRTH (Jun 2026)",
+     "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2272639"
+    },
+    {
+     "label": "PMIndia (Aug 2025)",
+     "url": "https://www.pmindia.gov.in/en/news_updates/pm-to-inaugurate-rs-11000-crore-highway-projects-in-delhi-on-17th-august/"
+    },
+    {
+     "label": "The Tribune (Aug 2025)",
+     "url": "https://www.tribuneindia.com/news/delhi/newly-opened-road-projects-redefine-delhi-ncr-travel"
+    }
+   ],
+   "verified": "2026-12-11"
+  },
+  {
+   "id": "uer2",
+   "category": "ex",
+   "name": "Urban Extension Road-II (UER-II, NH-344M)",
+   "length_km": 75.7,
+   "open_km": null,
+   "cost": null,
+   "agency": "NHAI",
+   "approved": null,
+   "started": null,
+   "due": "2025-12",
+   "opening": null,
+   "progress": null,
+   "featured": false,
+   "segments": [
+    {
+     "status": "b",
+     "via": [
+      "alipur",
+      "bawana",
+      "dichaonkalan",
+      "dwarka"
+     ]
+    },
+    {
+     "status": "b",
+     "via": [
+      "dichaonkalan",
+      "bahadurgarh"
+     ]
+    },
+    {
+     "status": "b",
+     "via": [
+      "bawana",
+      "sonipat"
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "date": "Aug 2025",
+     "text": "PM inaugurates Alipur–Dichaon Kalan stretch with Bahadurgarh and Sonipat links (₹5,580 cr)",
+     "state": "done"
+    },
+    {
+     "date": "late 2025",
+     "text": "Main corridor sections operational",
+     "state": "done"
+    },
+    {
+     "date": "2026",
+     "text": "DPR for 17 km eastern extension Alipur–Tronica City (Loni)",
+     "state": "future"
+    }
+   ],
+   "note": "Delhi's third ring road (75.7 km, six-lane access-controlled) from Alipur via Bawana, Mundka and Dichaon Kalan to Dwarka, with a 29.6 km Bawana–Sonipat spur and 7.3 km Najafgarh–Bahadurgarh spur; main sections were operational by late 2025. A 17 km extension to Tronica City is at DPR stage.",
+   "sources": [
+    {
+     "label": "PMIndia (Aug 2025)",
+     "url": "https://www.pmindia.gov.in/en/news_updates/pm-to-inaugurate-rs-11000-crore-highway-projects-in-delhi-on-17th-august/"
+    },
+    {
+     "label": "Indian Infrastructure (Dec 2025)",
+     "url": "https://indianinfrastructure.com/2025/12/08/decongesting-delhi-urban-extension-road-ii-set-to-ease-travel-across-the-ncr/"
+    }
+   ],
+   "verified": null
+  },
+  {
+   "id": "fjlink",
+   "category": "ex",
+   "name": "Faridabad–Jewar (Noida International Airport) Link Expressway",
+   "length_km": 31,
+   "open_km": 0,
+   "cost": "₹3,630 cr",
+   "agency": "NHAI",
+   "approved": 2022,
+   "started": 2022,
+   "due": "2027-04",
+   "opening": null,
+   "progress": null,
+   "featured": false,
+   "segments": [
+    {
+     "status": "u",
+     "via": [
+      "faridabad",
+      "jewar"
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "date": "Jul 2022",
+     "text": "Awarded to Apco Infratech",
+     "state": "done"
+    },
+    {
+     "date": "Apr 2027",
+     "text": "Completion target",
+     "state": "next"
+    }
+   ],
+   "note": "Six-lane link from the DND–Faridabad–KMP expressway at Faridabad Sec 65 to the Yamuna Expressway near Noida International Airport, about 11 km of it elevated; under construction with an April 2027 target.",
+   "sources": [
+    {
+     "label": "Wikipedia: DND–KMP Expressway",
+     "url": "https://en.wikipedia.org/wiki/DND%E2%80%93KMP_Expressway"
+    },
+    {
+     "label": "Business Standard (Aug 2026)",
+     "url": "https://www.business-standard.com/india-news/9-km-dnd-flyway-jaitpur-stretch-opens-on-trial-all-you-need-to-know-126082600176_1.html"
+    }
+   ],
+   "verified": null
+  },
+  {
+   "id": "delmeerut",
+   "category": "ex",
+   "name": "Delhi–Meerut Expressway",
+   "length_km": 82,
+   "open_km": 82,
+   "cost": "₹8,346 cr",
+   "agency": "NHAI",
+   "approved": null,
+   "started": 2015,
+   "due": "2021-04",
+   "opening": null,
+   "progress": 100,
+   "featured": false,
+   "segments": [
+    {
+     "status": "b",
+     "via": [
+      "delhi",
+      "ghaziabad",
+      "meerut"
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "date": "2018",
+     "text": "First sections open (Nizamuddin–UP border)",
+     "state": "done"
+    },
+    {
+     "date": "2021",
+     "text": "Remaining sections open; fully operational",
+     "state": "done"
+    }
+   ],
+   "note": "Fully operational 82 km access-controlled expressway from Nizamuddin (Delhi) to Meerut, opened in phases 2018–2021; up to 14 lanes near Delhi.",
+   "sources": [
+    {
+     "label": "PIB, MoRTH (Jun 2026)",
+     "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2272639"
+    }
+   ],
+   "verified": "2026-12-11"
+  },
+  {
+   "id": "epe",
+   "category": "ex",
+   "name": "Eastern Peripheral Expressway (Kundli–Ghaziabad–Palwal)",
+   "length_km": 135,
+   "open_km": 135,
+   "cost": "₹11,000 cr",
+   "agency": "NHAI",
+   "approved": 2015,
+   "started": 2016,
+   "due": "2018-05",
+   "opening": null,
+   "progress": 100,
+   "featured": false,
+   "segments": [
+    {
+     "status": "b",
+     "via": [
+      "kundli",
+      "baghpat",
+      "ghaziabad",
+      "dadri",
+      "palwal"
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "date": "Nov 2015",
+     "text": "Foundation stone",
+     "state": "done"
+    },
+    {
+     "date": "27 May 2018",
+     "text": "Inaugurated by PM",
+     "state": "done"
+    }
+   ],
+   "note": "Six-lane 135 km eastern half of Delhi's peripheral ring, from Kundli (Sonipat) via Baghpat, Ghaziabad and Greater Noida to Palwal; open since May 2018.",
+   "sources": [
+    {
+     "label": "Wikipedia: Eastern Peripheral Expressway",
+     "url": "https://en.wikipedia.org/wiki/Eastern_Peripheral_Expressway"
+    }
+   ],
+   "verified": null
+  },
+  {
+   "id": "kmp",
+   "category": "ex",
+   "name": "Western Peripheral Expressway (Kundli–Manesar–Palwal)",
+   "length_km": 135.6,
+   "open_km": 135.6,
+   "cost": null,
+   "agency": "HSIIDC",
+   "approved": 2003,
+   "started": 2006,
+   "due": "2018-11",
+   "opening": null,
+   "progress": 100,
+   "featured": false,
+   "segments": [
+    {
+     "status": "b",
+     "via": [
+      "kundli",
+      "bahadurgarh",
+      "manesar",
+      "palwal"
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "date": "Apr 2016",
+     "text": "Manesar–Palwal (53 km) opens",
+     "state": "done"
+    },
+    {
+     "date": "19 Nov 2018",
+     "text": "Kundli–Manesar (83 km) inaugurated by PM",
+     "state": "done"
+    }
+   ],
+   "note": "Six-lane 135.6 km western half of Delhi's peripheral ring; fully open since November 2018 after years of delays. Meets the Delhi–Mumbai and DND–KMP links near Sohna/Khalilpur.",
+   "sources": [
+    {
+     "label": "Wikipedia: Western Peripheral Expressway",
+     "url": "https://en.wikipedia.org/wiki/Western_Peripheral_Expressway"
+    }
+   ],
+   "verified": null
+  },
+  {
+   "id": "transharyana",
+   "category": "ex",
+   "name": "Trans-Haryana Expressway (Ambala–Narnaul, NH-152D)",
+   "length_km": 227,
+   "open_km": 227,
+   "cost": "₹5,108 cr",
+   "agency": "NHAI",
+   "approved": null,
+   "started": 2020,
+   "due": "2022-08",
+   "opening": null,
+   "progress": 100,
+   "featured": false,
+   "segments": [
+    {
+     "status": "b",
+     "via": [
+      "ismailabad",
+      "kaithal",
+      "jind",
+      "charkhidadri",
+      "narnaul"
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "date": "Jul 2020",
+     "text": "Foundation stone",
+     "state": "done"
+    },
+    {
+     "date": "1 Aug 2022",
+     "text": "Opened to traffic",
+     "state": "done"
+    }
+   ],
+   "note": "Six-lane 227 km greenfield access-controlled corridor from Gangheri (Kurukshetra) to the Narnaul bypass, open since August 2022; part of the Ambala–Kotputli economic corridor. An 86.5 km Paniyala–Barodameo link (mostly Rajasthan) extends it to the Delhi–Mumbai Expressway.",
+   "sources": [
+    {
+     "label": "Wikipedia: Trans-Haryana Expressway",
+     "url": "https://en.wikipedia.org/wiki/Trans-Haryana_Expressway"
+    },
+    {
+     "label": "Swarajya (Oct 2023)",
+     "url": "https://swarajyamag.com/infrastructure/nhai-initiates-86-km-greenfield-link-to-delhi-mumbai-expressway-for-enhanced-connectivity-to-northern-states"
+    }
+   ],
+   "verified": null
+  },
+  {
+   "id": "ambshamli",
+   "category": "ex",
+   "name": "Ambala–Shamli Expressway",
+   "length_km": 121.8,
+   "open_km": null,
+   "cost": null,
+   "agency": "NHAI",
+   "approved": 2022,
+   "started": null,
+   "due": "2026-12",
+   "opening": null,
+   "progress": null,
+   "featured": false,
+   "segments": [
+    {
+     "status": "u",
+     "via": [
+      "ambala",
+      "radaur",
+      "shamli"
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "date": "Jan 2022",
+     "text": "Tenders invited",
+     "state": "done"
+    },
+    {
+     "date": "Jun 2026",
+     "text": "UP section target",
+     "state": "done"
+    },
+    {
+     "date": "Dec 2026",
+     "text": "Haryana section / full completion target",
+     "state": "next"
+    }
+   ],
+   "note": "Six-lane access-controlled greenfield road from Sadopur (Ambala) to Gogwan Jalalpur (Shamli), meeting the Delhi–Dehradun Expressway; NHAI targeted December 2026 completion. Opening status in December 2026 not confirmed.",
+   "sources": [
+    {
+     "label": "Swarajya (Jan 2026)",
+     "url": "https://swarajyamag.com/amp/story/news-brief/ambalashamli-expressway-on-fast-track-set-for-completion-by-december-2026"
+    },
+    {
+     "label": "Wikipedia: Ambala–Shamli Expressway",
+     "url": "https://en.wikipedia.org/wiki/Ambala-Shamli_Expressway"
+    }
+   ],
+   "verified": null
+  },
+  {
+   "id": "chdambala",
+   "category": "ex",
+   "name": "Chandigarh–Ambala Greenfield Corridor (Ambala–Mohali–Kurali)",
+   "length_km": 61.23,
+   "open_km": 31.23,
+   "cost": "₹3,167 cr",
+   "agency": "NHAI",
+   "approved": null,
+   "started": null,
+   "due": "2026-12",
+   "opening": "2026-12",
+   "progress": null,
+   "featured": false,
+   "segments": [
+    {
+     "status": "u",
+     "via": [
+      "devinagar",
+      "itcity"
+     ]
+    },
+    {
+     "status": "b",
+     "via": [
+      "itcity",
+      "kurali"
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "date": "Aug 2025",
+     "text": "Package 1 65%, Package 2 95% complete",
+     "state": "done"
+    },
+    {
+     "date": "by Oct 2026",
+     "text": "31.23 km Mohali (IT City)–Kurali bypass open",
+     "state": "done"
+    },
+    {
+     "date": "15 Dec 2026",
+     "text": "Ambala–IT City Chowk (30 km) likely opening",
+     "state": "next"
+    }
+   ],
+   "note": "The 31.23 km Mohali–Kurali greenfield bypass is open; the 30 km Ambala (Devinagar)–IT City Chowk section was reported likely to open around 15 December 2026.",
+   "sources": [
+    {
+     "label": "The Tribune (Aug 2025)",
+     "url": "https://www.tribuneindia.com/news/chandigarh/3167-cr-chd-ambala-expressway-nears-completion"
+    },
+    {
+     "label": "Business Today (Oct 2026)",
+     "url": "https://www.businesstoday.in/latest/trends/photo/delhi-to-chandigarh-could-get-40-50-minutes-shorter-new-ambala-mohali-expressway-stretch-likely-opens-december-15-563722-2026-10-26"
+    }
+   ],
+   "verified": "2026-12-11"
+  },
+  {
+   "id": "ldhropar",
+   "category": "ex",
+   "name": "Ludhiana–Rupnagar Expressway (with Kharar spur)",
+   "length_km": 104.44,
+   "open_km": 0,
+   "cost": "₹2,857 cr",
+   "agency": "NHAI",
+   "approved": null,
+   "started": 2023,
+   "due": null,
+   "opening": null,
+   "progress": null,
+   "featured": false,
+   "segments": [
+    {
+     "status": "u",
+     "via": [
+      "ludhiana",
+      "rupnagar"
+     ]
+    },
+    {
+     "status": "u",
+     "via": [
+      "pipalmajra",
+      "kharar"
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "date": "Feb 2023",
+     "text": "Package 1 construction starts",
+     "state": "done"
+    }
+   ],
+   "note": "Access-controlled greenfield corridor from Manewal on the Delhi–Katra expressway near Ludhiana to Bheora (Ropar), with a 19.5 km spur to Kharar; delayed by land acquisition and still under construction.",
+   "sources": [
+    {
+     "label": "The Tribune",
+     "url": "https://www.tribuneindia.com/news/ludhiana/work-on-2-857-cr-ludhiana-ropar-expressway-picks-up-pace-512900"
+    },
+    {
+     "label": "Constrofacilitator (Feb 2023)",
+     "url": "https://constrofacilitator.com/ludhiana-ropar-expressway-construction-begins/"
+    }
+   ],
+   "verified": null
+  },
+  {
+   "id": "jammuring",
+   "category": "ex",
+   "name": "Jammu Ring Road (Raya Morh–Jagti)",
+   "length_km": 58,
+   "open_km": 53,
+   "cost": "₹2,674 cr",
+   "agency": "NHAI",
+   "approved": 2017,
+   "started": 2020,
+   "due": "2027-04",
+   "opening": null,
+   "progress": 95,
+   "featured": false,
+   "segments": [
+    {
+     "status": "b",
+     "via": [
+      "rayamorh",
+      "kheri"
+     ]
+    },
+    {
+     "status": "u",
+     "via": [
+      "kheri",
+      "jagti"
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "date": "Dec 2017",
+     "text": "Contract awarded",
+     "state": "done"
+    },
+    {
+     "date": "Jun 2026",
+     "text": "53 of 58 km operational",
+     "state": "done"
+    },
+    {
+     "date": "Apr 2027",
+     "text": "Remaining tunnels (Kheri–Jagti) expected",
+     "state": "next"
+    }
+   ],
+   "note": "53 of 58 km operational by June 2026; the last ~5 km with twin tunnels between Kheri and Jagti was still under construction in November 2026 (tunnels reported for April 2027).",
+   "sources": [
+    {
+     "label": "Construction World (Jan 2026)",
+     "url": "https://www.constructionworld.in/transport-infrastructure/highways-and-roads-infrastructure/jammu-ring-road-nears-launch-promising-traffic-relief/84881"
+    },
+    {
+     "label": "Tribune via Newswav (Jun 2026)",
+     "url": "https://newswav.com/article/143-km-delhi-katra-expressway-stretch-in-j-k-to-be-ready-by-august-2027-A2606_kzWUgI"
+    },
+    {
+     "label": "Construction World (Nov 2026)",
+     "url": "https://www.constructionworld.in/transport-infrastructure/highways-and-roads-infrastructure/divisional-commissioner-reviews-jammu-ring-road-works/100452"
+    }
+   ],
+   "verified": null
+  },
+  {
+   "id": "haridwarspur",
+   "category": "ex",
+   "name": "Delhi–Dehradun Expressway Haridwar Spur (Halgoya–Roorkee–Bahadarabad)",
+   "length_km": 50.7,
+   "open_km": 0,
+   "cost": "₹1,475 cr",
+   "agency": "NHAI",
+   "approved": null,
+   "started": null,
+   "due": null,
+   "opening": null,
+   "progress": null,
+   "featured": false,
+   "segments": [
+    {
+     "status": "u",
+     "via": [
+      "halgoya",
+      "roorkee",
+      "bahadarabad"
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "date": "Jan 2026",
+     "text": "Construction advancing (ROB, interchanges)",
+     "state": "done"
+    }
+   ],
+   "note": "Six-lane access-controlled spur from the Delhi–Dehradun Expressway near Halgoya (Saharanpur) bypassing Roorkee to the Haridwar ring road at Bahadarabad; under construction, no target date published.",
+   "sources": [
+    {
+     "label": "Swarajya (Jan 2026)",
+     "url": "https://swarajyamag.com/amp/story/infrastructure/rs-1475-crore-haridwar-spur-of-delhi-dehradun-expressway-takes-shape-to-ease-nh-58-gridlock-and-improve-pilgrim-access"
+    }
+   ],
+   "verified": null
+  },
+  {
+   "id": "bjx",
+   "category": "ex",
+   "name": "Bandikui–Jaipur Expressway",
+   "length_km": 67,
+   "open_km": 67,
+   "cost": "₹1,368 cr",
+   "agency": "NHAI",
+   "approved": null,
+   "started": null,
+   "due": "2025-07",
+   "opening": null,
+   "progress": 100,
+   "featured": false,
+   "segments": [
+    {
+     "status": "b",
+     "via": [
+      "bandikui",
+      "jaipur"
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "date": "2 Jul 2025",
+     "text": "Opened for toll-free trial traffic from Khuri interchange",
+     "state": "done"
+    },
+    {
+     "date": "28 Feb 2026",
+     "text": "Formally inaugurated by PM Modi at Ajmer",
+     "state": "done"
+    }
+   ],
+   "note": "66.9 km four-lane greenfield spur linking the Delhi–Mumbai Expressway near Bandikui (Dausa) to Jaipur; open since July 2025 and formally inaugurated in February 2026.",
+   "sources": [
+    {
+     "label": "Patrika, Jul 2025",
+     "url": "https://www.patrika.com/en/national-news/delhi-mumbai-expressway-jaipur-bandikui-link-opens-delhi-now-just-3-hours-away-19716338"
+    },
+    {
+     "label": "PM India, Feb 2026",
+     "url": "https://www.pmindia.gov.in/en/news_updates/pm-to-visit-rajasthan-on-28th-february/"
+    }
+   ],
+   "verified": "2026-12-11"
+  },
+  {
+   "id": "avx",
+   "category": "ex",
+   "name": "Ahmedabad–Vadodara Expressway (NE-1)",
+   "length_km": 93,
+   "open_km": 93,
+   "cost": "₹475 cr",
+   "agency": "NHAI",
+   "approved": null,
+   "started": null,
+   "due": "2004-08",
+   "opening": null,
+   "progress": 100,
+   "featured": false,
+   "segments": [
+    {
+     "status": "b",
+     "via": [
+      "ahmedabad",
+      "vadodara"
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "date": "Aug 2004",
+     "text": "Expressway opens",
+     "state": "done"
+    }
+   ],
+   "note": "India's first expressway (National Expressway 1), 93.1 km, open since 2004 and maintained by NHAI; a six-lane upgrade has been planned since 2009–11.",
+   "sources": [
+    {
+     "label": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Ahmedabad%E2%80%93Vadodara_Expressway"
+    }
+   ],
+   "verified": null
+  },
+  {
+   "id": "thx",
+   "category": "ex",
+   "name": "Tharad–Deesa–Mehsana–Ahmedabad Expressway",
+   "length_km": 214,
+   "open_km": 0,
+   "cost": "₹10,534 cr",
+   "agency": "NHAI",
+   "approved": 2024,
+   "started": null,
+   "due": null,
+   "opening": null,
+   "progress": 0,
+   "featured": false,
+   "segments": [
+    {
+     "status": "p",
+     "via": [
+      "tharad",
+      "mehsana",
+      "ahmedabad"
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "date": "Aug 2024",
+     "text": "Union Cabinet approves",
+     "state": "done"
+    },
+    {
+     "date": "Apr 2026",
+     "text": "First package tender (Tharad–Bhandu, 105.8 km) cancelled",
+     "state": "done"
+    },
+    {
+     "date": "TBD",
+     "text": "Award of both BOT packages",
+     "state": "future"
+    }
+   ],
+   "note": "Six-lane access-controlled greenfield corridor (213.8 km, two BOT-toll packages: Tharad–Bhandu and Bhandu–Ahmedabad) linking the Amritsar–Jamnagar corridor with Ahmedabad. As of Dec 2026 neither package has been awarded.",
+   "sources": [
+    {
+     "label": "DeshGujarat, 8 Dec 2026",
+     "url": "https://deshgujarat.com/2026/12/08/tharad-ahmedabad-expressway-nhai-yet-to-award-%e2%82%b910534-crore-project/"
+    }
+   ],
+   "verified": "2026-12-11"
+  },
+  {
+   "id": "kkx",
+   "category": "ex",
+   "name": "Kotputli–Kishangarh Greenfield Expressway",
+   "length_km": 181,
+   "open_km": 0,
+   "cost": null,
+   "agency": "Rajasthan PWD",
+   "approved": 2025,
+   "started": null,
+   "due": null,
+   "opening": null,
+   "progress": 0,
+   "featured": false,
+   "segments": [
+    {
+     "status": "p",
+     "via": [
+      "kotputli",
+      "kishangarh"
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "date": "Sep 2025",
+     "text": "CM approves construction; land acquisition to begin",
+     "state": "done"
+    }
+   ],
+   "note": "181 km state greenfield expressway from the 2023–24 Rajasthan budget's nine-expressway plan, approved by the CM in Sep 2025; land acquisition under way, tenders pending.",
+   "sources": [
+    {
+     "label": "NBM&CW, Sep 2025",
+     "url": "https://www.nbmcw.com/news/rajasthan-cm-clears-kotputli-kishangarh-beawar-bharatpur-greenfield-expressways.html"
+    }
+   ],
+   "verified": null
+  },
+  {
+   "id": "bbx",
+   "category": "ex",
+   "name": "Beawar–Bharatpur Greenfield Expressway",
+   "length_km": 342,
+   "open_km": 0,
+   "cost": null,
+   "agency": "Rajasthan PWD",
+   "approved": 2025,
+   "started": null,
+   "due": null,
+   "opening": null,
+   "progress": 0,
+   "featured": false,
+   "segments": [
+    {
+     "status": "p",
+     "via": [
+      "beawar",
+      "bharatpur"
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "date": "Sep 2025",
+     "text": "CM approves construction; land acquisition to begin",
+     "state": "done"
+    }
+   ],
+   "note": "342 km state greenfield expressway approved in Sep 2025 alongside Kotputli–Kishangarh; pre-construction.",
+   "sources": [
+    {
+     "label": "NBM&CW, Sep 2025",
+     "url": "https://www.nbmcw.com/news/rajasthan-cm-clears-kotputli-kishangarh-beawar-bharatpur-greenfield-expressways.html"
+    }
+   ],
+   "verified": null
+  },
+  {
+   "id": "jpx",
+   "category": "ex",
+   "name": "Jaipur–Pachpadra Expressway",
+   "length_km": 350,
+   "open_km": 0,
+   "cost": "₹11,492 cr",
+   "agency": "NHAI",
+   "approved": null,
+   "started": null,
+   "due": null,
+   "opening": null,
+   "progress": 0,
+   "featured": false,
+   "segments": [
+    {
+     "status": "p",
+     "via": [
+      "jaipur",
+      "kishangarh",
+      "jodhpur",
+      "pachpadra"
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "date": "Jul 2025",
+     "text": "NHAI takes over project from state",
+     "state": "done"
+    }
+   ],
+   "note": "350 km greenfield expressway via Kishangarh, Ajmer and Jodhpur to the Pachpadra refinery area; originally a Rajasthan budget project, taken over by NHAI in July 2025. Pre-construction.",
+   "sources": [
+    {
+     "label": "NBM&CW, Jul 2025",
+     "url": "https://www.nbmcw.com/news/nhai-to-build-jaipur-pachpadra-bikaner-kotputli-expressways-in-rajasthan-worth-rs22-000-cr.html"
+    }
+   ],
+   "verified": null
+  },
+  {
+   "id": "bkx",
+   "category": "ex",
+   "name": "Bikaner–Kotputli Expressway",
+   "length_km": 295,
+   "open_km": 0,
+   "cost": "₹10,839 cr",
+   "agency": "NHAI",
+   "approved": null,
+   "started": null,
+   "due": null,
+   "opening": null,
+   "progress": 0,
+   "featured": false,
+   "segments": [
+    {
+     "status": "p",
+     "via": [
+      "bikaner",
+      "kotputli"
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "date": "Jul 2025",
+     "text": "NHAI takes over project from state",
+     "state": "done"
+    }
+   ],
+   "note": "295 km greenfield expressway through Shekhawati, taken over by NHAI from the state in July 2025; pre-construction.",
+   "sources": [
+    {
+     "label": "NBM&CW, Jul 2025",
+     "url": "https://www.nbmcw.com/news/nhai-to-build-jaipur-pachpadra-bikaner-kotputli-expressways-in-rajasthan-worth-rs22-000-cr.html"
+    }
+   ],
+   "verified": null
+  },
+  {
+   "id": "namoshakti",
+   "category": "ex",
+   "name": "Namo Shakti Expressway (Deesa–Pipavav)",
+   "length_km": 430,
+   "open_km": 0,
+   "cost": "₹36,120 cr",
+   "agency": "GSRDC",
+   "approved": 2025,
+   "started": null,
+   "due": null,
+   "opening": null,
+   "progress": 0,
+   "featured": false,
+   "segments": [
+    {
+     "status": "p",
+     "via": [
+      "deesa",
+      "ahmedabad",
+      "pipavav"
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "date": "2025",
+     "text": "State approves; GSRDC invites DPR/feasibility bids",
+     "state": "done"
+    }
+   ],
+   "note": "430 km Gujarat state expressway from Deesa to Pipavav port, estimated ₹36,120–39,120 cr; at DPR stage.",
+   "sources": [
+    {
+     "label": "Patrika, Jul 2025",
+     "url": "https://www.patrika.com/en/national-news/gujarat-gets-major-boost-namo-shakti-and-somnath-dwarka-expressways-approved-19713949"
+    }
+   ],
+   "verified": null
+  },
+  {
+   "id": "sdx",
+   "category": "ex",
+   "name": "Somnath–Dwarka Expressway",
+   "length_km": 680,
+   "open_km": 0,
+   "cost": "₹57,120 cr",
+   "agency": "GSRDC",
+   "approved": 2025,
+   "started": null,
+   "due": null,
+   "opening": null,
+   "progress": 0,
+   "featured": false,
+   "segments": [
+    {
+     "status": "p",
+     "via": [
+      "ahmedabad",
+      "somnath",
+      "porbandar",
+      "dwarkagj"
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "date": "2025",
+     "text": "State approves; GSRDC invites DPR/feasibility bids",
+     "state": "done"
+    }
+   ],
+   "note": "680 km Gujarat state expressway from Ahmedabad to Somnath and Dwarka, estimated ₹57,120 cr; at DPR stage.",
+   "sources": [
+    {
+     "label": "Patrika, Jul 2025",
+     "url": "https://www.patrika.com/en/national-news/gujarat-gets-major-boost-namo-shakti-and-somnath-dwarka-expressways-approved-19713949"
+    }
+   ],
+   "verified": null
+  },
+  {
+   "id": "agx",
+   "category": "ex",
+   "name": "Agra–Gwalior Greenfield Expressway",
+   "length_km": 88,
+   "open_km": 0,
+   "cost": "₹4,613 cr",
+   "agency": "NHAI",
+   "approved": 2025,
+   "started": 2025,
+   "due": null,
+   "opening": null,
+   "progress": null,
+   "featured": false,
+   "segments": [
+    {
+     "status": "u",
+     "via": [
+      "agra",
+      "gwalior"
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "date": "May 2025",
+     "text": "NHAI signs BOT concession with GR Infraprojects (30-month build)",
+     "state": "done"
+    },
+    {
+     "date": "Jul 2026",
+     "text": "Land acquisition continuing in Dholpur",
+     "state": "done"
+    }
+   ],
+   "note": "88 km six-lane access-controlled greenfield expressway through UP, Rajasthan (Dholpur) and MP, built on BOT-toll by GR Infraprojects with a 30-month construction period.",
+   "sources": [
+    {
+     "label": "Swarajya, May 2025",
+     "url": "https://swarajyamag.com/amp/story/news-brief/agra-gwalior-greenfield-expressway-nhai-inks-pact-for-rs-4613-crore-high-speed-road-corridor"
+    }
+   ],
+   "verified": null
+  },
+  {
+   "id": "bix",
+   "category": "ex",
+   "name": "Bhopal–Indore Greenfield Expressway",
+   "length_km": 160,
+   "open_km": 0,
+   "cost": "₹4,000 cr",
+   "agency": "MP government",
+   "approved": null,
+   "started": null,
+   "due": null,
+   "opening": null,
+   "progress": 0,
+   "featured": false,
+   "segments": [
+    {
+     "status": "p",
+     "via": [
+      "bhopal",
+      "indore"
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "date": "Aug 2026",
+     "text": "DPR and alignment cleared; state weighing building it itself after MoRTH preferred widening the existing road",
+     "state": "done"
+    }
+   ],
+   "note": "Proposed ~160 km six-lane greenfield expressway on a near-straight alignment between Bhopal and Indore; DPR cleared but no final approval or tender as of Aug 2026.",
+   "sources": [
+    {
+     "label": "Swarajya, Aug 2026",
+     "url": "https://swarajyamag.com/news-brief/madhya-pradesh-plans-rs-4000-crore-greenfield-corridor-to-halve-bhopal-indore-travel-time"
+    }
+   ],
+   "verified": null
+  },
+  {
+   "id": "mpe",
+   "category": "ex",
+   "name": "Mumbai–Pune Expressway (with Missing Link)",
+   "length_km": 95,
+   "open_km": 95,
+   "cost": null,
+   "agency": "MSRDC",
+   "approved": null,
+   "started": null,
+   "due": "2026-05",
+   "opening": null,
+   "progress": 100,
+   "featured": false,
+   "segments": [
+    {
+     "status": "b",
+     "via": [
+      "kalamboli",
+      "khalapur",
+      "lonavala",
+      "kiwale"
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "date": "2002",
+     "text": "Original six-lane expressway fully opened",
+     "state": "done"
+    },
+    {
+     "date": "May 2026",
+     "text": "13.3-km Missing Link (Khalapur–Lonavala tunnels and cable-stayed bridge) inaugurated",
+     "state": "done"
+    }
+   ],
+   "note": "India's first access-controlled expressway (~95 km). The 13.3-km Missing Link bypassing the Khandala ghat opened on 1 May 2026 to light vehicles only (buses later, heavy vehicles still use the old ghat route). It cuts about 6 km and 20–30 minutes; the Missing Link cost about ₹6,700 cr.",
+   "sources": [
+    {
+     "label": "News On AIR (May 2026)",
+     "url": "https://newsonair.gov.in/maharashtra-cm-devendra-fadnavis-inaugurates-13-3-km-missing-link-on-mumbai-pune-expressway/"
+    },
+    {
+     "label": "ThePrint/PTI (May 2026)",
+     "url": "https://theprint.in/india/mumbai-pune-expressway-missing-link-project-inaugurated-to-bypass-ghat-section-cut-travel-time/2919328/"
+    }
+   ],
+   "verified": null
+  },
+  {
+   "id": "mthl",
+   "category": "ex",
+   "name": "Atal Setu (Mumbai Trans Harbour Link, Sewri–Nhava Sheva)",
+   "length_km": 21.8,
+   "open_km": 21.8,
+   "cost": "₹17,840 cr",
+   "agency": "MMRDA",
+   "approved": null,
+   "started": 2016,
+   "due": "2024-01",
+   "opening": null,
+   "progress": 100,
+   "featured": false,
+   "segments": [
+    {
+     "status": "b",
+     "via": [
+      "sewri",
+      "chirle"
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "date": "Dec 2016",
+     "text": "Foundation stone laid",
+     "state": "done"
+    },
+    {
+     "date": "Jan 2024",
+     "text": "PM inaugurates Atal Setu",
+     "state": "done"
+    }
+   ],
+   "note": "21.8-km six-lane sea bridge (16.5 km over sea), India's longest, opened 12 January 2024. Access-controlled; links south Mumbai to Navi Mumbai, JNPT and the Mumbai–Pune / Mumbai–Goa routes.",
+   "sources": [
+    {
+     "label": "PIB, PMO (Jan 2024)",
+     "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=1995650"
+    }
+   ],
+   "verified": "2026-12-11"
+  },
+  {
+   "id": "mcr",
+   "category": "ex",
+   "name": "Mumbai Coastal Road (Dharmaveer Swarajya Rakshak Chhatrapati Sambhaji Maharaj Coastal Road, south)",
+   "length_km": 10.58,
+   "open_km": 10.58,
+   "cost": "₹13,983 cr",
+   "agency": "BMC",
+   "approved": null,
+   "started": 2018,
+   "due": "2025-03",
+   "opening": null,
+   "progress": null,
+   "featured": false,
+   "segments": [
+    {
+     "status": "b",
+     "via": [
+      "marinedrive",
+      "worli"
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "date": "Oct 2018",
+     "text": "Construction begins",
+     "state": "done"
+    },
+    {
+     "date": "Jan 2025",
+     "text": "Northbound bridge to Bandra–Worli Sea Link opens",
+     "state": "done"
+    },
+    {
+     "date": "Feb 2025",
+     "text": "Haji Ali–Marine Drive interchange arm opens",
+     "state": "done"
+    },
+    {
+     "date": "2025",
+     "text": "Remaining Worli interchange arms",
+     "state": "done"
+    }
+   ],
+   "note": "10.58-km access-controlled coastal freeway from Marine Drive (Princess Street flyover) to the Worli end of the Bandra–Worli Sea Link, opened in phases from 2024; both carriageways were open by early 2025, with only some interchange arms and parking pending.",
+   "sources": [
+    {
+     "label": "Free Press Journal (Feb 2025)",
+     "url": "https://www.freepressjournal.in/amp/mumbai/mumbai-coastal-road-project-haji-ali-to-marine-drive-interchange-open-for-traffic-final-arm-expected-by-march"
+    },
+    {
+     "label": "Free Press Journal (Jan 2025)",
+     "url": "https://www.freepressjournal.in/amp/mumbai/mumbai-coastal-road-set-to-open-fully-with-prabhadevi-connector-by-february-says-maharashtra-cm-devendra-fadnavis"
+    }
+   ],
+   "verified": null
+  },
+  {
+   "id": "mcrn",
+   "category": "ex",
+   "name": "Mumbai Coastal Road North (Versova–Dahisar–Bhayandar)",
+   "length_km": 23.6,
+   "open_km": 0,
+   "cost": "₹18,000 cr",
+   "agency": "BMC",
+   "approved": null,
+   "started": 2025,
+   "due": "2028-12",
+   "opening": null,
+   "progress": null,
+   "featured": false,
+   "segments": [
+    {
+     "status": "u",
+     "via": [
+      "versova",
+      "dahisar",
+      "bhayandar"
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "date": "Oct 2025",
+     "text": "BMC begins work on Versova–Dahisar coastal road",
+     "state": "done"
+    },
+    {
+     "date": "Oct 2026",
+     "text": "Girder launching on Dahisar–Bhayandar link road",
+     "state": "done"
+    },
+    {
+     "date": "Dec 2028",
+     "text": "Target completion",
+     "state": "future"
+    }
+   ],
+   "note": "Northern extension of the coastal road: 18.47-km Versova–Dahisar (six packages with elevated roads, cable-stayed bridges and tunnels) plus the 5.1-km Dahisar–Bhayandar link road, both targeted for late 2028. The Bandra–Versova Sea Link (MSRDC) will join it to the southern coastal road.",
+   "sources": [
+    {
+     "label": "Construction World (Oct 2025)",
+     "url": "https://www.constructionworld.in/transport-infrastructure/highways-and-roads-infrastructure/bmc-begins-work-on-rs-180-billion-versovadahisar-coastal-road/80145"
+    },
+    {
+     "label": "Swarajya (Sep 2026)",
+     "url": "https://swarajyamag.com/infrastructure/mumbai-coastal-road-north-girder-launching-for-dahisar-bhayandar-link-road-to-begin-in-october-completion-target-december-2028"
+    }
+   ],
+   "verified": null
+  },
+  {
+   "id": "punerr",
+   "category": "ex",
+   "name": "Pune Ring Road (MSRDC Outer Ring Road)",
+   "length_km": 170,
+   "open_km": 0,
+   "cost": "₹53,213 cr",
+   "agency": "MSRDC",
+   "approved": null,
+   "started": 2024,
+   "due": "2028-12",
+   "opening": "2027-12",
+   "progress": null,
+   "featured": false,
+   "segments": [
+    {
+     "status": "u",
+     "via": [
+      "urse",
+      "pirangut",
+      "kanjale"
+     ]
+    },
+    {
+     "status": "u",
+     "via": [
+      "urse",
+      "chakan",
+      "uruli",
+      "saswad",
+      "kanjale"
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "date": "Nov 2024",
+     "text": "Construction launched",
+     "state": "done"
+    },
+    {
+     "date": "Sep 2026",
+     "text": "Western section ~30% complete",
+     "state": "done"
+    },
+    {
+     "date": "Oct 2026",
+     "text": "Cost revised to ₹53,213 cr",
+     "state": "done"
+    },
+    {
+     "date": "Dec 2027",
+     "text": "Western section (69 km) to open",
+     "state": "next"
+    },
+    {
+     "date": "Dec 2028",
+     "text": "Eastern section to open",
+     "state": "future"
+    }
+   ],
+   "note": "170-km access-controlled ring road around Pune with a 69-km western arm (incl. a 5.87-km Sinhagad tunnel) and an eastern arm; under construction since Nov 2024. The western arm was ~30% complete in Sep 2026 and is targeted for Dec 2027; the eastern arm for Dec 2028.",
+   "sources": [
+    {
+     "label": "The Bridge Chronicle (Sep 2026)",
+     "url": "https://www.thebridgechronicle.com/pune/pune-ring-road-western-stretch-30-percent-complete-traffic-relief-2027-agn97"
+    },
+    {
+     "label": "Swarajya (Oct 2026)",
+     "url": "https://swarajyamag.com/news-brief/pune-ring-road-cost-rises-by-rs-10502-crore-as-maharashtra-takes-over-stretch-from-nhai"
+    }
+   ],
+   "verified": "2026-12-11"
+  },
+  {
+   "id": "vamc",
+   "category": "ex",
+   "name": "Virar–Alibaug Multimodal Corridor",
+   "length_km": 126,
+   "open_km": 0,
+   "cost": "₹31,793 cr",
+   "agency": "MSRDC",
+   "approved": 2026,
+   "started": null,
+   "due": null,
+   "opening": null,
+   "progress": 0,
+   "featured": false,
+   "segments": [
+    {
+     "status": "p",
+     "via": [
+      "virar",
+      "navghar",
+      "bhiwandi",
+      "taloja",
+      "balavali"
+     ]
+    },
+    {
+     "status": "p",
+     "via": [
+      "balavali",
+      "alibaug"
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "date": "May 2026",
+     "text": "State approves Phase 1 (Navghar–Balavali, 96.41 km)",
+     "state": "done"
+    },
+    {
+     "date": "Mar 2027",
+     "text": "Construction likely to begin after Centre's VGF approval",
+     "state": "next"
+    }
+   ],
+   "note": "14-lane access-controlled corridor (126 km) around the MMR linking Virar, Bhiwandi, Navi Mumbai airport, JNPT and Alibaug. Phase 1 (Navghar–Balavali, 96.41 km) was approved in May 2026 on a BOT model; over half the land is acquired, but construction awaits the Centre's viability-gap funding and is expected around March 2027.",
+   "sources": [
+    {
+     "label": "Free Press Journal (May 2026)",
+     "url": "https://www.freepressjournal.in/mumbai/maharashtra-govt-clears-phase-1-of-31793-crore-viraralibaug-multi-modal-corridor-project"
+    },
+    {
+     "label": "Free Press Journal (Sep 2026)",
+     "url": "https://www.freepressjournal.in/mumbai/virar-alibaug-multi-modal-corridor-work-likely-by-march-2027-awaits-centres-vgf-approval"
+    }
+   ],
+   "verified": "2026-12-11"
+  },
+  {
+   "id": "jalnanded",
+   "category": "ex",
+   "name": "Jalna–Nanded Expressway (Samruddhi connector)",
+   "length_km": 179.8,
+   "open_km": 0,
+   "cost": "₹24,702 cr",
+   "agency": "MSRDC",
+   "approved": 2024,
+   "started": null,
+   "due": null,
+   "opening": null,
+   "progress": 0,
+   "featured": false,
+   "segments": [
+    {
+     "status": "p",
+     "via": [
+      "jalna",
+      "parbhani",
+      "nanded"
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "date": "Oct 2024",
+     "text": "State cabinet approves ₹24,702 cr",
+     "state": "done"
+    },
+    {
+     "date": "TBD",
+     "text": "Land acquisition and construction award",
+     "state": "future"
+    }
+   ],
+   "note": "Six-lane greenfield spur of about 180 km linking Nanded to the Samruddhi Mahamarg at Jalna via Parbhani. The state cabinet cleared it in late 2024; as of 2026 it was in land acquisition, with no construction reported.",
+   "sources": [
+    {
+     "label": "Construction World (Nov 2024)",
+     "url": "https://www.constructionworld.in/transport-infrastructure/highways-and-roads-infrastructure/state-cabinet-clears-rs-247.02-billion-for-the-jalna-nanded-expressway/64480"
+    }
+   ],
+   "verified": null
+  },
+  {
+   "id": "strr",
+   "category": "ex",
+   "name": "Bengaluru Satellite Town Ring Road (Dobbaspet–Hoskote–Belagondapalli)",
+   "length_km": 144,
+   "open_km": 87,
+   "cost": "₹14,655 cr",
+   "agency": "NHAI",
+   "approved": null,
+   "started": null,
+   "due": "2026-12",
+   "opening": "2026-12",
+   "progress": null,
+   "featured": false,
+   "segments": [
+    {
+     "status": "b",
+     "via": [
+      "dobbaspet",
+      "doddaballapura",
+      "devanahalli",
+      "hoskote"
+     ]
+    },
+    {
+     "status": "u",
+     "via": [
+      "hoskote",
+      "anekalborder",
+      "belagondapalli"
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "date": "by 2024",
+     "text": "Dobbaspet–Doddaballapura–Devanahalli–Hoskote (80 km) open",
+     "state": "done"
+    },
+    {
+     "date": "Dec 2026",
+     "text": "Hoskote–TN border (21 km) and TN section to Belagondapalli expected",
+     "state": "next"
+    }
+   ],
+   "note": "First 144 km of the planned 288-km STRR: the 80-km Dobbaspet–Hoskote arm is open, and 7 km shared with the Bengaluru–Chennai Expressway is complete. The 21-km greenfield Hoskote–Tamil Nadu border stretch and the 35.8-km TN section to Belagondapalli were nearly complete and expected by late 2026, though one report says ROB work runs to March 2027.",
+   "sources": [
+    {
+     "label": "Swarajya (Aug 2026)",
+     "url": "https://swarajyamag.com/news-brief/144-km-of-bengaluru-satellite-town-ring-road-set-to-open-by-november-2026-report"
+    }
+   ],
+   "verified": null
+  },
+  {
+   "id": "puneelev",
+   "category": "ex",
+   "name": "Pune Elevated Highways (Pune–Shirur, Hadapsar–Yavat, Talegaon–Chakan–Shikrapur)",
+   "length_km": 138.1,
+   "open_km": 0,
+   "cost": null,
+   "agency": "MoRTH / NHAI (BOT)",
+   "approved": null,
+   "started": 2026,
+   "due": null,
+   "opening": null,
+   "progress": 0,
+   "featured": false,
+   "segments": [
+    {
+     "status": "u",
+     "via": [
+      "wagholi",
+      "shirur"
+     ]
+    },
+    {
+     "status": "u",
+     "via": [
+      "hadapsar",
+      "yavat"
+     ]
+    },
+    {
+     "status": "u",
+     "via": [
+      "talegaon",
+      "chakan",
+      "shikrapur"
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "date": "Jul 2026",
+     "text": "Gadkari and CM Fadnavis lay foundation stones",
+     "state": "done"
+    }
+   ],
+   "note": "Three BOT elevated highways around Pune, 138.1 km combined; foundation stones laid on 18 July 2026. The Pune–Shirur elevated road is also the first leg of the planned Pune–Chhatrapati Sambhajinagar corridor.",
+   "sources": [
+    {
+     "label": "News On AIR (Jul 2026)",
+     "url": "https://newsonair.gov.in/union-minister-nitin-gadkari-maharashtra-cm-to-jointly-lay-foundation-stones-for-3-national-highway-projects-in-pune/"
+    }
+   ],
+   "verified": null
+  },
+  {
+   "id": "tbtt",
+   "category": "ex",
+   "name": "Thane–Borivali Twin Tunnel",
+   "length_km": 11.84,
+   "open_km": 0,
+   "cost": "₹12,057 cr",
+   "agency": "MMRDA",
+   "approved": null,
+   "started": 2024,
+   "due": "2028-12",
+   "opening": null,
+   "progress": null,
+   "featured": false,
+   "segments": [
+    {
+     "status": "u",
+     "via": [
+      "thane",
+      "borivali"
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "date": "Oct 2024",
+     "text": "Thane TBM launch-shaft excavation begins",
+     "state": "done"
+    },
+    {
+     "date": "2025-26",
+     "text": "TBM tunnelling under way from Thane end",
+     "state": "done"
+    },
+    {
+     "date": "Dec 2028",
+     "text": "Target completion",
+     "state": "future"
+    }
+   ],
+   "note": "11.8-km twin road tunnel under Sanjay Gandhi National Park linking Ghodbunder Road (Thane) to the Western Express Highway (Borivali), cutting the trip to about 15 minutes. Work started at the Thane end in Oct 2024; the Borivali end awaited rehabilitation and land, and the target is Dec 2028.",
+   "sources": [
+    {
+     "label": "Projects Today (Nov 2025)",
+     "url": "https://www.projectstoday.com/News/ThaneBorivali-Twin-Tunnel-Project-makes-rapid-progress-completion-target-set-for-2028"
+    }
+   ],
+   "verified": "2026-12-11"
+  },
+  {
+   "id": "bbc",
+   "category": "ex",
+   "name": "Bengaluru Business Corridor (Peripheral Ring Road)",
+   "length_km": 73.4,
+   "open_km": 0,
+   "cost": "₹27,000 cr",
+   "agency": "BDA",
+   "approved": null,
+   "started": 2026,
+   "due": null,
+   "opening": null,
+   "progress": 0,
+   "featured": false,
+   "segments": [
+    {
+     "status": "u",
+     "via": [
+      "tumkurroad",
+      "ballariroad"
+     ]
+    },
+    {
+     "status": "p",
+     "via": [
+      "ballariroad",
+      "hennur",
+      "hosurroad"
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "date": "2026",
+     "text": "Global tenders floated for three packages",
+     "state": "done"
+    },
+    {
+     "date": "Jun 2026",
+     "text": "Package 1 (Madavara–Ballari Rd, 21 km, ~₹3,500 cr) awarded to SNC",
+     "state": "done"
+    },
+    {
+     "date": "TBD",
+     "text": "Packages 2–3 award",
+     "state": "future"
+    }
+   ],
+   "note": "Signal-free 73.4-km peripheral ring road (three packages) around north and east Bengaluru from Tumakuru Road to Hosur Road, costing about ₹27,000 cr, mostly land. The first 21-km package (Madavara–Ballari Road) was awarded in June 2026; the rest is still at tender and land-acquisition stage.",
+   "sources": [
+    {
+     "label": "Swarajya (Jun 2026)",
+     "url": "https://swarajyamag.com/amp/story/news-brief/first-bengaluru-business-corridor-package-cleared-rs-3500-crore-madavaraballari-road-works-set-to-start"
+    }
+   ],
+   "verified": null
+  },
+  {
+   "id": "nagondia",
+   "category": "ex",
+   "name": "Nagpur–Bhandara–Gondia Expressway (Samruddhi extension)",
+   "length_km": 162,
+   "open_km": 0,
+   "cost": null,
+   "agency": "MSRDC",
+   "approved": 2026,
+   "started": null,
+   "due": null,
+   "opening": null,
+   "progress": 0,
+   "featured": false,
+   "segments": [
+    {
+     "status": "p",
+     "via": [
+      "nagpur",
+      "bhandara",
+      "gondia"
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "date": "May 2026",
+     "text": "State approval in ₹51,906-cr four-project Vidarbha package",
+     "state": "done"
+    }
+   ],
+   "note": "Access-controlled extension of the Samruddhi Mahamarg east from Nagpur to Gondia via Bhandara (~162 km, nine interchanges). Administrative approval came in May 2026 as part of a ₹51,906-cr Vidarbha package; not yet under construction.",
+   "sources": [
+    {
+     "label": "Swarajya (May 2026)",
+     "url": "https://swarajyamag.com/amp/story/news-brief/maharashtra-clears-four-expressway-projects-worth-rs-51906-crore-across-vidarbha"
+    }
+   ],
+   "verified": null
+  },
+  {
+   "id": "bhgad",
+   "category": "ex",
+   "name": "Bhandara–Gadchiroli Expressway (Samruddhi extension)",
+   "length_km": 94,
+   "open_km": 0,
+   "cost": null,
+   "agency": "MSRDC",
+   "approved": 2026,
+   "started": null,
+   "due": null,
+   "opening": null,
+   "progress": 0,
+   "featured": false,
+   "segments": [
+    {
+     "status": "p",
+     "via": [
+      "bhandara",
+      "gadchiroli"
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "date": "May 2026",
+     "text": "State approval in ₹51,906-cr four-project Vidarbha package",
+     "state": "done"
+    }
+   ],
+   "note": "~94-km access-controlled spur from the Nagpur–Gondia expressway at Bhandara south to Gadchiroli, approved in May 2026; land acquisition stage.",
+   "sources": [
+    {
+     "label": "Swarajya (May 2026)",
+     "url": "https://swarajyamag.com/amp/story/news-brief/maharashtra-clears-four-expressway-projects-worth-rs-51906-crore-across-vidarbha"
+    }
+   ],
+   "verified": null
+  },
+  {
+   "id": "nagchandra",
+   "category": "ex",
+   "name": "Nagpur–Chandrapur Expressway",
+   "length_km": 205,
+   "open_km": 0,
+   "cost": null,
+   "agency": "MSRDC",
+   "approved": 2026,
+   "started": null,
+   "due": null,
+   "opening": null,
+   "progress": 0,
+   "featured": false,
+   "segments": [
+    {
+     "status": "p",
+     "via": [
+      "nagpur",
+      "chandrapur"
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "date": "May 2026",
+     "text": "State approval in ₹51,906-cr four-project Vidarbha package",
+     "state": "done"
+    }
+   ],
+   "note": "~205-km access-controlled expressway from Nagpur to Chandrapur (revised 204.8-km alignment), approved in May 2026 in the Vidarbha package; not yet under construction.",
+   "sources": [
+    {
+     "label": "Swarajya (May 2026)",
+     "url": "https://swarajyamag.com/amp/story/news-brief/maharashtra-clears-four-expressway-projects-worth-rs-51906-crore-across-vidarbha"
+    }
+   ],
+   "verified": null
+  },
+  {
+   "id": "sce",
+   "category": "ex",
+   "name": "Surat–Chennai Expressway (Nashik–Solapur–Akkalkot section sanctioned)",
+   "length_km": 1271,
+   "open_km": 0,
+   "cost": null,
+   "agency": "NHAI",
+   "approved": 2025,
+   "started": null,
+   "due": null,
+   "opening": null,
+   "progress": 0,
+   "featured": false,
+   "segments": [
+    {
+     "status": "p",
+     "via": [
+      "surat",
+      "nashik"
+     ]
+    },
+    {
+     "status": "p",
+     "via": [
+      "nashik",
+      "ahilyanagar",
+      "solapur",
+      "akkalkot"
+     ]
+    },
+    {
+     "status": "p",
+     "via": [
+      "akkalkot",
+      "kalaburagi",
+      "kurnool",
+      "kadapa",
+      "chennai"
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "date": "Jul 2025",
+     "text": "Nashik–Akkalkot (374 km) cleared by PPP Appraisal Committee for BOT",
+     "state": "done"
+    },
+    {
+     "date": "Dec 2025",
+     "text": "Union Cabinet approves ₹19,142-cr six-lane Nashik–Solapur–Akkalkot access-controlled corridor",
+     "state": "done"
+    },
+    {
+     "date": "TBD",
+     "text": "BOT award and construction start",
+     "state": "future"
+    }
+   ],
+   "note": "Planned 1,271-km greenfield corridor from Surat to Chennai through Gujarat, Maharashtra, Karnataka, Andhra Pradesh, Telangana and Tamil Nadu. Only the 374-km Nashik–Solapur–Akkalkot six-lane access-controlled section is centrally sanctioned (Cabinet, 31 Dec 2025, ₹19,142 cr, BOT); no section is open.",
+   "sources": [
+    {
+     "label": "Swarajya (Jul 2025)",
+     "url": "https://swarajyamag.com/amp/story/news-brief/nashikakkalkot-highway-project-under-chennai-surat-expressway-revived-under-bot-model-report"
+    },
+    {
+     "label": "News On AIR (Dec 2025)",
+     "url": "https://www.newsonair.gov.in/govt-approves-road-projects-to-boost-integrated-transport-infrastructure"
+    }
+   ],
+   "verified": null
+  },
+  {
+   "id": "kde",
+   "category": "ex",
+   "name": "Khammam–Devarapalle Greenfield Highway (NH-365BG)",
+   "length_km": 162,
+   "open_km": 162,
+   "cost": null,
+   "agency": "NHAI",
+   "approved": null,
+   "started": 2022,
+   "due": "2026-08",
+   "opening": null,
+   "progress": null,
+   "featured": false,
+   "segments": [
+    {
+     "status": "b",
+     "via": [
+      "khammam",
+      "wyra",
+      "jangareddygudem",
+      "koyyalagudem",
+      "devarapalle"
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "date": "Apr 2026",
+     "text": "NHAI partially opens ~116 km Wyra (TS)–Ponguturu (AP)",
+     "state": "done"
+    },
+    {
+     "date": "Jun 2026",
+     "text": "NHAI target to open full 162 km",
+     "state": "done"
+    },
+    {
+     "date": "Aug 2026",
+     "text": "Opened to traffic unofficially (after safety fixes); formal inauguration not reported",
+     "state": "done"
+    }
+   ],
+   "note": "Telangana's first access-controlled greenfield highway, part of the 221 km Suryapet–Devarapalle (Hyderabad–Visakhapatnam/Rajahmundry) corridor. About 116 km opened in Apr 2026 and the highway was opened to traffic unofficially in Aug 2026; a formal inauguration has not been reported.",
+   "sources": [
+    {
+     "label": "Deccan Chronicle (Apr 2026)",
+     "url": "https://www.deccanchronicle.com/amp/southern-states/telangana/nhai-partially-opens-telanganas-first-greenfield-highway-for-traffic-1952311"
+    },
+    {
+     "label": "Deccan Chronicle (Sep 2026)",
+     "url": "https://www.deccanchronicle.com/amp/southern-states/telangana/telangana-road-mishaps-galore-on-khammam-devarapalle-greenfield-highway-1987304"
+    },
+    {
+     "label": "Telangana Today (Dec 2026)",
+     "url": "https://telanganatoday.com/khammam-devarapalli-greenfield-highway-turns-hotspot-for-accidents"
+    },
+    {
+     "label": "The Metro Rail Guy (packages)",
+     "url": "https://themetrorailguy.com/?p=50427"
+    }
+   ],
+   "verified": null
+  },
+  {
+   "id": "bkv",
+   "category": "ex",
+   "name": "Bengaluru–Kadapa–Vijayawada Expressway (NH-544G)",
+   "length_km": 342,
+   "open_km": 0,
+   "cost": "₹19,320 cr",
+   "agency": "NHAI",
+   "approved": null,
+   "started": 2023,
+   "due": "2027-12",
+   "opening": null,
+   "progress": null,
+   "featured": false,
+   "segments": [
+    {
+     "status": "u",
+     "via": [
+      "kodikonda",
+      "badvel",
+      "muppavaram"
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "date": "2025",
+     "text": "Guinness World Records for continuous bituminous laying on the corridor",
+     "state": "done"
+    },
+    {
+     "date": "Jan 2026",
+     "text": "AP CM directs completion of the corridor by 2027",
+     "state": "done"
+    },
+    {
+     "date": "2027",
+     "text": "Target completion",
+     "state": "future"
+    }
+   ],
+   "note": "A 342 km six-lane access-controlled greenfield expressway across Andhra Pradesh from Kodikonda (Karnataka border) via Kadapa district to Muppavaram on NH-16, built in 14 packages. No section is reported open as of Oct 2026; target is 2027.",
+   "sources": [
+    {
+     "label": "OneIndia (Oct 2026)",
+     "url": "https://www.oneindia.com/bengaluru/bengaluru-vijayawada-expressway-342-km-highway-targets-2027-completion-to-cut-travel-time-8240089.html"
+    }
+   ],
+   "verified": null
+  },
+  {
+   "id": "ctx",
+   "category": "ex",
+   "name": "Chittoor–Thatchur Expressway (NH-716B)",
+   "length_km": 112,
+   "open_km": 92,
+   "cost": "₹5,486 cr",
+   "agency": "NHAI",
+   "approved": null,
+   "started": 2022,
+   "due": "2026-12",
+   "opening": null,
+   "progress": null,
+   "featured": false,
+   "segments": [
+    {
+     "status": "b",
+     "via": [
+      "chittoor",
+      "uthukottai"
+     ]
+    },
+    {
+     "status": "u",
+     "via": [
+      "uthukottai",
+      "thatchur"
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "date": "Apr 2026",
+     "text": "92 km Chittoor–Uthukottai opened on trial basis",
+     "state": "done"
+    },
+    {
+     "date": "May 2026",
+     "text": "Tolling from 1 May",
+     "state": "done"
+    },
+    {
+     "date": "Dec 2026",
+     "text": "Target for last ~20 km to Thatchur/CPRR",
+     "state": "next"
+    }
+   ],
+   "note": "Six-lane access-controlled greenfield expressway from Chittoor to Thatchur near Ennore/Kattupalli ports. 92 km up to Uthukottai opened in Apr–May 2026; the final ~20 km link to Thatchur/Chennai Peripheral Ring Road was targeted for Dec 2026.",
+   "sources": [
+    {
+     "label": "Constro Facilitator (Apr 2026)",
+     "url": "https://constrofacilitator.com/?p=132143"
+    }
+   ],
+   "verified": null
+  },
+  {
+   "id": "cpme",
+   "category": "ex",
+   "name": "Chennai Port–Maduravoyal Elevated Corridor",
+   "length_km": 21,
+   "open_km": 0,
+   "cost": null,
+   "agency": "NHAI",
+   "approved": 2023,
+   "started": 2024,
+   "due": "2027-11",
+   "opening": null,
+   "progress": null,
+   "featured": false,
+   "segments": [
+    {
+     "status": "u",
+     "via": [
+      "chennaiport",
+      "maduravoyal"
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "date": "Nov 2027",
+     "text": "Revised completion target",
+     "state": "future"
+    }
+   ],
+   "note": "21 km elevated expressway, ~15 km of it double-decker along the Cooum (upper six-lane deck for port freight, lower four-lane deck with 13 ramps for city traffic). Girder erection began on the first level by Jul 2026; completion target Nov 2027.",
+   "sources": [
+    {
+     "label": "DT Next (Jul 2026)",
+     "url": "https://www.dtnext.in/news/chennai/chennai-port-maduravoyal-double-decker-flyover-to-be-completed-by-november-2027"
+    }
+   ],
+   "verified": null
+  },
+  {
+   "id": "cprr",
+   "category": "ex",
+   "name": "Chennai Peripheral Ring Road",
+   "length_km": 133,
+   "open_km": 24,
+   "cost": null,
+   "agency": "TNRIDC / TNRDC (Tamil Nadu Highways)",
+   "approved": 2018,
+   "started": 2021,
+   "due": "2030-06",
+   "opening": null,
+   "progress": null,
+   "featured": false,
+   "segments": [
+    {
+     "status": "u",
+     "via": [
+      "ennoreport",
+      "thatchur",
+      "thiruvallur",
+      "sriperumbudur"
+     ]
+    },
+    {
+     "status": "b",
+     "via": [
+      "sriperumbudur",
+      "singaperumalkoil"
+     ]
+    },
+    {
+     "status": "p",
+     "via": [
+      "singaperumalkoil",
+      "mamallapuram"
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "date": "2018",
+     "text": "JICA loan for Section I",
+     "state": "done"
+    },
+    {
+     "date": "2028",
+     "text": "Section III (Thiruvallur–Sriperumbudur) expected",
+     "state": "future"
+    },
+    {
+     "date": "Jun 2030",
+     "text": "Section V (Singaperumalkoil–Poonjeri) per JICA schedule",
+     "state": "future"
+    }
+   ],
+   "note": "132.87 km six-lane access-controlled ring road in five sections from Ennore Port to Poonjeri (ECR). Section IV Sriperumbudur–Singaperumalkoil (23.8 km) is listed as completed; Sections I–III are under construction and Section V is at land acquisition.",
+   "sources": [
+    {
+     "label": "Tamil Nadu Highways Dept – CPRR",
+     "url": "https://www.tnhighways.tn.gov.in/en/cprr-en"
+    },
+    {
+     "label": "Verified Real Estate (Sep 2026)",
+     "url": "https://community.verified.realestate/article/cprr-2026-completed-sections-delayed-stretches-and-emerging-hotspots/"
+    }
+   ],
+   "verified": null
+  },
+  {
+   "id": "hrrr",
+   "category": "ex",
+   "name": "Hyderabad Regional Ring Road (North)",
+   "length_km": 161.5,
+   "open_km": 0,
+   "cost": "₹23,936 cr",
+   "agency": "NHAI",
+   "approved": 2025,
+   "started": null,
+   "due": null,
+   "opening": null,
+   "progress": 0,
+   "featured": false,
+   "segments": [
+    {
+     "status": "p",
+     "via": [
+      "sangareddy",
+      "narsapur",
+      "toopran",
+      "gajwel",
+      "bhongir",
+      "choutuppal"
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "date": "Aug 2026",
+     "text": "Bid deadline for northern part extended for the sixth time",
+     "state": "done"
+    }
+   ],
+   "note": "Six-lane access-controlled 161.5 km northern arc (NH-161AA, Sangareddy–Choutuppal) at ₹23,935.6 cr under HAM; bids repeatedly deferred through 2026 and no contract awarded. The ~201 km southern arc has no approved DPR.",
+   "sources": [
+    {
+     "label": "Telangana Today (Aug 2026)",
+     "url": "https://telanganatoday.com/regional-ring-road-project-faces-fresh-delay-as-nhai-extends-bid-deadline-for-sixth-time"
+    }
+   ],
+   "verified": null
+  },
+  {
+   "id": "horr",
+   "category": "ex",
+   "name": "Hyderabad Outer Ring Road",
+   "length_km": 158,
+   "open_km": 158,
+   "cost": null,
+   "agency": "HMDA / HGCL (TOT: IRB)",
+   "approved": 2005,
+   "started": 2006,
+   "due": "2018-04",
+   "opening": null,
+   "progress": 100,
+   "featured": false,
+   "segments": [
+    {
+     "status": "b",
+     "via": [
+      "gachibowli",
+      "shamshabad",
+      "pedda_amberpet",
+      "ghatkesar",
+      "medchal",
+      "patancheru",
+      "gachibowli"
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "date": "Jan 2006",
+     "text": "Foundation stone laid",
+     "state": "done"
+    },
+    {
+     "date": "Dec 2012",
+     "text": "About 124 km open",
+     "state": "done"
+    },
+    {
+     "date": "Apr 2018",
+     "text": "Last section completed",
+     "state": "done"
+    },
+    {
+     "date": "Apr 2023",
+     "text": "30-year TOT lease awarded to IRB for ₹7,380 cr",
+     "state": "done"
+    }
+   ],
+   "note": "Fully operational 158 km eight-lane access-controlled ring expressway around Hyderabad with service roads; tolled and operated by IRB under a 30-year TOT lease from 2023.",
+   "sources": [
+    {
+     "label": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Outer_Ring_Road,_Hyderabad"
+    },
+    {
+     "label": "Swarajya (Apr 2023)",
+     "url": "https://swarajyamag.com/infrastructure/hyderabad-irb-infrastructure-bags-rs-7380-crore-30-year-lease-contract-for-outer-ring-road-project"
+    }
+   ],
+   "verified": null
+  },
+  {
+   "id": "aorr",
+   "category": "ex",
+   "name": "Amaravati Outer Ring Road",
+   "length_km": 190,
+   "open_km": 0,
+   "cost": "₹30,491 cr",
+   "agency": "NHAI",
+   "approved": 2025,
+   "started": null,
+   "due": null,
+   "opening": null,
+   "progress": 0,
+   "featured": false,
+   "segments": [
+    {
+     "status": "p",
+     "via": [
+      "vijayawada",
+      "nuzvid",
+      "gudivada",
+      "tenali",
+      "guntur",
+      "sattenapalli",
+      "nandigama",
+      "vijayawada"
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "date": "2025",
+     "text": "Land acquisition begins",
+     "state": "done"
+    },
+    {
+     "date": "Sep 2026",
+     "text": "NHAI restructures into four HAM packages; cost revised to ₹30,491 cr",
+     "state": "done"
+    }
+   ],
+   "note": "Proposed 189.9 km six-lane access-controlled ring road around Amaravati/Vijayawada/Guntur plus a 5.2 km four-lane spur, under HAM. Land acquisition under way; civil works not yet started as of Sep 2026.",
+   "sources": [
+    {
+     "label": "The Hans India (Sep 2026)",
+     "url": "https://www.thehansindia.com/news/cities/amaravati/rs-30491-cr-amaravati-orr-takes-shape-1126336"
+    }
+   ],
+   "verified": null
+  },
+  {
+   "id": "ppe",
+   "category": "ex",
+   "name": "Patna–Purnea Expressway (NE-9)",
+   "length_km": 245,
+   "open_km": 0,
+   "cost": "₹18,042 cr",
+   "agency": "NHAI",
+   "approved": 2025,
+   "started": null,
+   "due": null,
+   "opening": null,
+   "progress": 0,
+   "featured": false,
+   "segments": [
+    {
+     "status": "p",
+     "via": [
+      "hajipur",
+      "samastipur",
+      "saharsa",
+      "purnia"
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "date": "Jan 2025",
+     "text": "Alignment approved by MoRTH Alignment Approval Committee",
+     "state": "done"
+    },
+    {
+     "date": "Mar 2025",
+     "text": "Land acquisition notification issued (6 districts)",
+     "state": "done"
+    },
+    {
+     "date": "Aug 2025",
+     "text": "Notified as National Expressway-9",
+     "state": "done"
+    },
+    {
+     "date": "TBD",
+     "text": "Construction award after land acquisition",
+     "state": "next"
+    }
+   ],
+   "note": "Six-lane greenfield expressway from Mirnagar (Hajipur, NH-22) via Samastipur, Darbhanga, Saharsa and Madhepura to Purnea (NH-27); land acquisition under way, construction not yet started.",
+   "sources": [
+    {
+     "label": "Patrika (16 Jun 2026)",
+     "url": "https://www.patrika.com/patna-news/patna-purnea-expressway-route-change-controversy-nhai-fact-check-samastipur-20672745"
+    },
+    {
+     "label": "Patrika (Aug 2025)",
+     "url": "https://www.patrika.com/en/patna-news/patna-purnia-expressway-a-game-changer-for-bihar-19875455"
+    },
+    {
+     "label": "Patna Press (19 Mar 2025)",
+     "url": "https://patnapress.com/nhai-issues-land-acquisition-notification-for-patna-purnia-expressway/"
+    }
+   ],
+   "verified": null
+  },
+  {
+   "id": "rhe",
+   "category": "ex",
+   "name": "Raxaul–Haldia Expressway",
+   "length_km": 600,
+   "open_km": 0,
+   "cost": "₹39,000 cr",
+   "agency": "NHAI",
+   "approved": null,
+   "started": null,
+   "due": null,
+   "opening": null,
+   "progress": 0,
+   "featured": false,
+   "segments": [
+    {
+     "status": "p",
+     "via": [
+      "raxaul",
+      "banka",
+      "haldia"
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "date": "2025",
+     "text": "MoRTH clears alignment; land acquisition begins in Bihar",
+     "state": "done"
+    },
+    {
+     "date": "TBD",
+     "text": "West Bengal alignment consent / Cabinet approval",
+     "state": "next"
+    }
+   ],
+   "note": "Proposed greenfield corridor from the Nepal border at Raxaul through Bihar and Jharkhand to Haldia port; alignment cleared and land acquisition started in Bihar (e.g. Banka), West Bengal alignment reportedly disputed.",
+   "sources": [
+    {
+     "label": "Patna Press: MoRTH clears alignment for Rs 39,000 cr Raxaul–Haldia",
+     "url": "https://patnapress.com/morth-clears-alignment-for-rs-39000-crore-raxaul-haldia-expressway-to-boost-bihars-trade-and-connectivity/"
+    },
+    {
+     "label": "Swarajya: land acquisition commences",
+     "url": "https://swarajyamag.com/amp/story/news-brief/raxaul-haldia-expressway-land-acquisition-process-commences-paving-way-for-faster-biharbengal-road-link"
+    },
+    {
+     "label": "Hindustan Times Patna via Magzter: 'WB's no to alignment halts Raxaul–Haldia e-way rollout'",
+     "url": "https://www.magzter.com/nb/stories/newspaper/Hindustan-Times-Patna/WBS-NO-TO-ALIGNMENT-HALTS-RAXAULHALDIA-EWAY-ROLLOUT"
+    }
+   ],
+   "verified": null
+  },
+  {
+   "id": "mmh",
+   "category": "ex",
+   "name": "Mokama–Munger Greenfield Corridor (Buxar–Bhagalpur HSC)",
+   "length_km": 82.4,
+   "open_km": 0,
+   "cost": "₹4,447 cr",
+   "agency": "NHAI",
+   "approved": 2025,
+   "started": null,
+   "due": null,
+   "opening": null,
+   "progress": null,
+   "featured": false,
+   "segments": [
+    {
+     "status": "p",
+     "via": [
+      "mokama",
+      "munger"
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "date": "Sep 2025",
+     "text": "Union Cabinet approves 4-lane access-controlled greenfield Mokama–Munger section (HAM)",
+     "state": "done"
+    }
+   ],
+   "note": "82.4 km four-lane access-controlled greenfield section of the Buxar–Bhagalpur high-speed corridor, sanctioned by Cabinet in Sep 2025 at ₹4,447.38 cr on hybrid annuity; award/construction status as of Dec 2026 not confirmed.",
+   "sources": [
+    {
+     "label": "narendramodi.in: Cabinet approves High-Speed Corridor in Bihar worth Rs 4447.38 cr",
+     "url": "https://www.narendramodi.in/cabinet-approves-high-speed-corridor-in-bihar-worth-rs-444738-crore"
+    },
+    {
+     "label": "ETV Bharat: Cabinet approves 4-lane greenfield access-controlled Mokama-Munger section",
+     "url": "https://www.etvbharat.com/en/!state/cabinet-approves-4-lane-greenfield-access-controlled-mokama-munger-section-enn25091003472"
+    },
+    {
+     "label": "Swarajya: 82.4 km Mokama–Munger corridor gets Cabinet nod",
+     "url": "https://swarajyamag.com/amp/story/infrastructure/824-km-mokamamunger-greenfield-four-lane-corridor-gets-union-cabinet-nod-rs-4447-crore-highway-to-strengthen-bihars-industrial-growth"
+    }
+   ],
+   "verified": null
+  },
+  {
+   "id": "bbe",
+   "category": "ex",
+   "name": "Buxar–Bhagalpur Expressway",
+   "length_km": 336,
+   "open_km": 0,
+   "cost": null,
+   "agency": "Govt of Bihar (PPP)",
+   "approved": 2026,
+   "started": null,
+   "due": null,
+   "opening": null,
+   "progress": 0,
+   "featured": false,
+   "segments": [
+    {
+     "status": "p",
+     "via": [
+      "buxar",
+      "patna",
+      "mokama",
+      "bhagalpur"
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "date": "Nov 2026",
+     "text": "Bihar Cabinet approves six-lane greenfield expressway proposal/DPR across 13 districts (PPP)",
+     "state": "done"
+    }
+   ],
+   "note": "Proposed ~336 km six-lane greenfield expressway along the south bank of the Ganga linking 13 districts from Buxar to Bhagalpur, approved by the Bihar Cabinet in Nov 2026 for development on PPP; relationship to the NHAI Mokama–Munger section is unclear.",
+   "sources": [
+    {
+     "label": "InfraPPPWorld: Bihar approves 336-km Buxar–Bhagalpur greenfield expressway under PPP",
+     "url": "https://www.infrapppworld.com/update/bihar-approves-336-km-buxarbhagalpur-greenfield-expressway-under-ppp-model"
+    },
+    {
+     "label": "UNI: Bihar cabinet expressway DPR (Nov 2026)",
+     "url": "https://www.uniindia.com/east-india/cabinet-bihar-expressway-dpr/249389"
+    },
+    {
+     "label": "GKToday: Bihar Cabinet approves Buxar–Bhagalpur expressway proposal",
+     "url": "https://www.gktoday.in/bihar-cabinet-approves-buxar-bhagalpur-expressway-proposal-canal-restoration-and-sugarcane-cooperatives/"
+    }
+   ],
+   "verified": null
+  },
+  {
+   "id": "ade",
+   "category": "ex",
+   "name": "Amas–Darbhanga Expressway (NH-119D)",
+   "length_km": 189,
+   "open_km": null,
+   "cost": null,
+   "agency": "NHAI",
+   "approved": null,
+   "started": null,
+   "due": "2026-12",
+   "opening": null,
+   "progress": null,
+   "featured": false,
+   "segments": [
+    {
+     "status": "u",
+     "via": [
+      "amas",
+      "jehanabad",
+      "bidupur",
+      "darbhanga"
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "date": "Dec 2026",
+     "text": "Target to begin operations (reported)",
+     "state": "next"
+    }
+   ],
+   "note": "Four-lane access-controlled greenfield Bharatmala corridor (NH-119D) from Amas on NH-19 (Gaya) to Darbhanga, billed as Bihar's first greenfield expressway; under construction with a reported Dec 2026 target, opening not confirmed.",
+   "sources": [
+    {
+     "label": "Patna Press: Amas–Darbhanga expressway December 2026",
+     "url": "https://patnapress.com/amas-darbhanga-expressway-december-2026-seven-bihar-districts/"
+    },
+    {
+     "label": "Swarajya: Bihar's first greenfield expressway nears final stretch in Darbhanga",
+     "url": "https://swarajyamag.com/amp/story/news-brief/bihars-first-greenfield-expressway-nears-final-stretch-in-darbhanga"
+    },
+    {
+     "label": "IndiaHerald: Amas–Darbhanga to begin operations by December",
+     "url": "https://www.indiaherald.com/Politics/Read/994876064/-AmasDarbhanga-Expressway-to-Begin-Operations-by-December-"
+    }
+   ],
+   "verified": null
+  },
+  {
+   "id": "kme",
+   "category": "ex",
+   "name": "Kharagpur–Moregram Economic Corridor",
+   "length_km": 231,
+   "open_km": 0,
+   "cost": "₹10,247 cr",
+   "agency": "NHAI",
+   "approved": 2024,
+   "started": 2025,
+   "due": null,
+   "opening": null,
+   "progress": null,
+   "featured": false,
+   "segments": [
+    {
+     "status": "u",
+     "via": [
+      "kharagpur",
+      "bishnupur",
+      "moregram"
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "date": "Aug 2024",
+     "text": "Union Cabinet approves as one of 8 national high-speed corridors (₹50,655 cr package)",
+     "state": "done"
+    },
+    {
+     "date": "Nov 2024",
+     "text": "Ashoka Buildcon and R&C win construction packages",
+     "state": "done"
+    }
+   ],
+   "note": "Four-lane access-controlled greenfield corridor across Paschim Medinipur, Bankura, Purba Bardhaman, Birbhum and Murshidabad linking Kharagpur (NH-16) with Moregram (NH-12); packages awarded from late 2024, no section open (PIB shows 0 km completed in WB, Jul 2026).",
+   "sources": [
+    {
+     "label": "Tribune: Cabinet clears 8 high-speed road corridors in seven states",
+     "url": "https://www.tribuneindia.com/news/india/cabinet-clears-8-high-speed-road-corridors-in-seven-states"
+    },
+    {
+     "label": "The Metro Rail Guy: Ashoka and R&C win Kharagpur–Moregram contracts (Nov 2024)",
+     "url": "https://themetrorailguy.com/2024/11/19/ashoka-and-rc-win-kharagpur-moregram-economic-corridors-contracts/"
+    },
+    {
+     "label": "PIB, MoRTH Rajya Sabha reply: National High-Speed Corridors state-wise (22 Jul 2026)",
+     "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2287761&reg=1&lang=1"
+    }
+   ],
+   "verified": null
+  },
+  {
+   "id": "bcrr",
+   "category": "ex",
+   "name": "Capital Region Ring Road (Bhubaneswar bypass, Rameshwar–Tangi)",
+   "length_km": 111,
+   "open_km": 0,
+   "cost": "₹8,307 cr",
+   "agency": "NHAI",
+   "approved": 2025,
+   "started": null,
+   "due": null,
+   "opening": null,
+   "progress": null,
+   "featured": false,
+   "segments": [
+    {
+     "status": "p",
+     "via": [
+      "rameshwar",
+      "barang",
+      "tangi"
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "date": "Aug 2025",
+     "text": "Union Cabinet approves 6-lane access-controlled ring road on HAM (₹8,307.74 cr)",
+     "state": "done"
+    }
+   ],
+   "note": "About 110 km six-lane access-controlled greenfield bypass west of Bhubaneswar and Cuttack between Rameshwar and Tangi on NH-16, approved by the Union Cabinet in Aug 2025 on HAM; construction status as of Dec 2026 not confirmed.",
+   "sources": [
+    {
+     "label": "narendramodi.in: Cabinet approves 6-Lane Ring Road project in Odisha worth Rs 8307.74 crore",
+     "url": "https://www.narendramodi.in/cabinet-approves-6-lane-ring-road-project-in-odisha-worth-rs-8307-74-crore"
+    },
+    {
+     "label": "Construction World: Centre approves 110 km Capital Ring Road in Bhubaneswar",
+     "url": "https://www.constructionworld.in/transport-infrastructure/highways-and-roads-infrastructure/centre-approves-110-km-capital-ring-road-in-bhubaneswar/77883"
+    },
+    {
+     "label": "Tribune: Cabinet clears Rs 8,307 crore Capital Region Ring Road under HAM",
+     "url": "https://www.tribuneindia.com/news/business/cabinet-clears-rs-8307-crore-capital-region-ring-road-project-in-odisha-under-ham-model"
+    }
+   ],
+   "verified": null
+  },
+  {
+   "id": "drae",
+   "category": "ex",
+   "name": "Durg–Raipur–Arang Expressway",
+   "length_km": 92,
+   "open_km": null,
+   "cost": null,
+   "agency": "NHAI",
+   "approved": null,
+   "started": 2023,
+   "due": null,
+   "opening": null,
+   "progress": null,
+   "featured": false,
+   "segments": [
+    {
+     "status": "u",
+     "via": [
+      "durg",
+      "raipur",
+      "arang"
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "date": "Dec 2022",
+     "text": "Two 46 km packages bid out",
+     "state": "done"
+    }
+   ],
+   "note": "92 km six-lane access-controlled greenfield bypass south of Raipur linking Durg and Arang (part of the Raipur–Visakhapatnam/Raipur–Dhanbad network); under construction, current status not confirmed.",
+   "sources": [
+    {
+     "label": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Durg%E2%80%93Raipur%E2%80%93Arang_Expressway"
+    }
+   ],
+   "verified": null
+  },
+  {
+   "id": "rrd",
+   "category": "ex",
+   "name": "Raipur–Dhanbad Economic Corridor (Bilaspur–Ranchi–Dhanbad greenfield)",
+   "length_km": 707,
+   "open_km": null,
+   "cost": null,
+   "agency": "NHAI",
+   "approved": null,
+   "started": 2022,
+   "due": null,
+   "opening": null,
+   "progress": null,
+   "featured": false,
+   "segments": [
+    {
+     "status": "u",
+     "via": [
+      "bilaspur",
+      "urga",
+      "pathalgaon"
+     ]
+    },
+    {
+     "status": "p",
+     "via": [
+      "pathalgaon",
+      "gumla",
+      "ranchi",
+      "dhanbad"
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "date": "Apr 2021",
+     "text": "Bilaspur–Urga (70 km) awarded to GR Infra",
+     "state": "done"
+    },
+    {
+     "date": "Feb 2023",
+     "text": "Urga–Pathalgaon (86 km) awarded to Dilip Buildcon",
+     "state": "done"
+    }
+   ],
+   "note": "Bharatmala economic corridor; greenfield four-lane access-controlled sections Bilaspur–Urga (70 km) and Urga–Pathalgaon (86 km) under construction, Pathalgaon–Gumla–Ranchi–Dhanbad stretches at tender/planning stage; Raipur–Bilaspur is brownfield.",
+   "sources": [
+    {
+     "label": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Raipur-Ranchi-Dhanbad_Expressway"
+    },
+    {
+     "label": "PIB, MoRTH Rajya Sabha reply: National High-Speed Corridors state-wise (22 Jul 2026)",
+     "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2287761&reg=1&lang=1"
+    }
+   ],
+   "verified": null
+  },
+  {
+   "id": "shsl",
+   "category": "ex",
+   "name": "Shillong–Silchar Greenfield High-Speed Corridor (Mawlyngkhung–Panchgram, NH-06)",
+   "length_km": 166.8,
+   "open_km": 0,
+   "cost": "₹22,864 cr",
+   "agency": "NHIDCL",
+   "approved": 2025,
+   "started": 2026,
+   "due": null,
+   "opening": null,
+   "progress": 0,
+   "featured": false,
+   "segments": [
+    {
+     "status": "p",
+     "via": [
+      "mawlyngkhung",
+      "jowai",
+      "panchgram"
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "date": "Apr 2025",
+     "text": "CCEA approves 166.8 km corridor on HAM at ₹22,864 cr",
+     "state": "done"
+    },
+    {
+     "date": "Mar 2026",
+     "text": "PM lays foundation stone at Silchar",
+     "state": "done"
+    },
+    {
+     "date": "Dec 2026",
+     "text": "Financial bids opened; L1 bidders identified for all 4 packages (NKC Projects x3, Gawar Construction x1)",
+     "state": "done"
+    },
+    {
+     "date": "2027",
+     "text": "Letters of award and appointed date; 1,095-day construction period",
+     "state": "next"
+    }
+   ],
+   "note": "4-lane greenfield access-controlled corridor, 144.8 km in Meghalaya and 22 km in Assam, billed as the Northeast's first access-controlled high-speed corridor. Foundation stone laid March 2026, but contracts were only at L1 stage in December 2026, so physical construction has not begun.",
+   "sources": [
+    {
+     "label": "PIB, MoRTH/CCEA (Apr 2025)",
+     "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2125469"
+    },
+    {
+     "label": "News On AIR (Mar 2026)",
+     "url": "https://www.newsonair.gov.in/pm-modi-launches-various-development-projects-worth-23550-crore-rupees-from-silchar-in-assam/"
+    },
+    {
+     "label": "Sentinel Assam (Dec 2026)",
+     "url": "https://www.sentinelassam.com/topheadlines/shillong-silchar-high-speed-corridor-progresses-as-l1-bidders-finalized"
+    },
+    {
+     "label": "Sentinel Assam (Mar 2026)",
+     "url": "https://www.sentinelassam.com/topheadlines/pm-modi-to-lay-foundation-stone-of-shillong-silchar-greenfield-corridor-on-march-14"
+    }
+   ],
+   "verified": "2026-12-11"
+  },
+  {
+   "id": "grr",
+   "category": "ex",
+   "name": "Guwahati Ring Road (incl. Northern Guwahati Bypass)",
+   "length_km": 121,
+   "open_km": 0,
+   "cost": "₹5,729 cr",
+   "agency": "NHAI",
+   "approved": 2025,
+   "started": 2026,
+   "due": "2030-01",
+   "opening": null,
+   "progress": null,
+   "featured": false,
+   "segments": [
+    {
+     "status": "u",
+     "via": [
+      "baihata",
+      "kurua",
+      "chandrapuras",
+      "sonapur"
+     ]
+    },
+    {
+     "status": "u",
+     "via": [
+      "sonapur",
+      "jorabat",
+      "jalukbari",
+      "baihata"
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "date": "Apr 2025",
+     "text": "NHAI signs BOT (Toll) concession at ₹5,729 cr (gross ~₹7,000 cr with Assam's contribution)",
+     "state": "done"
+    },
+    {
+     "date": "Jan 2026",
+     "text": "Appointed date (23 Jan); work begins at Baihata Chariali end",
+     "state": "done"
+    },
+    {
+     "date": "Jan 2030",
+     "text": "Scheduled completion (22 Jan 2030)",
+     "state": "future"
+    }
+   ],
+   "note": "121 km project: 55.5 km greenfield 4-lane access-controlled Northern Guwahati Bypass (Baihata Chariali–Kurua–Chandrapur–Sonapur, with a ~3 km Brahmaputra bridge), plus 7.8 km widening of the Jayanagar–Jorabat stretch of NH-27 to 6 lanes and 58 km improvement of the existing NH-27 bypass. Only the northern bypass is access-controlled; work began January 2026 with completion due January 2030.",
+   "sources": [
+    {
+     "label": "PIB, MoRTH (Apr 2025)",
+     "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2118226"
+    },
+    {
+     "label": "Sentinel Assam (Jan 2026)",
+     "url": "https://www.sentinelassam.com/topheadlines/assam-work-on-guwahati-ring-road-project-starts"
+    },
+    {
+     "label": "Sentinel Assam (sections)",
+     "url": "https://sentinelassam.com/topheadlines/assam-estimated-cost-is-rs-4617-crore-for-121-km-guwahati-ring-road"
+    }
+   ],
+   "verified": "2026-12-11"
+  },
+  {
+   "id": "gohnum",
+   "category": "ex",
+   "name": "Gohpur–Numaligarh Corridor (Brahmaputra underwater road-rail tunnel)",
+   "length_km": 33.7,
+   "open_km": 0,
+   "cost": "₹18,662 cr",
+   "agency": "NHIDCL",
+   "approved": 2026,
+   "started": null,
+   "due": null,
+   "opening": null,
+   "progress": 0,
+   "featured": false,
+   "segments": [
+    {
+     "status": "p",
+     "via": [
+      "gohpur",
+      "numaligarh"
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "date": "Feb 2026",
+     "text": "CCEA approves 33.7 km 4-lane access-controlled greenfield link with 15.79 km twin-tube TBM tunnel (EPC)",
+     "state": "done"
+    },
+    {
+     "date": "2026",
+     "text": "Tendering (RFQs invited)",
+     "state": "next"
+    }
+   ],
+   "note": "4-lane access-controlled greenfield link from Gohpur (NH-15) to Numaligarh (NH-715), including a 15.79 km twin-tube TBM tunnel under the Brahmaputra with rail in one tube. Approved February 2026 on EPC; at tender stage, not started.",
+   "sources": [
+    {
+     "label": "PIB, CCEA (Feb 2026)",
+     "url": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2227981&reg=3&lang=2"
+    }
+   ],
+   "verified": null
+  },
+  {
+   "id": "baitez",
+   "category": "ex",
+   "name": "Guwahati–Tezpur Corridor (Baihata Chariali–Tezpur, NH-15)",
+   "length_km": 135.87,
+   "open_km": 0,
+   "cost": "₹8,970 cr",
+   "agency": "NHIDCL",
+   "approved": 2026,
+   "started": null,
+   "due": null,
+   "opening": null,
+   "progress": 0,
+   "featured": false,
+   "segments": [
+    {
+     "status": "p",
+     "via": [
+      "baihata",
+      "mangaldoi",
+      "dhekiajuli",
+      "tezpur"
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "date": "Aug 2026",
+     "text": "Cabinet approves 135.87 km 4-lane access-controlled corridor on BOT (Toll), ₹8,970.20 cr",
+     "state": "done"
+    },
+    {
+     "date": "2026",
+     "text": "Bids invited",
+     "state": "next"
+    }
+   ],
+   "note": "4-lane access-controlled corridor along NH-15 from Baihata Chariali (near Guwahati) to Tezpur, with five bypasses totalling 58.7 km and a 4.9 km emergency landing facility on the Tezpur bypass. It excludes the existing 15.11 km Mangaldoi bypass. Approved August 2026 on BOT (Toll); not yet awarded.",
+   "sources": [
+    {
+     "label": "PIB, Cabinet (Aug 2026)",
+     "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2295482&reg=48&lang=1"
+    },
+    {
+     "label": "Sentinel Assam (Aug 2026)",
+     "url": "https://www.sentinelassam.com/topheadlines/cabinet-approves-4-lane-baihata-chariali-tezpur-nh-pm-calls-it-a-major-boost-for-assam"
+    },
+    {
+     "label": "ConstructionWorld (Oct 2026)",
+     "url": "https://www.constructionworld.in/policy-updates-and-economic-news/630-km-corridor-to-link-siliguri-guwahati-and-shillong/98031"
+    }
+   ],
+   "verified": "2026-12-11"
   }
  ]
 }
