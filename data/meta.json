@@ -1,0 +1,58 @@
+{
+ "states": {
+  "DL": "Delhi",
+  "HR": "Haryana",
+  "RJ": "Rajasthan",
+  "MP": "Madhya Pradesh",
+  "GJ": "Gujarat",
+  "MH": "Maharashtra",
+  "UP": "Uttar Pradesh",
+  "PB": "Punjab",
+  "JK": "Jammu and Kashmir",
+  "KA": "Karnataka",
+  "AP": "Andhra Pradesh",
+  "TN": "Tamil Nadu",
+  "UK": "Uttarakhand",
+  "CG": "Chhattisgarh",
+  "OD": "Odisha",
+  "BR": "Bihar",
+  "JH": "Jharkhand",
+  "WB": "West Bengal",
+  "TS": "Telangana",
+  "GA": "Goa",
+  "KL": "Kerala",
+  "SK": "Sikkim",
+  "MZ": "Mizoram",
+  "MN": "Manipur",
+  "NL": "Nagaland",
+  "AS": "Assam",
+  "AR": "Arunachal Pradesh"
+ },
+ "categories": {
+  "ex": {
+   "slug": "expressways",
+   "name": "Expressways",
+   "unit": "km"
+  },
+  "me": {
+   "slug": "metro",
+   "name": "Metro",
+   "unit": "km"
+  },
+  "fr": {
+   "slug": "freight",
+   "name": "Freight corridors",
+   "unit": "km"
+  },
+  "ra": {
+   "slug": "rail",
+   "name": "Rail",
+   "unit": "km"
+  },
+  "ai": {
+   "slug": "airports",
+   "name": "Airports",
+   "unit": "airports"
+  }
+ }
+}

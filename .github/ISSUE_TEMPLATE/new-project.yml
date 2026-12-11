@@ -1,0 +1,20 @@
+name: Add a project
+description: Suggest a project we should track
+title: "Add: "
+labels: [new-project]
+body:
+  - type: input
+    id: name
+    attributes: { label: Project name }
+    validations: { required: true }
+  - type: dropdown
+    id: category
+    attributes: { label: Category, options: [Expressway, Metro, Freight corridor, Rail, Airport] }
+    validations: { required: true }
+  - type: textarea
+    id: route
+    attributes: { label: "Route or location (towns it passes through)" }
+  - type: input
+    id: source
+    attributes: { label: Official source link }
+    validations: { required: true }

@@ -1,0 +1,475 @@
+{
+ "_about": "Metro systems by city. built_km/stations are in service; uc_km under construction; proposed_km approved or proposed.",
+ "updated": "2026-12-10",
+ "national": {
+  "network_km": 1155,
+  "cities": 26,
+  "as_of": "2026",
+  "source": {
+   "label": "IBEF / PIB factsheet",
+   "url": "https://www.ibef.org/news/india-s-infrastructure-push-rail-roads-airports-and-urban-connectivity-expand-over-12-years"
+  }
+ },
+ "systems": [
+  {
+   "id": "m-delhi",
+   "city": "delhi",
+   "name": "Delhi NCR Metro",
+   "built_km": 394,
+   "stations": 289,
+   "uc_km": 65,
+   "proposed_km": 48,
+   "lines": null,
+   "featured": false,
+   "sources": [],
+   "verified": null
+  },
+  {
+   "id": "m-mumbai",
+   "city": "mumbai",
+   "name": "Mumbai Metro",
+   "built_km": 0,
+   "stations": 0,
+   "uc_km": 0,
+   "proposed_km": 0,
+   "lines": [
+    {
+     "name": "Line 1 (Versova–Ghatkopar)",
+     "built_km": 11.4,
+     "uc_km": 0,
+     "proposed_km": 0,
+     "stations": 12
+    },
+    {
+     "name": "Line 2A (Dahisar E–DN Nagar)",
+     "built_km": 18.6,
+     "uc_km": 0,
+     "proposed_km": 0,
+     "stations": 17
+    },
+    {
+     "name": "Line 7 (Andheri E–Dahisar E)",
+     "built_km": 16.5,
+     "uc_km": 0,
+     "proposed_km": 0,
+     "stations": 13
+    },
+    {
+     "name": "Line 3 Aqua (Cuffe Parade–Aarey)",
+     "built_km": 33.5,
+     "uc_km": 0,
+     "proposed_km": 0,
+     "stations": 27
+    },
+    {
+     "name": "Line 2B (DN Nagar–Mandale)",
+     "built_km": 5.4,
+     "uc_km": 18.2,
+     "proposed_km": 0,
+     "stations": 5
+    },
+    {
+     "name": "Line 4/4A (Wadala–Gaimukh)",
+     "built_km": 10.5,
+     "uc_km": 24.3,
+     "proposed_km": 0,
+     "stations": 10
+    },
+    {
+     "name": "Line 9 (Dahisar–Mira Bhayandar)",
+     "built_km": 4.4,
+     "uc_km": 9.1,
+     "proposed_km": 0,
+     "stations": 4
+    },
+    {
+     "name": "Navi Mumbai Line 1",
+     "built_km": 11.1,
+     "uc_km": 0,
+     "proposed_km": 0,
+     "stations": 11
+    },
+    {
+     "name": "Line 5 (Thane–Bhiwandi)",
+     "built_km": 0,
+     "uc_km": 24.9,
+     "proposed_km": 0,
+     "stations": 0
+    },
+    {
+     "name": "Line 6 (Lokhandwala–Vikhroli)",
+     "built_km": 0,
+     "uc_km": 15.3,
+     "proposed_km": 0,
+     "stations": 0
+    },
+    {
+     "name": "Line 12 (Kalyan–Taloja)",
+     "built_km": 0,
+     "uc_km": 20.7,
+     "proposed_km": 0,
+     "stations": 0
+    },
+    {
+     "name": "Line 11 (Wadala–Gateway)",
+     "built_km": 0,
+     "uc_km": 0,
+     "proposed_km": 17.5,
+     "stations": 0
+    },
+    {
+     "name": "Line 8 (Airport link)",
+     "built_km": 0,
+     "uc_km": 0,
+     "proposed_km": 35,
+     "stations": 0
+    }
+   ],
+   "featured": true,
+   "sources": [],
+   "verified": null
+  },
+  {
+   "id": "m-bengaluru",
+   "city": "bengaluru",
+   "name": "Namma Metro (Bengaluru)",
+   "built_km": 0,
+   "stations": 0,
+   "uc_km": 0,
+   "proposed_km": 0,
+   "lines": [
+    {
+     "name": "Purple Line",
+     "built_km": 43.5,
+     "uc_km": 0,
+     "proposed_km": 0,
+     "stations": 37
+    },
+    {
+     "name": "Green Line",
+     "built_km": 33.5,
+     "uc_km": 0,
+     "proposed_km": 0,
+     "stations": 32
+    },
+    {
+     "name": "Yellow Line",
+     "built_km": 19.2,
+     "uc_km": 0,
+     "proposed_km": 0,
+     "stations": 16
+    },
+    {
+     "name": "Pink Line",
+     "built_km": 7.5,
+     "uc_km": 13.9,
+     "proposed_km": 0,
+     "stations": 6
+    },
+    {
+     "name": "Blue Line (ORR–Airport)",
+     "built_km": 0,
+     "uc_km": 58.2,
+     "proposed_km": 0,
+     "stations": 0
+    },
+    {
+     "name": "Phase 3 corridors",
+     "built_km": 0,
+     "uc_km": 0,
+     "proposed_km": 44.6,
+     "stations": 0
+    }
+   ],
+   "featured": false,
+   "sources": [],
+   "verified": null
+  },
+  {
+   "id": "m-kolkata",
+   "city": "kolkata",
+   "name": "Kolkata Metro",
+   "built_km": 73,
+   "stations": 60,
+   "uc_km": 38,
+   "proposed_km": 20,
+   "lines": null,
+   "featured": false,
+   "sources": [],
+   "verified": null
+  },
+  {
+   "id": "m-hyderabad",
+   "city": "hyderabad",
+   "name": "Hyderabad Metro",
+   "built_km": 69,
+   "stations": 57,
+   "uc_km": 0,
+   "proposed_km": 76,
+   "lines": null,
+   "featured": false,
+   "sources": [],
+   "verified": null
+  },
+  {
+   "id": "m-ahmedabad",
+   "city": "ahmedabad",
+   "name": "Ahmedabad–Gandhinagar Metro",
+   "built_km": 68,
+   "stations": 54,
+   "uc_km": 0,
+   "proposed_km": 30,
+   "lines": null,
+   "featured": false,
+   "sources": [],
+   "verified": null
+  },
+  {
+   "id": "m-chennai",
+   "city": "chennai",
+   "name": "Chennai Metro",
+   "built_km": 64,
+   "stations": 51,
+   "uc_km": 108,
+   "proposed_km": 50,
+   "lines": null,
+   "featured": false,
+   "sources": [],
+   "verified": null
+  },
+  {
+   "id": "m-pune",
+   "city": "pune",
+   "name": "Pune Metro",
+   "built_km": 56,
+   "stations": 49,
+   "uc_km": 32,
+   "proposed_km": 40,
+   "lines": null,
+   "featured": false,
+   "sources": [],
+   "verified": null
+  },
+  {
+   "id": "m-nagpur",
+   "city": "nagpur",
+   "name": "Nagpur Metro",
+   "built_km": 40,
+   "stations": 36,
+   "uc_km": 43,
+   "proposed_km": 0,
+   "lines": null,
+   "featured": false,
+   "sources": [],
+   "verified": null
+  },
+  {
+   "id": "m-kochi",
+   "city": "kochi",
+   "name": "Kochi Metro",
+   "built_km": 28,
+   "stations": 25,
+   "uc_km": 11,
+   "proposed_km": 25,
+   "lines": null,
+   "featured": false,
+   "sources": [],
+   "verified": null
+  },
+  {
+   "id": "m-lucknow",
+   "city": "lucknow",
+   "name": "Lucknow Metro",
+   "built_km": 23,
+   "stations": 21,
+   "uc_km": 11,
+   "proposed_km": 0,
+   "lines": null,
+   "featured": false,
+   "sources": [],
+   "verified": null
+  },
+  {
+   "id": "m-meerut",
+   "city": "meerut",
+   "name": "Meerut Metro",
+   "built_km": 23,
+   "stations": 13,
+   "uc_km": 0,
+   "proposed_km": 0,
+   "lines": null,
+   "featured": false,
+   "sources": [],
+   "verified": null
+  },
+  {
+   "id": "m-kanpur",
+   "city": "kanpur",
+   "name": "Kanpur Metro",
+   "built_km": 16,
+   "stations": 14,
+   "uc_km": 16,
+   "proposed_km": 0,
+   "lines": null,
+   "featured": false,
+   "sources": [],
+   "verified": null
+  },
+  {
+   "id": "m-jaipur",
+   "city": "jaipur",
+   "name": "Jaipur Metro",
+   "built_km": 12,
+   "stations": 11,
+   "uc_km": 0,
+   "proposed_km": 43,
+   "lines": null,
+   "featured": false,
+   "sources": [],
+   "verified": null
+  },
+  {
+   "id": "m-bhopal",
+   "city": "bhopal",
+   "name": "Bhopal Metro",
+   "built_km": 7,
+   "stations": 8,
+   "uc_km": 24,
+   "proposed_km": 0,
+   "lines": null,
+   "featured": false,
+   "sources": [],
+   "verified": null
+  },
+  {
+   "id": "m-indore",
+   "city": "indore",
+   "name": "Indore Metro",
+   "built_km": 6,
+   "stations": 5,
+   "uc_km": 25,
+   "proposed_km": 0,
+   "lines": null,
+   "featured": false,
+   "sources": [],
+   "verified": null
+  },
+  {
+   "id": "m-agra",
+   "city": "agra",
+   "name": "Agra Metro",
+   "built_km": 6,
+   "stations": 6,
+   "uc_km": 24,
+   "proposed_km": 0,
+   "lines": null,
+   "featured": false,
+   "sources": [],
+   "verified": null
+  },
+  {
+   "id": "m-patna",
+   "city": "patna",
+   "name": "Patna Metro",
+   "built_km": 4,
+   "stations": 3,
+   "uc_km": 27,
+   "proposed_km": 0,
+   "lines": null,
+   "featured": false,
+   "sources": [],
+   "verified": null
+  },
+  {
+   "id": "m-surat",
+   "city": "surat",
+   "name": "Surat Metro",
+   "built_km": 0,
+   "stations": 0,
+   "uc_km": 40,
+   "proposed_km": 0,
+   "lines": null,
+   "featured": false,
+   "sources": [],
+   "verified": null
+  },
+  {
+   "id": "m-bhubaneswar",
+   "city": "bhubaneswar",
+   "name": "Bhubaneswar Metro",
+   "built_km": 0,
+   "stations": 0,
+   "uc_km": 0,
+   "proposed_km": 26,
+   "lines": null,
+   "featured": false,
+   "sources": [],
+   "verified": null
+  },
+  {
+   "id": "m-guwahati",
+   "city": "guwahati",
+   "name": "Guwahati Metro",
+   "built_km": 0,
+   "stations": 0,
+   "uc_km": 0,
+   "proposed_km": 61,
+   "lines": null,
+   "featured": false,
+   "sources": [],
+   "verified": null
+  },
+  {
+   "id": "m-tvm",
+   "city": "tvm",
+   "name": "Thiruvananthapuram Metro",
+   "built_km": 0,
+   "stations": 0,
+   "uc_km": 0,
+   "proposed_km": 31,
+   "lines": null,
+   "featured": false,
+   "sources": [],
+   "verified": null
+  },
+  {
+   "id": "m-coimbatore",
+   "city": "coimbatore",
+   "name": "Coimbatore Metro",
+   "built_km": 0,
+   "stations": 0,
+   "uc_km": 0,
+   "proposed_km": 34,
+   "lines": null,
+   "featured": false,
+   "sources": [],
+   "verified": null
+  },
+  {
+   "id": "m-vizag",
+   "city": "vizag",
+   "name": "Visakhapatnam Metro",
+   "built_km": 0,
+   "stations": 0,
+   "uc_km": 0,
+   "proposed_km": 46,
+   "lines": null,
+   "featured": false,
+   "sources": [],
+   "verified": null
+  },
+  {
+   "id": "m-dehradun",
+   "city": "dehradun",
+   "name": "Dehradun Neo Metro",
+   "built_km": 0,
+   "stations": 0,
+   "uc_km": 0,
+   "proposed_km": 22,
+   "lines": null,
+   "featured": false,
+   "sources": [],
+   "verified": null
+  }
+ ]
+}

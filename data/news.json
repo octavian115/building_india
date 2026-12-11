@@ -1,0 +1,76 @@
+{
+ "_about": "Latest updates. Refreshed by scripts/fetch_news.py; each item links to its source.",
+ "updated": "2026-12-10",
+ "items": [
+  {
+   "date": "2026-12-01",
+   "project": "sivok",
+   "title": "Sivok–Rangpo: last tunnel hurdle cleared; line about 75% complete, June 2028 target",
+   "url": "https://www.theweek.in/news/india/2026/12/01/sivok-rangpo-railway-line-sikkim.amp.html",
+   "source": "The Week"
+  },
+  {
+   "date": "2026-11-05",
+   "project": "m-mumbai",
+   "title": "Metro network now spans 26 cities and nearly 1,200 km, up from 5 cities in 2014",
+   "url": "https://newsonair.gov.in/metro-network-now-spans-26-cities-up-from-five-in-2014-pm-modi/",
+   "source": "News On AIR"
+  },
+  {
+   "date": "2026-11-04",
+   "project": "dme",
+   "title": "Delhi–Mumbai Expressway: what is open, what is not, and the March 2028 finish line",
+   "url": "https://www.businesstoday.in/latest/trends/photo/delhi-mumbai-expressway-whats-open-what-isnt-and-when-it-may-finish-565752-2026-11-04",
+   "source": "Business Today"
+  },
+  {
+   "date": "2026-11-04",
+   "project": "mahsr",
+   "title": "Bullet train: 371 km of viaduct done, Surat–Bilimora targeted for Aug 2027",
+   "url": "https://www.businesstoday.in/latest/trends/photo/bullet-train-less-than-300-days-to-go-whats-built-and-what-isnt-565625-2026-11-04",
+   "source": "Business Today"
+  },
+  {
+   "date": "2026-09-08",
+   "project": "wdfc",
+   "title": "Dedicated Freight Corridors complete: final WDFC sections to JNPT dedicated",
+   "url": "https://www.businesstoday.in/india/story/from-files-to-final-track-pm-modi-hails-completion-of-indias-2843-km-dedicated-freight-corridor-554075-2026-09-08",
+   "source": "Business Today"
+  },
+  {
+   "date": "2026-07-13",
+   "project": "klx",
+   "title": "Lucknow–Kanpur Expressway inaugurated",
+   "url": "https://www.gktoday.in/lucknow-kanpur-expressway-inaugurated-on-july-13/",
+   "source": "GKToday"
+  },
+  {
+   "date": "2026-06-15",
+   "project": "jewar",
+   "title": "Noida International Airport begins commercial flights",
+   "url": "https://newsonair.gov.in/noida-international-airport-in-jewar-begins-commercial-flight-operations-this-morning/",
+   "source": "News On AIR"
+  },
+  {
+   "date": "2026-04-29",
+   "project": "ganga",
+   "title": "594 km Ganga Expressway inaugurated, Meerut to Prayagraj",
+   "url": "https://newsonair.gov.in/pm-modi-inaugurates-594-km-long-ganga-expressway-connecting-meerut-to-prayagraj/",
+   "source": "News On AIR"
+  },
+  {
+   "date": "2026-04-14",
+   "project": "dde",
+   "title": "Delhi–Dehradun corridor opens: 2.5 hours instead of 6",
+   "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2272639",
+   "source": "PIB"
+  },
+  {
+   "date": "2026-04-08",
+   "project": "m-mumbai",
+   "title": "Mumbai Metro Lines 2B and 9 open in part",
+   "url": "https://indianinfrastructure.com/2026/04/08/partial-stretches-of-mumbai-metro-lines-2b-and-line-9-inaugurated/",
+   "source": "Indian Infrastructure"
+  }
+ ]
+}

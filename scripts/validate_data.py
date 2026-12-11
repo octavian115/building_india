@@ -1,0 +1,140 @@
+#!/usr/bin/env python3
+"""Check the data files for mistakes before they go live.
+
+Run:  python3 scripts/validate_data.py
+Exits with status 1 and a list of problems if anything is wrong. The GitHub
+workflows run this on every pull request, so a bad edit cannot be merged.
+"""
+import json, re, sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent / "data"
+YM = re.compile(r"^\d{4}-(0[1-9]|1[0-2])$")
+YMD = re.compile(r"^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$")
+STATUS = {"b", "u", "p"}
+errors = []
+
+
+def err(where, msg):
+    errors.append(f"{where}: {msg}")
+
+
+def load(name):
+    try:
+        return json.loads((ROOT / name).read_text(encoding="utf-8"))
+    except Exception as e:  # noqa: BLE001
+        err(name, f"cannot read ({e})")
+        return None
+
+
+def check_sources(where, srcs):
+    for s in srcs or []:
+        if not str(s.get("url", "")).startswith("https://"):
+            err(where, f"source without an https link: {s}")
+        if not s.get("label"):
+            err(where, "source without a label")
+
+
+def main():
+    meta, places, projects, metro, airports, news, macro = (load(f) for f in
+        ["meta.json", "places.json", "projects.json", "metro.json", "airports.json", "news.json", "macro.json"])
+    if errors:
+        return
+    states = meta["states"]
+    cats = meta["categories"]
+    pl = places["places"]
+    ids = set()
+
+    for k, p in pl.items():
+        if p.get("state") not in states:
+            err(f"places.{k}", f"unknown state code {p.get('state')}")
+        if not (6 <= p.get("lat", 0) <= 37.5 and 68 <= p.get("lon", 0) <= 97.5):
+            err(f"places.{k}", "coordinates outside India")
+
+    for p in projects["projects"]:
+        w = f"projects.{p.get('id')}"
+        if p["id"] in ids:
+            err(w, "duplicate id")
+        ids.add(p["id"])
+        if p.get("category") not in cats or p["category"] in ("me", "ai"):
+            err(w, f"bad category {p.get('category')}")
+        if not p.get("segments"):
+            err(w, "no segments")
+        for s in p.get("segments", []):
+            if s.get("status") not in STATUS:
+                err(w, f"bad segment status {s.get('status')}")
+            if len(s.get("via", [])) < 2:
+                err(w, "a segment needs at least two places")
+            for v in s.get("via", []):
+                if v not in pl:
+                    err(w, f"unknown place '{v}' (add it to places.json)")
+        for f in ("due", "opening"):
+            if p.get(f) and not YM.match(p[f]):
+                err(w, f"{f} must be YYYY-MM, got {p[f]}")
+        if not 0 <= (p.get("progress") or 0) <= 100:
+            err(w, "progress must be 0-100")
+        if p.get("verified") and not YMD.match(p["verified"]):
+            err(w, "verified must be YYYY-MM-DD")
+        if p.get("verified") and not p.get("sources"):
+            err(w, "marked verified but has no sources")
+        for t in p.get("timeline") or []:
+            if t.get("state") not in ("done", "next", "future"):
+                err(w, f"timeline state must be done/next/future: {t}")
+        check_sources(w, p.get("sources"))
+
+    for m in metro["systems"]:
+        w = f"metro.{m.get('id')}"
+        if m["id"] in ids:
+            err(w, "duplicate id")
+        ids.add(m["id"])
+        if m.get("city") not in pl:
+            err(w, f"city '{m.get('city')}' missing from places.json")
+        for f in ("built_km", "uc_km", "proposed_km", "stations"):
+            if not isinstance(m.get(f), (int, float)) or m[f] < 0:
+                err(w, f"{f} must be a number >= 0")
+        check_sources(w, m.get("sources"))
+
+    for a in airports["airports"]:
+        w = f"airports.{a.get('id')}"
+        if a["id"] in ids:
+            err(w, "duplicate id")
+        ids.add(a["id"])
+        if a.get("status") not in STATUS:
+            err(w, f"bad status {a.get('status')}")
+        if a.get("state") not in states:
+            err(w, f"unknown state {a.get('state')}")
+        if a.get("due") and not YM.match(a["due"]):
+            err(w, "due must be YYYY-MM")
+        check_sources(w, a.get("sources"))
+
+    for i, n in enumerate(news["items"]):
+        w = f"news[{i}]"
+        if not YMD.match(n.get("date", "")):
+            err(w, "date must be YYYY-MM-DD")
+        if n.get("project") and n["project"] not in ids:
+            err(w, f"unknown project {n['project']}")
+        if not str(n.get("url", "")).startswith("https://"):
+            err(w, "url must be https")
+
+    t = macro["income"]["thresholds_fy27"]
+    if not t["lmic_min"] < t["umic_min"] < t["high_min"]:
+        err("macro", "income thresholds out of order")
+
+
+if __name__ == "__main__":
+    main()
+    if errors:
+        print(f"{len(errors)} problem(s):")
+        for e in errors:
+            print("  -", e)
+        sys.exit(1)
+    print("Data OK")
+    # Launch reminders: warnings only, they do not stop a deploy
+    site = ROOT.parent
+    left = [f for f in ["index.html", "robots.txt", "sitemap.xml"] if "YOUR-DOMAIN" in (site / f).read_text(encoding="utf-8")]
+    if left:
+        print("Reminder: replace YOUR-DOMAIN in " + ", ".join(left))
+    cfg = (site / "assets/js/config.js").read_text(encoding="utf-8")
+    for key in ["url", "email", "form", "cfToken", "tiles"]:
+        if re.search(rf"^\s*{key}: '',", cfg, re.M):
+            print(f"Reminder: set {key} in assets/js/config.js")

@@ -1,0 +1,1413 @@
+{
+ "_about": "Linear projects: expressways (ex), freight corridors (fr), rail (ra). Segments run through named places in order. progress is physical progress %, due is YYYY-MM. verified is the date a person last checked the entry against its sources (null = not yet checked).",
+ "updated": "2026-12-10",
+ "projects": [
+  {
+   "id": "dme",
+   "category": "ex",
+   "name": "Delhi–Mumbai Expressway",
+   "length_km": 1386,
+   "cost": "₹1 lakh cr",
+   "agency": "NHAI",
+   "approved": 2018,
+   "started": 2019,
+   "due": "2028-03",
+   "opening": null,
+   "progress": 80,
+   "featured": true,
+   "segments": [
+    {
+     "status": "b",
+     "via": [
+      "delhi",
+      "sohna",
+      "dausa",
+      "kota"
+     ]
+    },
+    {
+     "status": "u",
+     "via": [
+      "kota",
+      "garoth"
+     ]
+    },
+    {
+     "status": "b",
+     "via": [
+      "garoth",
+      "ratlam",
+      "jhabua"
+     ]
+    },
+    {
+     "status": "u",
+     "via": [
+      "jhabua",
+      "limkheda"
+     ]
+    },
+    {
+     "status": "b",
+     "via": [
+      "limkheda",
+      "godhra",
+      "vadodara",
+      "bharuch",
+      "kharel"
+     ]
+    },
+    {
+     "status": "u",
+     "via": [
+      "kharel",
+      "talasari",
+      "virar",
+      "jnpt"
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "date": "Mar 2019",
+     "text": "Foundation stone laid",
+     "state": "done"
+    },
+    {
+     "date": "Feb 2023",
+     "text": "Sohna–Dausa section opens",
+     "state": "done"
+    },
+    {
+     "date": "Sep 2023",
+     "text": "Madhya Pradesh section opens",
+     "state": "done"
+    },
+    {
+     "date": "Feb 2024",
+     "text": "Vadodara–Bharuch opens",
+     "state": "done"
+    },
+    {
+     "date": "Jan 2026",
+     "text": "Bharuch–Kharel opens",
+     "state": "done"
+    },
+    {
+     "date": "Oct 2026",
+     "text": "Limkheda–Godhra opens",
+     "state": "done"
+    },
+    {
+     "date": "Jan 2027",
+     "text": "Limkheda–MP border package due",
+     "state": "next"
+    },
+    {
+     "date": "Mar 2028",
+     "text": "Gujarat–Maharashtra packages due",
+     "state": "future"
+    }
+   ],
+   "note": "About 929 km of the 1,445 km alignment was open in March 2026 (Rajya Sabha reply); more sections have opened since. Limkheda–MP border package expected Dec 2026–Jan 2027; Gujarat–Maharashtra packages target March 2028.",
+   "sources": [
+    {
+     "label": "PIB, MoRTH (Mar 2026)",
+     "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2272639"
+    },
+    {
+     "label": "Business Today, Nov 2026",
+     "url": "https://www.businesstoday.in/latest/trends/photo/delhi-mumbai-expressway-whats-open-what-isnt-and-when-it-may-finish-565752-2026-11-04"
+    }
+   ],
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "samruddhi",
+   "category": "ex",
+   "name": "Samruddhi Mahamarg (Mumbai–Nagpur)",
+   "length_km": 701,
+   "cost": "₹55,000 cr",
+   "agency": "MSRDC",
+   "approved": 2016,
+   "started": 2019,
+   "due": "2025-06",
+   "opening": null,
+   "progress": 100,
+   "featured": false,
+   "segments": [
+    {
+     "status": "b",
+     "via": [
+      "nagpur",
+      "aurangabad",
+      "shirdi",
+      "igatpuri",
+      "thane"
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "date": "Dec 2022",
+     "text": "Nagpur–Shirdi opens",
+     "state": "done"
+    },
+    {
+     "date": "May 2023",
+     "text": "Shirdi–Bharvir opens",
+     "state": "done"
+    },
+    {
+     "date": "Mar 2024",
+     "text": "Bharvir–Igatpuri opens",
+     "state": "done"
+    },
+    {
+     "date": "Jun 2025",
+     "text": "Igatpuri–Amane completes the corridor",
+     "state": "done"
+    }
+   ],
+   "note": null,
+   "sources": [],
+   "verified": null
+  },
+  {
+   "id": "purvanchal",
+   "category": "ex",
+   "name": "Purvanchal Expressway",
+   "length_km": 341,
+   "cost": "₹22,500 cr",
+   "agency": "UPEIDA",
+   "approved": 2017,
+   "started": 2018,
+   "due": "2021-11",
+   "opening": null,
+   "progress": 100,
+   "featured": false,
+   "segments": [
+    {
+     "status": "b",
+     "via": [
+      "lucknow",
+      "azamgarh",
+      "ghazipur"
+     ]
+    }
+   ],
+   "timeline": null,
+   "note": null,
+   "sources": [],
+   "verified": null
+  },
+  {
+   "id": "agralko",
+   "category": "ex",
+   "name": "Agra–Lucknow Expressway",
+   "length_km": 302,
+   "cost": "₹13,200 cr",
+   "agency": "UPEIDA",
+   "approved": 2013,
+   "started": 2014,
+   "due": "2016-11",
+   "opening": null,
+   "progress": 100,
+   "featured": false,
+   "segments": [
+    {
+     "status": "b",
+     "via": [
+      "agra",
+      "etawah",
+      "kanpur",
+      "lucknow"
+     ]
+    }
+   ],
+   "timeline": null,
+   "note": null,
+   "sources": [],
+   "verified": null
+  },
+  {
+   "id": "bundelkhand",
+   "category": "ex",
+   "name": "Bundelkhand Expressway",
+   "length_km": 296,
+   "cost": "₹14,850 cr",
+   "agency": "UPEIDA",
+   "approved": 2019,
+   "started": 2020,
+   "due": "2022-07",
+   "opening": null,
+   "progress": 100,
+   "featured": false,
+   "segments": [
+    {
+     "status": "b",
+     "via": [
+      "chitrakoot",
+      "etawah"
+     ]
+    }
+   ],
+   "timeline": null,
+   "note": null,
+   "sources": [],
+   "verified": null
+  },
+  {
+   "id": "gorakhlink",
+   "category": "ex",
+   "name": "Gorakhpur Link Expressway",
+   "length_km": 91,
+   "cost": "₹7,280 cr",
+   "agency": "UPEIDA",
+   "approved": 2019,
+   "started": 2020,
+   "due": "2025-06",
+   "opening": null,
+   "progress": 100,
+   "featured": false,
+   "segments": [
+    {
+     "status": "b",
+     "via": [
+      "gorakhpur",
+      "azamgarh"
+     ]
+    }
+   ],
+   "timeline": null,
+   "note": null,
+   "sources": [],
+   "verified": null
+  },
+  {
+   "id": "ganga",
+   "category": "ex",
+   "name": "Ganga Expressway",
+   "length_km": 594,
+   "cost": "₹36,230 cr",
+   "agency": "UPEIDA",
+   "approved": 2020,
+   "started": 2021,
+   "due": "2026-04",
+   "opening": null,
+   "progress": 100,
+   "featured": true,
+   "segments": [
+    {
+     "status": "b",
+     "via": [
+      "meerut",
+      "badaun",
+      "prayagraj"
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "date": "Dec 2021",
+     "text": "Foundation stone laid",
+     "state": "done"
+    },
+    {
+     "date": "2023",
+     "text": "All civil packages mobilised",
+     "state": "done"
+    },
+    {
+     "date": "29 Apr 2026",
+     "text": "Inaugurated",
+     "state": "done"
+    }
+   ],
+   "note": "Inaugurated 29 April 2026. 594 km, Meerut to Prayagraj, through 12 districts.",
+   "sources": [
+    {
+     "label": "News On AIR, 29 Apr 2026",
+     "url": "https://newsonair.gov.in/pm-modi-inaugurates-594-km-long-ganga-expressway-connecting-meerut-to-prayagraj/"
+    }
+   ],
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "dak",
+   "category": "ex",
+   "name": "Delhi–Amritsar–Katra Expressway",
+   "length_km": 669,
+   "cost": "₹40,000 cr",
+   "agency": "NHAI",
+   "approved": 2020,
+   "started": 2021,
+   "due": "2027-03",
+   "opening": "2027-03",
+   "progress": 72,
+   "featured": true,
+   "segments": [
+    {
+     "status": "b",
+     "via": [
+      "bahadurgarh",
+      "kaithal"
+     ]
+    },
+    {
+     "status": "u",
+     "via": [
+      "kaithal",
+      "jalandhar",
+      "amritsar"
+     ]
+    },
+    {
+     "status": "u",
+     "via": [
+      "jalandhar",
+      "pathankot",
+      "katra"
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "date": "2021",
+     "text": "Work starts on Haryana packages",
+     "state": "done"
+    },
+    {
+     "date": "2024",
+     "text": "Bahadurgarh–Kaithal opens",
+     "state": "done"
+    },
+    {
+     "date": "2026",
+     "text": "Punjab land handover largely complete",
+     "state": "done"
+    },
+    {
+     "date": "2027",
+     "text": "Jalandhar–Amritsar spur due",
+     "state": "next"
+    },
+    {
+     "date": "Jun 2028",
+     "text": "Katra section due",
+     "state": "future"
+    }
+   ],
+   "note": "NHAI says the corridor will be completed by March 2027 (J&K stretch by Aug 2027). A 157.9 km stretch was inaugurated earlier; Punjab is the slowest section.",
+   "sources": [
+    {
+     "label": "The Tribune",
+     "url": "https://www.tribuneindia.com/news/j-k/delhi-katra-expressway-construction-on-track-will-be-completed-by-march-2027-nhai/"
+    }
+   ],
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "bce",
+   "category": "ex",
+   "name": "Bengaluru–Chennai Expressway",
+   "length_km": 262,
+   "cost": "₹17,930 cr",
+   "agency": "NHAI",
+   "approved": 2020,
+   "started": 2021,
+   "due": "2028-03",
+   "opening": null,
+   "progress": 75,
+   "featured": false,
+   "segments": [
+    {
+     "status": "b",
+     "via": [
+      "hoskote",
+      "bethamangala"
+     ]
+    },
+    {
+     "status": "u",
+     "via": [
+      "bethamangala",
+      "chittoor",
+      "sriperumbudur"
+     ]
+    }
+   ],
+   "timeline": null,
+   "note": "About 100 km open (Karnataka side). Full opening has slipped; reports suggest it may not be ready before 2028.",
+   "sources": [
+    {
+     "label": "OneIndia",
+     "url": "https://www.oneindia.com/chennai/chennai-bengaluru-in-3-hours-expressway-may-not-be-fully-ready-before-2028-8200183.html"
+    }
+   ],
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "dde",
+   "category": "ex",
+   "name": "Delhi–Dehradun Expressway",
+   "length_km": 213,
+   "cost": "₹12,000 cr",
+   "agency": "NHAI",
+   "approved": 2020,
+   "started": 2021,
+   "due": "2026-04",
+   "opening": null,
+   "progress": 100,
+   "featured": false,
+   "segments": [
+    {
+     "status": "b",
+     "via": [
+      "delhi",
+      "baghpat",
+      "saharanpur",
+      "dehradun"
+     ]
+    }
+   ],
+   "timeline": null,
+   "note": "Opened 14 April 2026. Cuts Delhi–Dehradun from over 6 hours to about 2.5, with a 12 km elevated wildlife corridor.",
+   "sources": [
+    {
+     "label": "PIB, MoRTH",
+     "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2272639"
+    }
+   ],
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "ajm",
+   "category": "ex",
+   "name": "Amritsar–Jamnagar Economic Corridor",
+   "length_km": 1257,
+   "cost": "₹26,000 cr",
+   "agency": "NHAI",
+   "approved": 2018,
+   "started": 2019,
+   "due": "2027-12",
+   "opening": null,
+   "progress": 80,
+   "featured": false,
+   "segments": [
+    {
+     "status": "u",
+     "via": [
+      "amritsar",
+      "bathinda"
+     ]
+    },
+    {
+     "status": "b",
+     "via": [
+      "bathinda",
+      "bikaner",
+      "jodhpur",
+      "sanchore",
+      "santalpur"
+     ]
+    },
+    {
+     "status": "u",
+     "via": [
+      "santalpur",
+      "jamnagar"
+     ]
+    }
+   ],
+   "timeline": null,
+   "note": null,
+   "sources": [],
+   "verified": null
+  },
+  {
+   "id": "rvx",
+   "category": "ex",
+   "name": "Raipur–Visakhapatnam Expressway",
+   "length_km": 464,
+   "cost": "₹16,500 cr",
+   "agency": "NHAI",
+   "approved": 2020,
+   "started": 2022,
+   "due": "2027-09",
+   "opening": null,
+   "progress": 62,
+   "featured": false,
+   "segments": [
+    {
+     "status": "u",
+     "via": [
+      "raipur",
+      "dhamtari",
+      "koraput",
+      "vizag"
+     ]
+    }
+   ],
+   "timeline": null,
+   "note": null,
+   "sources": [],
+   "verified": null
+  },
+  {
+   "id": "klx",
+   "category": "ex",
+   "name": "Kanpur–Lucknow Expressway",
+   "length_km": 63,
+   "cost": "₹4,700 cr",
+   "agency": "NHAI",
+   "approved": 2019,
+   "started": 2022,
+   "due": "2026-07",
+   "opening": null,
+   "progress": 100,
+   "featured": false,
+   "segments": [
+    {
+     "status": "b",
+     "via": [
+      "kanpur",
+      "lucknow"
+     ]
+    }
+   ],
+   "timeline": null,
+   "note": "Inaugurated 13 July 2026.",
+   "sources": [
+    {
+     "label": "GKToday",
+     "url": "https://www.gktoday.in/lucknow-kanpur-expressway-inaugurated-on-july-13/"
+    }
+   ],
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "nve",
+   "category": "ex",
+   "name": "Nagpur–Vijayawada Corridor",
+   "length_km": 405,
+   "cost": "₹14,000 cr",
+   "agency": "NHAI",
+   "approved": 2021,
+   "started": 2023,
+   "due": "2028-03",
+   "opening": null,
+   "progress": 35,
+   "featured": false,
+   "segments": [
+    {
+     "status": "u",
+     "via": [
+      "nagpur",
+      "mancherial",
+      "warangal",
+      "khammam",
+      "vijayawada"
+     ]
+    }
+   ],
+   "timeline": null,
+   "note": null,
+   "sources": [],
+   "verified": null
+  },
+  {
+   "id": "vke",
+   "category": "ex",
+   "name": "Varanasi–Kolkata Expressway",
+   "length_km": 610,
+   "cost": "₹35,000 cr",
+   "agency": "NHAI",
+   "approved": 2022,
+   "started": 2025,
+   "due": "2029-03",
+   "opening": null,
+   "progress": 8,
+   "featured": false,
+   "segments": [
+    {
+     "status": "u",
+     "via": [
+      "varanasi",
+      "gaya"
+     ]
+    },
+    {
+     "status": "p",
+     "via": [
+      "gaya",
+      "hazaribagh",
+      "kolkata"
+     ]
+    }
+   ],
+   "timeline": null,
+   "note": null,
+   "sources": [],
+   "verified": null
+  },
+  {
+   "id": "gse",
+   "category": "ex",
+   "name": "Gorakhpur–Siliguri Expressway",
+   "length_km": 519,
+   "cost": "₹32,000 cr",
+   "agency": "NHAI",
+   "approved": 2023,
+   "started": null,
+   "due": "2030-12",
+   "opening": null,
+   "progress": 0,
+   "featured": false,
+   "segments": [
+    {
+     "status": "p",
+     "via": [
+      "gorakhpur",
+      "darbhanga",
+      "kishanganj",
+      "siliguri"
+     ]
+    }
+   ],
+   "timeline": null,
+   "note": null,
+   "sources": [],
+   "verified": null
+  },
+  {
+   "id": "pbe",
+   "category": "ex",
+   "name": "Pune–Bengaluru Expressway",
+   "length_km": 700,
+   "cost": "₹40,000 cr",
+   "agency": "NHAI",
+   "approved": 2022,
+   "started": null,
+   "due": "2030-12",
+   "opening": null,
+   "progress": 0,
+   "featured": false,
+   "segments": [
+    {
+     "status": "p",
+     "via": [
+      "pune",
+      "belagavi",
+      "bengaluru"
+     ]
+    }
+   ],
+   "timeline": null,
+   "note": null,
+   "sources": [],
+   "verified": null
+  },
+  {
+   "id": "shakti",
+   "category": "ex",
+   "name": "Shaktipeeth Expressway (Wardha–Goa)",
+   "length_km": 802,
+   "cost": "₹86,000 cr",
+   "agency": "MSRDC",
+   "approved": 2024,
+   "started": null,
+   "due": "2030-12",
+   "opening": null,
+   "progress": 0,
+   "featured": false,
+   "segments": [
+    {
+     "status": "p",
+     "via": [
+      "wardha",
+      "nanded",
+      "kolhapur",
+      "goa"
+     ]
+    }
+   ],
+   "timeline": null,
+   "note": null,
+   "sources": [],
+   "verified": null
+  },
+  {
+   "id": "chambal",
+   "category": "ex",
+   "name": "Chambal Progress-Way",
+   "length_km": 404,
+   "cost": "₹15,000 cr",
+   "agency": "MPRDC",
+   "approved": 2023,
+   "started": null,
+   "due": "2030-06",
+   "opening": null,
+   "progress": 0,
+   "featured": false,
+   "segments": [
+    {
+     "status": "p",
+     "via": [
+      "kota",
+      "sheopur",
+      "morena",
+      "etawah"
+     ]
+    }
+   ],
+   "timeline": null,
+   "note": null,
+   "sources": [],
+   "verified": null
+  },
+  {
+   "id": "bmx",
+   "category": "ex",
+   "name": "Bengaluru–Mysuru Expressway",
+   "length_km": 118,
+   "cost": "₹8,480 cr",
+   "agency": "NHAI",
+   "approved": 2018,
+   "started": 2019,
+   "due": "2023-03",
+   "opening": null,
+   "progress": 100,
+   "featured": false,
+   "segments": [
+    {
+     "status": "b",
+     "via": [
+      "bengaluru",
+      "mysuru"
+     ]
+    }
+   ],
+   "timeline": null,
+   "note": null,
+   "sources": [],
+   "verified": null
+  },
+  {
+   "id": "adh",
+   "category": "ex",
+   "name": "Ahmedabad–Dholera Expressway",
+   "length_km": 109,
+   "cost": "₹4,000 cr",
+   "agency": "NHAI",
+   "approved": 2020,
+   "started": 2021,
+   "due": "2027-01",
+   "opening": null,
+   "progress": 97,
+   "featured": false,
+   "segments": [
+    {
+     "status": "u",
+     "via": [
+      "ahmedabad",
+      "dholera"
+     ]
+    }
+   ],
+   "timeline": null,
+   "note": null,
+   "sources": [],
+   "verified": null
+  },
+  {
+   "id": "wdfc",
+   "category": "fr",
+   "name": "Western Dedicated Freight Corridor",
+   "length_km": 1506,
+   "cost": "₹46,700 cr",
+   "agency": "DFCCIL",
+   "approved": 2006,
+   "started": 2013,
+   "due": "2026-09",
+   "opening": null,
+   "progress": 100,
+   "featured": true,
+   "segments": [
+    {
+     "status": "b",
+     "via": [
+      "dadri",
+      "rewari",
+      "phulera",
+      "palanpur",
+      "ahmedabad",
+      "vadodara",
+      "bharuch",
+      "jnpt"
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "date": "2013",
+     "text": "Civil contracts awarded",
+     "state": "done"
+    },
+    {
+     "date": "Jan 2021",
+     "text": "Rewari–Madar opens",
+     "state": "done"
+    },
+    {
+     "date": "2023",
+     "text": "Haryana–Gujarat stretch operational",
+     "state": "done"
+    },
+    {
+     "date": "8 Sep 2026",
+     "text": "Final sections to JNPT dedicated",
+     "state": "done"
+    }
+   ],
+   "note": "Final sections to JNPT dedicated 8 Sept 2026, completing the ~2,843 km Eastern + Western DFC network. 430+ freight trains a day.",
+   "sources": [
+    {
+     "label": "Business Today, 8 Sep 2026",
+     "url": "https://www.businesstoday.in/india/story/from-files-to-final-track-pm-modi-hails-completion-of-indias-2843-km-dedicated-freight-corridor-554075-2026-09-08"
+    }
+   ],
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "edfc",
+   "category": "fr",
+   "name": "Eastern Dedicated Freight Corridor",
+   "length_km": 1337,
+   "cost": "₹51,000 cr",
+   "agency": "DFCCIL",
+   "approved": 2006,
+   "started": 2013,
+   "due": "2023-11",
+   "opening": null,
+   "progress": 100,
+   "featured": false,
+   "segments": [
+    {
+     "status": "b",
+     "via": [
+      "ludhiana",
+      "saharanpur",
+      "khurja",
+      "kanpur",
+      "prayagraj",
+      "ddu",
+      "sonnagar"
+     ]
+    }
+   ],
+   "timeline": null,
+   "note": null,
+   "sources": [
+    {
+     "label": "Business Today, 8 Sep 2026",
+     "url": "https://www.businesstoday.in/india/story/from-files-to-final-track-pm-modi-hails-completion-of-indias-2843-km-dedicated-freight-corridor-554075-2026-09-08"
+    }
+   ],
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "ecdfc",
+   "category": "fr",
+   "name": "East Coast Freight Corridor",
+   "length_km": 1115,
+   "cost": "₹44,000 cr (est.)",
+   "agency": "DFCCIL",
+   "approved": 2021,
+   "started": null,
+   "due": "2031-12",
+   "opening": null,
+   "progress": 0,
+   "featured": false,
+   "segments": [
+    {
+     "status": "p",
+     "via": [
+      "kharagpur",
+      "bhubaneswar",
+      "vizag",
+      "vijayawada"
+     ]
+    }
+   ],
+   "timeline": null,
+   "note": null,
+   "sources": [],
+   "verified": null
+  },
+  {
+   "id": "ewdfc",
+   "category": "fr",
+   "name": "East–West Freight Corridor",
+   "length_km": 1673,
+   "cost": "₹70,000 cr (est.)",
+   "agency": "DFCCIL",
+   "approved": 2021,
+   "started": null,
+   "due": "2032-12",
+   "opening": null,
+   "progress": 0,
+   "featured": false,
+   "segments": [
+    {
+     "status": "p",
+     "via": [
+      "bhusawal",
+      "nagpur",
+      "raipur",
+      "kharagpur",
+      "dankuni"
+     ]
+    }
+   ],
+   "timeline": null,
+   "note": null,
+   "sources": [],
+   "verified": null
+  },
+  {
+   "id": "nsdfc",
+   "category": "fr",
+   "name": "North–South Freight Corridor",
+   "length_km": 975,
+   "cost": "₹40,000 cr (est.)",
+   "agency": "DFCCIL",
+   "approved": 2021,
+   "started": null,
+   "due": "2032-12",
+   "opening": null,
+   "progress": 0,
+   "featured": false,
+   "segments": [
+    {
+     "status": "p",
+     "via": [
+      "itarsi",
+      "nagpur",
+      "vijayawada"
+     ]
+    }
+   ],
+   "timeline": null,
+   "note": null,
+   "sources": [],
+   "verified": null
+  },
+  {
+   "id": "mahsr",
+   "category": "ra",
+   "name": "Mumbai–Ahmedabad Bullet Train",
+   "length_km": 508,
+   "cost": "₹1.08 lakh cr",
+   "agency": "NHSRCL",
+   "approved": 2015,
+   "started": 2020,
+   "due": "2029-12",
+   "opening": "2027-08",
+   "progress": 60,
+   "featured": true,
+   "segments": [
+    {
+     "status": "u",
+     "via": [
+      "mumbai",
+      "thane",
+      "vapi",
+      "surat",
+      "vadodara",
+      "ahmedabad"
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "date": "Sep 2017",
+     "text": "Foundation stone laid",
+     "state": "done"
+    },
+    {
+     "date": "2021",
+     "text": "Viaduct work starts in Gujarat",
+     "state": "done"
+    },
+    {
+     "date": "Sep 2026",
+     "text": "371 km of viaduct complete",
+     "state": "done"
+    },
+    {
+     "date": "15 Aug 2027",
+     "text": "Surat–Bilimora section target",
+     "state": "next"
+    },
+    {
+     "date": "Dec 2029",
+     "text": "Full corridor target",
+     "state": "future"
+    }
+   ],
+   "note": "371 km of viaduct and 456 km of piers done (Sept 2026). The first ~50 km Surat–Bilimora section is targeted for 15 Aug 2027; the full line for Dec 2029.",
+   "sources": [
+    {
+     "label": "Business Today, Nov 2026",
+     "url": "https://www.businesstoday.in/latest/trends/photo/bullet-train-less-than-300-days-to-go-whats-built-and-what-isnt-565625-2026-11-04"
+    }
+   ],
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "namo",
+   "category": "ra",
+   "name": "Delhi–Meerut Namo Bharat (RRTS)",
+   "length_km": 82,
+   "cost": "₹30,274 cr",
+   "agency": "NCRTC",
+   "approved": 2019,
+   "started": 2019,
+   "due": "2025-06",
+   "opening": null,
+   "progress": 100,
+   "featured": false,
+   "segments": [
+    {
+     "status": "b",
+     "via": [
+      "delhi",
+      "ghaziabad",
+      "meerut"
+     ]
+    }
+   ],
+   "timeline": null,
+   "note": null,
+   "sources": [],
+   "verified": null
+  },
+  {
+   "id": "rrtsalwar",
+   "category": "ra",
+   "name": "Delhi–Alwar Namo Bharat (RRTS)",
+   "length_km": 164,
+   "cost": "₹37,500 cr",
+   "agency": "NCRTC",
+   "approved": 2025,
+   "started": null,
+   "due": "2031-12",
+   "opening": null,
+   "progress": 0,
+   "featured": false,
+   "segments": [
+    {
+     "status": "p",
+     "via": [
+      "delhi",
+      "gurugram",
+      "rewari",
+      "alwar"
+     ]
+    }
+   ],
+   "timeline": null,
+   "note": null,
+   "sources": [],
+   "verified": null
+  },
+  {
+   "id": "rrtspanipat",
+   "category": "ra",
+   "name": "Delhi–Panipat Namo Bharat (RRTS)",
+   "length_km": 103,
+   "cost": "₹21,600 cr",
+   "agency": "NCRTC",
+   "approved": 2025,
+   "started": null,
+   "due": "2031-12",
+   "opening": null,
+   "progress": 0,
+   "featured": false,
+   "segments": [
+    {
+     "status": "p",
+     "via": [
+      "delhi",
+      "panipat"
+     ]
+    }
+   ],
+   "timeline": null,
+   "note": null,
+   "sources": [],
+   "verified": null
+  },
+  {
+   "id": "usbrl",
+   "category": "ra",
+   "name": "Udhampur–Srinagar–Baramulla Rail Link",
+   "length_km": 272,
+   "cost": "₹43,780 cr",
+   "agency": "Northern Railway",
+   "approved": 1994,
+   "started": 1997,
+   "due": "2025-06",
+   "opening": null,
+   "progress": 100,
+   "featured": false,
+   "segments": [
+    {
+     "status": "b",
+     "via": [
+      "udhampur",
+      "katra",
+      "banihal",
+      "srinagar",
+      "baramulla"
+     ]
+    }
+   ],
+   "timeline": null,
+   "note": null,
+   "sources": [],
+   "verified": null
+  },
+  {
+   "id": "sivok",
+   "category": "ra",
+   "name": "Sivok–Rangpo Rail Line (Sikkim)",
+   "length_km": 45,
+   "cost": "₹4,000 cr",
+   "agency": "IRCON",
+   "approved": 2008,
+   "started": 2009,
+   "due": "2028-06",
+   "opening": null,
+   "progress": 75,
+   "featured": false,
+   "segments": [
+    {
+     "status": "u",
+     "via": [
+      "sevoke",
+      "rangpo"
+     ]
+    }
+   ],
+   "timeline": null,
+   "note": "All 14 tunnels excavated; about 75% complete. Commissioning targeted for June 2028.",
+   "sources": [
+    {
+     "label": "The Week, Dec 2026",
+     "url": "https://www.theweek.in/news/india/2026/12/01/sivok-rangpo-railway-line-sikkim.amp.html"
+    }
+   ],
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "rkp",
+   "category": "ra",
+   "name": "Rishikesh–Karnaprayag Rail Line",
+   "length_km": 125,
+   "cost": "₹16,200 cr",
+   "agency": "RVNL",
+   "approved": 2011,
+   "started": 2015,
+   "due": "2028-12",
+   "opening": null,
+   "progress": 76,
+   "featured": false,
+   "segments": [
+    {
+     "status": "u",
+     "via": [
+      "rishikesh",
+      "karnaprayag"
+     ]
+    }
+   ],
+   "timeline": null,
+   "note": "Railway Board says RVNL will complete the line by 2028.",
+   "sources": [
+    {
+     "label": "ThePrint",
+     "url": "https://theprint.in/india/rvnl-to-complete-rishikesh-karnaprayag-project-by-2028-chairman-railway-board/2903857"
+    }
+   ],
+   "verified": "2026-12-10"
+  },
+  {
+   "id": "bsr",
+   "category": "ra",
+   "name": "Bairabi–Sairang Line (Aizawl)",
+   "length_km": 51,
+   "cost": "₹8,070 cr",
+   "agency": "NFR",
+   "approved": 2008,
+   "started": 2015,
+   "due": "2025-09",
+   "opening": null,
+   "progress": 100,
+   "featured": false,
+   "segments": [
+    {
+     "status": "b",
+     "via": [
+      "bhairabi",
+      "sairang"
+     ]
+    }
+   ],
+   "timeline": null,
+   "note": null,
+   "sources": [],
+   "verified": null
+  },
+  {
+   "id": "jiri",
+   "category": "ra",
+   "name": "Jiribam–Imphal Rail Line",
+   "length_km": 111,
+   "cost": "₹14,300 cr",
+   "agency": "NFR",
+   "approved": 2003,
+   "started": 2008,
+   "due": "2027-09",
+   "opening": null,
+   "progress": 82,
+   "featured": false,
+   "segments": [
+    {
+     "status": "u",
+     "via": [
+      "jiribam",
+      "imphal"
+     ]
+    }
+   ],
+   "timeline": null,
+   "note": null,
+   "sources": [],
+   "verified": null
+  },
+  {
+   "id": "dimkoh",
+   "category": "ra",
+   "name": "Dimapur–Kohima Rail Line",
+   "length_km": 82,
+   "cost": "₹6,660 cr",
+   "agency": "NFR",
+   "approved": 2006,
+   "started": 2016,
+   "due": "2028-03",
+   "opening": null,
+   "progress": 60,
+   "featured": false,
+   "segments": [
+    {
+     "status": "u",
+     "via": [
+      "dimapur",
+      "kohima"
+     ]
+    }
+   ],
+   "timeline": null,
+   "note": null,
+   "sources": [],
+   "verified": null
+  },
+  {
+   "id": "silver",
+   "category": "ra",
+   "name": "Kerala Semi High-Speed Line",
+   "length_km": 530,
+   "cost": "₹63,940 cr",
+   "agency": "K-Rail",
+   "approved": 2019,
+   "started": null,
+   "due": "2032-12",
+   "opening": null,
+   "progress": 0,
+   "featured": false,
+   "segments": [
+    {
+     "status": "p",
+     "via": [
+      "tvm",
+      "kochi",
+      "kozhikode",
+      "kasaragod"
+     ]
+    }
+   ],
+   "timeline": null,
+   "note": null,
+   "sources": [],
+   "verified": null
+  },
+  {
+   "id": "pnhs",
+   "category": "ra",
+   "name": "Pune–Nashik Semi High-Speed Line",
+   "length_km": 235,
+   "cost": "₹16,000 cr",
+   "agency": "MRIDC",
+   "approved": 2020,
+   "started": null,
+   "due": "2031-12",
+   "opening": null,
+   "progress": 0,
+   "featured": false,
+   "segments": [
+    {
+     "status": "p",
+     "via": [
+      "pune",
+      "nashik"
+     ]
+    }
+   ],
+   "timeline": null,
+   "note": null,
+   "sources": [],
+   "verified": null
+  },
+  {
+   "id": "dvhsr",
+   "category": "ra",
+   "name": "Delhi–Varanasi High-Speed Rail",
+   "length_km": 865,
+   "cost": "₹1.7 lakh cr (est.)",
+   "agency": "NHSRCL",
+   "approved": 2020,
+   "started": null,
+   "due": "2035-12",
+   "opening": null,
+   "progress": 0,
+   "featured": false,
+   "segments": [
+    {
+     "status": "p",
+     "via": [
+      "delhi",
+      "agra",
+      "lucknow",
+      "varanasi"
+     ]
+    }
+   ],
+   "timeline": null,
+   "note": null,
+   "sources": [],
+   "verified": null
+  }
+ ]
+}

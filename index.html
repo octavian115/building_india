@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Building India · Track every expressway, metro and rail project</title>
+<meta name="description" content="Follow India's infrastructure as it is built: expressways, metro, freight corridors, rail and airports on one live map, with sourced progress, deadlines and the story of how they move India up the income ladder.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="Building India">
+<meta property="og:description" content="Every expressway, metro, freight corridor, rail line and airport India is building, on one map, with sources.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Building India">
+<meta property="og:locale" content="en_IN">
+<!-- GitHub Pages address for now; swap for the domain once it is live (3 places) -->
+<meta property="og:url" content="https://octavian115.github.io/building_india/">
+<meta property="og:image" content="https://octavian115.github.io/building_india/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Building India: a map of India with expressways, metro and rail lines lit by status">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://octavian115.github.io/building_india/">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="claude:search" content="Building India: a website that tracks Indian infrastructure (expressways, metro, freight corridors, rail, airports) on a zoomable map, by country or state, colour-coded built, under construction and proposed, with sourced progress, a scroll story on India's path from lower-middle to upper-middle income, and a years-to-upper-middle-income calculator.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Crect width='30' height='30' rx='7' fill='%23fff'/%3E%3Cpath d='M6 22 L13 8 L17 16 L20 11 L24 22Z' fill='%23000'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/ibm-plex-sans-condensed-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/vendor/maplibre/maplibre-gl.css">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="alternate" type="application/json" href="data/projects.json" title="Project data (JSON)">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+ <div class="wrap top">
+  <a class="logo" href="#home" aria-label="Building India, home"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#fff"/><path d="M6 22 L13 8 L17 16 L20 11 L24 22Z" fill="#000"/><path d="M5 24H25" stroke="#ffad5c" stroke-width="2.5" stroke-dasharray="4 2"/></svg>Building India</a>
+  <nav id="nav" aria-label="Sections"></nav>
+ </div>
+ <div class="ticker"><b>Latest</b><div class="tk" id="tk"></div></div>
+</header>
+<main id="main" tabindex="-1"><div class="wrap band">Loading…</div></main>
+<footer>
+ <div class="wrap">
+  <div><b>Building India</b><p>An independent tracker of India's infrastructure. Every figure links to its source; entries show when a person last checked them. Free to use.</p></div>
+  <div><b>Explore</b><a href="#expressways">Expressways</a><a href="#metro">Metro</a><a href="#freight">Freight corridors</a><a href="#rail">Rail</a><a href="#airports">Airports</a></div>
+  <div><b>About</b><a href="#method">Method and sources</a><a href="#method-fix">Report a correction</a><a href="#following">Projects you follow</a><a href="data/projects.json">Open data (JSON)</a></div>
+ </div>
+ <div class="legal"><div class="wrap">
+  <span>© <span id="yr">2026</span> Building India. Independent; not a government website. Figures may be out of date: check the linked official source.</span>
+  <a href="#terms">Terms and disclaimer</a><a href="#privacy">Privacy</a><a href="#terms">Licences and credits</a>
+ </div></div>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="assets/js/config.js"></script>
+<script src="assets/vendor/maplibre/maplibre-gl.js"></script>
+<script src="assets/vendor/pmtiles/pmtiles.js"></script>
+<script src="assets/vendor/basemaps/basemaps.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/charts.js"></script>
+<script src="assets/js/map.js"></script>
+<script src="assets/js/views.js"></script>
+<script src="assets/js/app.js"></script>
+<script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+</body>
+</html>

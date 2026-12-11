@@ -1,0 +1,17 @@
+name: Correction
+description: Report a wrong status, date, length or source
+title: "Correction: "
+labels: [correction]
+body:
+  - type: input
+    id: project
+    attributes: { label: Project, description: "Name or the page address, e.g. #p-dme" }
+    validations: { required: true }
+  - type: textarea
+    id: wrong
+    attributes: { label: What is wrong or out of date? }
+    validations: { required: true }
+  - type: input
+    id: source
+    attributes: { label: Source link, description: "An official source (PIB, ministry, NHAI, metro corporation) if possible" }
+    validations: { required: true }

@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# GitHub Pages address for now; swap for the domain once it is live
+Sitemap: https://octavian115.github.io/building_india/sitemap.xml

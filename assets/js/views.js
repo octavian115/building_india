@@ -1,0 +1,272 @@
+/* views.js: each page is a function that returns HTML. app.js puts it in <main> and wires the map and charts. */
+'use strict';
+const S = { state: '', show: { b: 1, u: 1, p: 1 }, cats: ['ex', 'me', 'fr', 'ra', 'ai'] };
+const SLUG = () => Object.fromEntries(Object.entries(CAT).map(([k, v]) => [v.slug, k]));
+
+const pill = st => `<span class="pill ${st}">${LBL[st]}</span>`;
+const chk = p => p.ver ? `<span class="chk ok" title="A person checked this entry against its sources">Checked ${dmy(p.ver)}</span>` : `<span class="chk no" title="Not yet checked by a person against official sources">Not yet verified</span>`;
+const len = p => p.c === 'ai' ? `${p.cap} million passengers a year` : p.c === 'me' ? `${fmt(p.b + p.u + p.p)} km network` : `${fmt(p.km)} km`;
+const stack = o => { const t = o.b + o.u + o.p || 1; return `<div class="stack3">${['b', 'u', 'p'].map(s => `<i class="${s}" style="width:${100 * o[s] / t}%"></i>`).join('')}</div>`; };
+const stateSel = id => `<select class="sel" id="${id}" aria-label="Choose a state"><option value="">All India</option>${STATES.map(n => `<option ${n === S.state ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select>`;
+
+function card(p) {
+  const right = p.c === 'me' ? `<b>${p.s} stations</b> open` : p.st === 'b' ? `Opened <b>${md(p.due)}</b>` : p.st === 'p' ? 'Proposed' : `Due <b>${md(p.open || p.due)}</b>`;
+  const done = p.c === 'me' ? `${fmt(p.b)} km open` : p.segs && p.st === 'u' && p.kb ? `${fmt(p.kb)} km open` : `${p.pr}% done`;
+  return `<a class="card" href="#p-${p.id}" style="--cat:${CC[p.c]}">${CH.route(p)}<div class="in">${pill(p.st)}<h3>${esc(p.n)}</h3>
+  <div class="meta"><span>${CAT[p.c].name} · ${len(p)}</span><span>${right}</span></div>
+  ${p.st !== 'p' ? `<div class="bar"><i style="width:${p.pr}%"></i></div>` : ''}
+  <div class="meta"><span>${p.states.map(stName).slice(0, 3).join(', ')}${p.states.length > 3 ? ' +' + (p.states.length - 3) : ''}</span><b>${done}</b></div></div></a>`;
+}
+
+function toggles(cat, o) {
+  const u = cat === 'ai' ? '' : ' km', v = st => cat === 'ai' ? o.n[st] : fmt(o[st]);
+  const sub = {
+    b: cat === 'me' ? `${o.s} stations open` : cat === 'ai' ? `${fmt1(o.cap.b)} million passengers a year` : `${o.n.b} projects fully open`,
+    u: cat === 'ai' ? `${fmt1(o.cap.u)} million passengers a year` : cat === 'me' ? `in ${o.cu} ${o.cu === 1 ? 'city' : 'cities'}` : `${o.n.u} projects`,
+    p: cat === 'ai' ? `${fmt1(o.cap.p)} million passengers a year` : cat === 'me' ? `in ${o.cp} ${o.cp === 1 ? 'city' : 'cities'}` : `${o.n.p} projects`
+  };
+  return `<div class="lg">${['b', 'u', 'p'].map(st => `<button class="tg" data-tg="${st}" aria-pressed="${!!S.show[st]}">${cat === 'me' || cat === 'ai' ? `<span class="dot ${st}"></span>` : `<span class="sw ${st}"></span>`}<span>${LBL[st]}<small>${sub[st]}</small></span><span class="v">${v(st)}${u}</span></button>`).join('')}</div>`;
+}
+
+/* ---------- home ---------- */
+function ladder() {
+  const I = D.macro.income, g = I.india_gni_pc.value, T = I.thresholds_fy27, MAX = 6000, X = v => (100 * v / MAX).toFixed(2) + '%';
+  const pct = Math.round(100 * (g - T.lmic_min) / (T.umic_min - T.lmic_min));
+  return `<div class="ladder" aria-label="India's income per person compared with the World Bank income groups">
+   <div class="row"><div class="big">$${fmt(g)}<small>income per person, ${I.india_gni_pc.year}</small></div>
+   <p class="mut" style="max-width:40ch">Upper-middle income starts at <b style="color:var(--b)">$${fmt(T.umic_min)}</b>. India has been lower-middle income since ${I.india_lmic_since} and is <b style="color:#fff">${pct}%</b> of the way across that band, <b style="color:#fff">$${fmt(T.umic_min - g)}</b> to go.</p></div>
+   <div class="scale"><div class="track"><i class="seg-l" style="width:${X(T.lmic_min)}"></i><i class="seg-m" style="width:${X(T.umic_min - T.lmic_min)}"></i><i class="seg-u" style="flex:1"></i></div>
+    <div class="th" style="left:${X(T.umic_min)}"><span>Upper-middle $${fmt(T.umic_min)}</span></div>
+    <div class="mk" id="mk" data-to="${X(g)}" style="left:${X(1100)}"><span>India $${fmt(g)}</span></div>
+    <span class="ax" style="left:${X(T.lmic_min / 2)}">Low</span><span class="ax" style="left:${X((T.lmic_min + T.umic_min) / 2)}">Lower-middle</span><span class="ax axu">Upper-middle</span></div>
+   <p class="src">GNI per person, World Bank Atlas method; income groups for FY2027. <a href="${I.sources[0].url}">World Bank</a></p></div>`;
+}
+
+function kpis() {
+  return `<div class="kpis">${D.macro.indicators.filter(i => i.id !== 'pace').map(i => `<div class="kpi"><span>${esc(i.label)}</span><b>${fmt1(i.to.value)}${i.unit === '%' ? '%' : ''}</b>
+   <small>${i.unit === '%' ? '' : esc(i.unit) + ' · '}${i.to.as_of}, up from ${fmt1(i.from.value)}${i.unit === '%' ? '%' : ''} in ${i.from.year}${i.to.note ? ' · ' + esc(i.to.note) : ''} · <a href="${esc(i.source.url)}">${esc(i.source.label)}</a></small></div>`).join('')}</div>`;
+}
+
+const STEPS = [
+  { k: 'Chapter 1 · The ladder', h: 'The line India wants to cross', p: 'The World Bank sorts countries by income per person. India moved up to lower-middle income in 2009. Its income has more than doubled since, but the line it has to cross keeps moving too.', chart: 'gni' },
+  { k: 'Chapter 2 · The bet', h: 'The government is pouring money into concrete', p: 'Central capital spending rose about six times in twelve years. Research for the Finance Ministry estimates each rupee spent on roads, rail and other assets returns about ₹2.45 in output, while day-to-day spending returns less than one.', chart: 'capex' },
+  { k: 'Chapter 3 · Roads', h: 'Highways are being laid three times faster', p: 'The national highway network has grown by more than half since 2014, and the daily building pace has roughly tripled. Access-controlled expressways now link Delhi with Mumbai, Dehradun and the Ganga plains.', chart: 'roads' },
+  { k: 'Chapter 4 · Cities', h: 'Metro rail went from five cities to twenty-six', p: 'Faster commutes widen the job market each worker can reach. That is one of the most direct links between transport and wages.', chart: 'metro' },
+  { k: 'Chapter 5 · Freight, flights and power', h: 'Moving goods and people more cheaply', p: 'Dedicated freight corridors take goods trains off crowded passenger lines. Almost the whole broad-gauge network now runs on electricity, and the number of working airports has more than doubled.', chart: 'more' },
+  { k: 'Chapter 6 · The road ahead', h: 'When could India cross the line?', p: 'If income per person in dollars keeps growing as it did from 2016 to 2025, India would cross the upper-middle income line in the late 2030s. Faster growth brings that date closer. Try it below.', chart: 'proj' }
+];
+
+function project(g, t, from = 2025, to = 2050) {
+  const I = D.macro.income; let v = I.india_gni_pc.value, th = I.thresholds_fy27.umic_min; const a = [[from, v]], b = [[from, th]]; let cross = null;
+  for (let y = from + 1; y <= to; y++) { v *= 1 + g / 100; th *= 1 + t / 100; a.push([y, v]); b.push([y, th]); if (!cross && v >= th) cross = y; }
+  return { a, b, cross };
+}
+
+function drawChart(el, kind, opt = {}) {
+  const w = el.clientWidth || 600, h = el.clientHeight || 360, I = D.macro.income;
+  const money = v => '$' + fmt(v);
+  if (kind === 'gni') {
+    el.innerHTML = CH.line({ w, h, x0: 2000, x1: 2025, y0: 0, y1: 5000, yfmt: money, xticks: [2000, 2005, 2010, 2015, 2020, 2025],
+      lines: [{ pts: I.umic_line, color: '#7fe3a5', dash: '6 5', width: 2, label: 'Upper-middle income line' }, { pts: I.series, color: '#fff', width: 3, area: true, label: '' }],
+      marks: [{ x: 2025, y: I.india_gni_pc.value, label: 'India $' + fmt(I.india_gni_pc.value), left: true, dy: -10 }, { x: 2009, y: 1120, label: 'Becomes lower-middle, 2009', dy: -12 }] });
+  } else if (kind === 'capex') {
+    const s = D.macro.capex.series; el.innerHTML = CH.bars({ w, h, data: s, yfmt: v => '₹' + fmt1(v), hi: new Set(s.map(x => x[0])), color: '#ffd27a', top: null })
+      .replace('</svg>', `<text class="big" x="${CH.pad.l + 10}" y="40">₹${s[s.length - 1][1]} lakh crore</text><text x="${CH.pad.l + 10}" y="62">Union capital spending, ${s[s.length - 1][0]} budget</text></svg>`);
+  } else if (kind === 'roads' || kind === 'metro' || kind === 'more') {
+    const ind = Object.fromEntries(D.macro.indicators.map(i => [i.id, i]));
+    const R = (id, label, color, f) => ({ label, from: ind[id].from.value, to: ind[id].to.value, fy: ind[id].from.year, ty: ind[id].to.as_of, color, fmt: f });
+    const rows = kind === 'roads' ? [R('nh', 'National highways, km', '#f7a873'), R('pace', 'Highway building, km a day', '#f7a873', fmt1)]
+      : kind === 'metro' ? [R('metro', 'Metro in service, km', '#6fc9ea'), { label: 'Cities with metro', from: 5, to: 26, fy: 2014, ty: '2026', color: '#6fc9ea' }]
+      : [R('airports', 'Working airports', '#f590c6'), R('dfc', 'Freight corridors, km', '#f3e67c'), R('elec', 'Broad gauge electrified, %', '#a99af5', fmt1)];
+    el.innerHTML = CH.thenNow({ w, h, rows });
+  } else if (kind === 'proj') {
+    const g = opt.g ?? 5.7, t = opt.t ?? 1.8, P = project(g, t, 2025, 2045), top = Math.max(...P.a.map(x => x[1]), ...P.b.map(x => x[1]));
+    el.innerHTML = CH.line({ w, h, x0: 2010, x1: 2045, y0: 0, y1: Math.ceil(top / 2000) * 2000, yfmt: money, xticks: [2010, 2020, 2030, 2040],
+      lines: [{ pts: I.umic_line.filter(p => p[0] >= 2010).concat(P.b.slice(1)), color: '#7fe3a5', dash: '6 5', width: 2 }, { pts: I.series.filter(p => p[0] >= 2010), color: '#fff', width: 3 }, { pts: P.a, color: '#ffd27a', width: 3, dash: '2 6' }],
+      marks: P.cross ? [{ x: P.cross, y: P.a.find(x => x[0] === P.cross)[1], label: 'Crosses ~' + P.cross, color: '#ffd27a', left: P.cross > 2038, dy: -12 }] : [] });
+  }
+}
+
+function story() {
+  return `<section class="band"><div class="wrap story">
+   <div class="stick"><h3 id="sth">India's income per person and the upper-middle income line</h3><div class="chart" id="sc"></div><p class="src" id="ssrc"></p></div>
+   <div class="steps">${STEPS.map((s, i) => `<article class="step" data-step="${i}"><span class="k">${s.k}</span><h2>${s.h}</h2><p>${s.p}</p></article>`).join('')}</div></div></section>`;
+}
+const STEP_META = [
+  ['India\'s income per person and the upper-middle income line, US$', 'World Bank GNI per capita, Atlas method. Values before 2025 are rounded; run scripts/fetch_worldbank.py for exact figures.'],
+  ['Union Government capital spending, ₹ lakh crore', 'Union Budget documents. FY26 and FY27 are budget estimates; earlier years approximate actuals. Multiplier: NIPFP Working Paper 125.'],
+  ['Roads, 2014 compared with now', 'PIB, Ministry of Road Transport and Highways, March 2026.'],
+  ['Metro rail, 2014 compared with now', 'PIB and IBEF factsheet, 2026.'],
+  ['Airports, freight corridors and electrification', 'PIB, IBEF and DFCCIL, 2026.'],
+  ['If dollar income keeps growing 5.7% a year and the line rises 1.8%', 'Projection, not a forecast. Rates from 2016 to 2025 trends.']
+];
+
+function calc() {
+  return `<section class="band" id="calc"><div class="wrap calc">
+   <div><span class="note">The road ahead</span><div class="out" id="cy">~2039</div><p class="mut" id="cx" style="margin-top:12px;max-width:44ch"></p>
+    <label>India's income growth in US dollars, per year <b id="gv">5.7%</b><input type="range" id="g" min="2" max="12" step=".1" value="5.7"></label>
+    <label>Rise in the upper-middle income line, per year <b id="tv">1.8%</b><input type="range" id="t" min="0" max="4" step=".1" value="1.8"></label>
+    <div class="presets" role="group" aria-label="Scenarios"><button class="chip" data-pre="4,1.8">Slower, 4%</button><button class="chip" data-pre="5.7,1.8" aria-pressed="true">Recent trend, 5.7%</button><button class="chip" data-pre="8,1.8">Faster, 8%</button><button class="chip" data-pre="10,1.8">Very fast, 10%</button></div>
+    <p class="note" style="margin-top:14px">Dollar growth mixes real growth, inflation and the rupee's exchange rate. The World Bank reclassifies each July using the previous year's income. This is arithmetic for exploring, not a forecast.</p></div>
+   <div class="stick" style="position:relative;top:0;height:420px"><h3>Projected income per person and the line to cross, US$</h3><div class="chart" id="cc"></div></div></div></section>`;
+}
+
+function homeAtlas() {
+  const st = S.state;
+  const rows = Object.keys(CAT).map(c => { const o = stats(c, st); const cv = c === 'ai' ? { b: o.n.b, u: o.n.u, p: o.n.p } : o;
+    return `<a href="#${CAT[c].slug}"><b>${CAT[c].name}</b><span>${c === 'ai' ? `${o.n.b} open · ${o.n.u} building · ${o.n.p} planned` : `${fmt(o.b)} km built · ${fmt(o.u)} building`}</span>${stack(cv)}</a>`; }).join('');
+  return `<section class="band" id="atlas"><div class="wrap">
+   <div class="hd2"><div><span class="note">The atlas</span><h2>Everything India is building, on one map</h2><p>Lit lines are open, dashed lines are being built, dotted lines are still on paper. Click a state to focus it.</p></div>
+    <form class="find" id="find" role="search" style="min-width:min(100%,460px)"><input id="q" type="search" placeholder="Search a project, city or state" aria-label="Search projects" autocomplete="off">${stateSel('hs')}<div class="res" id="res"></div></form></div>
+   <div class="atlas"><div class="mapbox" id="map"></div><aside class="legend"><div><span class="note">${st ? 'State' : 'Everything we track'}</span><h3>${esc(st || 'All India')}</h3></div>
+    <div class="cats" role="group" aria-label="Show categories">${Object.keys(CAT).map(c => `<button class="chip" data-cat="${c}" style="--cat:${CC[c]}" aria-pressed="${S.cats.includes(c)}"><i></i>${CAT[c].name}</button>`).join('')}</div>
+    ${toggles('ex', stats('ex', st)).replace(/<small>.*?<\/small>/g, '').replace(/<span class="v">.*?<\/span>/g, '')}
+    <div class="mix">${rows}</div></aside></div></div></section>`;
+}
+
+function home() {
+  const st = S.state, I = D.macro.income;
+  const feat = ALL.filter(p => p.f && inState(p, st)), soon = openingSoon(st);
+  return `<section class="hero"><div class="wrap"><span class="note">India's infrastructure, tracked</span>
+   <h1>Building the road to upper-middle income</h1>
+   <p class="lede">India is laying highways, metro lines, freight corridors and airports at a pace it has never managed before. Follow every project on one map, and see how it adds up to a richer country.</p>
+   <div class="cta"><a class="btn p" href="#atlas">Explore the map</a><a class="btn" href="#calc">When could India cross the line?</a></div>
+   ${ladder()}${kpis()}</div></section>
+  ${story()}${calc()}${homeAtlas()}
+  <section class="band"><div class="wrap"><div class="hd2"><div><h2>Opening soon</h2><p>Announced openings, and projects under construction that are due within about 15 months${st ? ' in ' + esc(st) : ''}.</p></div><div class="gbtn"><button data-sc="-1" aria-label="Previous">‹</button><button data-sc="1" aria-label="Next">›</button></div></div>
+   <div class="soon" id="soon">${soon.map(({ p, when }) => `<a href="#p-${p.id}" style="border-top:3px solid ${CC[p.c]}"><span class="mo">${md(when)}</span><b>${esc(p.n)}</b><small class="mut">${CAT[p.c].name} · ${p.pr}% complete${p.open ? ' · opening announced' : ' · target date'}</small><div class="bar"><i style="width:${p.pr}%;background:var(--u)"></i></div></a>`).join('') || '<div class="empty">Nothing due to open here soon.</div>'}</div></div></section>
+  <section class="band"><div class="wrap"><div class="hd2"><div><h2>Big projects to watch</h2><p>The marquee builds, with progress, deadlines and sources.</p></div></div><div class="cards">${feat.map(card).join('') || '<div class="empty">No featured projects in this state yet. Try the category pages.</div>'}</div></div></section>
+  <section class="band"><div class="wrap"><div class="hd2"><div><h2>Latest updates</h2><p>From official releases and news reports. Each links to its source.</p></div></div>${posts(D.news.items.slice(0, 8))}</div></section>`;
+}
+
+function posts(items) {
+  if (!items.length) return '<p class="note">No updates yet. Follow to hear about the next one.</p>';
+  return `<ul class="posts">${items.map(n => `<li><time datetime="${n.date}">${dmy(n.date)}</time><div><a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.title)}</a></div><p>${esc(n.source)}${BY[n.project] ? ` · <a href="#p-${n.project}" style="font:inherit;color:inherit">${esc(BY[n.project].n)}</a>` : ''}</p></li>`).join('')}</ul>`;
+}
+
+/* ---------- category ---------- */
+function catView(c) {
+  const C = CAT[c], st = S.state, o = stats(c, st);
+  const extra = c === 'me' ? `<div class="kv"><div><b>${fmt(o.b)} km</b><span>in service</span></div><div><b>${o.s}</b><span>stations open</span></div><div><b>${o.cities}</b><span>cities with metro</span></div><div><b>${fmt(o.b + o.u + o.p)} km</b><span>planned network</span></div></div>`
+    : c === 'ai' ? `<div class="kv"><div><b>${o.n.b + o.n.u + o.n.p}</b><span>new airports tracked</span></div><div><b>${fmt(o.cap.b + o.cap.u + o.cap.p)}m</b><span>passengers a year, planned</span></div></div>`
+    : `<div class="kv"><div><b>${fmt(o.b + o.u + o.p)} km</b><span>total tracked</span></div><div><b>${Math.round(100 * o.b / (o.b + o.u + o.p || 1))}%</b><span>already built</span></div></div>`;
+  const nat = c === 'me' && !st ? `<p class="note">National network: ${fmt(D.metro.national.network_km)} km in ${D.metro.national.cities} cities (<a href="${esc(D.metro.national.source.url)}">${esc(D.metro.national.source.label)}</a>). The map shows the systems we track in detail.</p>` : '';
+  const srow = STATES.map(n => ({ n, o: stats(c, n) })).filter(r => r.o.b + r.o.u + r.o.p + r.o.n.b + r.o.n.u + r.o.n.p > 0)
+    .sort((a, b) => c === 'ai' ? (b.o.n.b + b.o.n.u + b.o.n.p) - (a.o.n.b + a.o.n.u + a.o.n.p) : (b.o.b + b.o.u + b.o.p) - (a.o.b + a.o.u + a.o.p));
+  const th = c === 'ai' ? '<th class="n">Open</th><th class="n">Building</th><th class="n">Proposed</th>' : `<th class="n">Built km</th><th class="n">Building</th><th class="n">Proposed</th>${c === 'me' ? '<th class="n">Stations</th>' : ''}<th>Split</th>`;
+  const td = r => c === 'ai' ? `<td class="n">${r.o.n.b}</td><td class="n">${r.o.n.u}</td><td class="n">${r.o.n.p}</td>` : `<td class="n">${fmt(r.o.b)}</td><td class="n">${fmt(r.o.u)}</td><td class="n">${fmt(r.o.p)}</td>${c === 'me' ? `<td class="n">${r.o.s}</td>` : ''}<td style="min-width:90px">${stack(r.o)}</td>`;
+  const list = ALL.filter(p => p.c === c && inState(p, st) && S.show[p.st]).sort((a, b) => 'ubp'.indexOf(a.st) - 'ubp'.indexOf(b.st) || b.pr - a.pr);
+  return `<section class="band"><div class="wrap"><div class="hd2"><div><h1>${C.name}${st ? ' in ' + esc(st) : ''}</h1><p>${c === 'ai' ? 'New greenfield airports' : 'Kilometres'} built, under construction and proposed. Click a state on the map to zoom in.</p></div>${stateSel('cs')}</div>
+   <div class="atlas"><div class="mapbox" id="map"></div><aside class="legend"><div><span class="note">${st ? 'State total' : 'All-India total'}</span><h3>${esc(st || 'All India')}</h3></div>${toggles(c, o)}${extra}${nat}<p class="note">Tap a status to show or hide it.</p></aside></div></div></section>
+  <section class="band"><div class="wrap two"><div><div class="hd2"><h2>${list.length} ${list.length === 1 ? 'project' : 'projects'}${st ? ' in ' + esc(st) : ''}</h2></div><div class="cards">${list.map(card).join('') || '<div class="empty">No projects match these filters.</div>'}</div></div>
+   <div><div class="hd2"><div><h2>State by state</h2><p>${c === 'ai' ? 'Number of airports' : 'Kilometres by status'}. Click a row to zoom.</p></div></div><div class="scroll"><table><thead><tr><th>State</th>${th}</tr></thead><tbody>${srow.map(r => `<tr data-row="${esc(r.n)}" class="${r.n === st ? 'cur' : ''}" tabindex="0"><td>${esc(r.n)}</td>${td(r)}</tr>`).join('')}</tbody></table></div></div></div></section>`;
+}
+
+/* ---------- project ---------- */
+function autoTimeline(p) {
+  const tl = [];
+  if (p.c === 'me') return p.st === 'p' ? [['Now', 'Detailed project report under review', 'next']] : [['Open', `${fmt(p.b)} km and ${p.s} stations in service`, 'done'], ...(p.u ? [['Next', `${fmt(p.u)} km under construction`, 'next']] : []), ...(p.p ? [['Later', `${fmt(p.p)} km approved or proposed`, 'future']] : [])];
+  if (p.y && p.y[0]) tl.push([String(p.y[0]), p.st === 'p' ? 'Announced' : 'Approved', 'done']);
+  if (p.y && p.y[1] && p.st !== 'p') tl.push([String(p.y[1]), 'Construction began', 'done']);
+  if (p.st === 'p') tl.push(['Now', 'Project report and land acquisition', 'next']);
+  else if (p.st === 'u') { tl.push(['Now', p.pr + '% of work complete', 'done']); tl.push([md(p.open || p.due), 'Opening target', 'next']); }
+  else tl.push([md(p.due), 'Open', 'done']);
+  return tl;
+}
+
+function projView(p) {
+  const C = CAT[p.c], on = FOL.includes(p.id);
+  const facts = p.c === 'me' ? [[fmt(p.b) + ' km', 'in service'], [p.s, 'stations open'], [fmt(p.u) + ' km', 'under construction'], [fmt(p.p) + ' km', 'approved or proposed']]
+    : p.c === 'ai' ? [[p.cap + 'm', 'passengers a year, first phase'], [p.pr + '%', 'complete'], [md(p.due), p.st === 'b' ? 'opened' : 'target opening'], [p.cost || '—', 'project cost']]
+    : [[fmt(p.km) + ' km', 'length'], [p.st === 'u' && p.kb ? fmt(p.kb) + ' km' : p.pr + '%', p.st === 'u' && p.kb ? 'open so far' : 'complete'], [md(p.open || p.due), p.st === 'b' ? 'fully opened' : p.open ? 'next opening' : 'target'], [p.cost || '—', 'project cost'], [p.ag || '—', 'built by']];
+  const tl = p.tl ? p.tl.map(t => [t.date, t.text, t.state]) : autoTimeline(p);
+  const rows = p.lines ? p.lines.map(l => `<tr><td>${esc(l.name)}</td><td class="n">${l.built_km || '–'}</td><td class="n">${l.uc_km || '–'}</td><td class="n">${l.proposed_km || '–'}</td><td class="n">${l.stations || '–'}</td></tr>`).join('')
+    : p.segs ? p.segs.map(g => `<tr><td>${g.k.map(NM).join(' → ')}</td><td class="n">${fmt(g.km)} km</td><td>${pill(g.s)}</td></tr>`).join('') : '';
+  const box = p.segs ? (() => { const ll = p.segs.flatMap(segLL), la = ll.map(a => a[0]), lo = ll.map(a => a[1]); return [[Math.min(...la) - .4, Math.min(...lo) - .4], [Math.max(...la) + .4, Math.max(...lo) + .4]]; })() : [[p.at.lat - 1.2, p.at.lon - 1.2], [p.at.lat + 1.2, p.at.lon + 1.2]];
+  p._box = box;
+  const news = D.news.items.filter(n => n.project === p.id);
+  const places = p.segs ? p.segs.flatMap(g => g.k).filter((v, i, a) => a.indexOf(v) === i).map(NM) : [];
+  const more = ALL.filter(q => q.c === p.c && q.id !== p.id && q.states.some(s => p.states.includes(s))).concat(ALL.filter(q => q.c === p.c && q.id !== p.id)).filter((v, i, a) => a.indexOf(v) === i).slice(0, 6);
+  return `<section class="band"><div class="wrap"><div class="crumb"><a href="#${C.slug}">${C.name}</a> › ${esc(p.states.map(stName).join(', '))}</div>
+   <div class="phd"><div><h1>${esc(p.n)}</h1><div style="display:flex;gap:12px;align-items:center;margin-top:12px;flex-wrap:wrap">${pill(p.st)}<span class="note">${esc(p.ag || '')}</span>${chk(p)}</div></div><button class="fol ${on ? 'on' : ''}" id="fol" aria-pressed="${on}">${on ? 'Following ✓' : '+ Follow'}</button></div>
+   <div class="facts">${facts.map(([b, s]) => `<div><b>${esc(b)}</b><span>${s}</span></div>`).join('')}</div>
+   ${p.st !== 'p' ? `<div class="bar" style="margin-top:14px;height:10px" role="img" aria-label="${p.pr}% complete"><i style="width:${p.pr}%"></i></div>` : ''}
+   ${p.note ? `<p class="callout">${esc(p.note)}</p>` : ''}</div></section>
+  <section class="band"><div class="wrap two"><div><h2 style="margin-bottom:14px">${p.segs ? 'Route' : 'Location'}</h2><div class="mapbox sm" id="map"></div><p class="note" style="margin-top:8px">${p.segs ? 'Approximate alignment through ' + esc(places.join(', ')) + '. Lengths by section are scaled to the official total.' : 'Circle sizes show kilometres open, being built and proposed.'}</p></div>
+   <div><h2 style="margin-bottom:14px">Timeline</h2><ol class="tl">${tl.map(([d, t, s]) => `<li class="${s}"><time>${esc(d)}</time><i></i><span>${esc(t)}</span></li>`).join('')}</ol>
+   ${rows ? `<h3 style="margin:22px 0 8px">${p.lines ? 'Lines' : 'Sections'}</h3><div class="scroll"><table><thead><tr>${p.lines ? '<th>Line</th><th class="n">Open km</th><th class="n">Building</th><th class="n">Proposed</th><th class="n">Stations</th>' : '<th>Section</th><th class="n">Length</th><th>Status</th>'}</tr></thead><tbody>${rows}</tbody></table></div>` : ''}</div></div></section>
+  <section class="band"><div class="wrap two"><div><h2 style="margin-bottom:6px">Updates</h2>${posts(news)}</div>
+   <div><h2 style="margin-bottom:10px">Sources</h2>${p.src.length ? `<ul class="srcs">${p.src.map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a></li>`).join('')}</ul>` : '<p class="note">No source linked yet. This entry is waiting for a check against official documents.</p>'}
+    <p class="note" style="margin-top:14px">Spotted something out of date? ${(() => { const f = fixLinks(p.n)[0]; return f ? `<a href="${esc(f.href)}" target="_blank" rel="noopener">Report a correction</a>` : '<a href="#method-fix">Report a correction</a>'; })()}.</p>
+    <h2 style="margin:28px 0 10px">More ${C.name.toLowerCase()}</h2><div class="mix">${more.map(q => `<a href="#p-${q.id}"><b>${esc(q.n)}</b>${pill(q.st)}</a>`).join('')}</div></div></div></section>`;
+}
+
+/* ---------- following / method ---------- */
+function folView() {
+  const ps = FOL.map(id => BY[id]).filter(Boolean);
+  const upd = D.news.items.filter(n => FOL.includes(n.project));
+  return `<section class="band"><div class="wrap"><h1>Following</h1><p class="mut" style="margin-top:10px;max-width:60ch">Projects you follow are saved in this browser. Email and app alerts, when a section opens or a deadline moves, are on the roadmap.</p></div></section>
+  <section class="band"><div class="wrap"><div class="cards">${ps.map(card).join('') || '<div class="empty">You are not following anything yet. Open any project and tap Follow.</div>'}</div>${upd.length ? `<h2 style="margin:36px 0 6px">Updates on your projects</h2>${posts(upd)}` : ''}</div></section>`;
+}
+
+function methodView() {
+  const n = ALL.length, v = ALL.filter(p => p.ver).length;
+  return `<section class="band"><div class="wrap prose"><h1>Method and sources</h1>
+  <p>Building India is an independent tracker. It is not a government site. We track ${n} projects and systems; a person has checked ${v} of them against official sources, and each project page says when.</p>
+  <h2>Where the numbers come from</h2><ul>
+   <li><b>Project status and dates:</b> Press Information Bureau releases, ministry answers in Parliament, NHAI, MoRTH, Railways, DFCCIL, NHSRCL and state metro corporations. News reports are used only when they cite an official.</li>
+   <li><b>Income and income groups:</b> World Bank GNI per capita, Atlas method, and its yearly country classification.</li>
+   <li><b>Capital spending:</b> Union Budget documents. The output multiplier comes from NIPFP Working Paper 125 (Bose and Bhanumurthy).</li>
+   <li><b>Maps:</b> India's official boundary and state boundaries from DataMeet, based on Survey of India maps; streets and place names from OpenStreetMap (see <a href="#terms">credits</a>). Routes are drawn through named towns, so they are approximate; section lengths are scaled to the official length.</li></ul>
+  <h2>How it stays up to date</h2><ul>
+   <li>Every day a script collects new PIB and News On AIR releases that mention a tracked project and proposes them as updates.</li>
+   <li>Every month a script refreshes World Bank income data.</li>
+   <li>A person reviews each proposed change before it goes live, and the project's "Checked" date is updated.</li></ul>
+  <h2>Status definitions</h2><ul><li><b style="color:var(--b)">Built</b>: open to traffic or passengers.</li><li><b style="color:var(--u)">Under construction</b>: contracts awarded and work started.</li><li><b style="color:var(--p)">Proposed</b>: announced, surveyed or approved, but not yet being built.</li></ul>
+  <h2>The income story</h2><p>The scroll story and the calculator are explanation, not forecasts. Dollar income per person depends on real growth, inflation and the exchange rate, and the World Bank adjusts its income lines every year. Infrastructure helps growth, but it is one factor among many.</p>
+  <h2 id="fix">Report a correction</h2><p>Found a wrong date, a section that has opened, or a better source? Tell us which project, what is wrong, and if you can, a link to an official source (PIB, a ministry, NHAI, a metro corporation). Corrections are usually live within a few days, and the project's "Checked" date is updated.</p>${fixBox('')}
+  <h2>Open data</h2><p>All data is in plain JSON files: <a href="data/projects.json">projects</a>, <a href="data/metro.json">metro</a>, <a href="data/airports.json">airports</a>, <a href="data/news.json">updates</a>, <a href="data/macro.json">economy</a>. Reuse it freely under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: credit "Building India" with a link.</p>
+  <p class="note">See also the <a href="#terms">terms and disclaimer</a> and the <a href="#privacy">privacy note</a>.</p></div></section>`;
+}
+
+function fixBox(what) {
+  const ls = fixLinks(what);
+  return ls.length ? `<div class="fixbox">${ls.map(l => `<a class="${l.pri ? 'pri' : ''}" href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join('')}</div>`
+    : '<p class="todo">Correction form and email address coming soon.</p>';
+}
+
+/* ---------- terms + disclaimer, privacy ---------- */
+function contactLine() {
+  return SITE.email ? `<a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a>` : 'the correction form on the <a href="#method-fix">Method page</a>';
+}
+function termsView() {
+  return `<section class="band"><div class="wrap prose"><h1>Terms of use and disclaimer</h1>
+  <p class="note">Last updated ${esc(SITE.updated)}</p>
+  <h2>Not a government website</h2><p>Building India is an independent, non-commercial project. It is not run by, affiliated with or endorsed by the Government of India, any state government, NHAI, Indian Railways, DFCCIL, NHSRCL, any metro rail corporation, the Airports Authority of India or the World Bank. Names of projects and agencies are used only to identify them.</p>
+  <h2>Accuracy</h2><p>We take care to link every figure to its source and to show when a person last checked it, but infrastructure plans change often. Statuses, lengths, deadlines and progress figures may be incomplete, approximate or out of date, and entries marked "Not yet verified" have not been checked against official sources. Route lines on the maps are approximate and are not survey alignments. The income story and calculator are illustrations, not forecasts or financial advice.</p>
+  <p>The site is provided "as is", without any warranty. Do not rely on it for decisions about property, investment, travel, legal or official matters: check the official source, which is linked on each project page. To the extent the law allows, we are not liable for any loss arising from use of this site.</p>
+  <h2>Maps</h2><p>India's boundary and state outlines are drawn from DataMeet's boundary data, based on Survey of India maps, and are meant to show India's external boundaries as officially recognised. They are simplified for display and are not authoritative. If you notice an error in a boundary, please tell us and we will fix it promptly.</p>
+  <h2>Reusing our content</h2><ul>
+   <li><b>Data</b> (the files in <a href="data/projects.json">data/</a>) and the text written for this site: <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">Creative Commons Attribution 4.0</a> (CC BY 4.0). You may copy and adapt it, including commercially, if you credit "Building India" with a link.</li>
+   <li><b>Code:</b> MIT License${SITE.repo ? `, see <a href="${esc(SITE.repo)}">the repository</a>` : ''}.</li>
+   <li><b>The Building India name and logo</b> are not covered by these licences. Please don't use them in a way that suggests we endorse you.</li></ul>
+  <h2>Credits</h2><ul>
+   <li>Boundaries: <a href="https://github.com/datameet/maps">DataMeet India community</a>, state boundaries (Admin2), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; based on Survey of India maps.</li>
+   <li>Base map: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL), via <a href="https://protomaps.com">Protomaps</a>. Borders and country names from OpenStreetMap are not shown; India's boundary comes from DataMeet.</li>
+   <li>Updates: headlines and links from the <a href="https://pib.gov.in/">Press Information Bureau</a> and <a href="https://newsonair.gov.in/">News On AIR</a>; each links to the original release.</li>
+   <li>Income data: <a href="https://data.worldbank.org/">World Bank</a> (CC BY 4.0).</li>
+   <li>Map software: <a href="https://maplibre.org/">MapLibre GL JS</a> (BSD 3-Clause), <a href="https://github.com/protomaps">Protomaps</a> PMTiles and basemap styles (BSD 3-Clause), map icons derived from <a href="https://github.com/tangrams/icons">Tangram icons</a> (MIT). Typefaces: <a href="https://github.com/IBM/plex">IBM Plex</a> and Noto Sans (SIL Open Font License).</li></ul>
+  <h2>Links to other sites</h2><p>We link to official and news sources so you can check our figures. We are not responsible for their content.</p>
+  <h2>Contact</h2><p>Questions, corrections or takedown requests: ${contactLine()}.</p>
+  <p class="note">© ${SITE.since}${new Date().getFullYear() > SITE.since ? '–' + new Date().getFullYear() : ''} Building India. Content licensed as above.</p></div></section>`;
+}
+function privacyView() {
+  return `<section class="band"><div class="wrap prose"><h1>Privacy</h1>
+  <p class="note">Last updated ${esc(SITE.updated)}</p>
+  <p><b>In short: we do not ask for, collect or sell personal data. There are no accounts, no ads, no cookies and no tracking across sites.</b></p>
+  <h2>Visit counts</h2><p>${SITE.cfToken ? 'We use' : 'We may use'} <a href="https://www.cloudflare.com/web-analytics/">Cloudflare Web Analytics</a> to count visits: which pages are read, roughly from which country, and from what kind of device and browser. It sets no cookies, does not use your IP address to identify you, and does not follow you to other sites. We only see totals. <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's privacy policy</a>.</p>
+  <h2>Projects you follow</h2><p>When you tap Follow, the list is saved in your own browser (local storage). It never leaves your device, and you can clear it by unfollowing or clearing your browser data.</p>
+  <h2>Hosting</h2><p>Like every website, our host (GitHub Pages or Cloudflare Pages) receives technical information such as your IP address when it serves a page, and may keep it briefly in security logs. Fonts and the map software are served from this site, and the street map comes from our own storage on Cloudflare, so no other company is contacted when you load a page${SITE.cfToken ? ', apart from the visit counter above' : ''}.</p>
+  <h2>When you contact us</h2><p>If you send a correction by email or through the form, we receive your email address (and anything else you include). We use it only to reply and to fix the data, keep it no longer than needed, and never share it. The correction form is run by Google Forms; <a href="https://policies.google.com/privacy">Google's privacy policy</a> applies to it. You can ask us to delete your message at any time.</p>
+  <h2>Changes and contact</h2><p>If this changes, for example if we add email alerts or advertising, we will update this page first and change the date above. Questions: ${contactLine()}.</p></div></section>`;
+}

@@ -1,0 +1,33 @@
+{
+ "_about": "Numbers behind the story. Each block names its source. Values marked approx should be replaced by the output of scripts/fetch_worldbank.py before launch.",
+ "updated": "2026-12-10",
+ "income": {
+  "india_gni_pc": {"value": 2760, "year": 2025, "unit": "US$ per person, World Bank Atlas method"},
+  "thresholds_fy27": {"low_max": 1175, "lmic_min": 1176, "lmic_max": 4635, "umic_min": 4636, "umic_max": 14375, "high_min": 14376},
+  "india_lmic_since": 2009,
+  "sources": [
+   {"label": "World Bank country and lending groups", "url": "https://datahelpdesk.worldbank.org/knowledgebase/articles/906519"},
+   {"label": "Drishti IAS summary of the July 2026 update", "url": "https://www.drishtiias.com/daily-updates/daily-news-analysis/world-bank-income-classification-india-remains-lower-middle-income"}
+  ],
+  "series_approx": true,
+  "series": [[2000,450],[2004,630],[2007,950],[2010,1270],[2013,1520],[2016,1680],[2019,2100],[2020,1920],[2021,2170],[2022,2390],[2023,2540],[2024,2650],[2025,2760]],
+  "umic_line": [[2000,2995],[2004,3255],[2007,3705],[2010,3975],[2013,4125],[2016,3955],[2019,4045],[2020,4045],[2021,4255],[2022,4465],[2023,4515],[2024,4495],[2025,4636]]
+ },
+ "indicators": [
+  {"id":"nh","label":"National highways","unit":"km","from":{"year":2014,"value":91287},"to":{"year":2026,"value":146572,"as_of":"Mar 2026"},"source":{"label":"PIB, MoRTH","url":"https://pib.gov.in/PressReleasePage.aspx?PRID=2272639"}},
+  {"id":"pace","label":"Highway building pace","unit":"km a day","from":{"year":2014,"value":11.6},"to":{"year":2025,"value":34,"as_of":"2025"},"source":{"label":"PIB, MoRTH","url":"https://pib.gov.in/PressReleasePage.aspx?PRID=2272639"}},
+  {"id":"metro","label":"Metro network","unit":"km","from":{"year":2014,"value":248,"note":"5 cities"},"to":{"year":2026,"value":1155,"as_of":"2026","note":"26 cities"},"source":{"label":"IBEF / PIB","url":"https://www.ibef.org/news/india-s-infrastructure-push-rail-roads-airports-and-urban-connectivity-expand-over-12-years"}},
+  {"id":"airports","label":"Operational airports","unit":"airports","from":{"year":2014,"value":74},"to":{"year":2026,"value":165,"as_of":"Jul 2026"},"source":{"label":"IBEF / PIB","url":"https://www.ibef.org/news/india-s-infrastructure-push-rail-roads-airports-and-urban-connectivity-expand-over-12-years"}},
+  {"id":"elec","label":"Broad-gauge rail electrified","unit":"%","from":{"year":2014,"value":20,"note":"about"},"to":{"year":2026,"value":99.6,"as_of":"Jul 2026"},"source":{"label":"IBEF / PIB","url":"https://www.ibef.org/news/india-s-infrastructure-push-rail-roads-airports-and-urban-connectivity-expand-over-12-years"}},
+  {"id":"dfc","label":"Dedicated freight corridors","unit":"km","from":{"year":2014,"value":0},"to":{"year":2026,"value":2843,"as_of":"Sep 2026"},"source":{"label":"Business Today","url":"https://www.businesstoday.in/india/story/from-files-to-final-track-pm-modi-hails-completion-of-indias-2843-km-dedicated-freight-corridor-554075-2026-09-08"}},
+  {"id":"ports","label":"Major port capacity","unit":"million tonnes a year","from":{"year":2014,"value":873},"to":{"year":2026,"value":1728,"as_of":"2026"},"source":{"label":"IBEF / PIB","url":"https://www.ibef.org/news/india-s-infrastructure-push-rail-roads-airports-and-urban-connectivity-expand-over-12-years"}}
+ ],
+ "capex": {
+  "unit": "₹ lakh crore, Union Government capital expenditure",
+  "approx": true,
+  "series": [["FY15",1.97],["FY16",2.53],["FY17",2.85],["FY18",2.63],["FY19",3.08],["FY20",3.36],["FY21",4.26],["FY22",5.93],["FY23",7.40],["FY24",9.49],["FY25",10.52],["FY26",11.21],["FY27",12.2]],
+  "notes": "FY15–FY25 are approximate actuals; FY26 and FY27 are budget estimates. FY27 = ₹12.2 lakh crore (Union Budget 2026-27).",
+  "sources": [{"label":"Union Budget documents (indiabudget.gov.in)","url":"https://www.indiabudget.gov.in/"},{"label":"Outlook Business on Budget 2026-27","url":"https://www.outlookbusiness.com/budget/budget-2026-fm-sitharaman-raises-capex-for-fy27-to-122-lakh-crore"}]
+ },
+ "multiplier": {"value": 2.45, "text": "Each rupee the Centre spends on capital assets is estimated to raise output by about ₹2.45, compared with under ₹1 for revenue spending.", "source": {"label":"Bose & Bhanumurthy, Fiscal Multipliers for India (NIPFP WP 125, 2013)","url":"https://nipfp.org.in/publications/working-papers/1685"}}
+}

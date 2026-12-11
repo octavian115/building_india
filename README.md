@@ -1,0 +1,179 @@
+# Building India
+
+A free, independent website that follows India's infrastructure as it is built:
+expressways, metro, freight corridors, rail and airports on one zoomable map, with
+sourced progress and deadlines, and a scroll story on how that building helps India
+move from lower-middle to upper-middle income.
+
+It is a static site: HTML, CSS, a little JavaScript and JSON data files. No build
+step, no server, no database. It can be hosted free on GitHub Pages or Cloudflare Pages.
+
+## Run it on your computer
+
+```bash
+cd building-india
+python3 -m http.server 8000
+# open http://localhost:8000
+```
+
+(Opening `index.html` directly from disk will not work, because the page loads its data with `fetch`.)
+
+## What is where
+
+```
+index.html               page shell: header, nav, ticker, footer
+assets/css/site.css      the whole look (black ground, IBM Plex, status colours)
+assets/js/data.js        loads data/*.json, splits route kilometres by state, totals
+assets/js/charts.js      small SVG charts (line, bars, then-vs-now, route thumbnails)
+assets/js/map.js         the MapLibre atlas: street base map, states, routes, metro, airports
+assets/js/views.js       every page: home story, category, project, following, method
+assets/js/config.js      your settings: email, form, analytics token, domain
+assets/js/app.js         routing (#expressways, #p-dme ...), events, story scrolling, calculator
+data/                    all content (see "Data" below)
+data/geo/                state outlines and the "outside India" mask (DataMeet)
+scripts/                 refresh and check the data
+.github/workflows/       daily data refresh (opens a PR) and deploy to GitHub Pages
+llms.txt                 a guide for AI agents to the open data ("agent-ready", first step)
+```
+
+## Pages
+
+- **Home**: the income ladder ($2,760 now, $4,636 to become upper-middle income), headline
+  numbers since 2014, a six-chapter scroll story with a sticky chart, the "when could India
+  cross the line?" calculator, the all-India atlas with category filters and search,
+  opening soon, big projects and latest updates.
+- **Category pages** (`#expressways`, `#metro`, `#freight`, `#rail`, `#airports`): map for
+  India or one state, built / under construction / proposed toggles with kilometre totals,
+  project cards and a state-by-state table.
+- **Project pages** (`#p-<id>`): facts, progress, note, route map, timeline, sections or
+  metro lines, updates, sources, "checked on" date, Follow.
+- **Following** (`#following`): saved in the browser for now.
+- **Method** (`#method`): sources, update process, definitions, corrections, open data.
+
+## Data
+
+| File | What | How it is updated |
+|---|---|---|
+| `projects.json` | 39 expressways, freight corridors and rail projects. Each has segments through named places with a status, plus timeline, sources and a `verified` date | By hand, prompted by the daily news PR |
+| `metro.json` | 25 city metro systems, km by status and stations (lines for Mumbai, Bengaluru) | By hand |
+| `airports.json` | 13 greenfield airports | By hand |
+| `news.json` | Dated updates, each tagged with a project and linked to its source | `scripts/fetch_news.py`, daily |
+| `macro.json` | GNI per person, World Bank thresholds, capex, indicators, multiplier | `scripts/fetch_worldbank.py` monthly; thresholds by hand each July |
+| `places.json` | Towns used to draw routes (lon, lat, state) | By hand when a new route needs one |
+| `meta.json` | State codes and category names | Rarely |
+| `geo/*.json` | State outlines and outside-India mask, from DataMeet (CC BY 4.0) | `scripts/build_geo.sh` |
+
+Status codes: `b` built, `u` under construction, `p` proposed. Dates are `YYYY-MM`.
+
+**Route lengths by state.** A route is drawn as straight lines between named towns. The
+script measures each piece, then scales the pieces so they add up to the official length.
+A piece that crosses a state border is split half and half. This is good for state totals
+but not exact; `scripts/fetch_osm_routes.py` can fetch real alignments from OpenStreetMap
+for projects that have an `osm_relation` id.
+
+### Check before you publish
+
+```bash
+python3 scripts/validate_data.py
+```
+
+It catches unknown places and states, bad dates, missing sources on "verified" entries,
+and news tagged with a project that does not exist. The deploy workflow runs it on every
+push and pull request.
+
+## Keeping it accurate
+
+1. **Every day (07:00 IST)** GitHub runs `fetch_news.py`, which reads the PIB and
+   News On AIR feeds, matches headlines to projects, and opens a pull request.
+2. **A person reviews the PR**: delete wrong matches; if an item changes a status, date or
+   progress figure, edit `projects.json` and set `verified` to today.
+3. **On the 1st of each month** the same job refreshes India's GNI per person from the World Bank API.
+4. **Every July** update `income.thresholds_fy27` (rename the key for the new year) and
+   `umic_line` from the World Bank's new classification.
+5. Readers report errors through the GitHub "Correction" issue form.
+
+Rule of thumb: an entry is only marked verified when its numbers match an official source
+(PIB release, Parliament answer, ministry or agency site). News reports are fine as
+pointers, not as proof.
+
+## Publish it
+
+**Street base map (one-time, about 20 minutes):** see "Base map setup" below.
+
+**Before the first deploy**, fill in `assets/js/config.js` (email, Google Form link, Cloudflare
+analytics token). The site addresses in `index.html`, `robots.txt`, `sitemap.xml` and `config.js`
+point at https://octavian115.github.io/building_india/ for now; swap them when the domain is live. `python3 scripts/validate_data.py` prints a reminder for anything still empty.
+
+
+**GitHub Pages (free):** create a repository, push this folder, then in the repo settings
+under Pages choose "GitHub Actions" as the source. `.github/workflows/deploy.yml` publishes
+on every push to `main`. Add a custom domain in the same settings page when you have one.
+
+**Cloudflare Pages (free, faster in India):** connect the repo, leave the build command
+empty, set the output folder to `/`.
+
+For the daily refresh PRs, allow Actions to create pull requests: Settings → Actions →
+General → Workflow permissions → "Allow GitHub Actions to create and approve pull requests".
+
+## Decisions made (and why)
+
+- **Static site, no framework.** Free to host, fast on phones, nothing to patch. JSON files
+  in Git give a full history of every change to every number.
+- **MapLibre with a self-hosted OpenStreetMap base map.** The street map is one file,
+  `india.pmtiles` (about 1.8 GB, every street in India), cut from the free daily Protomaps
+  build and stored on Cloudflare R2 (free up to 10 GB, no bandwidth charges). No API key, no
+  per-view fees. OpenStreetMap's own borders and country names are switched off; India's
+  official boundary and states are drawn from DataMeet on top, and everything outside India
+  is dimmed. If `tiles` is empty in `config.js`, the map falls back to plain state shapes.
+- **Honest numbers over impressive ones.** Every project shows "Checked <date>" or
+  "Not yet verified". The calculator says plainly that it is arithmetic, not a forecast.
+- **The income story uses the World Bank's Atlas method**, because that is what decides the
+  income group. It is in US dollars, so the rupee's exchange rate matters as much as growth.
+- **Route thumbnails instead of stock photos.** Real photos only when they are credited and
+  freely licensed.
+- **Alerts live in the browser for now.** Email alerts need a sign-up service (for example
+  Buttondown or a Cloudflare Worker with a mail provider); that is on the roadmap.
+
+## Known gaps (read before launch)
+
+- **Only 13 of 77 entries are verified** against sources as of 10 Dec 2026, mostly
+  the big ones. Most metro and airport figures and the smaller expressways still need a pass.
+- **GNI history before 2025 and the upper-middle line history are rounded.** Run
+  `fetch_worldbank.py` (needs internet access to api.worldbank.org) for exact values; the
+  threshold history comes from the World Bank's OGHIST file.
+- **Capital spending FY15–FY25 is approximate**; FY26–FY27 are budget estimates.
+- **Routes are approximate** (straight lines between towns). The Delhi–Mumbai Expressway
+  section split is our reading of reports, not an official map.
+- **The 2.45 multiplier is from a 2013 study**; newer RBI work gives similar or higher
+  figures. Cite carefully.
+- **Map outline paths in `build_geo.sh`** were not re-tested; check the source repo's file
+  names if it fails.
+- **Name**: "Building India" is the working name. Check domain and trademark before launch.
+- **Licences**: code is MIT (`LICENSE`), data and text CC BY 4.0 (`data/LICENSE.md`), map
+  outlines DataMeet (CC BY 4.0), base map OpenStreetMap (ODbL). Credits are on the Terms page.
+
+## Roadmap
+
+1. Verify the remaining entries; add `keywords` to projects to improve news matching.
+2. Real, credited photos on project pages (Wikimedia Commons, PIB photos, contributors).
+3. Email alerts for followed projects.
+4. Real alignments from OpenStreetMap; a Mappls or Google base map as an option.
+5. Agent-ready: `llms.txt` is in place; next, a small JSON API and an MCP server so
+   assistants can answer "what opened in Maharashtra this month?".
+6. Hindi and other Indian languages.
+7. Shareable cards for X, Instagram and YouTube Shorts from each project page.
+
+## Base map setup (Cloudflare R2)
+
+1. In Cloudflare: R2 → create a bucket called `building-india-tiles`. Under its Settings, connect a
+   custom domain such as `tiles.yourdomain.in` (the domain's DNS must be on Cloudflare), and add a
+   CORS rule allowing `GET` and `HEAD` from your site's address with the `Range` header.
+2. R2 → Manage API tokens → create a token with "Object Read & Write" on that bucket.
+3. In GitHub: Settings → Secrets and variables → Actions → add `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`,
+   `R2_SECRET_ACCESS_KEY` and `R2_BUCKET`.
+4. Actions → "Base map" → Run workflow. It cuts India out of the latest Protomaps build and uploads
+   `india.pmtiles` (about 1.8 GB). It also runs on the 1st of each month to pick up new roads.
+5. Set `tiles: 'https://tiles.yourdomain.in/india.pmtiles'` in `assets/js/config.js`.
+
+Change `MAXZOOM` in the workflow to trade detail for size: 12 is about 0.5 GB (cities and highways),
+14 about 1.8 GB (every street), 15 about 3.6 GB.

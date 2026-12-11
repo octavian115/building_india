@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- GitHub Pages address for now; swap for the domain once it is live. The site's pages use #addresses, which search
+     engines treat as one page, so only the home page and the open data are listed for now. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://octavian115.github.io/building_india/</loc><changefreq>daily</changefreq></url>
+  <url><loc>https://octavian115.github.io/building_india/llms.txt</loc><changefreq>weekly</changefreq></url>
+</urlset>

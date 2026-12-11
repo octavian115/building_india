@@ -1,0 +1,42 @@
+# Refresh news daily and World Bank income data monthly, then open a pull request.
+# Nothing goes live until a person reviews and merges the PR.
+name: Refresh data
+on:
+  schedule:
+    - cron: "30 1 * * *"   # every day, 07:00 IST
+  workflow_dispatch: {}
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: News from PIB and News On AIR
+        run: python3 scripts/fetch_news.py
+      - name: World Bank income (first day of the month)
+        run: |
+          if [ "$(date -u +%d)" = "01" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            python3 scripts/fetch_worldbank.py
+          else
+            echo "Not the 1st of the month; skipping"
+          fi
+      - name: Validate
+        run: python3 scripts/validate_data.py
+      - name: Open a pull request
+        uses: peter-evans/create-pull-request@v6
+        with:
+          branch: data-refresh
+          delete-branch: true
+          commit-message: "Data refresh"
+          title: "Data refresh: new updates to review"
+          body: |
+            Automatic refresh. Please check each new item in `data/news.json`:
+            - Is it really about the project it is tagged with?
+            - Does it change a status, date or progress figure? If so, update `data/projects.json`
+              and set that project's `verified` date.
+            Delete any wrong matches before merging.
+          labels: data
