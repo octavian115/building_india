@@ -18,6 +18,14 @@ python3 -m http.server 8000
 
 (Opening `index.html` directly from disk will not work, because the page loads its data with `fetch`.)
 
+To try the project pages and the 3D cities locally, build them first (the deploy workflow does this on every publish; the output is not kept in git):
+
+```bash
+python3 scripts/build_pages.py      # expressways/<slug>/ ... one page per project, and sitemap.xml
+scripts/build_cities.sh             # data/cities/<id>.pmtiles, needs the pmtiles tool
+npx http-server -p 8000             # the 3D maps need a server that answers byte-range requests
+```
+
 ## What is where
 
 ```
@@ -28,7 +36,8 @@ assets/js/charts.js      small SVG charts (line, bars, then-vs-now, route thumbn
 assets/js/map.js         the MapLibre atlas: street base map, states, routes, metro, airports
 assets/js/views.js       every page: home story, category, project, following, method
 assets/js/config.js      your settings: email, form, analytics token, domain
-assets/js/app.js         routing (#expressways, #p-dme ...), events, story scrolling, calculator
+assets/js/cities.js      the 3D city views (#cities, #city-mumbai ...)
+assets/js/app.js         routing (#expressways, #cities ...), events, story scrolling, calculator, year replay
 data/                    all content (see "Data" below)
 data/geo/                state outlines and the "outside India" mask (DataMeet)
 scripts/                 refresh and check the data
@@ -45,8 +54,19 @@ llms.txt                 a guide for AI agents to the open data ("agent-ready", 
 - **Category pages** (`#expressways`, `#metro`, `#freight`, `#rail`, `#airports`): map for
   India or one state, built / under construction / proposed toggles with kilometre totals,
   project cards and a state-by-state table.
-- **Project pages** (`#p-<id>`): facts, progress, note, route map, timeline, sections or
-  metro lines, updates, sources, "checked on" date, Follow.
+- **Project pages** (their own addresses, e.g. `expressways/delhi-mumbai-expressway/`, made by
+  `scripts/build_pages.py`; old `#p-<id>` links redirect): facts, progress, note, a "How we know
+  this" box (who checked it and when, how many sources are official, where the line on the map
+  comes from), route map, timeline, cost revisions when the data has `cost_history`, sections or
+  metro lines, updates, sources, Follow. Each page has its own title, description and share tags.
+- **Replay** (home atlas): a year slider and Play button that redraw the lines as they stood in
+  each year since 2012. Years come per project from its timeline: approval, start of works, first
+  opening. Not yet per section.
+- **3D cities** (`#cities`, `#city-<id>`): Mumbai, Delhi NCR, Bengaluru, Chennai, Hyderabad and
+  Kolkata, tilted, with OpenStreetMap buildings raised to their height and our routes on top.
+  Each city is one 10-30 MB PMTiles file cut from the Protomaps build by `scripts/build_cities.sh`
+  (areas in `data/cities.json`). Only a few percent of Indian buildings have a height in
+  OpenStreetMap; the rest are drawn at an illustrative 7-19 m.
 - **Following** (`#following`): saved in the browser for now.
 - **Method** (`#method`): sources, update process, definitions, corrections, open data.
 
@@ -54,9 +74,10 @@ llms.txt                 a guide for AI agents to the open data ("agent-ready", 
 
 | File | What | How it is updated |
 |---|---|---|
-| `projects.json` | 39 expressways, freight corridors and rail projects. Each has segments through named places with a status, plus timeline, sources and a `verified` date | By hand, prompted by the daily news PR |
+| `projects.json` | 39 expressways, freight corridors and rail projects. Each has segments through named places with a status, plus timeline, sources, a `verified` date and, optionally, `cost_history` (`[{date: "YYYY-MM", amount, note, source: {label, url}}]`, oldest first) | By hand, prompted by the daily news PR |
 | `metro.json` | 25 city metro systems, km by status and stations (lines for Mumbai, Bengaluru) | By hand |
 | `airports.json` | 13 greenfield airports | By hand |
+| `cities.json` | The six 3D cities: area to cut, opening view, metro system | By hand |
 | `news.json` | Dated updates, each tagged with a project and linked to its source | `scripts/fetch_news.py`, daily |
 | `macro.json` | GNI per person, World Bank thresholds, capex, indicators, multiplier | `scripts/fetch_worldbank.py` monthly; thresholds by hand each July |
 | `places.json` | Towns used to draw routes (lon, lat, state) | By hand when a new route needs one |

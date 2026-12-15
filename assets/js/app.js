@@ -1,14 +1,17 @@
-/* app.js: routing (#home, #expressways, #p-<id>, #following, #method, #terms, #privacy), navigation, ticker and event handling. */
+/* app.js: routing (#home, #expressways, #cities, #following, #method, #terms, #privacy), navigation, ticker and event handling.
+   Project pages live at their own addresses (expressways/<slug>/ ...); there the <body> carries data-p="<id>". */
 'use strict';
 let STORY_IO = null;
 const $ = id => document.getElementById(id);
+const PAGE = document.body.dataset.p || ''; // set on a project's own page
+let CUR = ''; // the project being shown
 
 function renderNav(cur) {
-  $('nav').innerHTML = [['home', 'Home'], ...Object.values(CAT).map(c => [c.slug, c.name]), ['following', 'Following' + (FOL.length ? ' (' + FOL.length + ')' : '')], ['method', 'Method']]
+  $('nav').innerHTML = [['home', 'Home'], ...Object.values(CAT).map(c => [c.slug, c.name]), ['cities', '3D cities'], ['following', 'Following' + (FOL.length ? ' (' + FOL.length + ')' : '')], ['method', 'Method']]
     .map(([h, t]) => `<a href="#${h}" ${h === cur ? 'aria-current="page"' : ''}>${t}</a>`).join('');
 }
 function renderTicker() {
-  const items = D.news.items.slice(0, 10).map(n => `<a href="${BY[n.project] ? '#p-' + n.project : esc(n.url)}"><span>${dmy(n.date)}</span>${esc(n.title)}</a>`).join('');
+  const items = D.news.items.slice(0, 10).map(n => `<a href="${BY[n.project] ? purl(BY[n.project]) : esc(n.url)}"><span>${dmy(n.date)}</span>${esc(n.title)}</a>`).join('');
   $('tk').innerHTML = `<div>${items}</div><div aria-hidden="true">${items}</div>`;
 }
 const toast = t => { const e = $('toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => e.classList.remove('on'), 2600); };
@@ -17,7 +20,7 @@ function results() {
   const q = ($('q')?.value || '').trim().toLowerCase(), r = $('res'); if (!r) return;
   if (!q && !S.state) { r.innerHTML = ''; return; }
   const hits = ALL.filter(p => inState(p, S.state) && (!q || (p.n + ' ' + p.states.map(stName).join(' ') + ' ' + (p.segs ? p.segs.flatMap(g => g.k.map(NM)).join(' ') : NM(p.city || '')) + ' ' + CAT[p.c].name).toLowerCase().includes(q)));
-  r.innerHTML = hits.length ? hits.slice(0, 30).map(p => `<a href="#p-${p.id}">${pill(p.st)}<span>${esc(p.n)}</span><small>${CAT[p.c].name}</small></a>`).join('') : '<p class="note" style="padding:8px 10px;margin:0">No projects match. Try a city such as Pune or Surat.</p>';
+  r.innerHTML = hits.length ? hits.slice(0, 30).map(p => `<a href="${purl(p)}">${pill(p.st)}<span>${esc(p.n)}</span><small>${CAT[p.c].name}</small></a>`).join('') : '<p class="note" style="padding:8px 10px;margin:0">No projects match. Try a city such as Pune or Surat.</p>';
 }
 
 function wireStory() {
@@ -53,15 +56,19 @@ function wireCalc() {
 }
 
 function render() {
-  clearMaps(); if (STORY_IO) { STORY_IO.disconnect(); STORY_IO = null; }
-  const h = location.hash.slice(1) || 'home', main = $('main'), R = SLUG();
-  let map = null, cur = h;
+  stopReplay(); clearMaps(); if (STORY_IO) { STORY_IO.disconnect(); STORY_IO = null; }
+  const h = location.hash.slice(1) || (PAGE ? 'p-' + PAGE : 'home'), main = $('main'), R = SLUG();
+  let map = null, cur = h; CUR = '';
   if (h.startsWith('p-') && BY[h.slice(2)]) {
-    const p = BY[h.slice(2)]; main.innerHTML = projView(p); cur = CAT[p.c].slug; document.title = p.n + ' · Building India';
+    const p = BY[h.slice(2)];
+    if (p.id !== PAGE) { location.replace(purl(p)); return; } // old #p-<id> links move to the project's own page
+    CUR = p.id; main.innerHTML = projView(p); cur = CAT[p.c].slug; document.title = p.n + ' · Building India';
     map = { cats: [p.c], focus: p.id, box: p._box, show: { b: 1, u: 1, p: 1 } };
   } else if (R[h]) {
     main.innerHTML = catView(R[h]); document.title = CAT[R[h]].name + ' · Building India';
     map = { cats: [R[h]], state: S.state, show: S.show, onState: n => { S.state = S.state === n ? '' : n; render(); } };
+  } else if (h === 'cities' || h.startsWith('city-')) {
+    main.innerHTML = citiesView(h.slice(5)); document.title = '3D cities · Building India'; renderNav('cities'); mountCity(h.slice(5)); return;
   } else if (h === 'following') { main.innerHTML = folView(); document.title = 'Following · Building India'; }
   else if (h.startsWith('method')) { cur = 'method'; main.innerHTML = methodView(); document.title = 'Method and sources · Building India'; if (h === 'method-fix') setTimeout(() => $('fix')?.scrollIntoView(), 0); }
   else if (h === 'terms') { cur = ''; main.innerHTML = termsView(); document.title = 'Terms and disclaimer · Building India'; }
@@ -78,6 +85,7 @@ function renderHome() {
 }
 // redraw only the atlas section, so the page does not jump back to the top
 function refreshAtlas() {
+  stopReplay();
   const a = $('atlas'); if (!a) return render();
   if (LMAP) { LMAP.remove(); LMAP = null; }
   a.outerHTML = homeAtlas(); results();
@@ -100,14 +108,33 @@ document.addEventListener('click', e => {
   const r = e.target.closest('[data-row]');
   if (r) { S.state = S.state === r.dataset.row ? '' : r.dataset.row; render(); scrollTo({ top: 0, behavior: 'smooth' }); return; }
   const f = e.target.closest('#fol');
-  if (f) { const id = location.hash.slice(3), i = FOL.indexOf(id); if (i >= 0) { FOL.splice(i, 1); toast('Unfollowed'); } else { FOL.push(id); toast('Following. Find it under Following.'); } saveF();
+  if (f) { const id = CUR, i = FOL.indexOf(id); if (i >= 0) { FOL.splice(i, 1); toast('Unfollowed'); } else { FOL.push(id); toast('Following. Find it under Following.'); } saveF();
     const on = FOL.includes(id); f.classList.toggle('on', on); f.textContent = on ? 'Following ✓' : '+ Follow'; f.setAttribute('aria-pressed', on); renderNav(CAT[BY[id].c].slug); return; }
   const sc = e.target.closest('[data-sc]');
   if (sc) { const box = $('soon'); box.scrollBy({ left: +sc.dataset.sc * box.clientWidth * .8, behavior: 'smooth' }); }
 });
 document.addEventListener('keydown', e => { const r = e.target.closest && e.target.closest('[data-row]'); if (r && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); r.click(); } });
 document.addEventListener('change', e => { if (e.target.id === 'cs') { S.state = e.target.value; render(); } if (e.target.id === 'hs') { S.state = e.target.value; refreshAtlas(); } });
-document.addEventListener('input', e => { if (e.target.id === 'q') results(); });
+document.addEventListener('input', e => { if (e.target.id === 'q') results(); if (e.target.id === 'rr') { stopReplay(); setReplay(+e.target.value); } });
+
+// replay the map year by year (home atlas)
+let RPT = 0;
+function setReplay(y) {
+  const r = $('rr'); if (!r || !LMAP || !LMAP.biYear) return;
+  r.value = y; r.style.setProperty('--v', (100 * (y - r.min) / (r.max - r.min)) + '%');
+  const now = y >= +r.max, k = LMAP.biYear(now ? null : y);
+  $('ry').textContent = now ? 'Today' : y;
+  $('rk').textContent = now ? 'Drag back in time to watch expressways, freight corridors and rail lines go from plans to open roads. Dates are per project.'
+    : `By the end of ${y}: about ${fmt(k.kb)} km open and ${fmt(k.ku)} km being built on the lines shown.`;
+}
+function stopReplay() { if (RPT) { clearInterval(RPT); RPT = 0; const b = $('rplay'); if (b) b.textContent = 'Play'; } }
+document.addEventListener('click', e => {
+  if (!e.target.closest('#rplay')) return;
+  if (RPT) return stopReplay();
+  const r = $('rr'); let y = +r.value >= +r.max ? +r.min : +r.value;
+  e.target.closest('#rplay').textContent = 'Pause'; setReplay(y);
+  RPT = setInterval(() => { y++; if (!$('rr')) return stopReplay(); setReplay(y); if (y >= +r.max) stopReplay(); }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 1400 : 800);
+});
 document.addEventListener('submit', e => { e.preventDefault(); const a = document.querySelector('#res a'); if (a) location.hash = a.getAttribute('href'); });
 addEventListener('hashchange', () => { const h = location.hash.slice(1); if ((h === 'atlas' || h === 'calc') && onHome()) { $(h).scrollIntoView({ behavior: 'smooth' }); return; } render(); scrollTo(0, 0); });
 

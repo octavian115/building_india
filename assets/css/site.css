@@ -223,3 +223,31 @@ footer p{max-width:46ch}
 .maplibregl-ctrl-attrib-button{filter:invert(1);background-color:transparent!important}
 .maplibregl-cooperative-gesture-screen{font:15px/1.4 var(--body);background:rgba(0,0,0,.6)}
 .ai{cursor:pointer}
+
+/* project page: how we know this, cost revisions */
+.trust{margin-top:22px;border:1px solid #23392b;background:#08110b;border-radius:14px;padding:16px 18px;max-width:880px}
+.trust h2{font-size:20px;color:var(--b);margin-bottom:8px}
+.trust dl{margin:0;display:grid;gap:8px}
+.trust dl div{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:12px;font-size:15px}
+.trust dt{color:var(--mut)}.trust dd{margin:0;color:var(--ink2)}.trust a{color:var(--ink)}
+.costs{display:grid;gap:8px}
+.crow{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:10px;align-items:center}
+.crow .cy{font-family:var(--disp);color:var(--mut)}
+.crow .cb{position:relative;min-height:38px;border-radius:8px;background:var(--card2);overflow:hidden;display:flex;align-items:center}
+.crow .cb i{position:absolute;inset:0 auto 0 0;background:#3a2913;border-radius:8px}.crow .cb.now i{background:#5c3c14}
+.crow .cb span{position:relative;padding:6px 12px;font-size:14px;color:var(--ink2)}.crow .cb b{color:var(--ink)}.crow .cb a{color:inherit}
+/* atlas: replay by year */
+.replay{border-top:1px solid var(--rule);padding-top:12px}
+.replay .rh{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.replay .rh span{font-family:var(--disp);font-weight:600;font-size:28px;line-height:1}
+.replay .rc{display:flex;align-items:center;gap:12px}
+.btn.rp{min-height:44px;padding:0 16px;background:#fff;color:#000;flex:none}
+.replay .note{margin:0}
+/* 3D cities */
+.cities{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.cities a{text-decoration:none;min-height:44px;display:flex;align-items:center;padding:0 18px;border-radius:999px;border:1px solid var(--rule);color:var(--mut)}
+.cities a[aria-selected=true]{background:#fff;color:#000;border-color:#fff;font-weight:600}
+.mapbox.city{min-height:min(74vh,720px)}
+.cbtn{display:flex;gap:8px;flex-wrap:wrap}.cbtn .btn{min-height:44px;padding:0 16px}
+.mapnote{position:absolute;left:12px;right:12px;bottom:12px;z-index:2;margin:0;background:rgba(0,0,0,.8);border:1px solid var(--rule);border-radius:10px;padding:10px 12px;font-size:14px}
+@media(max-width:700px){.trust dl div{grid-template-columns:minmax(0,1fr);gap:0}.mapbox.city{min-height:62vh}}

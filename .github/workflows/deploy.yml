@@ -17,6 +17,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: python3 scripts/validate_data.py
+      - run: python3 scripts/build_pages.py
   deploy:
     if: github.event_name != 'pull_request'
     needs: check
@@ -25,6 +26,14 @@ jobs:
     environment: { name: github-pages, url: "${{ steps.d.outputs.page_url }}" }
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: One page per project, and the sitemap
+        run: python3 scripts/build_pages.py
+      - name: 3D city maps (cut from the latest Protomaps OpenStreetMap build)
+        run: |
+          curl -fsSL https://github.com/protomaps/go-pmtiles/releases/download/v1.28.0/go-pmtiles_1.28.0_Linux_x86_64.tar.gz | tar -xz -C "$RUNNER_TEMP" pmtiles
+          PMTILES="$RUNNER_TEMP/pmtiles" scripts/build_cities.sh
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with: { path: "." }

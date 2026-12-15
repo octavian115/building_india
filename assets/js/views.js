@@ -12,7 +12,7 @@ const stateSel = id => `<select class="sel" id="${id}" aria-label="Choose a stat
 function card(p) {
   const right = p.c === 'me' ? `<b>${p.s} stations</b> open` : p.st === 'b' ? `Opened <b>${md(p.due)}</b>` : p.st === 'p' ? 'Proposed' : `Due <b>${md(p.open || p.due)}</b>`;
   const done = p.c === 'me' ? `${fmt(p.b)} km open` : p.segs && p.st === 'u' && p.kb ? `${fmt(p.kb)} km open` : `${p.pr}% done`;
-  return `<a class="card" href="#p-${p.id}" style="--cat:${CC[p.c]}">${CH.route(p)}<div class="in">${pill(p.st)}<h3>${esc(p.n)}</h3>
+  return `<a class="card" href="${purl(p)}" style="--cat:${CC[p.c]}">${CH.route(p)}<div class="in">${pill(p.st)}<h3>${esc(p.n)}</h3>
   <div class="meta"><span>${CAT[p.c].name} · ${len(p)}</span><span>${right}</span></div>
   ${p.st !== 'p' ? `<div class="bar"><i style="width:${p.pr}%"></i></div>` : ''}
   <div class="meta"><span>${p.states.map(stName).slice(0, 3).join(', ')}${p.states.length > 3 ? ' +' + (p.states.length - 3) : ''}</span><b>${done}</b></div></div></a>`;
@@ -121,8 +121,12 @@ function homeAtlas() {
    <div class="atlas"><div class="mapbox" id="map"></div><aside class="legend"><div><span class="note">${st ? 'State' : 'Everything we track'}</span><h3>${esc(st || 'All India')}</h3></div>
     <div class="cats" role="group" aria-label="Show categories">${Object.keys(CAT).map(c => `<button class="chip" data-cat="${c}" style="--cat:${CC[c]}" aria-pressed="${S.cats.includes(c)}"><i></i>${CAT[c].name}</button>`).join('')}</div>
     ${toggles('ex', stats('ex', st)).replace(/<small>.*?<\/small>/g, '').replace(/<span class="v">.*?<\/span>/g, '')}
-    <div class="mix">${rows}</div></aside></div></div></section>`;
+    ${replay()}<div class="mix">${rows}</div></aside></div></div></section>`;
 }
+const RY0 = 2012, RY1 = TODAY.getFullYear();
+const replay = () => `<div class="replay"><div class="rh"><b>Replay the build-out</b><span id="ry">Today</span></div>
+  <div class="rc"><button class="btn rp" id="rplay" aria-label="Play the years">Play</button><input type="range" id="rr" min="${RY0}" max="${RY1}" value="${RY1}" aria-label="Year"></div>
+  <p class="note" id="rk">Drag back in time to watch expressways, freight corridors and rail lines go from plans to open roads. Dates are per project.</p></div>`;
 
 function home() {
   const st = S.state, I = D.macro.income;
@@ -134,14 +138,14 @@ function home() {
    ${ladder()}${kpis()}</div></section>
   ${story()}${calc()}${homeAtlas()}
   <section class="band"><div class="wrap"><div class="hd2"><div><h2>Opening soon</h2><p>Announced openings, and projects under construction that are due within about 15 months${st ? ' in ' + esc(st) : ''}.</p></div><div class="gbtn"><button data-sc="-1" aria-label="Previous">‹</button><button data-sc="1" aria-label="Next">›</button></div></div>
-   <div class="soon" id="soon">${soon.map(({ p, when }) => `<a href="#p-${p.id}" style="border-top:3px solid ${CC[p.c]}"><span class="mo">${md(when)}</span><b>${esc(p.n)}</b><small class="mut">${CAT[p.c].name} · ${p.pr}% complete${p.open ? ' · opening announced' : ' · target date'}</small><div class="bar"><i style="width:${p.pr}%;background:var(--u)"></i></div></a>`).join('') || '<div class="empty">Nothing due to open here soon.</div>'}</div></div></section>
+   <div class="soon" id="soon">${soon.map(({ p, when }) => `<a href="${purl(p)}" style="border-top:3px solid ${CC[p.c]}"><span class="mo">${md(when)}</span><b>${esc(p.n)}</b><small class="mut">${CAT[p.c].name} · ${p.pr}% complete${p.open ? ' · opening announced' : ' · target date'}</small><div class="bar"><i style="width:${p.pr}%;background:var(--u)"></i></div></a>`).join('') || '<div class="empty">Nothing due to open here soon.</div>'}</div></div></section>
   <section class="band"><div class="wrap"><div class="hd2"><div><h2>Big projects to watch</h2><p>The marquee builds, with progress, deadlines and sources.</p></div></div><div class="cards">${feat.map(card).join('') || '<div class="empty">No featured projects in this state yet. Try the category pages.</div>'}</div></div></section>
   <section class="band"><div class="wrap"><div class="hd2"><div><h2>Latest updates</h2><p>From official releases and news reports. Each links to its source.</p></div></div>${posts(D.news.items.slice(0, 8))}</div></section>`;
 }
 
 function posts(items) {
   if (!items.length) return '<p class="note">No updates yet. Follow to hear about the next one.</p>';
-  return `<ul class="posts">${items.map(n => `<li><time datetime="${n.date}">${dmy(n.date)}</time><div><a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.title)}</a></div><p>${esc(n.source)}${BY[n.project] ? ` · <a href="#p-${n.project}" style="font:inherit;color:inherit">${esc(BY[n.project].n)}</a>` : ''}</p></li>`).join('')}</ul>`;
+  return `<ul class="posts">${items.map(n => `<li><time datetime="${n.date}">${dmy(n.date)}</time><div><a href="${esc(n.url)}" target="_blank" rel="noopener">${esc(n.title)}</a></div><p>${esc(n.source)}${BY[n.project] ? ` · <a href="${purl(BY[n.project])}" style="font:inherit;color:inherit">${esc(BY[n.project].n)}</a>` : ''}</p></li>`).join('')}</ul>`;
 }
 
 /* ---------- category ---------- */
@@ -163,6 +167,38 @@ function catView(c) {
 }
 
 /* ---------- project ---------- */
+// "How we know this": who checked the entry, where the figures and the line on the map come from.
+const OFFICIAL = /(\.gov\.in|\.nic\.in|pib\.gov|sansad\.in|nhai|railnet|indianrailways)/i;
+const geoLen = g => { let d = 0; const w = l => { for (let i = 1; i < l.length; i++) d += hav({ lon: l[i - 1][0], lat: l[i - 1][1] }, { lon: l[i][0], lat: l[i][1] }); };
+  (g.type === 'MultiLineString' ? g.coordinates : [g.coordinates]).forEach(w); return d; };
+function lineNote(p) {
+  if (p.c === 'me') return 'Network totals by line. Metro lines are not drawn on the map yet.';
+  if (p.c === 'ai') return 'The airport site, placed from its published location.';
+  const fs = RT[p.id] || []; if (!fs.length) return 'Rough straight lines between the towns it passes. Not a surveyed alignment.';
+  let real = 0, all = 0; for (const f of fs) { const d = geoLen(f.geometry); all += d; if (!f.properties.a) real += d; }
+  const pc = Math.round(100 * real / (all || 1));
+  return pc >= 98 ? 'Road shape from OpenStreetMap, coloured by our own section status. Not a surveyed alignment.'
+    : `Road shape from OpenStreetMap for about ${pc}% of the route; the rest is a rough line between towns until it is mapped there.`;
+}
+function trustBox(p) {
+  const upd = (p.c === 'me' ? D.metro : p.c === 'ai' ? D.airports : D.projects).updated;
+  const off = p.src.filter(s => OFFICIAL.test(s.url)).length;
+  const fix = fixLinks(p.n)[0];
+  const rows = [
+    ['Checked', p.ver ? `A person checked this entry against its sources on ${dmy(p.ver)}.` : 'Not yet checked by a person against official sources. Treat the figures as provisional.'],
+    ['Sources', p.src.length ? `${p.src.length} linked below${off ? `, ${off} of them official (PIB, ministries, Parliament, project agencies)` : ''}.` : 'None linked yet.'],
+    ['Line on the map', lineNote(p)],
+    ['Data updated', dmy(upd)],
+    ['Spot an error?', fix ? `<a href="${esc(fix.href)}" target="_blank" rel="noopener">Report a correction</a> with a link to your source.` : '<a href="#method-fix">Report a correction</a> with a link to your source.'],
+  ];
+  return `<div class="trust"><h2>How we know this</h2><dl>${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></div>`;
+}
+// cost revisions, when the data has them: [{date, amount, note, source}]
+function costHistory(p) {
+  if (!p.ch || !p.ch.length) return '';
+  const val = a => +String(a).replace(/[^\d.]/g, '') || 0, max = Math.max(...p.ch.map(c => val(c.amount)));
+  return `<h3 style="margin:26px 0 10px">How the cost has changed</h3><div class="costs">${p.ch.map((c, i) => `<div class="crow"><span class="cy">${esc(md(c.date))}</span><div class="cb${i === p.ch.length - 1 ? ' now' : ''}"><i style="width:${Math.max(18, 100 * val(c.amount) / (max || 1))}%"></i><span><b>${esc(c.amount)}</b> ${esc(c.note || '')}${c.source ? ` · <a href="${esc(c.source.url)}" target="_blank" rel="noopener">${esc(c.source.label)}</a>` : ''}</span></div></div>`).join('')}</div>`;
+}
 function autoTimeline(p) {
   const tl = [];
   if (p.c === 'me') return p.st === 'p' ? [['Now', 'Detailed project report under review', 'next']] : [['Open', `${fmt(p.b)} km and ${p.s} stations in service`, 'done'], ...(p.u ? [['Next', `${fmt(p.u)} km under construction`, 'next']] : []), ...(p.p ? [['Later', `${fmt(p.p)} km approved or proposed`, 'future']] : [])];
@@ -191,14 +227,14 @@ function projView(p) {
    <div class="phd"><div><h1>${esc(p.n)}</h1><div style="display:flex;gap:12px;align-items:center;margin-top:12px;flex-wrap:wrap">${pill(p.st)}<span class="note">${esc(p.ag || '')}</span>${chk(p)}</div></div><button class="fol ${on ? 'on' : ''}" id="fol" aria-pressed="${on}">${on ? 'Following ✓' : '+ Follow'}</button></div>
    <div class="facts">${facts.map(([b, s]) => `<div><b>${esc(b)}</b><span>${s}</span></div>`).join('')}</div>
    ${p.st !== 'p' ? `<div class="bar" style="margin-top:14px;height:10px" role="img" aria-label="${p.pr}% complete"><i style="width:${p.pr}%"></i></div>` : ''}
-   ${p.note ? `<p class="callout">${esc(p.note)}</p>` : ''}</div></section>
+   ${p.note ? `<p class="callout">${esc(p.note)}</p>` : ''}${trustBox(p)}</div></section>
   <section class="band"><div class="wrap two"><div><h2 style="margin-bottom:14px">${p.segs ? 'Route' : 'Location'}</h2><div class="mapbox sm" id="map"></div><p class="note" style="margin-top:8px">${p.segs ? (RT[p.id]?.some(f => !f.properties.a) ? 'Road shape from OpenStreetMap; faint straight lines mark stretches not mapped there yet. Passes through ' : 'Approximate alignment through ') + esc(places.join(', ')) + '. Lengths by section are scaled to the official total.' : 'Circle sizes show kilometres open, being built and proposed.'}</p></div>
-   <div><h2 style="margin-bottom:14px">Timeline</h2><ol class="tl">${tl.map(([d, t, s]) => `<li class="${s}"><time>${esc(d)}</time><i></i><span>${esc(t)}</span></li>`).join('')}</ol>
+   <div><h2 style="margin-bottom:14px">Timeline</h2><ol class="tl">${tl.map(([d, t, s]) => `<li class="${s}"><time>${esc(d)}</time><i></i><span>${esc(t)}</span></li>`).join('')}</ol>${costHistory(p)}
    ${rows ? `<h3 style="margin:22px 0 8px">${p.lines ? 'Lines' : 'Sections'}</h3><div class="scroll"><table><thead><tr>${p.lines ? '<th>Line</th><th class="n">Open km</th><th class="n">Building</th><th class="n">Proposed</th><th class="n">Stations</th>' : '<th>Section</th><th class="n">Length</th><th>Status</th>'}</tr></thead><tbody>${rows}</tbody></table></div>` : ''}</div></div></section>
   <section class="band"><div class="wrap two"><div><h2 style="margin-bottom:6px">Updates</h2>${posts(news)}</div>
    <div><h2 style="margin-bottom:10px">Sources</h2>${p.src.length ? `<ul class="srcs">${p.src.map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a></li>`).join('')}</ul>` : '<p class="note">No source linked yet. This entry is waiting for a check against official documents.</p>'}
     <p class="note" style="margin-top:14px">Spotted something out of date? ${(() => { const f = fixLinks(p.n)[0]; return f ? `<a href="${esc(f.href)}" target="_blank" rel="noopener">Report a correction</a>` : '<a href="#method-fix">Report a correction</a>'; })()}.</p>
-    <h2 style="margin:28px 0 10px">More ${C.name.toLowerCase()}</h2><div class="mix">${more.map(q => `<a href="#p-${q.id}"><b>${esc(q.n)}</b>${pill(q.st)}</a>`).join('')}</div></div></div></section>`;
+    <h2 style="margin:28px 0 10px">More ${C.name.toLowerCase()}</h2><div class="mix">${more.map(q => `<a href="${purl(q)}"><b>${esc(q.n)}</b>${pill(q.st)}</a>`).join('')}</div></div></div></section>`;
 }
 
 /* ---------- following / method ---------- */
