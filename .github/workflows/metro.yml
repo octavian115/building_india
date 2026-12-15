@@ -34,13 +34,17 @@ jobs:
           # Overpass API first (a few MB); if it fails, cut them out of Geofabrik's India extract
           python3 scripts/build_metro.py --overpass query.txt
           for api in https://overpass-api.de/api/interpreter https://overpass.private.coffee/api/interpreter https://overpass.kumi.systems/api/interpreter; do
-            if curl -fsS --max-time 1200 --data-urlencode data@query.txt -o metro.osm "$api" && grep -q "<osm" metro.osm && ! grep -q "<remark> runtime error" metro.osm; then
+            # Overpass refuses clients that don't say who they are (HTTP 406)
+            code=$(curl -sS --max-time 900 -A "BuildingIndia-metro/1.0 (+https://github.com/${{ github.repository }})" \
+              --data-urlencode data@query.txt -o metro.osm -w "%{http_code}" "$api" || echo 000)
+            echo "Overpass at $api: HTTP $code, $(wc -c < metro.osm 2>/dev/null || echo 0) bytes"
+            if [ "$code" = 200 ] && grep -q "<osm" metro.osm && ! grep -q "<remark> runtime error" metro.osm; then
               osmium cat metro.osm -o metro.osm.pbf --overwrite && break
             fi
-            echo "Overpass at $api failed"; rm -f metro.osm
+            head -c 400 metro.osm 2>/dev/null; echo; rm -f metro.osm
           done
           if [ ! -f metro.osm.pbf ]; then
-            curl -fsSL --retry 3 -o india.osm.pbf https://download.geofabrik.de/asia/india-latest.osm.pbf
+            curl -fsSL --retry 3 --max-time 1500 -o india.osm.pbf https://download.geofabrik.de/asia/india-latest.osm.pbf
             python3 scripts/build_metro.py --areas areas.geojson
             osmium extract -p areas.geojson india.osm.pbf -o cities.osm.pbf --overwrite
             osmium tags-filter cities.osm.pbf \
