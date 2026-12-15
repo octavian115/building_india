@@ -3,6 +3,7 @@
 
 Run:  python3 scripts/build_metro.py metro.osm.pbf
       python3 scripts/build_metro.py --areas areas.geojson   (the city boxes, to cut the extract)
+      python3 scripts/build_metro.py --overpass query.txt    (the same data as an Overpass API query)
 
 The input is an OSM extract of the metro cities that keeps railways, metro route relations and
 stations (see .github/workflows/metro.yml, which makes it from Geofabrik's India file).
@@ -54,6 +55,18 @@ def write_areas(path):
     geom = {"type": "MultiPolygon", "coordinates": [f["geometry"]["coordinates"] for f in fs]}
     Path(path).write_text(json.dumps({"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {}, "geometry": geom}]}))
     print(f"Wrote {len(fs)} city areas to {path}")
+
+
+def write_overpass(path):
+    """One Overpass query for every city box: metro routes, metro and unfinished railways, stations."""
+    parts = []
+    for _, (w, s, e, n) in boxes():
+        b = f"({s},{w},{n},{e})"
+        parts += [f'relation["route"~"^(subway|light_rail|monorail)$"]{b};', f'relation["route"="train"]["name"~"RRTS|Namo Bharat",i]{b};',
+                  f'way["railway"~"^(subway|light_rail|monorail|construction|proposed)$"]{b};', f'node["railway"~"^(station|halt)$"]{b};']
+    q = "[out:xml][timeout:900][maxsize:1073741824];\n(\n" + "\n".join(parts) + "\n);\n(._;>>;);\nout body;\n"
+    Path(path).write_text(q)
+    print(f"Wrote an Overpass query for {len(parts) // 4} city areas to {path}")
 
 
 def words(*vals):
@@ -271,6 +284,8 @@ def build(pbf):
 if __name__ == "__main__":
     if len(sys.argv) == 3 and sys.argv[1] == "--areas":
         write_areas(sys.argv[2])
+    elif len(sys.argv) == 3 and sys.argv[1] == "--overpass":
+        write_overpass(sys.argv[2])
     elif len(sys.argv) == 2:
         build(sys.argv[1])
     else:

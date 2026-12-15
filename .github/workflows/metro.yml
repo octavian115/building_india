@@ -1,7 +1,7 @@
 # Redraw city metro lines from OpenStreetMap.
-# Downloads Geofabrik's India extract (about 1.5 GB, deleted when the job ends), cuts out the
-# metro cities (scripts/metro_config.json), keeps only railways, metro route relations and
-# stations, and runs scripts/build_metro.py, which writes data/geo/metro.json: every line in
+# Asks the Overpass API for the metro cities' railways, metro route relations and stations
+# (city boxes from scripts/metro_config.json; if Overpass fails it cuts them out of Geofabrik's
+# India extract instead), and runs scripts/build_metro.py, which writes data/geo/metro.json: every line in
 # its colour, split into open, under construction and proposed stretches.
 # Runs on the 3rd of every month and whenever you press "Run workflow", then opens a pull
 # request so a person can check the changes before they go live.
@@ -29,19 +29,26 @@ jobs:
         run: |
           sudo apt-get update -q && sudo apt-get install -y -q osmium-tool
           pip install -q osmium
-      - name: Download India from Geofabrik
+      - name: Get the metro cities' railways from OpenStreetMap
         run: |
-          curl -fsSL --retry 3 -o india.osm.pbf https://download.geofabrik.de/asia/india-latest.osm.pbf
-          ls -lh india.osm.pbf
-      - name: Cut out the metro cities and keep only railways
-        run: |
-          python3 scripts/build_metro.py --areas areas.geojson
-          osmium extract -p areas.geojson india.osm.pbf -o cities.osm.pbf --overwrite
-          osmium tags-filter cities.osm.pbf \
-            r/route=subway,light_rail,monorail,train \
-            w/railway=subway,light_rail,monorail,construction,proposed,rail \
-            n/railway=station,halt -o metro.osm.pbf --overwrite
-          ls -lh cities.osm.pbf metro.osm.pbf
+          # Overpass API first (a few MB); if it fails, cut them out of Geofabrik's India extract
+          python3 scripts/build_metro.py --overpass query.txt
+          for api in https://overpass-api.de/api/interpreter https://overpass.private.coffee/api/interpreter https://overpass.kumi.systems/api/interpreter; do
+            if curl -fsS --max-time 1200 --data-urlencode data@query.txt -o metro.osm "$api" && grep -q "<osm" metro.osm && ! grep -q "<remark> runtime error" metro.osm; then
+              osmium cat metro.osm -o metro.osm.pbf --overwrite && break
+            fi
+            echo "Overpass at $api failed"; rm -f metro.osm
+          done
+          if [ ! -f metro.osm.pbf ]; then
+            curl -fsSL --retry 3 -o india.osm.pbf https://download.geofabrik.de/asia/india-latest.osm.pbf
+            python3 scripts/build_metro.py --areas areas.geojson
+            osmium extract -p areas.geojson india.osm.pbf -o cities.osm.pbf --overwrite
+            osmium tags-filter cities.osm.pbf \
+              r/route=subway,light_rail,monorail,train \
+              w/railway=subway,light_rail,monorail,construction,proposed,rail \
+              n/railway=station,halt -o metro.osm.pbf --overwrite
+          fi
+          ls -lh metro.osm.pbf
       - name: Keep the filtered file for debugging
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
