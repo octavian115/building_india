@@ -1,0 +1,8 @@
+{
+  "_about": "Rules for scripts/build_metro.py. Per metro system (id from data/metro.json): bbox [west, south, east, north] is the area searched in OpenStreetMap (default: the city ± 0.4°). lines lists the system's lines in their official colours; match holds words that pick out a line's OSM route relations and railway ways by name, ref or description (case-insensitive, whole words). OSM lines that match no rule keep their own OSM name and colour. skip drops OSM routes or ways whose name matches (e.g. suburban trains).",
+  "systems": {
+    "m-delhi": { "bbox": [76.78, 28.22, 77.62, 28.92] },
+    "m-mumbai": { "bbox": [72.76, 18.86, 73.25, 19.42] },
+    "m-meerut": { "bbox": [77.6, 28.9, 77.82, 29.08] }
+  }
+}

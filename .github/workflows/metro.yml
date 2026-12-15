@@ -1,0 +1,73 @@
+# Redraw city metro lines from OpenStreetMap.
+# Downloads Geofabrik's India extract (about 1.5 GB, deleted when the job ends), cuts out the
+# metro cities (scripts/metro_config.json), keeps only railways, metro route relations and
+# stations, and runs scripts/build_metro.py, which writes data/geo/metro.json: every line in
+# its colour, split into open, under construction and proposed stretches.
+# Runs on the 3rd of every month and whenever you press "Run workflow", then opens a pull
+# request so a person can check the changes before they go live.
+# The filtered file is kept as a release asset ("osm-metro") to debug matching.
+# OSM data © OpenStreetMap contributors, ODbL.
+name: Metro lines
+on:
+  schedule:
+    - cron: "0 4 3 * *"   # 3rd of the month, 09:30 IST
+  workflow_dispatch: {}
+  pull_request:
+    paths: [".github/workflows/metro.yml", "scripts/build_metro.py", "scripts/metro_config.json"]
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  metro:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Install osmium
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q osmium-tool
+          pip install -q osmium
+      - name: Download India from Geofabrik
+        run: |
+          curl -fsSL --retry 3 -o india.osm.pbf https://download.geofabrik.de/asia/india-latest.osm.pbf
+          ls -lh india.osm.pbf
+      - name: Cut out the metro cities and keep only railways
+        run: |
+          python3 scripts/build_metro.py --areas areas.geojson
+          osmium extract -p areas.geojson india.osm.pbf -o cities.osm.pbf --overwrite
+          osmium tags-filter cities.osm.pbf \
+            r/route=subway,light_rail,monorail,train \
+            w/railway=subway,light_rail,monorail,construction,proposed,rail \
+            n/railway=station,halt -o metro.osm.pbf --overwrite
+          ls -lh cities.osm.pbf metro.osm.pbf
+      - name: Keep the filtered file for debugging
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh release view osm-metro >/dev/null 2>&1 || gh release create osm-metro --title "OSM metro (working file)" --notes "Filtered OpenStreetMap railways in metro cities, used by the Metro lines workflow. Data © OpenStreetMap contributors, ODbL." --prerelease
+          gh release upload osm-metro metro.osm.pbf --clobber
+      - name: Draw the lines
+        run: python3 scripts/build_metro.py metro.osm.pbf
+      - name: Keep the report and the result
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          [ -f metro-report.md ] && gh release upload osm-metro metro-report.md --clobber || true
+          [ -f data/geo/metro.json ] && cp data/geo/metro.json metro.json && gh release upload osm-metro metro.json --clobber || true
+      - name: Validate
+        if: github.event_name != 'pull_request'
+        run: python3 scripts/validate_data.py
+      - name: Open a pull request
+        if: github.event_name != 'pull_request'
+        uses: peter-evans/create-pull-request@v6
+        with:
+          branch: metro-refresh
+          delete-branch: true
+          add-paths: data/geo/metro.json
+          commit-message: "Refresh metro lines from OpenStreetMap"
+          title: "Metro refresh: city lines from OpenStreetMap"
+          body: |
+            Monthly redraw of city metro lines from OpenStreetMap (Geofabrik India extract).
+            The match report is attached to the `osm-metro` release as metro-report.md.
+            Check that new openings look right on the city pages before merging.
+          labels: data
