@@ -9,7 +9,7 @@ const IND = [[68, 6.5], [97.5, 37.2]]; // [west, south], [east, north]
 let LMAP = null, OBS = [], PM_READY = false;
 const segLL = g => g.pts.map(c => [c.lat, c.lon]); // also used by views.js
 const VB = 'assets/vendor/basemaps/';
-const ABS = p => new URL(p, location.href).href;
+const ABS = p => new URL(p, document.baseURI).href; // project pages set <base href="../../">
 const hasBase = () => !!(SITE.tiles && window.pmtiles && window.basemaps);
 
 function cssColours() { // MapLibre needs real colours, so read the CSS variables once
@@ -67,7 +67,7 @@ function mapInto(fig, o) {
     // on phones keep the credits folded behind the ⓘ button so they don't cover the map
     if (el.clientWidth < 640) el.querySelector('.maplibregl-ctrl-attrib')?.classList.remove('maplibregl-compact-show');
     // 1. dim everything outside India's official boundary (hides foreign labels and borders too)
-    map.addSource('mask', { type: 'geojson', data: DATA_BASE + 'geo/mask.json' });
+    map.addSource('mask', { type: 'geojson', data: ABS(DATA_BASE + 'geo/mask.json') });
     map.addLayer({ id: 'mask', type: 'fill', source: 'mask', paint: { 'fill-color': K.map } });
 
     // 2. states: solid fills without a base map, a light veil with one; outlines; hover
@@ -87,19 +87,20 @@ function mapInto(fig, o) {
     const routes = [], labels = new Map();
     for (const p of items) {
       if (!p.segs) continue;
+      const Y = years(p), yy = { y0: Y.start || 0, y1: Y.open || 0, yp: Y.appr || Y.start || 0 };
       for (const g of p.segs) for (const kk of g.k) if (o.show[g.s] && inSt(PL[kk])) labels.set(kk, [PL[kk].lon, PL[kk].lat, NM(kk)]);
       const head = `<b>${esc(p.n)}</b><br>` + (p.kb ? `${fmt(p.kb)} of ${fmt(p.km)} km open` : `${fmt(p.km)} km`);
       if (RT[p.id]) { // real shapes from OpenStreetMap, plus straight lines where OSM has nothing yet
         for (const f of RT[p.id]) {
           const { s, a } = f.properties; if (!o.show[s]) continue;
-          routes.push({ type: 'Feature', geometry: f.geometry, properties: { id: p.id, s, a,
+          routes.push({ type: 'Feature', geometry: f.geometry, properties: { id: p.id, s, a, ...yy,
             tip: `${head}<br>This line: ${LBL[s].toLowerCase()}` + (a ? '<br><i>Rough line between towns: road not yet mapped in OpenStreetMap</i>' : '') } });
         }
         continue;
       }
       for (const g of p.segs) {
         if (!o.show[g.s]) continue;
-        routes.push({ type: 'Feature', properties: { id: p.id, s: g.s, a: 1, tip: `<b>${esc(p.n)}</b><br>${LBL[g.s]} · ${fmt(g.km)} km<br>${g.k.map(NM).join(' → ')}` },
+        routes.push({ type: 'Feature', properties: { id: p.id, s: g.s, a: 1, ...yy, tip: `<b>${esc(p.n)}</b><br>${LBL[g.s]} · ${fmt(g.km)} km<br>${g.k.map(NM).join(' → ')}` },
           geometry: { type: 'LineString', coordinates: g.pts.map(c => [c.lon, c.lat]) } });
       }
     }
@@ -115,6 +116,30 @@ function mapInto(fig, o) {
       layout: { 'line-cap': s === 'b' ? 'round' : 'butt', 'line-join': 'round' },
       paint: { 'line-color': K[s], 'line-width': s === 'p' ? W(2, 4) : W(2.6, 6), ...(s === 'u' ? { 'line-dasharray': [2, 1.25] } : s === 'p' ? { 'line-dasharray': [.6, 1.8] } : {}) } });
     map.addLayer({ id: 'rt-hit', type: 'line', source: 'rt', paint: { 'line-color': '#fff', 'line-opacity': 0, 'line-width': 18 } });
+
+    // replay by year: lines appear when works start and turn solid in the year the project first opened.
+    // Dates are per project, not per section. Metro circles and airport pins hide while replaying.
+    map.biYear = y => {
+      const vis = y == null ? 'visible' : 'none';
+      if (map.getLayer('me')) map.setLayoutProperty('me', 'visibility', vis);
+      el.querySelectorAll('.ai').forEach(d => { d.style.display = y == null ? '' : 'none'; });
+      if (y == null) { map.getSource('rt').setData(fc(routes)); return null; }
+      const out = [];
+      for (const f of routes) {
+        const { s, y0, y1, yp } = f.properties;
+        const e = s === 'b' ? (y1 && y >= y1 ? 'b' : y0 && y >= y0 ? 'u' : null) : s === 'u' ? (y0 && y >= y0 ? 'u' : null) : (yp && y >= yp ? 'p' : null);
+        if (e) out.push({ ...f, properties: { ...f.properties, s: e } });
+      }
+      map.getSource('rt').setData(fc(out));
+      let kb = 0, ku = 0;
+      for (const p of items) {
+        if (!p.segs || (o.state && !inState(p, o.state))) continue;
+        const Y = years(p), b = p.segs.filter(g => g.s === 'b').reduce((t, g) => t + g.km, 0), u = p.segs.filter(g => g.s === 'u').reduce((t, g) => t + g.km, 0);
+        if (Y.open && y >= Y.open) { kb += b; if (Y.start && y >= Y.start) ku += u; }
+        else if (Y.start && y >= Y.start) ku += b + u;
+      }
+      return { kb, ku };
+    };
 
     // 4. metro systems: nested circles (proposed, + under construction, built); airports collected for pins
     const big = o.state || o.focus ? 1.5 : 1, mets = [], pins = [];
@@ -148,7 +173,7 @@ function mapInto(fig, o) {
       d.setAttribute('role', 'link'); d.setAttribute('aria-label', p.n); d.tabIndex = 0;
       const t = `<b>${esc(p.n)}</b><br>${LBL[p.st]} · ${p.cap} million passengers a year`;
       d.onmouseenter = () => tip.setLngLat([p.at.lon, p.at.lat]).setHTML(t).addTo(map); d.onmouseleave = () => tip.remove();
-      d.onclick = () => { location.hash = 'p-' + p.id; }; d.onkeydown = e => { if (e.key === 'Enter') location.hash = 'p-' + p.id; };
+      d.onclick = () => { location.href = purl(p); }; d.onkeydown = e => { if (e.key === 'Enter') location.href = purl(p); };
       new maplibregl.Marker({ element: d }).setLngLat([p.at.lon, p.at.lat]).addTo(map);
     }
 
@@ -167,7 +192,7 @@ function mapInto(fig, o) {
     map.getCanvas().addEventListener('mouseleave', () => { tip.remove(); setHov(null); });
     map.on('click', e => {
       const f = hit(e); if (!f) return;
-      if (f.layer.id !== 'st-fill') location.hash = 'p-' + f.properties.id;
+      if (f.layer.id !== 'st-fill') location.href = purl(BY[f.properties.id]);
       else if (o.onState) o.onState(f.properties.st_nm);
     });
 

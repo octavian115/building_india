@@ -1,0 +1,133 @@
+#!/usr/bin/env python3
+"""Give every project its own page, so it can be found in search and shared as a link.
+
+Run:  python3 scripts/build_pages.py
+Writes <category>/<slug>/index.html for every expressway, metro, freight corridor, rail
+line and airport (e.g. expressways/delhi-mumbai-expressway/), and a sitemap.xml that lists
+them. Each page is index.html with its own title, description and share tags, a plain
+text summary for search engines, and data-p="<id>" so the app opens that project.
+The deploy workflow runs this before publishing; the pages are not kept in git.
+The slug rule matches slugify() in assets/js/data.js.
+"""
+import html, json, re, shutil, unicodedata
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / "data"
+LBL = {"b": "Built", "u": "Under construction", "p": "Proposed"}
+MON = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
+
+
+def load(name):
+    return json.loads((DATA / name).read_text(encoding="utf-8"))
+
+
+def slugify(name):
+    s = re.sub(r"\(.*?\)", " ", str(name))
+    s = "".join(ch for ch in unicodedata.normalize("NFKD", s) if not unicodedata.combining(ch)).lower()
+    return re.sub(r"[^a-z0-9]+", "-", s).strip("-")
+
+
+def md(s):
+    if not s:
+        return ""
+    y, _, m = str(s).partition("-")
+    return f"{MON[int(m[:2]) - 1]} {y}" if m else y
+
+
+def esc(s):
+    return html.escape(str(s if s is not None else ""), quote=True)
+
+
+def projects():
+    """Same order and fields the app uses (derive() in assets/js/data.js)."""
+    meta, places = load("meta.json"), load("places.json")["places"]
+    cats = meta["categories"]
+    out = []
+    for r in load("projects.json")["projects"]:
+        ss = {s["status"] for s in r["segments"]}
+        st = ss.pop() if len(ss) == 1 else "u"
+        km = r.get("length_km")
+        facts = [f"{km:,} km long" if km else "", f"{r['open_km']:,} km open" if r.get("open_km") and st == "u" else "",
+                 f"cost {r['cost']}" if r.get("cost") else "", f"built by {r['agency']}" if r.get("agency") else "",
+                 f"target {md(r.get('due'))}" if r.get("due") and st != "b" else ""]
+        out.append(dict(id=r["id"], c=r["category"], n=r["name"], st=st, note=r.get("note") or "", facts=[f for f in facts if f],
+                        tl=r.get("timeline") or [], src=r.get("sources") or []))
+    for m in load("metro.json")["systems"]:
+        if m["city"] not in places:
+            continue
+        b, u, p, s = m.get("built_km", 0), m.get("uc_km", 0), m.get("proposed_km", 0), m.get("stations", 0)
+        if m.get("lines"):
+            b = sum(l["built_km"] for l in m["lines"]); u = sum(l["uc_km"] for l in m["lines"])
+            p = sum(l["proposed_km"] for l in m["lines"]); s = sum(l["stations"] for l in m["lines"])
+        st = "b" if b > 0 else "u" if u > 0 else "p"
+        out.append(dict(id=m["id"], c="me", n=m["name"], st=st, note=m.get("note") or "", tl=[], src=m.get("sources") or [],
+                        facts=[f"{b:g} km in service", f"{s} stations open", f"{u:g} km under construction", f"{p:g} km approved or proposed"]))
+    for a in load("airports.json")["airports"]:
+        out.append(dict(id=a["id"], c="ai", n=a["name"], st=a["status"], note=a.get("note") or "", tl=[], src=a.get("sources") or [],
+                        facts=[f for f in [f"{a.get('capacity_mppa')} million passengers a year" if a.get("capacity_mppa") else "",
+                                           f"cost {a['cost']}" if a.get("cost") else "", f"target {md(a.get('due'))}" if a.get("due") and a["status"] != "b" else ""] if f]))
+    seen = set()
+    for p in out:
+        cs = cats[p["c"]]["slug"]
+        sl = slugify(p["n"]) or p["id"]
+        if cs + sl in seen:
+            sl += "-" + p["id"]
+        seen.add(cs + sl)
+        p["cat"], p["catname"], p["path"] = cs, cats[p["c"]]["name"], f"{cs}/{sl}/"
+    return out
+
+
+def describe(p):
+    first = re.split(r"(?<=[.!?])\s", p["note"].strip())[0] if p["note"] else ""
+    d = f"{p['n']}: {LBL[p['st']].lower()}, " + ", ".join(p["facts"][:3]) + "."
+    if first and len(d) + len(first) < 300:
+        d += " " + first
+    return d
+
+
+def page(tpl, site, p):
+    url = f"{site}/{p['path']}"
+    title = f"{p['n']} · Building India"
+    desc = describe(p)
+    h = tpl
+    h = h.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<base href="../../">', 1)
+    h = re.sub(r"<title>.*?</title>", f"<title>{esc(title)}</title>", h, count=1, flags=re.S)
+    h = re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m.group(1) + esc(desc), h, count=1)
+    h = re.sub(r'(<meta property="og:title" content=")[^"]*', lambda m: m.group(1) + esc(p["n"]), h, count=1)
+    h = re.sub(r'(<meta property="og:description" content=")[^"]*', lambda m: m.group(1) + esc(desc), h, count=1)
+    h = h.replace('<meta property="og:type" content="website">', '<meta property="og:type" content="article">', 1)
+    h = re.sub(r'(<meta property="og:url" content=")[^"]*', lambda m: m.group(1) + esc(url), h, count=1)
+    h = re.sub(r'(<link rel="canonical" href=")[^"]*', lambda m: m.group(1) + esc(url), h, count=1)
+    h = re.sub(r'<meta name="claude:search"[^>]*>\n?', "", h, count=1)
+    h = h.replace("<body>", f'<body data-p="{esc(p["id"])}">', 1)
+    tl = "".join(f"<li>{esc(t.get('date'))}: {esc(t.get('text'))}</li>" for t in p["tl"])
+    src = "".join(f'<li><a href="{esc(s["url"])}">{esc(s["label"])}</a></li>' for s in p["src"])
+    body = (f'<div class="wrap band"><p class="crumb"><a href="#{p["cat"]}">{esc(p["catname"])}</a></p><h1>{esc(p["n"])}</h1>'
+            f'<p>{LBL[p["st"]]} · {esc(" · ".join(p["facts"]))}</p>' + (f'<p>{esc(p["note"])}</p>' if p["note"] else "")
+            + (f"<h2>Timeline</h2><ul>{tl}</ul>" if tl else "") + (f"<h2>Sources</h2><ul>{src}</ul>" if src else "") + "</div>")
+    h = re.sub(r'(<main id="main"[^>]*>).*?(</main>)', lambda m: m.group(1) + body + m.group(2), h, count=1, flags=re.S)
+    return h
+
+
+def main():
+    tpl = (ROOT / "index.html").read_text(encoding="utf-8")
+    site = re.search(r"url:\s*'([^']+)'", (ROOT / "assets/js/config.js").read_text(encoding="utf-8")).group(1).rstrip("/")
+    ps = projects()
+    cats = {p["cat"] for p in ps}
+    for c in cats:  # start clean so renamed projects leave no stale pages
+        if (ROOT / c).is_dir():
+            shutil.rmtree(ROOT / c)
+    for p in ps:
+        d = ROOT / p["path"]
+        d.mkdir(parents=True, exist_ok=True)
+        (d / "index.html").write_text(page(tpl, site, p), encoding="utf-8")
+    urls = [f"{site}/"] + [f"{site}/{p['path']}" for p in ps] + [f"{site}/llms.txt"]
+    sm = '<?xml version="1.0" encoding="UTF-8"?>\n<!-- Made by scripts/build_pages.py: the home page, every project page and llms.txt. -->\n'
+    sm += '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{esc(u)}</loc></url>\n" for u in urls) + "</urlset>\n"
+    (ROOT / "sitemap.xml").write_text(sm, encoding="utf-8")
+    print(f"Wrote {len(ps)} project pages in {', '.join(sorted(cats))}/ and sitemap.xml")
+
+
+if __name__ == "__main__":
+    main()

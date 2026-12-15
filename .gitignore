@@ -4,3 +4,10 @@ node_modules/
 __pycache__/
 routes-report.md
 *.osm.pbf
+# made at deploy time by scripts/build_pages.py and scripts/build_cities.sh
+/expressways/
+/metro/
+/freight/
+/rail/
+/airports/
+/data/cities/

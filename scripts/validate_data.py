@@ -77,6 +77,15 @@ def main():
             err(w, "verified must be YYYY-MM-DD")
         if p.get("verified") and not p.get("sources"):
             err(w, "marked verified but has no sources")
+        # optional cost revisions, shown on the project page: [{date: YYYY-MM, amount, note, source: {label, url}}]
+        for c in p.get("cost_history") or []:
+            if not YM.match(str(c.get("date", ""))) and not re.match(r"^\d{4}$", str(c.get("date", ""))):
+                err(w, f"cost_history date must be YYYY or YYYY-MM, got {c.get('date')}")
+            if not c.get("amount"):
+                err(w, "cost_history entry without an amount")
+            if not c.get("source"):
+                err(w, "cost_history entry without a source")
+            check_sources(w + ".cost_history", [c["source"]] if c.get("source") else [])
         for t in p.get("timeline") or []:
             if t.get("state") not in ("done", "next", "future"):
                 err(w, f"timeline state must be done/next/future: {t}")

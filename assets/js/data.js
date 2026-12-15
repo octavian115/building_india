@@ -18,6 +18,9 @@ const stName = c => SN[c] || c;
 const NM = k => PL[k] ? PL[k].name : k;
 const D2R = Math.PI / 180;
 const hav = (a, b) => { const dl = (b.lat - a.lat) * D2R, dn = (b.lon - a.lon) * D2R, x = Math.sin(dl / 2) ** 2 + Math.cos(a.lat * D2R) * Math.cos(b.lat * D2R) * Math.sin(dn / 2) ** 2; return 12742 * Math.asin(Math.sqrt(x)); };
+// Every project has its own page at <category>/<slug>/ (made by scripts/build_pages.py with the same rule).
+const slugify = n => String(n).replace(/\(.*?\)/g, ' ').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+const purl = p => CAT[p.c].slug + '/' + p.slug + '/';
 const monthsFromNow = ym => { if (!ym) return Infinity; const [y, m] = ym.split('-').map(Number); return (y - TODAY.getFullYear()) * 12 + (m - 1 - TODAY.getMonth()); };
 
 async function loadAll() {
@@ -26,6 +29,7 @@ async function loadAll() {
   files.forEach((f, i) => D[f.replace('geo/', '')] = got[i]);
   // real road shapes from OpenStreetMap (scripts/build_routes.py); optional, maps fall back to straight lines
   D.routes = await fetch(DATA_BASE + 'geo/routes.json').then(r => r.ok ? r.json() : null).catch(() => null);
+  D.cities = await fetch(DATA_BASE + 'cities.json').then(r => r.ok ? r.json() : null).catch(() => null);
   derive();
 }
 
@@ -36,7 +40,7 @@ function derive() {
   ALL = [];
   // linear projects: expressways, freight, rail
   for (const r of D.projects.projects) {
-    const p = { id: r.id, c: r.category, n: r.name, km: r.length_km, cost: r.cost, ag: r.agency, y: [r.approved, r.started], due: r.due, open: r.opening, pr: r.progress ?? 0, f: r.featured, tl: r.timeline, note: r.note, src: r.sources || [], ver: r.verified };
+    const p = { id: r.id, c: r.category, n: r.name, km: r.length_km, cost: r.cost, ag: r.agency, y: [r.approved, r.started], due: r.due, open: r.opening, pr: r.progress ?? 0, f: r.featured, tl: r.timeline, note: r.note, src: r.sources || [], ver: r.verified, ch: r.cost_history || null };
     let raw = 0;
     p.segs = r.segments.map(s => { const pts = s.via.map(k => PL[k]); let d = 0; for (let i = 1; i < pts.length; i++) d += hav(pts[i - 1], pts[i]); raw += d; return { s: s.status, k: s.via, pts, d }; });
     const f = (p.km || raw) / (raw || 1); if (!p.km) p.km = raw;
@@ -60,8 +64,18 @@ function derive() {
     const p = { id: a.id, c: 'ai', n: a.name, at: { lon: a.lon, lat: a.lat, state: a.state }, st: a.status, cap: a.capacity_mppa, cost: a.cost, due: a.due, pr: a.progress ?? 0, open: a.opening, f: a.featured, note: a.note, src: a.sources || [], ver: a.verified, ag: a.operator || 'Airport developer' };
     p.states = [a.state]; ALL.push(p);
   }
-  BY = {}; for (const p of ALL) BY[p.id] = p;
+  BY = {}; const seen = {};
+  for (const p of ALL) { BY[p.id] = p; let sl = slugify(p.n) || p.id; if (seen[CAT[p.c].slug + sl]) sl += '-' + p.id; seen[CAT[p.c].slug + sl] = 1; p.slug = sl; }
   RT = {}; for (const f of D.routes?.features || []) (RT[f.properties.id] ||= []).push(f);
+}
+
+// Years for the replay map: approval, start of works, and first opening (from the timeline).
+const YR = s => { const m = String(s ?? '').match(/(19|20)\d\d/); return m ? +m[0] : null; };
+function years(p) {
+  const opens = (p.tl || []).filter(t => t.state === 'done' && /open|inaugurat|operational|commission/i.test(t.text)).map(t => YR(t.date)).filter(Boolean);
+  const open = opens.length ? Math.min(...opens) : YR(p.open) || (p.st === 'b' ? YR(p.due) : null);
+  const start = p.y?.[1] || p.y?.[0] || (open ? open - 3 : null), appr = p.y?.[0] || start;
+  return { appr, start, open };
 }
 
 const inState = (p, st) => !st || p.states.some(c => stName(c) === st);
