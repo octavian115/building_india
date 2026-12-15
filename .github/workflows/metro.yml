@@ -20,7 +20,7 @@ permissions:
 jobs:
   metro:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 100
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -31,20 +31,29 @@ jobs:
           pip install -q osmium
       - name: Get the metro cities' railways from OpenStreetMap
         run: |
-          # Overpass API first (a few MB); if it fails, cut them out of Geofabrik's India extract
-          python3 scripts/build_metro.py --overpass query.txt
-          for api in https://overpass-api.de/api/interpreter https://overpass.private.coffee/api/interpreter https://overpass.kumi.systems/api/interpreter; do
-            # Overpass refuses clients that don't say who they are (HTTP 406)
-            code=$(curl -sS --max-time 900 -A "BuildingIndia-metro/1.0 (+https://github.com/${{ github.repository }})" \
-              --data-urlencode data@query.txt -o metro.osm -w "%{http_code}" "$api" || echo 000)
-            echo "Overpass at $api: HTTP $code, $(wc -c < metro.osm 2>/dev/null || echo 0) bytes"
-            if [ "$code" = 200 ] && grep -q "<osm" metro.osm && ! grep -q "<remark> runtime error" metro.osm; then
-              osmium cat metro.osm -o metro.osm.pbf --overwrite && break
-            fi
-            head -c 400 metro.osm 2>/dev/null; echo; rm -f metro.osm
+          # Overpass API first, one small query per city, with retries; if a city keeps failing,
+          # cut all cities out of Geofabrik's India extract instead (slower: 1.7 GB download)
+          python3 scripts/build_metro.py --overpass queries
+          UA="BuildingIndia-metro/1.0 (+https://github.com/${{ github.repository }})"
+          ok=1
+          for q in queries/*.txt; do
+            got=0
+            for try in 1 2 3 4 5 6; do
+              for api in https://overpass-api.de/api/interpreter https://overpass.private.coffee/api/interpreter https://maps.mail.ru/osm/tools/overpass/api/interpreter; do
+                code=$(curl -sS --max-time 400 -A "$UA" --data-urlencode data@$q -o "${q%.txt}.osm" -w "%{http_code}" "$api" || echo 000)
+                if [ "$code" = 200 ] && head -c 300 "${q%.txt}.osm" | grep -q "<osm" && ! grep -q "runtime error" "${q%.txt}.osm"; then got=1; break 2; fi
+                echo "$(basename $q) at $api: HTTP $code"; head -c 1500 "${q%.txt}.osm" | sed 's/<[^>]*>//g' | grep -v "^\s*$" | head -8
+              done
+              sleep $((try * 20))
+            done
+            [ $got = 1 ] && echo "$(basename $q): $(wc -c < ${q%.txt}.osm) bytes" || { ok=0; break; }
           done
+          if [ $ok = 1 ]; then
+            for f in queries/*.osm; do osmium sort "$f" -o "${f%.osm}.pbf" --overwrite; done
+            osmium merge queries/*.pbf -o metro.osm.pbf --overwrite
+          fi
           if [ ! -f metro.osm.pbf ]; then
-            curl -fsSL --retry 3 --max-time 1500 -o india.osm.pbf https://download.geofabrik.de/asia/india-latest.osm.pbf
+            curl -fsSL --retry 3 -o india.osm.pbf https://download.geofabrik.de/asia/india-latest.osm.pbf
             python3 scripts/build_metro.py --areas areas.geojson
             osmium extract -p areas.geojson india.osm.pbf -o cities.osm.pbf --overwrite
             osmium tags-filter cities.osm.pbf \

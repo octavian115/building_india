@@ -3,7 +3,7 @@
 
 Run:  python3 scripts/build_metro.py metro.osm.pbf
       python3 scripts/build_metro.py --areas areas.geojson   (the city boxes, to cut the extract)
-      python3 scripts/build_metro.py --overpass query.txt    (the same data as an Overpass API query)
+      python3 scripts/build_metro.py --overpass queries/      (the same data as Overpass API queries, one per city)
 
 The input is an OSM extract of the metro cities that keeps railways, metro route relations and
 stations (see .github/workflows/metro.yml, which makes it from Geofabrik's India file).
@@ -57,16 +57,19 @@ def write_areas(path):
     print(f"Wrote {len(fs)} city areas to {path}")
 
 
-def write_overpass(path):
-    """One Overpass query for every city box: metro routes, metro and unfinished railways, stations."""
-    parts = []
-    for _, (w, s, e, n) in boxes():
+def write_overpass(folder):
+    """One Overpass query per city box: metro routes, metro and unfinished railways, stations."""
+    Path(folder).mkdir(parents=True, exist_ok=True)
+    for sid, (w, s, e, n) in boxes():
         b = f"({s},{w},{n},{e})"
-        parts += [f'relation["route"~"^(subway|light_rail|monorail)$"]{b};', f'relation["route"="train"]["name"~"RRTS|Namo Bharat",i]{b};',
-                  f'way["railway"~"^(subway|light_rail|monorail|construction|proposed)$"]{b};', f'node["railway"~"^(station|halt)$"]{b};']
-    q = "[out:xml][timeout:900][maxsize:1073741824];\n(\n" + "\n".join(parts) + "\n);\n(._;>>;);\nout body;\n"
-    Path(path).write_text(q)
-    print(f"Wrote an Overpass query for {len(parts) // 4} city areas to {path}")
+        q = ("[out:xml][timeout:300];\n(\n"
+             f'  relation["route"~"^(subway|light_rail|monorail)$"]{b};\n'
+             f'  relation["route"="train"]["name"~"RRTS|Namo Bharat",i]{b};\n'
+             f'  way["railway"~"^(subway|light_rail|monorail|construction|proposed)$"]{b};\n'
+             f'  node["railway"~"^(station|halt)$"]{b};\n'
+             ");\n(._;>>;);\nout body;\n")
+        (Path(folder) / f"{sid}.txt").write_text(q)
+    print(f"Wrote {len(boxes())} Overpass queries to {folder}/")
 
 
 def words(*vals):
