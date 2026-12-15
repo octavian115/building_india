@@ -16,6 +16,8 @@ Third-party data inside this folder keeps its own terms:
 - `geo/routes.json`: expressway shapes from OpenStreetMap, © OpenStreetMap contributors, available
   under the Open Database License (ODbL 1.0, https://opendatacommons.org/licenses/odbl/). Made by
   `scripts/build_routes.py` from Geofabrik's India extract. Credit: "© OpenStreetMap contributors".
+- `geo/metro.json`: city metro lines and stations from OpenStreetMap, © OpenStreetMap contributors,
+  ODbL 1.0. Made by `scripts/build_metro.py` from Geofabrik's India extract.
 - `geo/states.json`, `geo/mask.json`: simplified from DataMeet's state boundaries (https://github.com/datameet/maps, States/Admin2),
   CC BY 4.0. Credit: "Boundaries: DataMeet India community, CC BY 4.0".
 - The street base map (not in this repository) is © OpenStreetMap contributors, ODbL.

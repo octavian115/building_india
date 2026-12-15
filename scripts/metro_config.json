@@ -1,0 +1,686 @@
+{
+ "_about": "Rules for scripts/build_metro.py. Per metro system (id from data/metro.json): bbox [west, south, east, north] is the area searched in OpenStreetMap (default: the city ± 0.4°). lines lists the system's lines in their official colours; match holds words that pick out a line's OSM route relations and railway ways by name, ref or description (case-insensitive, whole words). OSM lines that match no rule keep their own OSM name and colour. s (optional) upgrades stretches OSM calls proposed to under construction, where the works are known to have started. skip drops OSM routes or ways whose name matches (e.g. suburban trains).",
+ "systems": {
+  "m-delhi": {
+   "bbox": [
+    76.78,
+    28.22,
+    77.62,
+    28.92
+   ],
+   "skip": [
+    "Inter-Corridor"
+   ],
+   "lines": [
+    {
+     "name": "Golden Line (Tughlakabad–Aerocity)",
+     "colour": "#c9a227",
+     "match": [
+      "Tughlakabad"
+     ],
+     "s": "u"
+    },
+    {
+     "name": "Red Line",
+     "colour": "#e31e24",
+     "match": [
+      "Red Line",
+      "Rithala Bawana"
+     ]
+    },
+    {
+     "name": "Yellow Line",
+     "colour": "#ffcb05",
+     "match": [
+      "Yellow Line"
+     ]
+    },
+    {
+     "name": "Blue Line",
+     "colour": "#1a5ba8",
+     "match": [
+      "Blue Line",
+      "Dainik Jagran Vaishali"
+     ]
+    },
+    {
+     "name": "Green Line",
+     "colour": "#00a651",
+     "match": [
+      "Green Line",
+      "Line-5 Extension"
+     ]
+    },
+    {
+     "name": "Violet Line",
+     "colour": "#7f3f98",
+     "match": [
+      "Violet Line"
+     ]
+    },
+    {
+     "name": "Pink Line",
+     "colour": "#f49ac1",
+     "match": [
+      "Pink Line"
+     ]
+    },
+    {
+     "name": "Magenta Line",
+     "colour": "#c2187a",
+     "match": [
+      "Magenta Line",
+      "R K Ashram"
+     ]
+    },
+    {
+     "name": "Grey Line",
+     "colour": "#9aa0a6",
+     "match": [
+      "Grey Line"
+     ]
+    },
+    {
+     "name": "Airport Express Line",
+     "colour": "#f68b1f",
+     "match": [
+      "Airport Express",
+      "AEx"
+     ]
+    },
+    {
+     "name": "Aqua Line (Noida)",
+     "colour": "#00b2c3",
+     "match": [
+      "Aqua Line",
+      "Noida Sector 142",
+      "Great Noida",
+      "Noida to"
+     ]
+    },
+    {
+     "name": "Rapid Metro Gurugram",
+     "colour": "#4f9fd5",
+     "match": [
+      "Rapid MetroRail",
+      "RMGL",
+      "Rapid Metro"
+     ]
+    },
+    {
+     "name": "Namo Bharat: Delhi–Meerut",
+     "colour": "#f0631e",
+     "match": [
+      "Delhi–Meerut",
+      "RapidX"
+     ]
+    },
+    {
+     "name": "Namo Bharat: Delhi–Alwar",
+     "colour": "#f59a62",
+     "match": [
+      "Delhi–Alwar"
+     ]
+    },
+    {
+     "name": "Namo Bharat: Delhi–Panipat",
+     "colour": "#f59a62",
+     "match": [
+      "Delhi–Panipat"
+     ]
+    }
+   ]
+  },
+  "m-meerut": {
+   "bbox": [
+    77.6,
+    28.9,
+    77.82,
+    29.08
+   ],
+   "lines": [
+    {
+     "name": "Meerut Metro Line 1",
+     "colour": "#d8514d",
+     "match": [
+      "Line 1",
+      "Meerut Metro"
+     ]
+    },
+    {
+     "name": "Namo Bharat: Delhi–Meerut",
+     "colour": "#f0631e",
+     "match": [
+      "Delhi–Meerut",
+      "RapidX"
+     ]
+    },
+    {
+     "name": "Meerut Metro Line 2",
+     "colour": "#8a96a3",
+     "match": [
+      "Line-2",
+      "Line 2"
+     ]
+    }
+   ]
+  },
+  "m-mumbai": {
+   "bbox": [
+    72.76,
+    18.86,
+    73.25,
+    19.42
+   ],
+   "lines": [
+    {
+     "name": "Mumbai Monorail",
+     "colour": "#8a96a3",
+     "match": [
+      "Monorail"
+     ]
+    },
+    {
+     "name": "Navi Mumbai Line 1",
+     "colour": "#77248b",
+     "match": [
+      "N1",
+      "Navi Mumbai"
+     ]
+    },
+    {
+     "name": "Line 1 (Blue)",
+     "colour": "#1e64c8",
+     "match": [
+      "Line 1",
+      "Mumbai Metro Line 1"
+     ]
+    },
+    {
+     "name": "Line 2A and 2B (Yellow)",
+     "colour": "#f6c800",
+     "match": [
+      "Line 2",
+      "Line 2A",
+      "Line 2B",
+      "Line-2",
+      "Mandale"
+     ]
+    },
+    {
+     "name": "Line 3 (Aqua)",
+     "colour": "#00a7c7",
+     "match": [
+      "Line 3"
+     ]
+    },
+    {
+     "name": "Line 4 and 4A (Green)",
+     "colour": "#2e9e44",
+     "match": [
+      "Line 4",
+      "Line 4A",
+      "Green Line"
+     ]
+    },
+    {
+     "name": "Line 5 (Orange)",
+     "colour": "#f08a00",
+     "match": [
+      "Line 5",
+      "Line-5",
+      "Mumbai Metro Line 5"
+     ]
+    },
+    {
+     "name": "Line 6 (Pink)",
+     "colour": "#e95c9b",
+     "match": [
+      "Line 6"
+     ]
+    },
+    {
+     "name": "Line 7 and 7A (Red)",
+     "colour": "#e2231a",
+     "match": [
+      "Line 7",
+      "Line 7A"
+     ]
+    },
+    {
+     "name": "Line 9 (Red)",
+     "colour": "#e2231a",
+     "match": [
+      "Line 9"
+     ]
+    },
+    {
+     "name": "Line 10 (Green)",
+     "colour": "#2e9e44",
+     "match": [
+      "Line 10"
+     ]
+    },
+    {
+     "name": "Line 11",
+     "colour": "#8a96a3",
+     "match": [
+      "Line 11",
+      "Mumbai Metro Line 11"
+     ]
+    },
+    {
+     "name": "Thane Ring Metro",
+     "colour": "#8a96a3",
+     "match": [
+      "Thane Ring"
+     ]
+    }
+   ]
+  },
+  "m-bengaluru": {
+   "lines": [
+    {
+     "name": "Purple Line",
+     "colour": "#8e24aa",
+     "match": [
+      "Purple Line",
+      "Purple",
+      "Reach 1",
+      "Reach-1",
+      "Reach 1A",
+      "Reach 2"
+     ]
+    },
+    {
+     "name": "Green Line",
+     "colour": "#009933",
+     "match": [
+      "Green Line",
+      "Green",
+      "Reach 3",
+      "Reach 3A",
+      "Reach 3B",
+      "Reach 4"
+     ]
+    },
+    {
+     "name": "Yellow Line",
+     "colour": "#f6c800",
+     "match": [
+      "Yellow Line",
+      "Yellow"
+     ]
+    },
+    {
+     "name": "Pink Line",
+     "colour": "#ff49a7",
+     "match": [
+      "Pink Line",
+      "Pink"
+     ]
+    },
+    {
+     "name": "Blue Line",
+     "colour": "#1e64c8",
+     "match": [
+      "Phase 2A",
+      "Phase 2B",
+      "Blue Line"
+     ]
+    }
+   ]
+  },
+  "m-chennai": {
+   "skip": [
+    "Inter-Corridor"
+   ],
+   "lines": [
+    {
+     "name": "Blue Line (Line 1)",
+     "colour": "#3281c4",
+     "match": [
+      "Blue Line",
+      "Line 1"
+     ]
+    },
+    {
+     "name": "Green Line (Line 2)",
+     "colour": "#53b848",
+     "match": [
+      "Green Line"
+     ]
+    },
+    {
+     "name": "Line 3 (Purple)",
+     "colour": "#8b4aa0",
+     "match": [
+      "Line 3"
+     ]
+    },
+    {
+     "name": "Line 4 (Orange)",
+     "colour": "#f08a00",
+     "match": [
+      "Yellow Line",
+      "Yellow"
+     ]
+    },
+    {
+     "name": "Line 5 (Red)",
+     "colour": "#e2231a",
+     "match": [
+      "Red Line",
+      "Line 5"
+     ]
+    },
+    {
+     "name": "Line 6",
+     "colour": "#8a96a3",
+     "match": [
+      "Line 6"
+     ]
+    }
+   ]
+  },
+  "m-hyderabad": {
+   "lines": [
+    {
+     "name": "Red Line",
+     "colour": "#e2231a",
+     "match": [
+      "Red Line",
+      "Line 1"
+     ]
+    },
+    {
+     "name": "Blue Line",
+     "colour": "#1e64c8",
+     "match": [
+      "Blue Line",
+      "Line 3"
+     ]
+    },
+    {
+     "name": "Green Line",
+     "colour": "#2e9e44",
+     "match": [
+      "Green Line",
+      "Line 2"
+     ]
+    }
+   ]
+  },
+  "m-kolkata": {
+   "lines": [
+    {
+     "name": "Blue Line (Line 1)",
+     "colour": "#1e64c8",
+     "match": [
+      "Blue Line",
+      "North-South"
+     ]
+    },
+    {
+     "name": "Green Line (Line 2)",
+     "colour": "#2e9e44",
+     "match": [
+      "Green Line",
+      "East-West"
+     ]
+    },
+    {
+     "name": "Purple Line (Line 3)",
+     "colour": "#800080",
+     "match": [
+      "Purple Line",
+      "Joka"
+     ]
+    },
+    {
+     "name": "Yellow Line (Line 4)",
+     "colour": "#f6c800",
+     "match": [
+      "Yellow Line",
+      "Noapara-Barasat"
+     ]
+    },
+    {
+     "name": "Orange Line (Line 6)",
+     "colour": "#f47421",
+     "match": [
+      "Orange Line",
+      "New Garia",
+      "Chinar Park",
+      "City Centre 2",
+      "Mangaldeep"
+     ]
+    }
+   ]
+  },
+  "m-pune": {
+   "lines": [
+    {
+     "name": "Purple Line (Line 1)",
+     "colour": "#7e3f98",
+     "match": [
+      "Purple Line"
+     ]
+    },
+    {
+     "name": "Aqua Line (Line 2)",
+     "colour": "#00a7c7",
+     "match": [
+      "Aqua Line"
+     ]
+    },
+    {
+     "name": "Line 3 (Hinjawadi–Shivajinagar)",
+     "colour": "#f91c91",
+     "match": [
+      "Pink Line",
+      "Line 3"
+     ]
+    },
+    {
+     "name": "Line 4",
+     "colour": "#8a96a3",
+     "match": [
+      "Line 4",
+      "Line 4A"
+     ]
+    }
+   ]
+  },
+  "m-nagpur": {
+   "lines": [
+    {
+     "name": "Orange Line",
+     "colour": "#f08a00",
+     "match": [
+      "Orange Line",
+      "North South"
+     ]
+    },
+    {
+     "name": "Aqua Line",
+     "colour": "#00a7c7",
+     "match": [
+      "Aqua Line"
+     ]
+    }
+   ]
+  },
+  "m-ahmedabad": {
+   "lines": [
+    {
+     "name": "Blue Line",
+     "colour": "#1e64c8",
+     "match": [
+      "Blue Line"
+     ]
+    },
+    {
+     "name": "Red Line",
+     "colour": "#e2231a",
+     "match": [
+      "Red Line"
+     ]
+    },
+    {
+     "name": "Yellow Line (Gandhinagar)",
+     "colour": "#f6c800",
+     "match": [
+      "Yellow Line",
+      "Line-2"
+     ]
+    },
+    {
+     "name": "Violet Line (GIFT City)",
+     "colour": "#7e3f98",
+     "match": [
+      "Violet Line",
+      "GIFT City"
+     ]
+    }
+   ]
+  },
+  "m-kochi": {
+   "lines": [
+    {
+     "name": "Phase 2 (Kakkanad)",
+     "colour": "#e95c9b",
+     "match": [
+      "Phase II"
+     ]
+    },
+    {
+     "name": "Line 1 (Aluva–Thrippunithura)",
+     "colour": "#00a7a0",
+     "match": [
+      "Phase I",
+      "Kochi Metro Rail"
+     ]
+    }
+   ]
+  },
+  "m-agra": {
+   "lines": [
+    {
+     "name": "Line 1 (Yellow)",
+     "colour": "#ffd700",
+     "match": [
+      "Metro 1",
+      "Yellow Line",
+      "Line-1"
+     ]
+    },
+    {
+     "name": "Line 2",
+     "colour": "#8a96a3",
+     "match": [
+      "Line 2"
+     ]
+    }
+   ]
+  },
+  "m-patna": {
+   "lines": [
+    {
+     "name": "Red Line (Line 1)",
+     "colour": "#e2231a",
+     "match": [
+      "Red Line",
+      "Line-1"
+     ]
+    },
+    {
+     "name": "Blue Line (Line 2)",
+     "colour": "#4169e1",
+     "match": [
+      "Blue Line",
+      "Line-2"
+     ]
+    }
+   ]
+  },
+  "m-jaipur": {
+   "lines": [
+    {
+     "name": "Pink Line",
+     "colour": "#ff748c",
+     "match": [
+      "Pink Line"
+     ]
+    },
+    {
+     "name": "Orange Line",
+     "colour": "#f08a00",
+     "match": [
+      "Orange Line"
+     ]
+    }
+   ]
+  },
+  "m-indore": {
+   "lines": [
+    {
+     "name": "Yellow Line",
+     "colour": "#f6c800",
+     "match": [
+      "Yellow Line"
+     ]
+    },
+    {
+     "name": "Line 3 (Ring Line)",
+     "colour": "#8a96a3",
+     "match": [
+      "Line-3"
+     ]
+    }
+   ]
+  },
+  "m-kanpur": {
+   "lines": [
+    {
+     "name": "Orange Line (Line 1)",
+     "colour": "#ff6600",
+     "match": [
+      "Orange Line",
+      "Line 1"
+     ]
+    },
+    {
+     "name": "Line 2",
+     "colour": "#8a96a3",
+     "match": [
+      "Line 2"
+     ]
+    }
+   ]
+  },
+  "m-lucknow": {
+   "lines": [
+    {
+     "name": "Red Line",
+     "colour": "#e2231a",
+     "match": [
+      "Red Line"
+     ]
+    }
+   ]
+  },
+  "m-bhopal": {
+   "lines": [
+    {
+     "name": "Line 2 (AIIMS–Karond)",
+     "colour": "#fb4f14",
+     "match": [
+      "Orange Line",
+      "Line-2"
+     ]
+    }
+   ]
+  }
+ }
+}

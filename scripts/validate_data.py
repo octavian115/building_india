@@ -129,6 +129,27 @@ def main():
     if not t["lmic_min"] < t["umic_min"] < t["high_min"]:
         err("macro", "income thresholds out of order")
 
+    # city metro lines (scripts/build_metro.py), optional
+    mg = ROOT / "geo" / "metro.json"
+    if mg.exists():
+        sys_ids = {m["id"] for m in metro["systems"]}
+        try:
+            feats = json.loads(mg.read_text(encoding="utf-8"))["features"]
+        except Exception as e:  # noqa: BLE001
+            feats = []
+            err("geo/metro.json", f"cannot read ({e})")
+        for i, f in enumerate(feats):
+            q, w = f.get("properties", {}), f"geo/metro.json feature {i}"
+            if q.get("sys") not in sys_ids:
+                err(w, f"unknown metro system {q.get('sys')}")
+            if q.get("kind") == "station":
+                if f.get("geometry", {}).get("type") != "Point":
+                    err(w, "a station must be a point")
+            elif q.get("s") not in STATUS or not q.get("line") or not re.fullmatch(r"#[0-9a-f]{6}", str(q.get("colour"))):
+                err(w, "a line needs a name, a status (b, u, p) and a #rrggbb colour")
+            elif f.get("geometry", {}).get("type") not in ("LineString", "MultiLineString"):
+                err(w, "a line must be a LineString or MultiLineString")
+
 
 if __name__ == "__main__":
     main()
