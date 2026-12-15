@@ -251,3 +251,12 @@ footer p{max-width:46ch}
 .cbtn{display:flex;gap:8px;flex-wrap:wrap}.cbtn .btn{min-height:44px;padding:0 16px}
 .mapnote{position:absolute;left:12px;right:12px;bottom:12px;z-index:2;margin:0;background:rgba(0,0,0,.8);border:1px solid var(--rule);border-radius:10px;padding:10px 12px;font-size:14px}
 @media(max-width:700px){.trust dl div{grid-template-columns:minmax(0,1fr);gap:0}.mapbox.city{min-height:62vh}}
+/* metro network legend: one row per line, a swatch in the line's colour (dashed if not yet open) */
+.mlg ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.mlg li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:center}
+.mlg li i{height:6px;border-radius:3px;background:var(--lc)}
+.mlg li i.u{background:repeating-linear-gradient(90deg,var(--lc) 0 8px,transparent 8px 12px)}
+.mlg li i.p{background:repeating-linear-gradient(90deg,var(--lc) 0 3px,transparent 3px 7px);opacity:.8}
+.mlg small{display:block;color:var(--mut);font-size:13px}
+.mlg{max-height:min(560px,62vh);overflow:auto}
+@media(max-width:900px){.mlg{max-height:none}}

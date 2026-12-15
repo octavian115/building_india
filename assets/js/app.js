@@ -63,10 +63,10 @@ function render() {
     const p = BY[h.slice(2)];
     if (p.id !== PAGE) { location.replace(purl(p)); return; } // old #p-<id> links move to the project's own page
     CUR = p.id; main.innerHTML = projView(p); cur = CAT[p.c].slug; document.title = p.n + ' · Building India';
-    map = { cats: [p.c], focus: p.id, box: p._box, show: { b: 1, u: 1, p: 1 } };
+    map = { cats: [p.c], focus: p.id, box: p._box, show: { b: 1, u: 1, p: 1 }, lines: p.c === 'me' };
   } else if (R[h]) {
     main.innerHTML = catView(R[h]); document.title = CAT[R[h]].name + ' · Building India';
-    map = { cats: [R[h]], state: S.state, show: S.show, onState: n => { S.state = S.state === n ? '' : n; render(); } };
+    map = { cats: [R[h]], state: S.state, show: S.show, lines: R[h] === 'me' && !!S.state, onState: n => { S.state = S.state === n ? '' : n; render(); } };
   } else if (h === 'cities' || h.startsWith('city-')) {
     main.innerHTML = citiesView(h.slice(5)); document.title = '3D cities · Building India'; renderNav('cities'); mountCity(h.slice(5)); return;
   } else if (h === 'following') { main.innerHTML = folView(); document.title = 'Following · Building India'; }
@@ -76,6 +76,7 @@ function render() {
   else if (h === 'atlas' || h === 'calc') { cur = 'home'; renderHome(); setTimeout(() => $(h)?.scrollIntoView(), 50); return; }
   else { cur = 'home'; renderHome(); return; }
   renderNav(cur); mountMap(map);
+  if (CUR && BY[CUR].c === 'me') metroGeo().then(g => { const el = $('mlg'); if (el && CUR) el.innerHTML = metroLegend(BY[CUR], g); });
 }
 function renderHome() {
   $('main').innerHTML = home(); document.title = 'Building India · Track every expressway, metro and rail project';

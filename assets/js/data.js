@@ -69,6 +69,10 @@ function derive() {
   RT = {}; for (const f of D.routes?.features || []) (RT[f.properties.id] ||= []).push(f);
 }
 
+// City metro lines (scripts/build_metro.py), loaded only when a page draws them. null if missing.
+let MGEO = null;
+const metroGeo = () => MGEO || (MGEO = fetch(DATA_BASE + 'geo/metro.json').then(r => r.ok ? r.json() : null).catch(() => null));
+
 // Years for the replay map: approval, start of works, and first opening (from the timeline).
 const YR = s => { const m = String(s ?? '').match(/(19|20)\d\d/); return m ? +m[0] : null; };
 function years(p) {

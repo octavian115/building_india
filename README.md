@@ -84,6 +84,7 @@ llms.txt                 a guide for AI agents to the open data ("agent-ready", 
 | `meta.json` | State codes and category names | Rarely |
 | `geo/states.json`, `geo/mask.json` | State outlines and outside-India mask, from DataMeet (CC BY 4.0) | `scripts/build_geo.sh` |
 | `geo/routes.json` | Real expressway shapes from OpenStreetMap (ODbL), by status | `scripts/build_routes.py`, monthly PR |
+| `geo/metro.json` | City metro lines in their own colours, by status, and open stations, from OpenStreetMap (ODbL) | `scripts/build_metro.py`, monthly PR |
 
 Status codes: `b` built, `u` under construction, `p` proposed. Dates are `YYYY-MM`.
 
@@ -101,6 +102,17 @@ towns count. Each piece is coloured by OSM's status (open, `highway=construction
 road nearby are drawn as faint straight lines between towns. The workflow runs on the 2nd of
 each month and opens a pull request; `routes-report.md` (attached to the `osm-roads` release)
 shows what matched. To add a project, add a rule to `routes_config.json`.
+
+**Metro lines** on a metro system's page (and on the Metro page once a state is chosen) are
+drawn line by line in each line's colour: solid where open, dashed where being built, dotted
+where proposed. The "Metro lines" workflow (`.github/workflows/metro.yml`) cuts the metro
+cities out of Geofabrik's India extract on GitHub's machine and runs `scripts/build_metro.py`.
+OSM metro route relations give a line its name and colour; tracks under construction or
+proposed are matched to a line by the words in `scripts/metro_config.json`, which also holds
+the official line names and colours and each city's search box. Anything no rule claims is
+drawn grey as "Other lines" and listed in `metro-report.md` (attached to the `osm-metro`
+release). The workflow runs on the 3rd of each month and opens a pull request. The home page
+keeps showing each city as circles.
 
 ### Check before you publish
 

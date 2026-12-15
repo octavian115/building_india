@@ -161,7 +161,7 @@ function catView(c) {
   const td = r => c === 'ai' ? `<td class="n">${r.o.n.b}</td><td class="n">${r.o.n.u}</td><td class="n">${r.o.n.p}</td>` : `<td class="n">${fmt(r.o.b)}</td><td class="n">${fmt(r.o.u)}</td><td class="n">${fmt(r.o.p)}</td>${c === 'me' ? `<td class="n">${r.o.s}</td>` : ''}<td style="min-width:90px">${stack(r.o)}</td>`;
   const list = ALL.filter(p => p.c === c && inState(p, st) && S.show[p.st]).sort((a, b) => 'ubp'.indexOf(a.st) - 'ubp'.indexOf(b.st) || b.pr - a.pr);
   return `<section class="band"><div class="wrap"><div class="hd2"><div><h1>${C.name}${st ? ' in ' + esc(st) : ''}</h1><p>${c === 'ai' ? 'New greenfield airports' : 'Kilometres'} built, under construction and proposed. Click a state on the map to zoom in.</p></div>${stateSel('cs')}</div>
-   <div class="atlas"><div class="mapbox" id="map"></div><aside class="legend"><div><span class="note">${st ? 'State total' : 'All-India total'}</span><h3>${esc(st || 'All India')}</h3></div>${toggles(c, o)}${extra}${nat}<p class="note">Tap a status to show or hide it.</p></aside></div></div></section>
+   <div class="atlas"><div class="mapbox" id="map"></div><aside class="legend"><div><span class="note">${st ? 'State total' : 'All-India total'}</span><h3>${esc(st || 'All India')}</h3></div>${toggles(c, o)}${extra}${nat}${c === 'me' && st ? '<p class="note">Zoom in on a city to see each line in its own colour, or open the city\'s page for the whole network.</p>' : ''}<p class="note">Tap a status to show or hide it.</p></aside></div></div></section>
   <section class="band"><div class="wrap two"><div><div class="hd2"><h2>${list.length} ${list.length === 1 ? 'project' : 'projects'}${st ? ' in ' + esc(st) : ''}</h2></div><div class="cards">${list.map(card).join('') || '<div class="empty">No projects match these filters.</div>'}</div></div>
    <div><div class="hd2"><div><h2>State by state</h2><p>${c === 'ai' ? 'Number of airports' : 'Kilometres by status'}. Click a row to zoom.</p></div></div><div class="scroll"><table><thead><tr><th>State</th>${th}</tr></thead><tbody>${srow.map(r => `<tr data-row="${esc(r.n)}" class="${r.n === st ? 'cur' : ''}" tabindex="0"><td>${esc(r.n)}</td>${td(r)}</tr>`).join('')}</tbody></table></div></div></div></section>`;
 }
@@ -172,7 +172,7 @@ const OFFICIAL = /(\.gov\.in|\.nic\.in|pib\.gov|sansad\.in|nhai|railnet|indianra
 const geoLen = g => { let d = 0; const w = l => { for (let i = 1; i < l.length; i++) d += hav({ lon: l[i - 1][0], lat: l[i - 1][1] }, { lon: l[i][0], lat: l[i][1] }); };
   (g.type === 'MultiLineString' ? g.coordinates : [g.coordinates]).forEach(w); return d; };
 function lineNote(p) {
-  if (p.c === 'me') return 'Network totals by line. Metro lines are not drawn on the map yet.';
+  if (p.c === 'me') return 'Lines drawn from OpenStreetMap in each line\'s own colour, where they are mapped there; stretches under construction or proposed appear once mappers add them. Kilometre and station totals come from the sources below.';
   if (p.c === 'ai') return 'The airport site, placed from its published location.';
   const fs = RT[p.id] || []; if (!fs.length) return 'Rough straight lines between the towns it passes. Not a surveyed alignment.';
   let real = 0, all = 0; for (const f of fs) { const d = geoLen(f.geometry); all += d; if (!f.properties.a) real += d; }
@@ -228,13 +228,33 @@ function projView(p) {
    <div class="facts">${facts.map(([b, s]) => `<div><b>${esc(b)}</b><span>${s}</span></div>`).join('')}</div>
    ${p.st !== 'p' ? `<div class="bar" style="margin-top:14px;height:10px" role="img" aria-label="${p.pr}% complete"><i style="width:${p.pr}%"></i></div>` : ''}
    ${p.note ? `<p class="callout">${esc(p.note)}</p>` : ''}${trustBox(p)}</div></section>
-  <section class="band"><div class="wrap two"><div><h2 style="margin-bottom:14px">${p.segs ? 'Route' : 'Location'}</h2><div class="mapbox sm" id="map"></div><p class="note" style="margin-top:8px">${p.segs ? (RT[p.id]?.some(f => !f.properties.a) ? 'Road shape from OpenStreetMap; faint straight lines mark stretches not mapped there yet. Passes through ' : 'Approximate alignment through ') + esc(places.join(', ')) + '. Lengths by section are scaled to the official total.' : 'Circle sizes show kilometres open, being built and proposed.'}</p></div>
+  ${p.c === 'me' ? metroNet(p) : ''}<section class="band"><div class="wrap two"><div>${p.c === 'me' ? '' : `<h2 style="margin-bottom:14px">${p.segs ? 'Route' : 'Location'}</h2><div class="mapbox sm" id="map"></div><p class="note" style="margin-top:8px">${p.segs ? (RT[p.id]?.some(f => !f.properties.a) ? 'Road shape from OpenStreetMap; faint straight lines mark stretches not mapped there yet. Passes through ' : 'Approximate alignment through ') + esc(places.join(', ')) + '. Lengths by section are scaled to the official total.' : 'Circle sizes show kilometres open, being built and proposed.'}</p>`}</div>
    <div><h2 style="margin-bottom:14px">Timeline</h2><ol class="tl">${tl.map(([d, t, s]) => `<li class="${s}"><time>${esc(d)}</time><i></i><span>${esc(t)}</span></li>`).join('')}</ol>${costHistory(p)}
    ${rows ? `<h3 style="margin:22px 0 8px">${p.lines ? 'Lines' : 'Sections'}</h3><div class="scroll"><table><thead><tr>${p.lines ? '<th>Line</th><th class="n">Open km</th><th class="n">Building</th><th class="n">Proposed</th><th class="n">Stations</th>' : '<th>Section</th><th class="n">Length</th><th>Status</th>'}</tr></thead><tbody>${rows}</tbody></table></div>` : ''}</div></div></section>
   <section class="band"><div class="wrap two"><div><h2 style="margin-bottom:6px">Updates</h2>${posts(news)}</div>
    <div><h2 style="margin-bottom:10px">Sources</h2>${p.src.length ? `<ul class="srcs">${p.src.map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a></li>`).join('')}</ul>` : '<p class="note">No source linked yet. This entry is waiting for a check against official documents.</p>'}
     <p class="note" style="margin-top:14px">Spotted something out of date? ${(() => { const f = fixLinks(p.n)[0]; return f ? `<a href="${esc(f.href)}" target="_blank" rel="noopener">Report a correction</a>` : '<a href="#method-fix">Report a correction</a>'; })()}.</p>
     <h2 style="margin:28px 0 10px">More ${C.name.toLowerCase()}</h2><div class="mix">${more.map(q => `<a href="${purl(q)}"><b>${esc(q.n)}</b>${pill(q.st)}</a>`).join('')}</div></div></div></section>`;
+}
+
+/* ---------- metro network (on a metro system's page) ---------- */
+// The map with every line in its colour; the list of lines is filled in by metroLegend once data/geo/metro.json loads.
+function metroNet(p) {
+  return `<section class="band"><div class="wrap"><div class="hd2"><div><h2>The network, line by line</h2><p>Solid lines are open, dashed lines are being built, dotted lines are proposed. Zoom in to see stations. Hover or tap a line for its name.</p></div></div>
+   <div class="atlas"><div class="mapbox" id="map"></div><aside class="legend"><div><span class="note">Lines</span><h3>${esc(p.n)}</h3></div><div id="mlg" class="mlg"><p class="note">Loading the lines…</p></div>
+    <p class="note">Line shapes and colours: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors (ODbL), refreshed monthly. A line shows only as far as mappers have drawn it, so new and planned stretches can be missing or rough.</p></aside></div></div></section>`;
+}
+function metroLegend(p, geo) {
+  const by = new Map();
+  for (const f of geo?.features || []) {
+    const q = f.properties; if (q.sys !== p.id || !q.line) continue;
+    const l = by.get(q.line) || { c: q.colour, s: new Set() }; l.s.add(q.s); by.set(q.line, l);
+  }
+  if (!by.size) return '<p class="note">This city\'s lines are not mapped in OpenStreetMap yet, so the map shows the size of the network as circles.</p>';
+  const say = s => s.has('b') ? (s.has('u') && s.has('p') ? 'Open · more being built and proposed' : s.has('u') ? 'Open · extension being built' : s.has('p') ? 'Open · extension proposed' : 'Open')
+    : s.has('u') ? (s.has('p') ? 'Under construction · more proposed' : 'Under construction') : 'Proposed';
+  const rank = s => s.has('b') ? 0 : s.has('u') ? 1 : 2;
+  return `<ul>${[...by].sort((a, b) => rank(a[1].s) - rank(b[1].s)).map(([n, l]) => `<li><i class="${l.s.has('b') ? '' : l.s.has('u') ? 'u' : 'p'}" style="--lc:${esc(l.c)}"></i><span><b>${esc(n)}</b><small>${say(l.s)}</small></span></li>`).join('')}</ul>`;
 }
 
 /* ---------- following / method ---------- */
@@ -253,7 +273,7 @@ function methodView() {
    <li><b>Project status and dates:</b> Press Information Bureau releases, ministry answers in Parliament, NHAI, MoRTH, Railways, DFCCIL, NHSRCL and state metro corporations. News reports are used only when they cite an official.</li>
    <li><b>Income and income groups:</b> World Bank GNI per capita, Atlas method, and its yearly country classification.</li>
    <li><b>Capital spending:</b> Union Budget documents. The output multiplier comes from NIPFP Working Paper 125 (Bose and Bhanumurthy).</li>
-   <li><b>Maps:</b> India's official boundary and state boundaries from DataMeet, based on Survey of India maps; streets and place names from OpenStreetMap (see <a href="#terms">credits</a>). Expressway shapes come from OpenStreetMap and are refreshed monthly; where a road isn't mapped there yet, it is drawn as a faint straight line through named towns. Section lengths are scaled to the official length.</li></ul>
+   <li><b>Maps:</b> India's official boundary and state boundaries from DataMeet, based on Survey of India maps; streets and place names from OpenStreetMap (see <a href="#terms">credits</a>). Expressway shapes come from OpenStreetMap and are refreshed monthly; where a road isn't mapped there yet, it is drawn as a faint straight line through named towns. Section lengths are scaled to the official length. Metro lines on each city's page are drawn from OpenStreetMap in each line's own colour, also refreshed monthly; a line under construction or proposed appears once mappers have drawn it.</li></ul>
   <h2>How it stays up to date</h2><ul>
    <li>Every day a script collects new PIB and News On AIR releases that mention a tracked project and proposes them as updates.</li>
    <li>Every month a script refreshes World Bank income data.</li>
@@ -289,6 +309,7 @@ function termsView() {
   <h2>Credits</h2><ul>
    <li>Boundaries: <a href="https://github.com/datameet/maps">DataMeet India community</a>, state boundaries (Admin2), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; based on Survey of India maps.</li>
    <li>Expressway shapes: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, <a href="https://opendatacommons.org/licenses/odbl/">ODbL</a>, from the <a href="https://download.geofabrik.de/asia/india.html">Geofabrik</a> India extract. The file data/geo/routes.json is available under the ODbL.</li>
+   <li>Metro lines and stations: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, <a href="https://opendatacommons.org/licenses/odbl/">ODbL</a>, from the same extract. The file data/geo/metro.json is available under the ODbL.</li>
    <li>Base map: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL), via <a href="https://protomaps.com">Protomaps</a>. Borders and country names from OpenStreetMap are not shown; India's boundary comes from DataMeet.</li>
    <li>Updates: headlines and links from the <a href="https://pib.gov.in/">Press Information Bureau</a> and <a href="https://newsonair.gov.in/">News On AIR</a>; each links to the original release.</li>
    <li>Income data: <a href="https://data.worldbank.org/">World Bank</a> (CC BY 4.0).</li>

@@ -28,7 +28,7 @@ jobs:
       - name: Install osmium
         run: |
           sudo apt-get update -q && sudo apt-get install -y -q osmium-tool
-          pip install -q osmium
+          pip install -q osmium shapely
       - name: Get the metro cities' railways from OpenStreetMap
         run: |
           # Overpass API first, one small query per city, with retries; if a city keeps failing,

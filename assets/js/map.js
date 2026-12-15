@@ -3,6 +3,8 @@
    Without it the map still works: India's states on a plain dark ground.
    On top: everything outside India's official boundary is dimmed (DataMeet outline), then
    state outlines, project routes, metro circles, town labels and airport pins.
+   On a metro system's page, and on the metro page with a state chosen (o.lines), each city's
+   network is drawn line by line in its own colour from data/geo/metro.json (OpenStreetMap).
    Zoom: + / − buttons, pinch, double-tap, or Ctrl/⌘ + scroll (so the page still scrolls past). */
 'use strict';
 const IND = [[68, 6.5], [97.5, 37.2]]; // [west, south], [east, north]
@@ -54,9 +56,9 @@ function mapInto(fig, o) {
   fig.innerHTML = '<div class="lm"></div>'; const el = fig.firstChild;
   const map = new maplibregl.Map({
     container: el, style: baseStyle(K), bounds: IND, fitBoundsOptions: { padding: 18 },
-    minZoom: 2.5, maxZoom: base ? 17 : 11, maxBounds: [[45, -12], [121, 50]],
+    minZoom: 2.5, maxZoom: base ? 17 : o.lines ? 13 : 11, maxBounds: [[45, -12], [121, 50]],
     cooperativeGestures: true, dragRotate: false, pitchWithRotate: false, touchPitch: false,
-    attributionControl: { compact: true, customAttribution: 'Boundaries <a href="https://github.com/datameet/maps">DataMeet</a> (Survey of India based) · Routes © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors · <a href="#terms">Credits</a>' },
+    attributionControl: { compact: true, customAttribution: `Boundaries <a href="https://github.com/datameet/maps">DataMeet</a> (Survey of India based) · Routes${o.lines ? ' and metro lines' : ''} © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors · <a href="#terms">Credits</a>` },
   });
   map.touchZoomRotate.disableRotation();
   LMAP = map;
@@ -147,7 +149,7 @@ function mapInto(fig, o) {
       if (p.c === 'me') {
         const tot = p.b + p.u + p.p, R = v => Math.max(4, Math.sqrt(v)) * big;
         const t = `<b>${esc(p.n)}</b><br>Built ${fmt(p.b)} km · ${p.s} stations<br>Under construction ${fmt(p.u)} km<br>Proposed ${fmt(p.p)} km`;
-        [['p', tot], ['u', p.b + p.u], ['b', p.b]].forEach(([st, v], i) => { if (v > 0 && o.show[st]) mets.push(pt(p.at.lon, p.at.lat, { id: p.id, r: R(v), c: K[st], a: st === 'b' ? 1 : .85, z: i, tip: t })); });
+        [['p', tot], ['u', p.b + p.u], ['b', p.b]].forEach(([st, v], i) => { if (v > 0 && o.show[st]) mets.push(pt(p.at.lon, p.at.lat, { id: p.id, r: R(v), c: K[st], a: st === 'b' ? 1 : .85, z: i, ln: 0, tip: t })); });
         if (inSt(p.at)) labels.set(p.city, [p.at.lon, p.at.lat, NM(p.city)]);
       } else {
         pins.push(p);
@@ -155,8 +157,11 @@ function mapInto(fig, o) {
       }
     }
     map.addSource('me', { type: 'geojson', data: fc(mets) });
+    // circles of a city whose lines are drawn (ln = 1) fade out as you zoom in on its network
+    const FADE = (a, b) => ['interpolate', ['linear'], ['zoom'], 7, a, 9, ['case', ['==', ['get', 'ln'], 1], 0, b]];
     map.addLayer({ id: 'me', type: 'circle', source: 'me', layout: { 'circle-sort-key': ['get', 'z'] },
-      paint: { 'circle-radius': ['get', 'r'], 'circle-color': ['get', 'c'], 'circle-opacity': ['get', 'a'], 'circle-stroke-color': K.card, 'circle-stroke-width': 1.5 } });
+      paint: { 'circle-radius': ['get', 'r'], 'circle-color': ['get', 'c'], 'circle-opacity': FADE(['get', 'a'], ['get', 'a']), 'circle-stroke-color': K.card, 'circle-stroke-width': 1.5, 'circle-stroke-opacity': FADE(1, 1) } });
+    if (o.lines) metroLines(map, o, items.filter(p => p.c === 'me'), mets);
 
     // 5. town labels along the routes (the base map adds its own place names as you zoom in)
     map.addSource('lb', { type: 'geojson', data: fc([...labels.values()].map(([lo, la, n]) => pt(lo, la, { n }))) });
@@ -180,7 +185,9 @@ function mapInto(fig, o) {
     // hover and click: routes and metro first, then states
     let hov = null;
     const setHov = n => { if (hov === n) return; if (hov != null) map.setFeatureState({ source: 'st', id: hov }, { hover: false }); hov = n; if (n != null) map.setFeatureState({ source: 'st', id: n }, { hover: true }); };
-    const hit = e => map.queryRenderedFeatures(e.point, { layers: ['rt-hit', 'me', 'st-fill'] })[0];
+    const HIT = ['ml-hit', 'rt-hit', 'me', 'st-fill'], seen = id => !!map.getLayer(id);
+    const hit = e => { const fs = map.queryRenderedFeatures(e.point, { layers: HIT.filter(seen) }).filter(f => f.layer.id !== 'me' || map.getZoom() < 9 || f.properties.ln !== 1);
+      return HIT.map(id => fs.find(f => f.layer.id === id)).find(Boolean); };
     map.on('mousemove', e => {
       const f = hit(e);
       map.getCanvas().style.cursor = f && (f.layer.id !== 'st-fill' || o.onState) ? 'pointer' : '';
@@ -192,7 +199,8 @@ function mapInto(fig, o) {
     map.getCanvas().addEventListener('mouseleave', () => { tip.remove(); setHov(null); });
     map.on('click', e => {
       const f = hit(e); if (!f) return;
-      if (f.layer.id !== 'st-fill') location.href = purl(BY[f.properties.id]);
+      if (f.layer.id === 'ml-hit') { if (f.properties.id !== o.focus && BY[f.properties.id]) location.href = purl(BY[f.properties.id]); }
+      else if (f.layer.id !== 'st-fill') location.href = purl(BY[f.properties.id]);
       else if (o.onState) o.onState(f.properties.st_nm);
     });
 
@@ -206,10 +214,60 @@ function mapInto(fig, o) {
   return map;
 }
 
-function bboxOf(g) {
+// A city's metro network, line by line, in each line's own colour (data/geo/metro.json, from OpenStreetMap).
+// Open lines are solid, lines under construction dashed, proposed lines dotted and fainter. Open stations
+// appear as you zoom in. A system's circles fade out once its lines are on the map.
+function metroLines(map, o, systems, mets) {
+  const ids = new Set(systems.filter(p => !o.state || inState(p, o.state)).map(p => p.id));
+  if (!ids.size) return;
+  metroGeo().then(geo => {
+    if (!geo || LMAP !== map || !map.getLayer('me')) return;
+    const sname = id => BY[id] ? BY[id].n : '';
+    const lines = geo.features.filter(f => f.properties.line && ids.has(f.properties.sys) && o.show[f.properties.s])
+      .map(f => ({ ...f, properties: { ...f.properties, id: f.properties.sys, lab: labelColour(f.properties.colour), tip: `<b style="color:${esc(f.properties.colour)}">■</b> <b>${esc(f.properties.line)}</b><br>${esc(sname(f.properties.sys))} · ${LBL[f.properties.s]}` } }));
+    const st = geo.features.filter(f => f.properties.kind === 'station' && ids.has(f.properties.sys) && o.show.b);
+    const has = new Set(lines.map(f => f.properties.sys));
+    if (!has.size) return;
+    map.getSource('me').setData(fc(mets.map(f => ({ ...f, properties: { ...f.properties, ln: has.has(f.properties.id) ? 1 : 0 } }))));
+    map.addSource('ml', { type: 'geojson', data: fc(lines) });
+    map.addSource('ms', { type: 'geojson', data: fc(st) });
+    const W = (a, b) => ['interpolate', ['linear'], ['zoom'], 6, a, 10, b, 14, b * 1.8];
+    const C = ['get', 'colour'], S = s => ['==', ['get', 's'], s];
+    map.addLayer({ id: 'ml-case', type: 'line', source: 'ml', filter: ['!=', ['get', 's'], 'p'], layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': '#000', 'line-opacity': .7, 'line-width': W(3, 6.5) } }, 'me');
+    map.addLayer({ id: 'ml-p', type: 'line', source: 'ml', filter: S('p'), layout: { 'line-join': 'round' }, paint: { 'line-color': C, 'line-opacity': .75, 'line-width': W(1.6, 3), 'line-dasharray': [.6, 1.6] } }, 'me');
+    map.addLayer({ id: 'ml-u', type: 'line', source: 'ml', filter: S('u'), layout: { 'line-join': 'round' }, paint: { 'line-color': C, 'line-opacity': .9, 'line-width': W(1.8, 3.6), 'line-dasharray': [2, 1.2] } }, 'me');
+    map.addLayer({ id: 'ml-b', type: 'line', source: 'ml', filter: S('b'), layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': C, 'line-width': W(2, 4) } }, 'me');
+    map.addLayer({ id: 'ml-hit', type: 'line', source: 'ml', paint: { 'line-color': '#fff', 'line-opacity': 0, 'line-width': 14 } }, 'me');
+    map.addLayer({ id: 'ms', type: 'circle', source: 'ms', minzoom: 10.5, paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 10.5, 2, 14, 4.5], 'circle-color': '#fff', 'circle-stroke-color': '#000', 'circle-stroke-width': 1.2 } }, 'me');
+    const lb = map.getLayer('lb') ? 'lb-dot' : undefined;
+    map.addLayer({ id: 'ms-lb', type: 'symbol', source: 'ms', minzoom: 12, layout: { 'text-field': ['get', 'name'], 'text-font': ['Noto Sans Regular'], 'text-size': 11.5, 'text-anchor': 'left', 'text-offset': [.7, 0], 'text-optional': true },
+      paint: { 'text-color': '#e8e8e8', 'text-halo-color': '#000', 'text-halo-width': 1.4 } }, lb);
+    map.addLayer({ id: 'ml-lb', type: 'symbol', source: 'ml', minzoom: 9.5, layout: { 'symbol-placement': 'line', 'symbol-spacing': 320, 'text-field': ['get', 'line'], 'text-font': ['Noto Sans Medium'], 'text-size': 12, 'text-max-angle': 30, 'text-padding': 6 },
+      paint: { 'text-color': ['get', 'lab'], 'text-halo-color': '#000', 'text-halo-width': 2 } }, lb);
+    if (o.focus) { // frame the core of this city's open network (long regional lines run off the edge), circles off
+      map.setFilter('me', ['!=', ['get', 'ln'], 1]);
+      const xs = [], ys = [], walk = c => { if (typeof c[0] === 'number') { xs.push(c[0]); ys.push(c[1]); } else c.forEach(walk); };
+      const core = lines.filter(f => f.properties.s === 'b'); (core.length ? core : lines).forEach(f => walk(f.geometry.coordinates));
+      const q = (a, t) => { a.sort((m, n) => m - n); return a[Math.min(a.length - 1, Math.max(0, Math.round(t * (a.length - 1))))]; };
+      if (xs.length > 1) map.fitBounds([[q(xs, .03), q(ys, .03)], [q(xs, .97), q(ys, .97)]], { padding: 30, duration: 0, maxZoom: 12.5 });
+    }
+    map.fire('metrolines', { lines });
+  });
+}
+
+// line names are written in the line's colour, lightened when it is too dark to read on black
+function labelColour(c) {
+  const m = /^#([0-9a-f]{6})$/i.exec(c || ''); if (!m) return '#fff';
+  const n = parseInt(m[1], 16), rgb = [n >> 16, (n >> 8) & 255, n & 255], L = (.2126 * rgb[0] + .7152 * rgb[1] + .0722 * rgb[2]) / 255;
+  if (L >= .45) return c;
+  const k = Math.min(.7, (.45 - L) / .45 + .25);
+  return 'rgb(' + rgb.map(v => Math.round(v + (255 - v) * k)).join(',') + ')';
+}
+
+function bboxOf(g, cb) {
   let w = 180, s = 90, e = -180, n = -90;
   const walk = c => { if (typeof c[0] === 'number') { w = Math.min(w, c[0]); e = Math.max(e, c[0]); s = Math.min(s, c[1]); n = Math.max(n, c[1]); } else c.forEach(walk); };
-  walk(g.coordinates); return [[w, s], [e, n]];
+  walk(g.coordinates); const b = [[w, s], [e, n]]; if (cb) cb(b); return b;
 }
 
 function clearMaps() { OBS.forEach(o => o.disconnect()); OBS = []; if (LMAP) { LMAP.remove(); LMAP = null; } }

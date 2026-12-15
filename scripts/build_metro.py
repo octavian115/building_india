@@ -98,9 +98,10 @@ def norm_colour(c):
 def line_label(tags):
     """A short line name from a route relation: 'Delhi Metro Yellow Line: Samaypur Badli → Millennium City' -> 'Yellow Line'."""
     n = tags.get("name:en") or tags.get("name") or ""
-    n = re.split(r"\s*[:：]\s*|\s+[-–—]\s+(?=.*(?:→|->|=>|\bto\b))", n)[0]
-    n = re.sub(r"\s*\(.*?\)\s*", " ", n).strip()
+    n = re.split(r"\s*[(:：→⇔]|\s+[-–—]\s+|\s+to\s+|->|=>", n)[0].strip(" -–,")
     n = re.sub(r"^(namma metro|delhi metro|mumbai metro|kolkata metro|chennai metro|hyderabad metro|pune metro|nagpur metro|kochi metro|lucknow metro|jaipur metro|bangalore metro|bengaluru metro|ahmedabad metro|kanpur metro|agra metro|bhopal metro|indore metro|surat metro|patna metro|noida metro|navi mumbai metro|gurugram metro|rapid metro)\s*[-–:]?\s*", "", n, flags=re.I).strip()
+    n = re.sub(r"\bLine-(\d)", r"Line \1", n)
+    n = re.sub(r"^[A-Z][a-z]+ Metro(?: Rail)?\s+(?=Line\b|Phase\b)", "", n)
     if not n:
         n = tags.get("ref") or "Line"
     return n
@@ -177,6 +178,15 @@ def km(pts):
     return d
 
 
+COLOUR_WORDS = re.compile(r"\b(red|blue|yellow|green|violet|purple|pink|magenta|orange|aqua|grey|gray|brown|gold|golden|silver|cyan)\b", re.I)
+JUNK = re.compile(r"\b(depot|yard|siding|stabling|workshop|test track)\b", re.I)
+
+
+def colour_from_name(n):
+    m = COLOUR_WORDS.search(n or "")
+    return norm_colour({"golden": "gold"}.get(m.group(1).lower(), m.group(1))) if m else None
+
+
 def build(pbf):
     from shapely.geometry import LineString, MultiLineString, mapping
     from shapely.ops import linemerge
@@ -196,6 +206,8 @@ def build(pbf):
         if not sid:
             continue
         t = w["tags"]
+        if JUNK.search(words(t.get("name"), t.get("description"))):
+            continue
         cands = []  # (name, colour) for each line this way belongs to
         for rid in way_rels.get(wid, []):
             rt = rels[rid]
@@ -204,23 +216,30 @@ def build(pbf):
                 continue
             rule = next((r for r in rules.get(sid, []) if matches(r["match"], txt)), None)
             if rule:
-                cands.append((rule["name"], rule["colour"]))
+                cands.append((rule["name"], rule["colour"], rule.get("s")))
             else:
-                cands.append((line_label(rt), norm_colour(rt.get("colour")) or GREY))
+                cands.append((line_label(rt), norm_colour(rt.get("colour")) or colour_from_name(line_label(rt)) or GREY))
         if not cands:
             txt = words(t.get("name"), t.get("name:en"), t.get("ref"), t.get("description"), t.get("line"), t.get("colour"), t.get("note"))
             if matches(skip.get(sid, []), txt):
                 continue
             rule = next((r for r in rules.get(sid, []) if matches(r["match"], txt)), None)
             if rule:
-                cands.append((rule["name"], rule["colour"]))
-            elif norm_colour(t.get("colour")):
-                cands.append((line_label(t) if t.get("name") else "Other lines", norm_colour(t.get("colour"))))
+                cands.append((rule["name"], rule["colour"], rule.get("s")))
+            elif t.get("name") or t.get("name:en"):
+                lab = line_label(t)
+                cands.append((lab, norm_colour(t.get("colour")) or colour_from_name(lab) or GREY))
+                if not (norm_colour(t.get("colour")) or colour_from_name(lab)):
+                    unclaimed[sid].append((w["s"], lab, round(km(w["pts"]), 1)))
+            elif km(w["pts"]) < 1.5 or w["s"] == "b":
+                continue  # unnamed open track outside every route: depot links, crossovers
             else:
                 cands.append(("Other lines", GREY))
                 unclaimed[sid].append((w["s"], t.get("name") or t.get("description") or f"way {wid}", round(km(w["pts"]), 1)))
-        for name, colour in dict.fromkeys(cands):
-            groups[(sid, name, colour, w["s"])].append(w["pts"])
+        for c in dict.fromkeys(cands):
+            name, colour, up = (c + (None,))[:3]
+            s = up if up and w["s"] == "p" else w["s"]  # works known to have started
+            groups[(sid, name, colour, s)].append(w["pts"])
 
     # a line keeps one colour: the most common among its pieces (rules always win)
     col_votes = defaultdict(lambda: defaultdict(float))
