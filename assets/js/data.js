@@ -55,7 +55,7 @@ function derive() {
     const pl = PL[m.city]; if (!pl) { console.warn('metro city missing', m.city); continue; }
     let b = m.built_km, u = m.uc_km, pp = m.proposed_km, s = m.stations;
     if (m.lines) { b = u = pp = s = 0; for (const l of m.lines) { b += l.built_km; u += l.uc_km; pp += l.proposed_km; s += l.stations; } }
-    const p = { id: m.id, c: 'me', n: m.name, city: m.city, at: pl, b, u, p: pp, s, lines: m.lines, f: m.featured, src: m.sources || [], ver: m.verified, ag: m.agency || 'Metro rail corporation', note: m.note };
+    const p = { id: m.id, c: 'me', n: m.name, city: m.city, cn: m.city_name || pl.name, area: m.area || '', at: pl, b, u, p: pp, s, lines: m.lines, f: m.featured, src: m.sources || [], ver: m.verified, ag: m.agency || 'Metro rail corporation', note: m.note };
     p.st = b > 0 ? 'b' : u > 0 ? 'u' : 'p'; p.pr = Math.round(100 * b / ((b + u + pp) || 1));
     p.states = [pl.state]; p.bs = { [pl.state]: { b, u, p: pp } }; ALL.push(p);
   }

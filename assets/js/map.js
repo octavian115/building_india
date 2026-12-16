@@ -150,7 +150,7 @@ function mapInto(fig, o) {
         const tot = p.b + p.u + p.p, R = v => Math.max(4, Math.sqrt(v)) * big;
         const t = `<b>${esc(p.n)}</b><br>Built ${fmt(p.b)} km · ${p.s} stations<br>Under construction ${fmt(p.u)} km<br>Proposed ${fmt(p.p)} km`;
         [['p', tot], ['u', p.b + p.u], ['b', p.b]].forEach(([st, v], i) => { if (v > 0 && o.show[st]) mets.push(pt(p.at.lon, p.at.lat, { id: p.id, r: R(v), c: K[st], a: st === 'b' ? 1 : .85, z: i, ln: 0, tip: t })); });
-        if (inSt(p.at)) labels.set(p.city, [p.at.lon, p.at.lat, NM(p.city)]);
+        if (inSt(p.at)) labels.set(p.city, [p.at.lon, p.at.lat, p.cn]);
       } else {
         pins.push(p);
       }

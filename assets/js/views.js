@@ -192,14 +192,14 @@ function metroView() {
     <input id="pq" type="search" placeholder="Search by city or state" value="${esc(S.q)}" aria-label="Search metro cities" autocomplete="off"></label><div class="fl" id="fl" role="group" aria-label="Filter by status"></div></div>
    <div class="scroll"><table class="ctbl"><thead><tr><th>City</th><th class="n">Built</th><th class="n">Building</th><th class="n">Proposed</th><th class="n">Stations</th><th>Split</th></tr></thead><tbody id="plist" data-c="me"></tbody></table></div><div id="pmore"></div></div></section>`;
 }
-const crow = p => `<tr data-go="${purl(p)}" tabindex="0"><td><a href="${purl(p)}">${esc(NM(p.city))}</a><small>${esc(stName(p.states[0]))}</small></td><td class="n">${fmt(p.b)}</td><td class="n">${fmt(p.u)}</td><td class="n">${fmt(p.p)}</td><td class="n">${p.s}</td><td style="min-width:90px">${stack(p)}</td></tr>`;
+const crow = p => `<tr data-go="${purl(p)}" tabindex="0"><td><a href="${purl(p)}">${esc(p.cn)}</a><small>${esc(p.area || stName(p.states[0]))}</small></td><td class="n">${fmt(p.b)}</td><td class="n">${fmt(p.u)}</td><td class="n">${fmt(p.p)}</td><td class="n">${p.s}</td><td style="min-width:90px">${stack(p)}</td></tr>`;
 
 const LIST_N = 10;
 function listBody() {
   const box = $('plist'); if (!box) return;
   const c = box.dataset.c, q = S.q.trim().toLowerCase();
   const base = ALL.filter(p => p.c === c && (c === 'me' || inState(p, S.state)));
-  const hay = p => [p.n, ...p.states.map(stName), ...(p.segs ? p.segs.flatMap(g => g.k.map(NM)) : [NM(p.city)])].join(' ').toLowerCase();
+  const hay = p => [p.n, ...p.states.map(stName), ...(p.segs ? p.segs.flatMap(g => g.k.map(NM)) : [p.cn, p.area])].join(' ').toLowerCase();
   const L = base.filter(p => (!S.f || p.st === S.f) && (!q || hay(p).includes(q)))
     .sort(c === 'me' ? (a, b) => b.b - a.b || b.u - a.u || b.p - a.p : (a, b) => 'ubp'.indexOf(a.st) - 'ubp'.indexOf(b.st) || b.km - a.km);
   const n = S.all || q ? L.length : Math.min(LIST_N, L.length), cnt = k => base.filter(p => !k || p.st === k).length;

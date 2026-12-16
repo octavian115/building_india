@@ -1,5 +1,5 @@
 {
- "_about": "Metro systems by city. built_km/stations are in service; uc_km under construction; proposed_km approved or proposed.",
+ "_about": "Metro systems by city. built_km/stations are in service; uc_km under construction; proposed_km approved or proposed. Optional city_name overrides the place name as the city label (e.g. Delhi NCR); optional area lists the towns the network reaches.",
  "updated": "2026-12-10",
  "national": {
   "network_km": 1155,
@@ -14,6 +14,8 @@
   {
    "id": "m-delhi",
    "city": "delhi",
+   "city_name": "Delhi NCR",
+   "area": "Delhi, Noida, Ghaziabad, Gurugram, Faridabad, Bahadurgarh",
    "name": "Delhi NCR Metro",
    "built_km": 394,
    "stations": 289,

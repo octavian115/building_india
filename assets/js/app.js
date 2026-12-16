@@ -19,7 +19,7 @@ const toast = t => { const e = $('toast'); e.textContent = t; e.classList.add('o
 function results() {
   const q = ($('q')?.value || '').trim().toLowerCase(), r = $('res'); if (!r) return;
   if (!q && !S.state) { r.innerHTML = ''; return; }
-  const hits = ALL.filter(p => inState(p, S.state) && (!q || (p.n + ' ' + p.states.map(stName).join(' ') + ' ' + (p.segs ? p.segs.flatMap(g => g.k.map(NM)).join(' ') : NM(p.city || '')) + ' ' + CAT[p.c].name).toLowerCase().includes(q)));
+  const hits = ALL.filter(p => inState(p, S.state) && (!q || (p.n + ' ' + p.states.map(stName).join(' ') + ' ' + (p.segs ? p.segs.flatMap(g => g.k.map(NM)).join(' ') : NM(p.city || '') + ' ' + (p.area || '')) + ' ' + CAT[p.c].name).toLowerCase().includes(q)));
   r.innerHTML = hits.length ? hits.slice(0, 30).map(p => `<a href="${purl(p)}">${pill(p.st)}<span>${esc(p.n)}</span><small>${CAT[p.c].name}</small></a>`).join('') : '<p class="note" style="padding:8px 10px;margin:0">No projects match. Try a city such as Pune or Surat.</p>';
 }
 
