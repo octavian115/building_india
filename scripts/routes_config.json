@@ -56,6 +56,12 @@
   "cprr": {"names": ["Chennai Peripher"], "buffer_km": 15, "grow": true},
   "hrrr": {"names": ["Hyderabad Regional Ring Road"], "buffer_km": 30},
   "horr": {"names": ["^Outer Ring Road$"], "refs": ["ORR"], "buffer_km": 20},
+  "lkoorr": {"names": ["^Lucknow Outer Ring Road$", "^Outer Ring Road$"], "buffer_km": 6},
+  "vnsrr": {"names": ["^Varanasi Ring Road$"], "buffer_km": 6},
+  "chnorr": {"names": ["^Outer Ring Road$"], "refs": ["SH234"], "buffer_km": 6},
+  "niceroad": {"names": ["^NICE (Road|Expressway)$"], "buffer_km": 6},
+  "jprrr": {"names": ["^Jaipur Outer Ring Road$", "^Jaipur Ring Road"], "refs": ["ORR", "NH148C"], "buffer_km": 6},
+  "madurairr": {"names": ["^Madurai North Ring Road$"], "buffer_km": 6},
   "ade": {"names": ["Amas.{0,3}Darbhanga"], "grow": true},
   "drae": {"names": ["Durg.{0,3}Raipur.{0,3}Arang"], "grow": true},
   "rrd": {"names": ["EC.?7\\b", "Bilaspur.{0,3}Ranchi"], "refs": ["EC7", "EC-7"], "buffer_km": 30, "grow": true}

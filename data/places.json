@@ -2070,6 +2070,144 @@
    "lon": 92.8,
    "lat": 26.63,
    "state": "AS"
+  },
+  "lkoorr_sitapur": {
+   "name": "Sitapur Rd",
+   "lon": 80.938,
+   "lat": 26.997,
+   "state": "UP"
+  },
+  "lkoorr_ayodhya": {
+   "name": "Ayodhya Rd",
+   "lon": 81.08,
+   "lat": 26.89,
+   "state": "UP"
+  },
+  "lkoorr_sultanpur": {
+   "name": "Sultanpur Rd",
+   "lon": 81.039,
+   "lat": 26.771,
+   "state": "UP"
+  },
+  "lkoorr_raebareli": {
+   "name": "Raebareli Rd",
+   "lon": 80.95,
+   "lat": 26.725,
+   "state": "UP"
+  },
+  "lkoorr_kanpur": {
+   "name": "Kanpur Rd",
+   "lon": 80.834,
+   "lat": 26.741,
+   "state": "UP"
+  },
+  "lkoorr_hardoi": {
+   "name": "Hardoi Rd",
+   "lon": 80.823,
+   "lat": 26.899,
+   "state": "UP"
+  },
+  "rajatalab": {
+   "name": "Rajatalab",
+   "lon": 82.825,
+   "lat": 25.271,
+   "state": "UP"
+  },
+  "harhua": {
+   "name": "Harhua",
+   "lon": 82.914,
+   "lat": 25.377,
+   "state": "UP"
+  },
+  "sandaha": {
+   "name": "Sandaha",
+   "lon": 83.101,
+   "lat": 25.33,
+   "state": "UP"
+  },
+  "revasa": {
+   "name": "Revasa",
+   "lon": 83.17,
+   "lat": 25.267,
+   "state": "UP"
+  },
+  "vandalur": {
+   "name": "Vandalur",
+   "lon": 80.079,
+   "lat": 12.886,
+   "state": "TN"
+  },
+  "nazarethpet": {
+   "name": "Nazarethpet",
+   "lon": 80.088,
+   "lat": 13.036,
+   "state": "TN"
+  },
+  "nemilichery": {
+   "name": "Nemilichery",
+   "lon": 80.052,
+   "lat": 13.12,
+   "state": "TN"
+  },
+  "puzhal": {
+   "name": "Puzhal",
+   "lon": 80.147,
+   "lat": 13.182,
+   "state": "TN"
+  },
+  "minjur": {
+   "name": "Minjur",
+   "lon": 80.26,
+   "lat": 13.269,
+   "state": "TN"
+  },
+  "nice_kanakapura": {
+   "name": "Kanakapura Rd",
+   "lon": 77.56,
+   "lat": 12.849,
+   "state": "KA"
+  },
+  "nice_mysururd": {
+   "name": "Mysuru Rd",
+   "lon": 77.492,
+   "lat": 12.882,
+   "state": "KA"
+  },
+  "nice_magadi": {
+   "name": "Magadi Rd",
+   "lon": 77.471,
+   "lat": 12.97,
+   "state": "KA"
+  },
+  "jprrr_ajmer": {
+   "name": "Ajmer Rd",
+   "lon": 75.677,
+   "lat": 26.86,
+   "state": "RJ"
+  },
+  "jprrr_tonk": {
+   "name": "Tonk Rd",
+   "lon": 75.87,
+   "lat": 26.727,
+   "state": "RJ"
+  },
+  "jprrr_agra": {
+   "name": "Agra Rd",
+   "lon": 75.927,
+   "lat": 26.875,
+   "state": "RJ"
+  },
+  "vadipatti": {
+   "name": "Vadipatti",
+   "lon": 77.98,
+   "lat": 10.068,
+   "state": "TN"
+  },
+  "thamaraipatti": {
+   "name": "Thamaraipatti",
+   "lon": 78.228,
+   "lat": 9.978,
+   "state": "TN"
   }
  }
 }
