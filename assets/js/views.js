@@ -152,47 +152,65 @@ function posts(items) {
 // Map and totals, then the state table (most built km first), then a searchable compact list of projects.
 // The list (S.q search, S.f status, S.all) redraws on its own in listBody(), so typing does not reload the map.
 function catView(c) {
+  if (c === 'me') return metroView();
   const C = CAT[c], st = S.state, o = stats(c, st);
-  const extra = c === 'me' ? `<div class="kv"><div><b>${fmt(o.b)} km</b><span>in service</span></div><div><b>${o.s}</b><span>stations open</span></div><div><b>${o.cities}</b><span>cities with metro</span></div><div><b>${fmt(o.b + o.u + o.p)} km</b><span>planned network</span></div></div>`
-    : `<div class="kv"><div><b>${fmt(o.b + o.u + o.p)} km</b><span>total tracked</span></div><div><b>${Math.round(100 * o.b / (o.b + o.u + o.p || 1))}%</b><span>already built</span></div></div>`;
-  const nat = c === 'me' && !st ? `<p class="note">National network: ${fmt(D.metro.national.network_km)} km in ${D.metro.national.cities} cities (<a href="${esc(D.metro.national.source.url)}">${esc(D.metro.national.source.label)}</a>). The map shows the systems we track in detail.</p>` : '';
+  const extra = `<div class="kv"><div><b>${fmt(o.b + o.u + o.p)} km</b><span>total tracked</span></div><div><b>${Math.round(100 * o.b / (o.b + o.u + o.p || 1))}%</b><span>already built</span></div></div>`;
   const srow = STATES.map(n => ({ n, o: stats(c, n) })).filter(r => r.o.b + r.o.u + r.o.p > 0)
     .sort((a, b) => b.o.b - a.o.b || b.o.u - a.o.u || b.o.p - a.o.p);
-  const th = `<th class="n">Built km</th><th class="n">Building</th><th class="n">Proposed</th>${c === 'me' ? '<th class="n">Stations</th>' : ''}<th>Split</th>`;
-  const td = r => `<td class="n">${fmt(r.o.b)}</td><td class="n">${fmt(r.o.u)}</td><td class="n">${fmt(r.o.p)}</td>${c === 'me' ? `<td class="n">${r.o.s}</td>` : ''}<td style="min-width:90px">${stack(r.o)}</td>`;
+  const th = `<th class="n">Built km</th><th class="n">Building</th><th class="n">Proposed</th><th>Split</th>`;
+  const td = r => `<td class="n">${fmt(r.o.b)}</td><td class="n">${fmt(r.o.u)}</td><td class="n">${fmt(r.o.p)}</td><td style="min-width:90px">${stack(r.o)}</td>`;
   return `<section class="band"><div class="wrap"><div class="hd2"><div><h1>${C.name}${st ? ' in ' + esc(st) : ''}</h1><p>Kilometres built, under construction and proposed. Tap a state in the table below, or on the map.</p></div>${stateSel('cs')}</div>
-   <div class="atlas"><div class="mapbox" id="map"></div><aside class="legend"><div><span class="note">${st ? 'State total' : 'All-India total'}</span><h3>${esc(st || 'All India')}</h3></div>${toggles(c, o)}${extra}${nat}${c === 'me' && st ? '<p class="note">Zoom in on a city to see each line in its own colour, or open the city\'s page for the whole network.</p>' : ''}<p class="note">Tap a status to show or hide it on the map.</p></aside></div></div></section>
+   <div class="atlas"><div class="mapbox" id="map"></div><aside class="legend"><div><span class="note">${st ? 'State total' : 'All-India total'}</span><h3>${esc(st || 'All India')}</h3></div>${toggles(c, o)}${extra}<p class="note">Tap a status to show or hide it on the map.</p></aside></div></div></section>
   <section class="band sbar"><div class="wrap"><div class="hd2"><div><h2>State by state</h2><p>Kilometres by status, most built first. Tap a row to filter the map and the list${st ? ', or tap it again for All India' : ''}.</p></div></div>
    <div class="scroll"><table><thead><tr><th>State</th>${th}</tr></thead><tbody>${srow.map(r => `<tr data-row="${esc(r.n)}" class="${r.n === st ? 'cur' : ''}" tabindex="0"><td>${esc(r.n)}</td>${td(r)}</tr>`).join('')}</tbody></table></div></div></section>
-  <section class="band"><div class="wrap"><div class="hd2"><div><h2 id="plh"></h2><p>${c === 'me' ? 'Each city has its own page with every line and its sources.' : 'Each one has its own page with the timeline and sources.'}</p></div></div>
+  <section class="band"><div class="wrap"><div class="hd2"><div><h2 id="plh"></h2><p>Each one has its own page with the timeline and sources.</p></div></div>
    <div class="ptools"><label class="srch"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l5 5" stroke="currentColor" stroke-width="2"/></svg>
-    <input id="pq" type="search" placeholder="Search by name or ${c === 'me' ? 'city' : 'city on the route'}" value="${esc(S.q)}" aria-label="Search ${esc(C.name.toLowerCase())}" autocomplete="off"></label><div class="fl" id="fl" role="group" aria-label="Filter by status"></div></div>
+    <input id="pq" type="search" placeholder="Search by name or city on the route" value="${esc(S.q)}" aria-label="Search ${esc(C.name.toLowerCase())}" autocomplete="off"></label><div class="fl" id="fl" role="group" aria-label="Filter by status"></div></div>
    <div class="plist" id="plist" data-c="${c}"></div><div id="pmore"></div></div></section>`;
 }
 
 // One slim row per project: status dot, name, length and states, then progress and date.
 function prow(p) {
   const sts = p.states.slice(0, 3).join(' · ') + (p.states.length > 3 ? ' +' + (p.states.length - 3) : '');
-  if (p.c === 'me') return `<a class="prow" href="${purl(p)}"><span class="dot ${p.st}" title="${LBL[p.st]}"></span>
-    <span class="pn"><b>${esc(p.n)}</b><small>${esc([...new Set([NM(p.city), stName(p.states[0])])].join(' · '))}</small></span>
-    <span class="pw"><b class="${p.b ? 'g' : ''}">${fmt(p.b)} km</b><small>${p.s} stations open</small></span></a>`;
   const when = p.st === 'b' ? `Opened ${md(p.due)}` : p.st === 'p' ? 'Proposed' : (p.open || p.due ? `Due ${md(p.open || p.due)}` : 'Building, no date');
   return `<a class="prow" href="${purl(p)}"><span class="dot ${p.st}" title="${LBL[p.st]}"></span>
     <span class="pn"><b>${esc(p.n)}</b><small>${fmt(p.km)} km · ${esc(sts)}</small></span>
     <span class="pw">${p.st === 'u' && p.pr ? `<b>${p.pr}%</b>` : ''}<small>${when}</small></span></a>`;
 }
 
+/* ---------- metro: city by city ---------- */
+// Metro is a city service, so this page never adds cities up by state: the map shows every city's
+// lines, and one table row per city, with search and status chips, replaces the state table and the list.
+function metroView() {
+  const o = stats('me', '');
+  return `<section class="band"><div class="wrap"><div class="hd2"><div><h1>Metro</h1><p>Kilometres in service, under construction and proposed, city by city. Tap a city on the map to zoom in on its lines, or a row below to open its page.</p></div></div>
+   <div class="atlas"><div class="mapbox" id="map"></div><aside class="legend"><div><span class="note">All-India total</span><h3>All India</h3></div>${toggles('me', o)}
+    <div class="kv"><div><b>${fmt(o.b)} km</b><span>in service</span></div><div><b>${o.s}</b><span>stations open</span></div><div><b>${o.cities}</b><span>cities with metro</span></div><div><b>${fmt(o.b + o.u + o.p)} km</b><span>planned network</span></div></div>
+    <p class="note">National network: ${fmt(D.metro.national.network_km)} km in ${D.metro.national.cities} cities (<a href="${esc(D.metro.national.source.url)}">${esc(D.metro.national.source.label)}</a>). The map shows the systems we track in detail.</p><p class="note">Tap a status to show or hide it on the map.</p></aside></div></div></section>
+  <section class="band sbar"><div class="wrap"><div class="hd2"><div><h2 id="plh"></h2><p>Kilometres built, under construction and proposed, and stations open. Most built first. Tap a city to open its page with every line.</p></div></div>
+   <div class="ptools"><label class="srch"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l5 5" stroke="currentColor" stroke-width="2"/></svg>
+    <input id="pq" type="search" placeholder="Search by city or state" value="${esc(S.q)}" aria-label="Search metro cities" autocomplete="off"></label><div class="fl" id="fl" role="group" aria-label="Filter by status"></div></div>
+   <div class="scroll"><table class="ctbl"><thead><tr><th>City</th><th class="n">Built</th><th class="n">Building</th><th class="n">Proposed</th><th class="n">Stations</th><th>Split</th></tr></thead><tbody id="plist" data-c="me"></tbody></table></div><div id="pmore"></div></div></section>`;
+}
+const crow = p => `<tr data-go="${purl(p)}" tabindex="0"><td><a href="${purl(p)}">${esc(NM(p.city))}</a><small>${esc(stName(p.states[0]))}</small></td><td class="n">${fmt(p.b)}</td><td class="n">${fmt(p.u)}</td><td class="n">${fmt(p.p)}</td><td class="n">${p.s}</td><td style="min-width:90px">${stack(p)}</td></tr>`;
+
 const LIST_N = 10;
 function listBody() {
   const box = $('plist'); if (!box) return;
   const c = box.dataset.c, q = S.q.trim().toLowerCase();
-  const base = ALL.filter(p => p.c === c && inState(p, S.state));
+  const base = ALL.filter(p => p.c === c && (c === 'me' || inState(p, S.state)));
   const hay = p => [p.n, ...p.states.map(stName), ...(p.segs ? p.segs.flatMap(g => g.k.map(NM)) : [NM(p.city)])].join(' ').toLowerCase();
   const L = base.filter(p => (!S.f || p.st === S.f) && (!q || hay(p).includes(q)))
-    .sort(c === 'me' ? (a, b) => b.b - a.b || (b.u + b.p) - (a.u + a.p) : (a, b) => 'ubp'.indexOf(a.st) - 'ubp'.indexOf(b.st) || b.km - a.km);
+    .sort(c === 'me' ? (a, b) => b.b - a.b || b.u - a.u || b.p - a.p : (a, b) => 'ubp'.indexOf(a.st) - 'ubp'.indexOf(b.st) || b.km - a.km);
   const n = S.all || q ? L.length : Math.min(LIST_N, L.length), cnt = k => base.filter(p => !k || p.st === k).length;
-  const one = c === 'me' ? 'metro system' : c === 'fr' ? 'freight corridor' : 'expressway', many = c === 'me' ? 'metro systems' : c === 'fr' ? 'freight corridors' : 'expressways';
-  $('fl').innerHTML = [['', 'All'], ['b', c === 'me' ? 'Running' : 'Open'], ['u', LBL.u], ['p', LBL.p]].filter(([k]) => !k || cnt(k))
+  if (c === 'me') { // city table: every city, no Show all
+    $('fl').innerHTML = [['', 'All'], ['b', 'Running'], ['u', LBL.u], ['p', LBL.p]].filter(([k]) => !k || cnt(k)).map(([k, l]) => `<button class="chip" data-f="${k}" aria-pressed="${S.f === k}">${k ? `<span class="dot ${k}"></span>` : ''}${l} <small>${cnt(k)}</small></button>`).join('');
+    $('plh').textContent = L.length === base.length ? `${L.length} cities` : `${L.length} of ${base.length} cities`;
+    box.innerHTML = L.map(crow).join('') || `<tr><td colspan="6" class="mut">${q ? `No city matches “${esc(S.q)}”.` : 'No cities match these filters.'}</td></tr>`;
+    $('pmore').innerHTML = ''; return;
+  }
+  const one = c === 'fr' ? 'freight corridor' : 'expressway', many = c === 'fr' ? 'freight corridors' : 'expressways';
+  $('fl').innerHTML = [['', 'All'], ['b', 'Open'], ['u', LBL.u], ['p', LBL.p]].filter(([k]) => !k || cnt(k))
     .map(([k, l]) => `<button class="chip" data-f="${k}" aria-pressed="${S.f === k}">${k ? `<span class="dot ${k}"></span>` : ''}${l} <small>${cnt(k)}</small></button>`).join('');
   $('plh').textContent = `${L.length} ${L.length === 1 ? one : many}${S.state ? ' in ' + S.state : ''}`;
   box.innerHTML = L.slice(0, n).map(prow).join('') || `<div class="empty">${q ? `Nothing matches “${esc(S.q)}”. Try a city such as Pune or Surat.` : 'No projects match these filters.'}</div>`;

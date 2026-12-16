@@ -289,3 +289,7 @@ footer p{max-width:46ch}
 .pw{text-align:right;white-space:nowrap}.pw b{font-family:var(--disp);font-weight:600;color:var(--u)}.pw b.g{color:var(--b)}
 .plist .empty{grid-column:1/-1;margin-top:14px}
 .more{margin-top:16px;width:100%;max-width:520px;min-height:48px;border-radius:999px;border:1px solid var(--rule);background:none;color:#fff;font-size:16px;cursor:pointer}.more:hover{border-color:#fff}
+.ctbl td small{display:block;color:var(--mut);font-size:13px}.ctbl td a{color:#fff;text-decoration:none;font-weight:500}
+.ctbl tbody tr[data-go]{cursor:pointer}.ctbl tbody tr[data-go]:hover{background:var(--card2)}.ctbl tbody tr[data-go]:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+@media(max-width:600px){.ctbl th:last-child,.ctbl td:last-child:not([colspan]){display:none}}
+@media(max-width:600px){.ctbl td:first-child{word-break:break-word;hyphens:auto}.ctbl th,.ctbl td{padding-inline:4px}}
