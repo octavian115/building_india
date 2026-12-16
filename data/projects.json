@@ -1,6 +1,6 @@
 {
  "_about": "Linear projects: expressways (ex) and freight corridors (fr). Segments run through named places in order. open_km is km open to traffic (null = unknown). progress is physical progress % (null = no sourced figure), due is YYYY-MM. verified is the date a person last checked the entry against its sources (null = not yet checked).",
- "updated": "2026-12-11",
+ "updated": "2026-12-16",
  "projects": [
   {
    "id": "dme",
@@ -4336,6 +4336,362 @@
     }
    ],
    "verified": null
+  },
+  {
+   "id": "lkoorr",
+   "category": "ex",
+   "name": "Lucknow Outer Ring Road (Kisan Path)",
+   "length_km": 104,
+   "open_km": 104,
+   "cost": "₹5,000+ cr",
+   "agency": "NHAI",
+   "approved": null,
+   "started": null,
+   "due": "2024-03",
+   "opening": null,
+   "progress": 100,
+   "featured": false,
+   "segments": [
+    {
+     "status": "b",
+     "via": [
+      "lkoorr_sitapur",
+      "lkoorr_ayodhya",
+      "lkoorr_sultanpur",
+      "lkoorr_raebareli",
+      "lkoorr_kanpur",
+      "lkoorr_hardoi",
+      "lkoorr_sitapur"
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "date": "Mar 2019",
+     "text": "First 15 km completed and opened",
+     "state": "done"
+    },
+    {
+     "date": "Mar 2024",
+     "text": "PM inaugurates the 104 km ring road; Sitapur Road stretch finished soon after load tests",
+     "state": "done"
+    },
+    {
+     "date": "Apr 2026",
+     "text": "NHAI proposes service lanes along Kisan Path (about ₹185 cr)",
+     "state": "future"
+    }
+   ],
+   "note": "A full 104 km, six-lane ring road around Lucknow linking every radial highway (Sitapur, Ayodhya, Sultanpur, Raebareli, Kanpur, Hardoi roads), with Kisan Path as its eastern arc. Heavy vehicles are routed onto it instead of through the city.",
+   "sources": [
+    {
+     "label": "Knocksense (Mar 2024)",
+     "url": "https://www.knocksense.com/lucknow/lucknow-news-all-you-need-to-know-about-the-newly-inaugurated-outer-ring-road-corridor"
+    },
+    {
+     "label": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Lucknow_Outer_Ring_Road_(NH_230)"
+    }
+   ],
+   "verified": "2026-12-16"
+  },
+  {
+   "id": "vnsrr",
+   "category": "ex",
+   "name": "Varanasi Ring Road",
+   "length_km": 61,
+   "open_km": 61,
+   "cost": "₹2,719 cr",
+   "agency": "NHAI",
+   "approved": null,
+   "started": null,
+   "due": "2027-01",
+   "opening": null,
+   "progress": null,
+   "featured": false,
+   "segments": [
+    {
+     "status": "b",
+     "via": [
+      "rajatalab",
+      "harhua",
+      "sandaha"
+     ]
+    },
+    {
+     "status": "u",
+     "via": [
+      "sandaha",
+      "revasa"
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "date": "Nov 2018",
+     "text": "Phase 1 Harhua–Sandaha (16.6 km, four-lane, ₹759 cr) opens",
+     "state": "done"
+    },
+    {
+     "date": "Oct 2021",
+     "text": "Rajatalab–Harhua (17 km, six-lane, ₹1,011 cr) opens",
+     "state": "done"
+    },
+    {
+     "date": "Jun 2025",
+     "text": "One carriageway of the Ganga bridge opens, completing the loop to Revasa (NH-19)",
+     "state": "done"
+    },
+    {
+     "date": "Apr 2026",
+     "text": "Heavy vehicles barred from the single-carriageway Ganga bridge",
+     "state": "done"
+    },
+    {
+     "date": "Early 2027",
+     "text": "Second carriageway of the Ganga bridge (Sandaha–Revasa, ₹949 cr) expected",
+     "state": "next"
+    }
+   ],
+   "note": "A 61 km ring road on Varanasi's west, north and east sides, closing the loop with the NH-19 bypass in the south. Fully drivable since June 2025, but the Ganga bridge on the Sandaha–Revasa stretch still has only one carriageway open and trucks are barred from it.",
+   "sources": [
+    {
+     "label": "Kashi Dwar (Dec 2026)",
+     "url": "https://kashidwar.com/en/projects/varanasi-ring-road"
+    },
+    {
+     "label": "Business Standard (Nov 2018)",
+     "url": "https://business-standard.com/article/pti-stories/pm-inaugurates-ring-road-babatpur-airport-road-in-varanasi-118111201212_1.html"
+    }
+   ],
+   "verified": "2026-12-16"
+  },
+  {
+   "id": "chnorr",
+   "category": "ex",
+   "name": "Chennai Outer Ring Road (Vandalur–Minjur)",
+   "length_km": 62,
+   "open_km": 62,
+   "cost": null,
+   "agency": "TNRDC / Tamil Nadu Highways",
+   "approved": null,
+   "started": 2010,
+   "due": "2021-02",
+   "opening": null,
+   "progress": 100,
+   "featured": false,
+   "segments": [
+    {
+     "status": "b",
+     "via": [
+      "vandalur",
+      "nazarethpet",
+      "nemilichery",
+      "puzhal",
+      "minjur"
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "date": "Aug 2010",
+     "text": "Work begins on Phase I (₹1,082 cr)",
+     "state": "done"
+    },
+    {
+     "date": "Aug 2014",
+     "text": "Phase I Vandalur–Nemilichery (29.65 km) opens",
+     "state": "done"
+    },
+    {
+     "date": "Feb 2021",
+     "text": "Phase II Nemilichery–Minjur (33 km) opens; whole road in use",
+     "state": "done"
+    }
+   ],
+   "note": "A 62 km outer ring road on Chennai's western edge, from GST Road at Vandalur to the coast at Minjur, crossing the Bengaluru, Tiruvallur and Kolkata highways. Fully open since February 2021.",
+   "sources": [
+    {
+     "label": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Outer_Ring_Road,_Chennai"
+    },
+    {
+     "label": "The News Minute (Feb 2021)",
+     "url": "https://www.thenewsminute.com/tamil-nadu/second-phase-chennais-outer-ring-road-now-open-public-143070"
+    },
+    {
+     "label": "CMDA",
+     "url": "https://cmdachennai.gov.in/outerringroad.html"
+    }
+   ],
+   "verified": "2026-12-16"
+  },
+  {
+   "id": "niceroad",
+   "category": "ex",
+   "name": "Bengaluru NICE Road (Peripheral Road and Link Road)",
+   "length_km": 49.5,
+   "open_km": 49.5,
+   "cost": null,
+   "agency": "Nandi Infrastructure Corridor Enterprises (private, tolled)",
+   "approved": null,
+   "started": null,
+   "due": null,
+   "opening": null,
+   "progress": 100,
+   "featured": false,
+   "segments": [
+    {
+     "status": "b",
+     "via": [
+      "hosurroad",
+      "nice_kanakapura",
+      "nice_mysururd",
+      "nice_magadi",
+      "tumkurroad"
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "date": "Mar 2019",
+     "text": "41 km peripheral road, 8.5 km link road and 4 km of expressway in use",
+     "state": "done"
+    },
+    {
+     "date": "Mar 2026",
+     "text": "New 1.5 km link from Mysuru Road (Deepanjali Nagar) opens for trial",
+     "state": "done"
+    }
+   ],
+   "note": "A tolled, access-controlled expressway curving around south-west Bengaluru from Hosur Road (Electronic City) to Tumakuru Road, with a link road into the city. It is the only built part of the planned Bengaluru–Mysuru Infrastructure Corridor.",
+   "sources": [
+    {
+     "label": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Bengaluru%E2%80%93Mysore_Infrastructure_Corridor"
+    },
+    {
+     "label": "Deccan Herald (Mar 2026)",
+     "url": "https://www.deccanherald.com/india/karnataka/bengaluru/15-km-bengalurus-nice-road-stretch-opened-for-trial-run-3942129"
+    }
+   ],
+   "verified": null
+  },
+  {
+   "id": "jprrr",
+   "category": "ex",
+   "name": "Jaipur Ring Road (South, NH-148C)",
+   "length_km": 47,
+   "open_km": 47,
+   "cost": null,
+   "agency": "JDA / NHAI",
+   "approved": null,
+   "started": 2011,
+   "due": "2020-11",
+   "opening": null,
+   "progress": null,
+   "featured": false,
+   "segments": [
+    {
+     "status": "b",
+     "via": [
+      "jprrr_ajmer",
+      "jprrr_tonk",
+      "jprrr_agra"
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "date": "May 2011",
+     "text": "Construction contract awarded",
+     "state": "done"
+    },
+    {
+     "date": "Mar 2019",
+     "text": "Ajmer Road–Tonk Road section inaugurated",
+     "state": "done"
+    },
+    {
+     "date": "Nov 2020",
+     "text": "Tonk Road–Agra Road section opens; southern ring complete",
+     "state": "done"
+    },
+    {
+     "date": "Dec 2025",
+     "text": "First cloverleaf loop opens at Mahapura; more loops follow",
+     "state": "done"
+    },
+    {
+     "date": "Apr 2026",
+     "text": "Northern ring (about 100 km, Agra Road–Ajmer Road) still at land acquisition",
+     "state": "future"
+    }
+   ],
+   "note": "A 47 km, six-lane access-controlled ring road across Jaipur's south, from Ajmer Road to Agra Road via Tonk Road, with service roads both sides. Only the southern half exists: the northern half is still at land acquisition, so it is not shown.",
+   "sources": [
+    {
+     "label": "Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Ring_Road,_Jaipur"
+    },
+    {
+     "label": "Patrika (Apr 2026)",
+     "url": "https://www.patrika.com/en/jaipur-news/jaipur-ring-road-project-nhai-may-lose-control-of-key-infrastructure-project-in-jaipur-20471199"
+    },
+    {
+     "label": "Visit in Rajasthan (Dec 2025)",
+     "url": "https://jaipur.visitinrajasthan.com/?p=8214"
+    }
+   ],
+   "verified": "2026-12-16"
+  },
+  {
+   "id": "madurairr",
+   "category": "ex",
+   "name": "Madurai North Ring Road (Vadipatti–Thamaraipatti)",
+   "length_km": 29.96,
+   "open_km": 29.96,
+   "cost": "₹1,025 cr",
+   "agency": "NHAI",
+   "approved": null,
+   "started": null,
+   "due": "2026-07",
+   "opening": null,
+   "progress": 100,
+   "featured": false,
+   "segments": [
+    {
+     "status": "b",
+     "via": [
+      "vadipatti",
+      "thamaraipatti"
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "date": "Jul 2026",
+     "text": "NHAI opens the 30 km four-lane ring road to traffic",
+     "state": "done"
+    },
+    {
+     "date": "Oct 2026",
+     "text": "PM formally inaugurates it",
+     "state": "done"
+    }
+   ],
+   "note": "A new 30 km four-lane bypass around Madurai's north, linking NH-44 (Dindigul side) at Vadipatti with NH-38 (Tiruchi side) at Thamaraipatti, so through traffic skips the city. Built under Bharatmala.",
+   "sources": [
+    {
+     "label": "Indian Infrastructure (2026)",
+     "url": "https://indianinfrastructure.com/2026/07/15/nhai-opens-rs-10-24-billion-madurai-ring-road-project-for-traffic/"
+    },
+    {
+     "label": "B2B Purchase (Oct 2026)",
+     "url": "https://b2bpurchase.com/madurai-ring-road-opens-a-faster-link-between-two-national-highways/"
+    }
+   ],
+   "verified": "2026-12-16"
   },
   {
    "id": "aorr",
