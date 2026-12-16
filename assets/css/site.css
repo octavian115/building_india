@@ -273,3 +273,19 @@ footer p{max-width:46ch}
 .mlg small{display:block;color:var(--mut);font-size:13px}
 .mlg{max-height:min(560px,62vh);overflow:auto}
 @media(max-width:900px){.mlg{max-height:none}}
+/* category pages: state table under the map, then search + compact project list */
+.sbar{padding-block:clamp(28px,4vw,48px)}
+.ptools{display:grid;gap:12px;margin-bottom:14px}
+.srch{display:flex;align-items:center;gap:10px;border:1px solid var(--rule);border-radius:999px;padding:0 16px;background:var(--card);color:var(--mut);max-width:520px}
+.srch:focus-within{border-color:#fff}
+.srch input{flex:1;min-height:46px;border:0;background:none;color:#fff;font:16px var(--body);outline:0}
+.fl{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.fl .chip{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:38px;font-size:14px}.fl .dot{width:9px;height:9px}.fl small{color:var(--mut)}
+.plist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));column-gap:28px;border-top:1px solid var(--rule)}
+.prow{display:grid;grid-template-columns:12px minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px 4px;border-bottom:1px solid var(--rule);text-decoration:none;color:var(--ink);min-height:60px}
+.prow:hover{background:var(--card)}.prow:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+.prow .dot{width:10px;height:10px}
+.pn b{display:block;font-weight:500;line-height:1.25}.pn small,.pw small{display:block;color:var(--mut);font-size:13px}
+.pw{text-align:right;white-space:nowrap}.pw b{font-family:var(--disp);font-weight:600;color:var(--u)}.pw b.g{color:var(--b)}
+.plist .empty{grid-column:1/-1;margin-top:14px}
+.more{margin-top:16px;width:100%;max-width:520px;min-height:48px;border-radius:999px;border:1px solid var(--rule);background:none;color:#fff;font-size:16px;cursor:pointer}.more:hover{border-color:#fff}

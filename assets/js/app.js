@@ -68,7 +68,7 @@ function render() {
     main.innerHTML = airView(); document.title = "Airports: what's new · Building India";
     map = { cats: ['ai'], state: S.state, show: S.show, only: new Set(airShown().map(p => p.id)), onState: n => { S.state = S.state === n ? '' : n; render(); } };
   } else if (R[h]) {
-    main.innerHTML = catView(R[h]); document.title = CAT[R[h]].name + ' · Building India';
+    main.innerHTML = catView(R[h]); listBody(); document.title = CAT[R[h]].name + ' · Building India';
     map = { cats: [R[h]], state: S.state, show: S.show, lines: R[h] === 'me' && !!S.state, onState: n => { S.state = S.state === n ? '' : n; render(); } };
   } else if (h === 'cities' || h.startsWith('city-')) {
     main.innerHTML = citiesView(h.slice(5)); document.title = '3D cities · Building India'; renderNav('cities'); mountCity(h.slice(5)); return;
@@ -112,7 +112,11 @@ document.addEventListener('click', e => {
   const pre = e.target.closest('[data-pre]');
   if (pre) { const [g, t] = pre.dataset.pre.split(','); $('g').value = g; $('t').value = t; $('g').oninput(); return; }
   const r = e.target.closest('[data-row]');
-  if (r) { S.state = S.state === r.dataset.row ? '' : r.dataset.row; render(); scrollTo({ top: 0, behavior: 'smooth' }); return; }
+  if (r) { const y = scrollY; S.state = S.state === r.dataset.row ? '' : r.dataset.row; S.all = false; render(); scrollTo(0, y); return; } // stay at the table; the list below it updates
+  const fl = e.target.closest('[data-f]');
+  if (fl) { S.f = fl.dataset.f; S.all = false; listBody(); return; }
+  const mo = e.target.closest('[data-more]');
+  if (mo) { S.all = mo.dataset.more === '1'; listBody(); if (!S.all) $('plh').scrollIntoView({ behavior: 'smooth' }); return; }
   const f = e.target.closest('#fol');
   if (f) { const id = CUR, i = FOL.indexOf(id); if (i >= 0) { FOL.splice(i, 1); toast('Unfollowed'); } else { FOL.push(id); toast('Following. Find it under Following.'); } saveF();
     const on = FOL.includes(id); f.classList.toggle('on', on); f.textContent = on ? 'Following ✓' : '+ Follow'; f.setAttribute('aria-pressed', on); renderNav(CAT[BY[id].c].slug); return; }
@@ -123,7 +127,7 @@ document.addEventListener('click', e => {
 document.addEventListener('mouseover', e => { const a = e.target.closest && e.target.closest('.acard'); if (LMAP && LMAP.hiAirport && $('alist-on')) LMAP.hiAirport(a ? a.dataset.id : ''); });
 document.addEventListener('keydown', e => { const r = e.target.closest && e.target.closest('[data-row]'); if (r && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); r.click(); } });
 document.addEventListener('change', e => { if (e.target.id === 'cs') { S.state = e.target.value; render(); } if (e.target.id === 'hs') { S.state = e.target.value; refreshAtlas(); } });
-document.addEventListener('input', e => { if (e.target.id === 'q') results(); if (e.target.id === 'rr') { stopReplay(); setReplay(+e.target.value); } });
+document.addEventListener('input', e => { if (e.target.id === 'q') results(); if (e.target.id === 'pq') { S.q = e.target.value; listBody(); } if (e.target.id === 'rr') { stopReplay(); setReplay(+e.target.value); } });
 
 // replay the map year by year (home atlas)
 let RPT = 0;
@@ -144,7 +148,7 @@ document.addEventListener('click', e => {
   RPT = setInterval(() => { y++; if (!$('rr')) return stopReplay(); setReplay(y); if (y >= +r.max) stopReplay(); }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 1400 : 800);
 });
 document.addEventListener('submit', e => { e.preventDefault(); const a = document.querySelector('#res a'); if (a) location.hash = a.getAttribute('href'); });
-addEventListener('hashchange', () => { const h = location.hash.slice(1); if ((h === 'atlas' || h === 'calc') && onHome()) { $(h).scrollIntoView({ behavior: 'smooth' }); return; } render(); scrollTo(0, 0); });
+addEventListener('hashchange', () => { const h = location.hash.slice(1); S.q = ''; S.f = ''; S.all = false; if ((h === 'atlas' || h === 'calc') && onHome()) { $(h).scrollIntoView({ behavior: 'smooth' }); return; } render(); scrollTo(0, 0); });
 
 loadAll().then(() => { renderTicker(); render(); }).catch(e => {
   console.error('init', e && e.stack || e);
