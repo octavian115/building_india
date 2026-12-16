@@ -1040,22 +1040,27 @@
     {
      "status": "u",
      "via": [
-      "varanasi",
-      "gaya"
+      "revasa",
+      "bhabua",
+      "rohtas_vke",
+      "aurangabad_br",
+      "imamganj"
      ]
     },
     {
      "status": "u",
      "via": [
-      "gaya",
+      "imamganj",
+      "chatra",
       "hazaribagh",
-      "ranchi"
+      "ramgarh",
+      "bokaro"
      ]
     },
     {
      "status": "p",
      "via": [
-      "ranchi",
+      "bokaro",
       "purulia",
       "bankura",
       "uluberia"
@@ -1079,9 +1084,49 @@
      "state": "done"
     },
     {
-     "date": "Aug 2025",
-     "text": "Works awarded in UP, Bihar, Jharkhand; WB DPR awarded",
+     "date": "Jul 2025",
+     "text": "Package 7 in Gaya (33.5 km, ₹1,248 cr) starts work, due Jun 2027",
      "state": "done"
+    },
+    {
+     "date": "Aug 2025",
+     "text": "Works awarded in UP, Bihar, Jharkhand; West Bengal DPR awarded",
+     "state": "done"
+    },
+    {
+     "date": "Sep 2025",
+     "text": "Package 13 to the Jharkhand–Bengal border (28.7 km, HG Infra, ₹925 cr) gets its start date, with 730 days to finish",
+     "state": "done"
+    },
+    {
+     "date": "May 2026",
+     "text": "Uttar Pradesh stretch (Package 1, from Varanasi Ring Road) nearly 50% complete",
+     "state": "done"
+    },
+    {
+     "date": "Jul 2026",
+     "text": "Government tells Parliament no km yet completed in Bihar, Jharkhand or Bengal",
+     "state": "done"
+    },
+    {
+     "date": "Oct 2026",
+     "text": "Package 7 in Gaya reaches about 36% physical progress (NHAI site visit, 16 Oct)",
+     "state": "done"
+    },
+    {
+     "date": "Oct 2026",
+     "text": "Land for the Hazaribagh interchange (733 acres) acquired and work begun",
+     "state": "done"
+    },
+    {
+     "date": "Jun 2027",
+     "text": "Package 7 (Gaya) scheduled completion",
+     "state": "future"
+    },
+    {
+     "date": "Sep 2027",
+     "text": "Package 13 (Jharkhand–Bengal border) scheduled completion",
+     "state": "future"
     },
     {
      "date": "Mar 2028",
@@ -1089,7 +1134,7 @@
      "state": "future"
     }
    ],
-   "note": "610 km six-lane greenfield corridor; works awarded in UP, Bihar and Jharkhand (UP stretch ~50% by May 2026) while West Bengal stretch is still at DPR/land-acquisition stage after alignment revision. No section open: PIB shows 0 km completed in Bihar, Jharkhand and West Bengal as of Jul 2026.",
+   "note": "610 km six-lane greenfield corridor from the Varanasi Ring Road (Chandauli) to NH-16 near Uluberia. The first packages are the furthest along: the Uttar Pradesh stretch of Package 1 was nearly 50% done in May 2026, and Package 7 in Gaya was about 36% done in October 2026. Jharkhand packages have forest clearances and work has started in parts. The West Bengal stretch is still at DPR and land acquisition, and its alignment may change over wildlife concerns. No section is open yet.",
    "sources": [
     {
      "label": "Business Today (11 May 2026)",
@@ -1100,6 +1145,22 @@
      "url": "https://swarajyamag.com/amp/story/news-brief/varanasikolkata-expressway-progress-slows-in-west-bengal-as-alignment-revision-stalls-work"
     },
     {
+     "label": "Voice of Bihar, Package 7 site visit (16 Oct 2026)",
+     "url": "https://www.voiceofbihar.in/varanasi-ranchi-kolkata-expressway-gaya-package-vii-36-percent-progress/"
+    },
+    {
+     "label": "Patna Press, Bihar stretch (16 Oct 2026)",
+     "url": "https://patnapress.com/varanasi-kolkata-expressway-bihar-162-km-road-tourism-industry/"
+    },
+    {
+     "label": "Stocktwits/CNBC-TV18, Package 13 appointed date (Oct 2025)",
+     "url": "https://stocktwits.com/news-articles/markets/equity/hg-infra-engineering-share-price-arm-gets-appointed-date-for-rs-925-crore-varanasi-kolkata-highway-project-19699843/chCYRQER3aa"
+    },
+    {
+     "label": "Black Ridge Research, project profile (2026)",
+     "url": "https://www.blackridgeresearch.com/project-profiles/varanasi-ranchi-kolkata-expressway-cost-contractors-length-completion-date-latest-news-updates"
+    },
+    {
      "label": "PIB, MoRTH Rajya Sabha reply: National High-Speed Corridors state-wise (22 Jul 2026)",
      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2287761&reg=1&lang=1"
     },
@@ -1108,7 +1169,7 @@
      "url": "https://en.wikipedia.org/wiki/Varanasi%E2%80%93Kolkata_Expressway"
     }
    ],
-   "verified": "2026-12-11"
+   "verified": "2026-12-16"
   },
   {
    "id": "gse",
