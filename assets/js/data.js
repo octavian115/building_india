@@ -4,7 +4,7 @@
 const DATA_BASE = 'data/';
 const D = {}; // raw files: meta, places, projects, metro, airports, news, macro, states (geo)
 let ALL = [], BY = {}, RT = {}, STATES = [], SN = {}, CAT = {}, PL = {};
-const CC = { ex: '#f7a873', me: '#6fc9ea', fr: '#f3e67c', ra: '#a99af5', ai: '#f590c6' };
+const CC = { ex: '#f7a873', me: '#6fc9ea', fr: '#f3e67c', ai: '#f590c6' };
 const LBL = { b: 'Built', u: 'Under construction', p: 'Proposed' };
 const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const TODAY = new Date();
@@ -38,7 +38,7 @@ function derive() {
   CAT = {}; for (const [k, v] of Object.entries(D.meta.categories)) CAT[k] = v;
   STATES = D.states.features.map(f => f.properties.st_nm).sort();
   ALL = [];
-  // linear projects: expressways, freight, rail
+  // linear projects: expressways and freight corridors
   for (const r of D.projects.projects) {
     const p = { id: r.id, c: r.category, n: r.name, km: r.length_km, cost: r.cost, ag: r.agency, y: [r.approved, r.started], due: r.due, open: r.opening, pr: r.progress ?? 0, f: r.featured, tl: r.timeline, note: r.note, src: r.sources || [], ver: r.verified, ch: r.cost_history || null };
     let raw = 0;
@@ -59,9 +59,10 @@ function derive() {
     p.st = b > 0 ? 'b' : u > 0 ? 'u' : 'p'; p.pr = Math.round(100 * b / ((b + u + pp) || 1));
     p.states = [pl.state]; p.bs = { [pl.state]: { b, u, p: pp } }; ALL.push(p);
   }
-  // airports
+  // airports: new (greenfield) airports and big new terminals; opened = when it took passengers, due = target
   for (const a of D.airports.airports) {
-    const p = { id: a.id, c: 'ai', n: a.name, at: { lon: a.lon, lat: a.lat, state: a.state }, st: a.status, cap: a.capacity_mppa, cost: a.cost, due: a.due, pr: a.progress ?? 0, open: a.opening, f: a.featured, note: a.note, src: a.sources || [], ver: a.verified, ag: a.operator || 'Airport developer' };
+    const p = { id: a.id, c: 'ai', n: a.name, short: a.short || a.name, kind: a.kind || 'new', at: { lon: a.lon, lat: a.lat, state: a.state }, st: a.status, cap: a.capacity_mppa, cost: a.cost,
+      opened: a.opened, due: a.status === 'b' ? a.opened : a.due, hl: a.headline, what: a.what, pr: a.progress ?? null, f: a.featured, note: a.note, src: a.sources || [], ver: a.verified, ag: a.kind === 'terminal' ? 'New terminal' : 'New airport' };
     p.states = [a.state]; ALL.push(p);
   }
   BY = {}; const seen = {};
@@ -81,6 +82,10 @@ function years(p) {
   const start = p.y?.[1] || p.y?.[0] || (open ? open - 3 : null), appr = p.y?.[0] || start;
   return { appr, start, open };
 }
+
+// An airport's one-line status, e.g. "New terminal opened Mar 2025" (same rule as air_line() in scripts/build_pages.py)
+const airLine = p => p.hl || (p.st === 'b' ? (p.kind === 'terminal' ? 'New terminal opened ' : 'Opened ') + md(p.opened)
+  : (p.st === 'u' ? 'Under construction' : 'Approved') + (p.due ? ', opening ' + md(p.due) : ''));
 
 const inState = (p, st) => !st || p.states.some(c => stName(c) === st);
 

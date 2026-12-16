@@ -64,6 +64,9 @@ function render() {
     if (p.id !== PAGE) { location.replace(purl(p)); return; } // old #p-<id> links move to the project's own page
     CUR = p.id; main.innerHTML = projView(p); cur = CAT[p.c].slug; document.title = p.n + ' · Building India';
     map = { cats: [p.c], focus: p.id, box: p._box, show: { b: 1, u: 1, p: 1 }, lines: p.c === 'me' };
+  } else if (R[h] === 'ai') {
+    main.innerHTML = airView(); document.title = "Airports: what's new · Building India";
+    map = { cats: ['ai'], state: S.state, show: S.show, only: new Set(airShown().map(p => p.id)), onState: n => { S.state = S.state === n ? '' : n; render(); } };
   } else if (R[h]) {
     main.innerHTML = catView(R[h]); document.title = CAT[R[h]].name + ' · Building India';
     map = { cats: [R[h]], state: S.state, show: S.show, lines: R[h] === 'me' && !!S.state, onState: n => { S.state = S.state === n ? '' : n; render(); } };
@@ -79,7 +82,7 @@ function render() {
   if (CUR && BY[CUR].c === 'me') metroGeo().then(g => { const el = $('mlg'); if (el && CUR) el.innerHTML = metroLegend(BY[CUR], g); });
 }
 function renderHome() {
-  $('main').innerHTML = home(); document.title = 'Building India · Track every expressway, metro and rail project';
+  $('main').innerHTML = home(); document.title = 'Building India · Track every expressway, metro and new airport';
   renderNav('home'); results(); wireStory(); wireCalc();
   mountMap({ cats: S.cats, state: S.state, show: S.show, onState: n => { S.state = S.state === n ? '' : n; refreshAtlas(); } });
   const mk = $('mk'); if (mk) requestAnimationFrame(() => requestAnimationFrame(() => { mk.style.left = mk.dataset.to; }));
@@ -102,6 +105,8 @@ const onHome = () => !!$('atlas');
 document.addEventListener('click', e => {
   const t = e.target.closest('[data-tg]');
   if (t) { const k = t.dataset.tg; S.show[k] = S.show[k] ? 0 : 1; if (!S.show.b && !S.show.u && !S.show.p) S.show[k] = 1; onHome() ? refreshAtlas() : render(); return; }
+  const kd = e.target.closest('[data-kind]');
+  if (kd) { S.kind = kd.dataset.kind; render(); return; }
   const c = e.target.closest('[data-cat]');
   if (c) { const k = c.dataset.cat, i = S.cats.indexOf(k); if (i >= 0 && S.cats.length > 1) S.cats.splice(i, 1); else if (i < 0) S.cats.push(k); refreshAtlas(); return; }
   const pre = e.target.closest('[data-pre]');
@@ -114,6 +119,8 @@ document.addEventListener('click', e => {
   const sc = e.target.closest('[data-sc]');
   if (sc) { const box = $('soon'); box.scrollBy({ left: +sc.dataset.sc * box.clientWidth * .8, behavior: 'smooth' }); }
 });
+// airports page: hovering a card lights up its pin
+document.addEventListener('mouseover', e => { const a = e.target.closest && e.target.closest('.acard'); if (LMAP && LMAP.hiAirport && $('alist-on')) LMAP.hiAirport(a ? a.dataset.id : ''); });
 document.addEventListener('keydown', e => { const r = e.target.closest && e.target.closest('[data-row]'); if (r && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); r.click(); } });
 document.addEventListener('change', e => { if (e.target.id === 'cs') { S.state = e.target.value; render(); } if (e.target.id === 'hs') { S.state = e.target.value; refreshAtlas(); } });
 document.addEventListener('input', e => { if (e.target.id === 'q') results(); if (e.target.id === 'rr') { stopReplay(); setReplay(+e.target.value); } });
@@ -125,7 +132,7 @@ function setReplay(y) {
   r.value = y; r.style.setProperty('--v', (100 * (y - r.min) / (r.max - r.min)) + '%');
   const now = y >= +r.max, k = LMAP.biYear(now ? null : y);
   $('ry').textContent = now ? 'Today' : y;
-  $('rk').textContent = now ? 'Drag back in time to watch expressways, freight corridors and rail lines go from plans to open roads. Dates are per project.'
+  $('rk').textContent = now ? 'Drag back in time to watch expressways and freight corridors go from plans to open lines. Dates are per project.'
     : `By the end of ${y}: about ${fmt(k.kb)} km open and ${fmt(k.ku)} km being built on the lines shown.`;
 }
 function stopReplay() { if (RPT) { clearInterval(RPT); RPT = 0; const b = $('rplay'); if (b) b.textContent = 'Play'; } }

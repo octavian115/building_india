@@ -112,8 +112,18 @@ def main():
             err(w, f"bad status {a.get('status')}")
         if a.get("state") not in states:
             err(w, f"unknown state {a.get('state')}")
-        if a.get("due") and not YM.match(a["due"]):
-            err(w, "due must be YYYY-MM")
+        if a.get("kind") not in ("new", "terminal"):
+            err(w, f"kind must be new or terminal, got {a.get('kind')}")
+        if a.get("due") and not (YM.match(str(a["due"])) or re.fullmatch(r"\d{4}", str(a["due"]))):
+            err(w, "due must be YYYY-MM or YYYY")
+        if a.get("opened") and not YM.match(a["opened"]):
+            err(w, "opened must be YYYY-MM")
+        if a.get("status") == "b" and not a.get("opened"):
+            err(w, "an opened airport or terminal needs an opened date")
+        if not (6 <= a.get("lat", 0) <= 37.5 and 68 <= a.get("lon", 0) <= 97.5):
+            err(w, "coordinates outside India")
+        if a.get("verified") and not a.get("sources"):
+            err(w, "marked verified but has no sources")
         check_sources(w, a.get("sources"))
 
     for i, n in enumerate(news["items"]):

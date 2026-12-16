@@ -1,237 +1,652 @@
 {
- "_about": "Greenfield airports. capacity_mppa = million passengers per annum (first phase).",
- "updated": "2026-12-10",
+ "_about": "What's new in Indian aviation: new (greenfield) airports, and big new or rebuilt terminals at existing airports. Airports that are not changing are left out. kind: new | terminal. status: b opened, u under construction, p approved or planned. opened = YYYY-MM the new airport or terminal took passengers; due = YYYY-MM or YYYY target. headline overrides the status line shown on the card. capacity_mppa = million passengers a year (of the new airport or terminal).",
+ "updated": "2026-12-16",
  "airports": [
   {
    "id": "nmia",
    "name": "Navi Mumbai International Airport",
+   "short": "Navi Mumbai",
+   "kind": "new",
    "lon": 73.07,
-   "lat": 19,
+   "lat": 19.0,
    "state": "MH",
    "status": "b",
+   "opened": "2025-12",
+   "due": null,
+   "headline": null,
+   "what": "Mumbai's second airport, built from scratch to take pressure off the old one",
    "capacity_mppa": 20,
    "cost": "₹19,650 cr",
-   "due": "2025-12",
    "progress": 100,
-   "opening": null,
    "featured": true,
-   "note": "Inaugurated Oct 2025; commercial flights from Dec 2025.",
-   "sources": [],
-   "verified": null
+   "note": "Inaugurated in October 2025; commercial flights began on 25 December 2025.",
+   "sources": [
+    {
+     "label": "News On AIR",
+     "url": "https://www.newsonair.gov.in/navi-mumbai-international-airport-starts-commercial-flight-operations"
+    },
+    {
+     "label": "Business Standard",
+     "url": "https://www.business-standard.com/industry/aviation/navi-mumbai-airport-adani-flight-operations-indigo-aviation-125122500119_1.html"
+    }
+   ],
+   "verified": "2026-12-16"
   },
   {
    "id": "jewar",
    "name": "Noida International Airport (Jewar)",
+   "short": "Noida (Jewar)",
+   "kind": "new",
    "lon": 77.61,
    "lat": 28.17,
    "state": "UP",
    "status": "b",
+   "opened": "2026-06",
+   "due": null,
+   "headline": null,
+   "what": "Delhi NCR's second big airport, south of Greater Noida",
    "capacity_mppa": 12,
    "cost": "₹10,060 cr",
-   "due": "2026-06",
    "progress": 100,
-   "opening": null,
    "featured": false,
-   "note": "Commercial flights began 15 June 2026.",
+   "note": "Commercial flights began on 15 June 2026.",
    "sources": [
     {
      "label": "News On AIR",
      "url": "https://newsonair.gov.in/noida-international-airport-in-jewar-begins-commercial-flight-operations-this-morning/"
     }
    ],
-   "verified": "2026-12-10"
+   "verified": "2026-12-16"
   },
   {
    "id": "bhogapuram",
    "name": "Bhogapuram International Airport (Vizag)",
+   "short": "Bhogapuram (Vizag)",
+   "kind": "new",
    "lon": 83.48,
    "lat": 18.04,
    "state": "AP",
    "status": "b",
+   "opened": "2026-08",
+   "due": null,
+   "headline": null,
+   "what": "Replaced the old Visakhapatnam airport",
    "capacity_mppa": 6,
    "cost": "₹4,590 cr",
-   "due": "2026-08",
    "progress": 100,
-   "opening": null,
    "featured": false,
-   "note": "Commercial operations began in August 2026, replacing the old Visakhapatnam airport.",
+   "note": "Commercial flights began on 17 August 2026, and scheduled flights moved over from the old Visakhapatnam airport.",
    "sources": [
+    {
+     "label": "Telangana Today",
+     "url": "https://telanganatoday.com/commercial-flight-operation-begins-at-bhogapuram-airport"
+    },
     {
      "label": "Deccan Chronicle",
      "url": "https://www.deccanchronicle.com/amp/southern-states/andhra-pradesh/bhogapuram-airport-to-start-commercial-flight-service-from-aug-17-gmr-1975713"
     }
    ],
-   "verified": "2026-12-10"
-  },
-  {
-   "id": "dholera-ai",
-   "name": "Dholera International Airport",
-   "lon": 72.2,
-   "lat": 22.3,
-   "state": "GJ",
-   "status": "u",
-   "capacity_mppa": 3,
-   "cost": "₹1,305 cr",
-   "due": "2027-06",
-   "progress": 72,
-   "opening": null,
-   "featured": false,
-   "note": null,
-   "sources": [],
-   "verified": null
-  },
-  {
-   "id": "kota-ai",
-   "name": "Kota Greenfield Airport",
-   "lon": 75.95,
-   "lat": 25.05,
-   "state": "RJ",
-   "status": "u",
-   "capacity_mppa": 2,
-   "cost": "₹1,507 cr",
-   "due": "2027-12",
-   "progress": 30,
-   "opening": null,
-   "featured": false,
-   "note": null,
-   "sources": [],
-   "verified": null
-  },
-  {
-   "id": "hirasar",
-   "name": "Rajkot International Airport (Hirasar)",
-   "lon": 71.05,
-   "lat": 22.35,
-   "state": "GJ",
-   "status": "b",
-   "capacity_mppa": 2,
-   "cost": "₹1,405 cr",
-   "due": "2023-07",
-   "progress": 100,
-   "opening": null,
-   "featured": false,
-   "note": null,
-   "sources": [],
-   "verified": null
+   "verified": "2026-12-16"
   },
   {
    "id": "mopa",
    "name": "Manohar International Airport (Mopa, Goa)",
+   "short": "Mopa (Goa)",
+   "kind": "new",
    "lon": 73.87,
    "lat": 15.73,
    "state": "GA",
    "status": "b",
+   "opened": "2023-01",
+   "due": null,
+   "headline": null,
+   "what": "Goa's second airport, in the north of the state",
    "capacity_mppa": 4.4,
    "cost": "₹2,870 cr",
-   "due": "2023-01",
    "progress": 100,
-   "opening": null,
    "featured": false,
-   "note": null,
-   "sources": [],
-   "verified": null
+   "note": "Inaugurated on 11 December 2022; operations began on 5 January 2023. Phase 1 handles about 4.4 million passengers a year and can grow to 33 million.",
+   "sources": [
+    {
+     "label": "PIB",
+     "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=1888899"
+    }
+   ],
+   "verified": "2026-12-16"
+  },
+  {
+   "id": "hirasar",
+   "name": "Rajkot International Airport (Hirasar)",
+   "short": "Rajkot (Hirasar)",
+   "kind": "new",
+   "lon": 71.05,
+   "lat": 22.35,
+   "state": "GJ",
+   "status": "b",
+   "opened": "2023-07",
+   "due": null,
+   "headline": null,
+   "what": "Gujarat's first greenfield airport; replaced Rajkot's old city airport",
+   "capacity_mppa": 2,
+   "cost": "₹1,405 cr",
+   "progress": 100,
+   "featured": false,
+   "note": "Inaugurated on 27 July 2023.",
+   "sources": [
+    {
+     "label": "PIB",
+     "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=1943451"
+    }
+   ],
+   "verified": "2026-12-16"
   },
   {
    "id": "ayodhya",
    "name": "Maharishi Valmiki International Airport, Ayodhya",
+   "short": "Ayodhya",
+   "kind": "new",
    "lon": 82.21,
    "lat": 26.79,
    "state": "UP",
    "status": "b",
+   "opened": "2023-12",
+   "due": null,
+   "headline": null,
+   "what": "New airport for the temple town",
    "capacity_mppa": 1,
    "cost": "₹1,450 cr",
-   "due": "2023-12",
    "progress": 100,
-   "opening": null,
    "featured": false,
-   "note": null,
-   "sources": [],
-   "verified": null
+   "note": "Inaugurated on 30 December 2023.",
+   "sources": [
+    {
+     "label": "PIB",
+     "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=1991752"
+    }
+   ],
+   "verified": "2026-12-16"
   },
   {
    "id": "hollongi",
    "name": "Donyi Polo Airport (Itanagar)",
+   "short": "Itanagar",
+   "kind": "new",
    "lon": 93.6,
    "lat": 27.1,
    "state": "AR",
    "status": "b",
+   "opened": "2022-11",
+   "due": null,
+   "headline": null,
+   "what": "Arunachal Pradesh's first greenfield airport",
    "capacity_mppa": 0.6,
    "cost": "₹646 cr",
-   "due": "2022-11",
    "progress": 100,
-   "opening": null,
    "featured": false,
-   "note": null,
-   "sources": [],
-   "verified": null
+   "note": "Inaugurated on 19 November 2022.",
+   "sources": [
+    {
+     "label": "PIB",
+     "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=1877228"
+    }
+   ],
+   "verified": "2026-12-16"
+  },
+  {
+   "id": "dholera-ai",
+   "name": "Dholera International Airport",
+   "short": "Dholera",
+   "kind": "new",
+   "lon": 72.2,
+   "lat": 22.3,
+   "state": "GJ",
+   "status": "u",
+   "opened": null,
+   "due": null,
+   "headline": "Nearly built, missed its Sep–Oct 2026 target",
+   "what": "Airport for the Dholera industrial city, south-west of Ahmedabad",
+   "capacity_mppa": 3,
+   "cost": "₹1,305 cr",
+   "progress": 80,
+   "featured": false,
+   "note": "In July 2026 the aviation minister said the airport was 80% complete (runway, taxiway and control buildings finished, terminal 75%) and would open within three months. It has not opened yet, and no new date has been announced.",
+   "sources": [
+    {
+     "label": "News On AIR, Jul 2026",
+     "url": "https://newsonair.gov.in/gujarat-dholera-international-airport-to-be-operational-within-three-months-union-civil-aviation-minister/"
+    }
+   ],
+   "verified": "2026-12-16"
+  },
+  {
+   "id": "kota-ai",
+   "name": "Kota Greenfield Airport",
+   "short": "Kota",
+   "kind": "new",
+   "lon": 75.95,
+   "lat": 25.05,
+   "state": "RJ",
+   "status": "u",
+   "opened": null,
+   "due": "2027-10",
+   "headline": null,
+   "what": "New airport for Kota and Bundi",
+   "capacity_mppa": 2,
+   "cost": "₹1,507 cr",
+   "progress": null,
+   "featured": false,
+   "note": "The Prime Minister laid the foundation stone in March 2026. Rajasthan has set 4 October 2027 as the completion target; the terminal is designed for 2 million passengers a year.",
+   "sources": [
+    {
+     "label": "Construction World, Nov 2026",
+     "url": "https://www.constructionworld.in/transport-infrastructure/aviation-and-airport-infra/rajasthan-chief-secretary-reviews-kota-bundi-airport-works/100287"
+    },
+    {
+     "label": "News On AIR, Mar 2026",
+     "url": "https://www.newsonair.gov.in/kota-airport-to-open-new-doors-of-progress-for-kota-and-surrounding-areas-pm-modi"
+    }
+   ],
+   "verified": "2026-12-16"
   },
   {
    "id": "purandar",
    "name": "Pune Purandar Airport",
+   "short": "Purandar (Pune)",
+   "kind": "new",
    "lon": 74.1,
    "lat": 18.33,
    "state": "MH",
    "status": "p",
+   "opened": null,
+   "due": "2029-03",
+   "headline": null,
+   "what": "Pune's planned second airport",
    "capacity_mppa": 9,
    "cost": "₹14,000 cr (est.)",
-   "due": "2030-12",
-   "progress": 0,
-   "opening": null,
+   "progress": null,
    "featured": false,
-   "note": null,
-   "sources": [],
-   "verified": null
-  },
-  {
-   "id": "parandur",
-   "name": "Chennai Parandur Airport",
-   "lon": 79.79,
-   "lat": 12.95,
-   "state": "TN",
-   "status": "p",
-   "capacity_mppa": 20,
-   "cost": "₹20,000 cr (est.)",
-   "due": "2031-12",
-   "progress": 0,
-   "opening": null,
-   "featured": false,
-   "note": null,
-   "sources": [],
-   "verified": null
-  },
-  {
-   "id": "blr2",
-   "name": "Bengaluru Second Airport",
-   "lon": 77.3,
-   "lat": 12.75,
-   "state": "KA",
-   "status": "p",
-   "capacity_mppa": 50,
-   "cost": "site under study",
-   "due": "2033-12",
-   "progress": 0,
-   "opening": null,
-   "featured": false,
-   "note": null,
-   "sources": [],
-   "verified": null
+   "note": "Land acquisition: by October 2026 the district had taken 76% of the 1,216 hectares needed. The state has said it wants the airport working by March 2029.",
+   "sources": [
+    {
+     "label": "Punekar News, Oct 2026",
+     "url": "https://www.punekarnews.in/?p=246492"
+    },
+    {
+     "label": "Free Press Journal, Jan 2025",
+     "url": "https://www.freepressjournal.in/amp/pune/pune-maharashtra-cm-devendra-fadnavis-directs-midc-to-begin-land-acquisition-for-purandar-international-airport-set-to-open-by-2029"
+    }
+   ],
+   "verified": "2026-12-16"
   },
   {
    "id": "puri",
    "name": "Shree Jagannath International Airport (Puri)",
+   "short": "Puri",
+   "kind": "new",
    "lon": 85.78,
    "lat": 19.85,
    "state": "OD",
    "status": "p",
-   "capacity_mppa": 4.5,
+   "opened": null,
+   "due": null,
+   "headline": "Approved, construction yet to start",
+   "what": "New international airport for Puri",
+   "capacity_mppa": 4.6,
    "cost": "₹5,600 cr (est.)",
-   "due": "2030-12",
-   "progress": 0,
-   "opening": null,
+   "progress": null,
    "featured": false,
-   "note": null,
-   "sources": [],
-   "verified": null
+   "note": "In-principle approval came in May 2025 and environmental clearance in June 2025. Phase 1 is planned for about 4.6 million passengers a year.",
+   "sources": [
+    {
+     "label": "OdishaTV, Jul 2025",
+     "url": "https://odishatv.in/news/odisha/puri-international-airport-gets-major-approvals-construction-to-begin-soon-268884"
+    }
+   ],
+   "verified": "2026-12-16"
+  },
+  {
+   "id": "del-t1",
+   "name": "Delhi Airport Terminal 1 expansion",
+   "short": "Delhi T1",
+   "kind": "terminal",
+   "lon": 77.12,
+   "lat": 28.565,
+   "state": "DL",
+   "status": "b",
+   "opened": "2025-04",
+   "due": null,
+   "headline": "Expanded terminal fully open Apr 2025",
+   "what": "T1 rebuilt and doubled in size",
+   "capacity_mppa": 40,
+   "cost": null,
+   "progress": 100,
+   "featured": false,
+   "note": "Inaugurated on 10 March 2024. Full operations from the expanded Terminal 1 began on 15 April 2025, doubling it to 40 million passengers a year.",
+   "sources": [
+    {
+     "label": "Swarajya, Mar 2024",
+     "url": "https://swarajyamag.com/news-brief/pm-modi-inaugurates-expanded-terminal-1-at-delhis-igi-airport-doubling-capacity-to-40-million-passengers"
+    },
+    {
+     "label": "CAPA, Apr 2025",
+     "url": "https://centreforaviation.com/news/delhi-indira-gandhi-airport-terminal-1-commences-full-operations-1313751"
+    }
+   ],
+   "verified": "2026-12-16"
+  },
+  {
+   "id": "blr-t2",
+   "name": "Bengaluru Airport Terminal 2",
+   "short": "Bengaluru T2",
+   "kind": "terminal",
+   "lon": 77.7066,
+   "lat": 13.1986,
+   "state": "KA",
+   "status": "u",
+   "opened": "2023-01",
+   "due": "2028",
+   "headline": "New terminal opened Jan 2023; phase 2 under construction",
+   "what": "The 'terminal in a garden'; phase 2 takes it to 45 million passengers a year",
+   "capacity_mppa": 25,
+   "cost": null,
+   "progress": null,
+   "featured": false,
+   "note": "Terminal 2 was inaugurated on 11 November 2022 and domestic flights began using it on 15 January 2023, adding 25 million passengers a year. In December 2026 L&T won the contract for phase 2, which will take T2 to 45 million a year; the airport has said it aims to finish in 2028.",
+   "sources": [
+    {
+     "label": "TR Business",
+     "url": "https://www.trbusiness.com/regional-news/indian-sub-cont/kempegowda-international-airports-t2-launch-adds-25m-to-annual-pax-capacity/226253"
+    },
+    {
+     "label": "Deccan Herald",
+     "url": "https://www.deccanherald.com/india/karnataka/kia-terminal-2-to-start-operations-on-january-15-1179718.html"
+    },
+    {
+     "label": "Swarajya, Dec 2026",
+     "url": "https://swarajyamag.com/news-brief/lt-wins-contract-for-phase-ii-expansion-of-terminal-2-at-bengaluru-airport"
+    }
+   ],
+   "verified": "2026-12-16"
+  },
+  {
+   "id": "maa-nitb",
+   "name": "Chennai Airport new integrated terminal",
+   "short": "Chennai",
+   "kind": "terminal",
+   "lon": 80.1709,
+   "lat": 12.9941,
+   "state": "TN",
+   "status": "u",
+   "opened": "2023-04",
+   "due": "2027-03",
+   "headline": "First half opened Apr 2023; second half due 2027",
+   "what": "A new terminal built in two halves; the airport goes to 35 million passengers a year",
+   "capacity_mppa": 35,
+   "cost": "₹1,260 cr (first half)",
+   "progress": null,
+   "featured": false,
+   "note": "The first half of the new integrated terminal (international) was inaugurated on 8 April 2023, raising capacity from 23 to 30 million passengers a year. The second half has slipped from early 2026; in May 2026 the target was March 2027, taking the airport to 35 million.",
+   "sources": [
+    {
+     "label": "ThePrint, Apr 2023",
+     "url": "https://theprint.in/india/new-integrated-airport-terminal-momentous-occasion-for-chennai-aai-chairman/1506303"
+    },
+    {
+     "label": "DT Next, May 2026",
+     "url": "https://www.dtnext.in/amp/story/news/chennai/chennai-airport-phase-2-works-hit-new-terminal-only-by-2027"
+    }
+   ],
+   "verified": "2026-12-16"
+  },
+  {
+   "id": "pnq-nitb",
+   "name": "Pune Airport new terminal",
+   "short": "Pune",
+   "kind": "terminal",
+   "lon": 73.9197,
+   "lat": 18.5821,
+   "state": "MH",
+   "status": "b",
+   "opened": "2024-07",
+   "due": null,
+   "headline": null,
+   "what": "A new terminal beside the old one",
+   "capacity_mppa": 9,
+   "cost": "₹475 cr",
+   "progress": 100,
+   "featured": false,
+   "note": "Inaugurated in March 2024; passenger flights moved in from 14 July 2024. It handles up to 9 million passengers a year.",
+   "sources": [
+    {
+     "label": "Swarajya, Jul 2024",
+     "url": "https://swarajyamag.com/amp/story/infrastructure/pune-airports-new-terminal-is-operational-to-boost-capacity-and-services"
+    }
+   ],
+   "verified": "2026-12-16"
+  },
+  {
+   "id": "lko-t3",
+   "name": "Lucknow Airport Terminal 3",
+   "short": "Lucknow T3",
+   "kind": "terminal",
+   "lon": 80.8893,
+   "lat": 26.7606,
+   "state": "UP",
+   "status": "b",
+   "opened": "2024-03",
+   "due": null,
+   "headline": null,
+   "what": "New integrated terminal for domestic and international flights",
+   "capacity_mppa": 8,
+   "cost": "₹2,400 cr",
+   "progress": 100,
+   "featured": false,
+   "note": "Commercial operations at phase 1 of T3 began on 31 March 2024, with room for 8 million passengers a year; phase 2 would take it to 13 million.",
+   "sources": [
+    {
+     "label": "Indian Infrastructure, Apr 2024",
+     "url": "https://indianinfrastructure.com/2024/04/05/commercial-operations-commenced-on-new-terminal-at-lucknow-airport/"
+    }
+   ],
+   "verified": "2026-12-16"
+  },
+  {
+   "id": "gau-t2",
+   "name": "Guwahati Airport new terminal",
+   "short": "Guwahati",
+   "kind": "terminal",
+   "lon": 91.5859,
+   "lat": 26.1061,
+   "state": "AS",
+   "status": "b",
+   "opened": "2026-02",
+   "due": null,
+   "headline": null,
+   "what": "The largest terminal in the Northeast",
+   "capacity_mppa": 13.1,
+   "cost": null,
+   "progress": 100,
+   "featured": false,
+   "note": "Inaugurated on 20 December 2025; commercial flights moved in on 22 February 2026. It is designed for 13.1 million passengers a year.",
+   "sources": [
+    {
+     "label": "News On AIR, Dec 2025",
+     "url": "https://www.newsonair.gov.in/pm-modi-inaugurates-new-terminal-building-of-lokapriya-gopinath-bardoloi-international-airport-in-guwahati"
+    },
+    {
+     "label": "Asianet Newsable, Feb 2026",
+     "url": "https://newsable.asianetnews.com/india/guwahati-airports-new-terminal-starts-operations-capacity-at-131m-articleshow-7rc2hd9"
+    }
+   ],
+   "verified": "2026-12-16"
+  },
+  {
+   "id": "pat-nitb",
+   "name": "Patna Airport new terminal",
+   "short": "Patna",
+   "kind": "terminal",
+   "lon": 85.088,
+   "lat": 25.5913,
+   "state": "BR",
+   "status": "b",
+   "opened": "2025-05",
+   "due": null,
+   "headline": null,
+   "what": "A new terminal for Bihar's busiest airport",
+   "capacity_mppa": 10,
+   "cost": "₹1,200 cr",
+   "progress": 100,
+   "featured": false,
+   "note": "Inaugurated on 29 May 2025. It can handle up to 10 million passengers a year.",
+   "sources": [
+    {
+     "label": "PIB",
+     "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2132684"
+    }
+   ],
+   "verified": "2026-12-16"
+  },
+  {
+   "id": "ixl-nitb",
+   "name": "Leh Airport new terminal",
+   "short": "Leh",
+   "kind": "terminal",
+   "lon": 77.5465,
+   "lat": 34.1359,
+   "state": "LA",
+   "status": "b",
+   "opened": "2026-10",
+   "due": null,
+   "headline": null,
+   "what": "A new, larger terminal for Ladakh",
+   "capacity_mppa": 3.5,
+   "cost": "₹640 cr",
+   "progress": 100,
+   "featured": false,
+   "note": "Inaugurated on 15 October 2026. It is built for 3.5 million passengers a year.",
+   "sources": [
+    {
+     "label": "Construction World, Oct 2026",
+     "url": "https://www.constructionworld.in/transport-infrastructure/aviation-and-airport-infra/pm-modi-inaugurates-leh-airport-terminal-costing-rs.-6.4-bn/99134"
+    }
+   ],
+   "verified": "2026-12-16"
+  },
+  {
+   "id": "bom-t1",
+   "name": "Mumbai Airport Terminal 1 rebuild",
+   "short": "Mumbai T1",
+   "kind": "terminal",
+   "lon": 72.8656,
+   "lat": 19.0896,
+   "state": "MH",
+   "status": "u",
+   "opened": null,
+   "due": "2030",
+   "headline": "Closed Oct 2026 for a rebuild; reopens 2029–30",
+   "what": "The old domestic terminal is being torn down and rebuilt; its flights moved to T2 and Navi Mumbai",
+   "capacity_mppa": 20,
+   "cost": null,
+   "progress": null,
+   "featured": false,
+   "note": "Flights stopped at Terminal 1 from 25 October 2026. Rebuilding starts in January 2027, and the new T1 is due to reopen in 2029–30 with room for 20 million passengers a year.",
+   "sources": [
+    {
+     "label": "Business Today, Oct 2026",
+     "url": "https://www.businesstoday.in/india/story/mumbai-airport-terminal-1-to-shut-for-4-years-from-october-25-what-flyers-need-to-know-559256-2026-10-03"
+    },
+    {
+     "label": "International Airport Review",
+     "url": "https://www.internationalairportreview.com/news/234189/mumbai-international-airports-terminal-1-redevelopment-to-redefine-passenger-experience-and-sustainability-by-2028"
+    }
+   ],
+   "verified": "2026-12-16"
+  },
+  {
+   "id": "vns-nitb",
+   "name": "Varanasi Airport new terminal",
+   "short": "Varanasi",
+   "kind": "terminal",
+   "lon": 82.8593,
+   "lat": 25.4524,
+   "state": "UP",
+   "status": "u",
+   "opened": null,
+   "due": null,
+   "headline": null,
+   "what": "A new terminal and a longer runway",
+   "capacity_mppa": 6,
+   "cost": "₹2,870 cr (whole project)",
+   "progress": null,
+   "featured": false,
+   "note": "Approved in June 2024 as a ₹2,870 crore expansion. In June 2026 the aviation minister reviewed the new terminal, designed for 6 million passengers a year, and asked for it to be finished within six months. No official opening date has been announced.",
+   "sources": [
+    {
+     "label": "Aviation & Defence Universe, Jun 2026",
+     "url": "https://www.aviation-defence-universe.com/minister-naidu-reviews-new-varanasi-terminal-under-construction/"
+    },
+    {
+     "label": "ThePrint, Jun 2024",
+     "url": "https://theprint.in/india/cabinet-approves-rs-2870-cr-for-varanasi-airports-development-to-get-new-terminal-expanded-runway/2139010"
+    }
+   ],
+   "verified": "2026-12-16"
+  },
+  {
+   "id": "ixb-nitb",
+   "name": "Bagdogra Airport new terminal",
+   "short": "Bagdogra",
+   "kind": "terminal",
+   "lon": 88.3286,
+   "lat": 26.6812,
+   "state": "WB",
+   "status": "u",
+   "opened": null,
+   "due": "2027-03",
+   "headline": null,
+   "what": "A terminal ten times bigger for the gateway to North Bengal and Sikkim",
+   "capacity_mppa": 10,
+   "cost": "₹1,549 cr",
+   "progress": null,
+   "featured": false,
+   "note": "Approved in August 2024 at ₹1,549 crore. The new terminal is designed for 10 million passengers a year, with completion targeted for March 2027.",
+   "sources": [
+    {
+     "label": "Swarajya, Feb 2025",
+     "url": "https://swarajyamag.com/amp/story/news-brief%2Fwest-bengals-bagdogra-airport-to-get-10-times-bigger-new-terminal-rs-1560-crore-project-set-for-march-2027-completion"
+    }
+   ],
+   "verified": "2026-12-16"
+  },
+  {
+   "id": "sxr-nitb",
+   "name": "Srinagar Airport new terminal",
+   "short": "Srinagar",
+   "kind": "terminal",
+   "lon": 74.7742,
+   "lat": 33.9871,
+   "state": "JK",
+   "status": "p",
+   "opened": null,
+   "due": "2031",
+   "headline": null,
+   "what": "A new terminal, about three times the size of today's",
+   "capacity_mppa": 10,
+   "cost": "₹1,677 cr",
+   "progress": null,
+   "featured": false,
+   "note": "The Union Cabinet approved the ₹1,677 crore civil enclave on 24 February 2026, with a 71,500 square metre terminal for 10 million passengers a year. Reports put completion around 2031.",
+   "sources": [
+    {
+     "label": "PIB, Feb 2026",
+     "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2232122"
+    },
+    {
+     "label": "Kashmir Life",
+     "url": "https://kashmirlife.net/rs-1667-crore-plan-to-transform-srinagar-airport-by-2031-449649/"
+    }
+   ],
+   "verified": "2026-12-16"
   }
  ]
 }

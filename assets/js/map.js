@@ -84,7 +84,7 @@ function mapInto(fig, o) {
       paint: { 'line-color': '#fff', 'line-width': ['case', HOV, 2, ['==', ['get', 'st_nm'], o.state || ''], 1.8, 0] } });
 
     // 3. routes
-    const items = ALL.filter(p => o.cats.includes(p.c) && (!o.focus || p.id === o.focus));
+    const items = ALL.filter(p => o.cats.includes(p.c) && (!o.focus || p.id === o.focus) && (!o.only || o.only.has(p.id)));
     const inSt = pl => !o.state || stName(pl.state) === o.state;
     const routes = [], labels = new Map();
     for (const p of items) {
@@ -124,7 +124,7 @@ function mapInto(fig, o) {
     map.biYear = y => {
       const vis = y == null ? 'visible' : 'none';
       if (map.getLayer('me')) map.setLayoutProperty('me', 'visibility', vis);
-      el.querySelectorAll('.ai').forEach(d => { d.style.display = y == null ? '' : 'none'; });
+      for (const l of ['ai-pin', 'ai-lb', 'ai-hi']) if (map.getLayer(l)) map.setLayoutProperty(l, 'visibility', vis);
       if (y == null) { map.getSource('rt').setData(fc(routes)); return null; }
       const out = [];
       for (const f of routes) {
@@ -153,7 +153,6 @@ function mapInto(fig, o) {
         if (inSt(p.at)) labels.set(p.city, [p.at.lon, p.at.lat, NM(p.city)]);
       } else {
         pins.push(p);
-        if (inSt(p.at)) labels.set(p.id, [p.at.lon, p.at.lat, p.n.replace(/ \(.*$/, '').replace(/ (International )?Airport.*$/, '')]);
       }
     }
     map.addSource('me', { type: 'geojson', data: fc(mets) });
@@ -171,21 +170,24 @@ function mapInto(fig, o) {
       layout: { 'text-field': ['get', 'n'], 'text-font': ['Noto Sans Medium'], 'text-size': 12.5, 'text-anchor': 'left', 'text-offset': [.6, 0] },
       paint: { 'text-color': '#fff', 'text-halo-color': '#000', 'text-halo-width': 1.6 } });
 
-    // 6. airports: HTML pins
-    const s = Math.round(22 * Math.min(big, 1.3));
-    for (const p of pins) {
-      const d = document.createElement('div'); d.className = 'ai ' + p.st; d.style.width = d.style.height = s + 'px'; d.textContent = '✈';
-      d.setAttribute('role', 'link'); d.setAttribute('aria-label', p.n); d.tabIndex = 0;
-      const t = `<b>${esc(p.n)}</b><br>${LBL[p.st]} · ${p.cap} million passengers a year`;
-      d.onmouseenter = () => tip.setLngLat([p.at.lon, p.at.lat]).setHTML(t).addTo(map); d.onmouseleave = () => tip.remove();
-      d.onclick = () => { location.href = purl(p); }; d.onkeydown = e => { if (e.key === 'Enter') location.href = purl(p); };
-      new maplibregl.Marker({ element: d }).setLngLat([p.at.lon, p.at.lat]).addTo(map);
-    }
+    // 6. airports: pins drawn by the map (round = new airport, square = new terminal), named beside them.
+    // Being map symbols, names move around or hide instead of running under another pin.
+    for (const st of ['b', 'u', 'p']) for (const k of ['new', 'terminal']) if (!map.hasImage(`ai-${st}-${k}`)) map.addImage(`ai-${st}-${k}`, pinImage(K[st], k === 'terminal'), { pixelRatio: 2 });
+    map.addSource('ai', { type: 'geojson', data: fc(pins.map(p => pt(p.at.lon, p.at.lat, { id: p.id, img: `ai-${p.st}-${p.kind}`, n: inSt(p.at) ? p.short || p.n : '', z: 'bup'.indexOf(p.st),
+      tip: `<b>${esc(p.n)}</b><br>${esc(airLine(p))}` + (p.cap ? `<br>${fmt1(p.cap)} million passengers a year` : '') }))) });
+    map.addLayer({ id: 'ai-hi', type: 'circle', source: 'ai', filter: ['==', ['get', 'id'], ''], paint: { 'circle-radius': 19 * Math.min(big, 1.3), 'circle-color': 'rgba(255,255,255,.18)', 'circle-stroke-color': '#fff', 'circle-stroke-width': 2 } });
+    // names first in code but below the pins: the map places the top layer first, so names avoid every pin
+    const ps = Math.min(big, 1.3);
+    map.addLayer({ id: 'ai-lb', type: 'symbol', source: 'ai', minzoom: o.cats.length === 1 || o.state || o.focus ? 0 : 5.5, layout: { 'symbol-sort-key': ['get', 'z'], 'text-field': ['get', 'n'], 'text-font': ['Noto Sans Medium'], 'text-size': 12.5,
+      'text-variable-anchor': ['left', 'right', 'top', 'bottom', 'top-left', 'bottom-left'], 'text-radial-offset': 1.15 * ps, 'text-justify': 'auto' },
+      paint: { 'text-color': '#fff', 'text-halo-color': '#000', 'text-halo-width': 1.6 } });
+    map.addLayer({ id: 'ai-pin', type: 'symbol', source: 'ai', layout: { 'symbol-sort-key': ['get', 'z'], 'icon-image': ['get', 'img'], 'icon-size': ps, 'icon-allow-overlap': true } });
+    map.hiAirport = id => map.getLayer('ai-hi') && map.setFilter('ai-hi', ['==', ['get', 'id'], id || '']);
 
     // hover and click: routes and metro first, then states
     let hov = null;
     const setHov = n => { if (hov === n) return; if (hov != null) map.setFeatureState({ source: 'st', id: hov }, { hover: false }); hov = n; if (n != null) map.setFeatureState({ source: 'st', id: n }, { hover: true }); };
-    const HIT = ['ml-hit', 'rt-hit', 'me', 'st-fill'], seen = id => !!map.getLayer(id);
+    const HIT = ['ai-pin', 'ml-hit', 'rt-hit', 'me', 'st-fill'], seen = id => !!map.getLayer(id);
     const hit = e => { const fs = map.queryRenderedFeatures(e.point, { layers: HIT.filter(seen) }).filter(f => f.layer.id !== 'me' || map.getZoom() < 9 || f.properties.ln !== 1);
       return HIT.map(id => fs.find(f => f.layer.id === id)).find(Boolean); };
     map.on('mousemove', e => {
@@ -262,6 +264,15 @@ function labelColour(c) {
   if (L >= .45) return c;
   const k = Math.min(.7, (.45 - L) / .45 + .25);
   return 'rgb(' + rgb.map(v => Math.round(v + (255 - v) * k)).join(',') + ')';
+}
+
+// an airport pin: a coloured disc (new airport) or rounded square (new terminal) with a plane, drawn at 2x
+function pinImage(col, square) {
+  const S = 44, c = document.createElement('canvas'); c.width = c.height = S; const x = c.getContext('2d');
+  x.beginPath(); if (square) x.roundRect(3, 3, S - 6, S - 6, 9); else x.arc(S / 2, S / 2, S / 2 - 3, 0, 2 * Math.PI);
+  x.fillStyle = col; x.fill(); x.lineWidth = 4; x.strokeStyle = '#000'; x.stroke();
+  x.fillStyle = '#000'; x.font = '600 22px system-ui, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('✈', S / 2, S / 2 + 1);
+  return x.getImageData(0, 0, S, S);
 }
 
 function bboxOf(g, cb) {

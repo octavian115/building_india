@@ -1,10 +1,10 @@
 # Building India
 
-> An independent tracker of India's infrastructure: expressways, metro rail, dedicated freight corridors, rail lines and greenfield airports, with status (built, under construction, proposed), lengths, deadlines, progress and sources.
+> An independent tracker of India's infrastructure: expressways, metro rail, dedicated freight corridors, and new airports and terminals, with status (built, under construction, proposed), lengths, deadlines, progress and sources.
 
 All data is plain JSON. Agents can read it directly:
 
-- [Projects: expressways, freight corridors, rail](data/projects.json): id, name, category, length_km, due (YYYY-MM), progress %, segments with status, timeline, sources, verified date
+- [Projects: expressways and freight corridors](data/projects.json): id, name, category, length_km, due (YYYY-MM), progress %, segments with status, timeline, sources, verified date
 - [Metro systems by city](data/metro.json): km built, under construction, proposed; stations; lines
 - [Metro lines by colour](data/geo/metro.json): GeoJSON from OpenStreetMap (ODbL); each line feature has sys (metro system id), line, colour, s (status); open stations have kind=station
 - [Airports](data/airports.json): status, capacity (million passengers a year), due date
