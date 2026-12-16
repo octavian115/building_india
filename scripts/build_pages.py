@@ -2,9 +2,10 @@
 """Give every project its own page, so it can be found in search and shared as a link.
 
 Run:  python3 scripts/build_pages.py
-Writes <category>/<slug>/index.html for every expressway, metro, freight corridor, rail
-line and airport (e.g. expressways/delhi-mumbai-expressway/), and a sitemap.xml that lists
-them. Each page is index.html with its own title, description and share tags, a plain
+Writes <category>/<slug>/index.html for every expressway, metro system, freight corridor
+and airport project (e.g. expressways/delhi-mumbai-expressway/), and a sitemap.xml that lists
+them. Pages of sections the site no longer covers (RETIRED) become small pages that send
+visitors to the home page, so old links and shares don't break. Each page is index.html with its own title, description and share tags, a plain
 text summary for search engines, and data-p="<id>" so the app opens that project.
 The deploy workflow runs this before publishing; the pages are not kept in git.
 The slug rule matches slugify() in assets/js/data.js.
@@ -16,6 +17,14 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 LBL = {"b": "Built", "u": "Under construction", "p": "Proposed"}
 MON = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
+# Pages that no longer exist forward to the home page: the Rail section (removed Dec 2026) and dropped airports.
+RETIRED = {"rail": ["mumbai-ahmedabad-bullet-train", "delhi-meerut-namo-bharat", "delhi-alwar-namo-bharat",
+                    "delhi-panipat-namo-bharat", "udhampur-srinagar-baramulla-rail-link", "sivok-rangpo-rail-line",
+                    "rishikesh-karnaprayag-rail-line", "bairabi-sairang-line", "jiribam-imphal-rail-line",
+                    "dimapur-kohima-rail-line", "kerala-semi-high-speed-line", "pune-nashik-semi-high-speed-line",
+                    "delhi-varanasi-high-speed-rail"],
+           # dropped from Airports in Dec 2026: Parandur was scrapped, Bengaluru's second airport has no site yet
+           "airports": ["chennai-parandur-airport", "bengaluru-second-airport"]}
 
 
 def load(name):
@@ -37,6 +46,17 @@ def md(s):
 
 def esc(s):
     return html.escape(str(s if s is not None else ""), quote=True)
+
+
+def air_line(a):
+    """The one-line status shown on an airport card (same rule as airLine() in assets/js/data.js)."""
+    if a.get("headline"):
+        return a["headline"]
+    if a["status"] == "b":
+        return ("New terminal opened " if a.get("kind") == "terminal" else "Opened ") + md(a.get("opened"))
+    if a["status"] == "u":
+        return "Under construction" + (f", opening {md(a['due'])}" if a.get("due") else "")
+    return "Approved" + (f", opening {md(a['due'])}" if a.get("due") else "")
 
 
 def projects():
@@ -65,8 +85,8 @@ def projects():
                         facts=[f"{b:g} km in service", f"{s} stations open", f"{u:g} km under construction", f"{p:g} km approved or proposed"]))
     for a in load("airports.json")["airports"]:
         out.append(dict(id=a["id"], c="ai", n=a["name"], st=a["status"], note=a.get("note") or "", tl=[], src=a.get("sources") or [],
-                        facts=[f for f in [f"{a.get('capacity_mppa')} million passengers a year" if a.get("capacity_mppa") else "",
-                                           f"cost {a['cost']}" if a.get("cost") else "", f"target {md(a.get('due'))}" if a.get("due") and a["status"] != "b" else ""] if f]))
+                        facts=[f for f in [air_line(a), f"{a.get('capacity_mppa'):g} million passengers a year" if a.get("capacity_mppa") else "",
+                                           f"cost {a['cost']}" if a.get("cost") else ""] if f]))
     seen = set()
     for p in out:
         cs = cats[p["c"]]["slug"]
@@ -110,18 +130,31 @@ def page(tpl, site, p):
     return h
 
 
+def forward(site):
+    """A page that sends an old address to the home page (no search listing)."""
+    return ('<!DOCTYPE html>\n<html lang="en-IN"><head><meta charset="utf-8"><meta name="robots" content="noindex">'
+            f'<title>Moved · Building India</title><link rel="canonical" href="{esc(site)}/">'
+            '<meta http-equiv="refresh" content="0; url=../../"><script>location.replace("../../")</script></head>'
+            '<body><p>This page has moved. <a href="../../">Go to Building India</a>.</p></body></html>\n')
+
+
 def main():
     tpl = (ROOT / "index.html").read_text(encoding="utf-8")
     site = re.search(r"url:\s*'([^']+)'", (ROOT / "assets/js/config.js").read_text(encoding="utf-8")).group(1).rstrip("/")
     ps = projects()
     cats = {p["cat"] for p in ps}
-    for c in cats:  # start clean so renamed projects leave no stale pages
+    for c in cats | set(RETIRED):  # start clean so renamed projects leave no stale pages
         if (ROOT / c).is_dir():
             shutil.rmtree(ROOT / c)
     for p in ps:
         d = ROOT / p["path"]
         d.mkdir(parents=True, exist_ok=True)
         (d / "index.html").write_text(page(tpl, site, p), encoding="utf-8")
+    for c, slugs in RETIRED.items():
+        for sl in slugs:
+            d = ROOT / c / sl
+            d.mkdir(parents=True, exist_ok=True)
+            (d / "index.html").write_text(forward(site), encoding="utf-8")
     urls = [f"{site}/"] + [f"{site}/{p['path']}" for p in ps] + [f"{site}/llms.txt"]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<!-- Made by scripts/build_pages.py: the home page, every project page and llms.txt. -->\n'
     sm += '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{esc(u)}</loc></url>\n" for u in urls) + "</urlset>\n"

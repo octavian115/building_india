@@ -1,6 +1,6 @@
 /* views.js: each page is a function that returns HTML. app.js puts it in <main> and wires the map and charts. */
 'use strict';
-const S = { state: '', show: { b: 1, u: 1, p: 1 }, cats: ['ex', 'me', 'fr', 'ra', 'ai'] };
+const S = { state: '', show: { b: 1, u: 1, p: 1 }, cats: ['ex', 'me', 'fr', 'ai'], kind: '' }; // kind: airports page filter, '' | 'new' | 'terminal'
 const SLUG = () => Object.fromEntries(Object.entries(CAT).map(([k, v]) => [v.slug, k]));
 
 const pill = st => `<span class="pill ${st}">${LBL[st]}</span>`;
@@ -10,11 +10,11 @@ const stack = o => { const t = o.b + o.u + o.p || 1; return `<div class="stack3"
 const stateSel = id => `<select class="sel" id="${id}" aria-label="Choose a state"><option value="">All India</option>${STATES.map(n => `<option ${n === S.state ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select>`;
 
 function card(p) {
-  const right = p.c === 'me' ? `<b>${p.s} stations</b> open` : p.st === 'b' ? `Opened <b>${md(p.due)}</b>` : p.st === 'p' ? 'Proposed' : `Due <b>${md(p.open || p.due)}</b>`;
-  const done = p.c === 'me' ? `${fmt(p.b)} km open` : p.segs && p.st === 'u' && p.kb ? `${fmt(p.kb)} km open` : `${p.pr}% done`;
+  const right = p.c === 'me' ? `<b>${p.s} stations</b> open` : p.c === 'ai' ? esc(airLine(p)) : p.st === 'b' ? `Opened <b>${md(p.due)}</b>` : p.st === 'p' ? 'Proposed' : `Due <b>${md(p.open || p.due)}</b>`;
+  const done = p.c === 'me' ? `${fmt(p.b)} km open` : p.segs && p.st === 'u' && p.kb ? `${fmt(p.kb)} km open` : p.pr != null ? `${p.pr}% done` : '';
   return `<a class="card" href="${purl(p)}" style="--cat:${CC[p.c]}">${CH.route(p)}<div class="in">${pill(p.st)}<h3>${esc(p.n)}</h3>
   <div class="meta"><span>${CAT[p.c].name} · ${len(p)}</span><span>${right}</span></div>
-  ${p.st !== 'p' ? `<div class="bar"><i style="width:${p.pr}%"></i></div>` : ''}
+  ${p.st !== 'p' && p.pr != null ? `<div class="bar"><i style="width:${p.pr}%"></i></div>` : ''}
   <div class="meta"><span>${p.states.map(stName).slice(0, 3).join(', ')}${p.states.length > 3 ? ' +' + (p.states.length - 3) : ''}</span><b>${done}</b></div></div></a>`;
 }
 
@@ -114,7 +114,7 @@ function calc() {
 function homeAtlas() {
   const st = S.state;
   const rows = Object.keys(CAT).map(c => { const o = stats(c, st); const cv = c === 'ai' ? { b: o.n.b, u: o.n.u, p: o.n.p } : o;
-    return `<a href="#${CAT[c].slug}"><b>${CAT[c].name}</b><span>${c === 'ai' ? `${o.n.b} open · ${o.n.u} building · ${o.n.p} planned` : `${fmt(o.b)} km built · ${fmt(o.u)} building`}</span>${stack(cv)}</a>`; }).join('');
+    return `<a href="#${CAT[c].slug}"><b>${CAT[c].name}</b><span>${c === 'ai' ? `${o.n.b} opened · ${o.n.u} building · ${o.n.p} planned` : `${fmt(o.b)} km built · ${fmt(o.u)} building`}</span>${stack(cv)}</a>`; }).join('');
   return `<section class="band" id="atlas"><div class="wrap">
    <div class="hd2"><div><span class="note">The atlas</span><h2>Everything India is building, on one map</h2><p>Lit lines are open, dashed lines are being built, dotted lines are still on paper. Faint lines are rough sketches between towns, where the road isn't on OpenStreetMap yet. Click a state to focus it.</p></div>
     <form class="find" id="find" role="search" style="min-width:min(100%,460px)"><input id="q" type="search" placeholder="Search a project, city or state" aria-label="Search projects" autocomplete="off">${stateSel('hs')}<div class="res" id="res"></div></form></div>
@@ -126,7 +126,7 @@ function homeAtlas() {
 const RY0 = 2012, RY1 = TODAY.getFullYear();
 const replay = () => `<div class="replay"><div class="rh"><b>Replay the build-out</b><span id="ry">Today</span></div>
   <div class="rc"><button class="btn rp" id="rplay" aria-label="Play the years">Play</button><input type="range" id="rr" min="${RY0}" max="${RY1}" value="${RY1}" aria-label="Year"></div>
-  <p class="note" id="rk">Drag back in time to watch expressways, freight corridors and rail lines go from plans to open roads. Dates are per project.</p></div>`;
+  <p class="note" id="rk">Drag back in time to watch expressways and freight corridors go from plans to open lines. Dates are per project.</p></div>`;
 
 function home() {
   const st = S.state, I = D.macro.income;
@@ -138,7 +138,7 @@ function home() {
    ${ladder()}${kpis()}</div></section>
   ${story()}${calc()}${homeAtlas()}
   <section class="band"><div class="wrap"><div class="hd2"><div><h2>Opening soon</h2><p>Announced openings, and projects under construction that are due within about 15 months${st ? ' in ' + esc(st) : ''}.</p></div><div class="gbtn"><button data-sc="-1" aria-label="Previous">‹</button><button data-sc="1" aria-label="Next">›</button></div></div>
-   <div class="soon" id="soon">${soon.map(({ p, when }) => `<a href="${purl(p)}" style="border-top:3px solid ${CC[p.c]}"><span class="mo">${md(when)}</span><b>${esc(p.n)}</b><small class="mut">${CAT[p.c].name} · ${p.pr}% complete${p.open ? ' · opening announced' : ' · target date'}</small><div class="bar"><i style="width:${p.pr}%;background:var(--u)"></i></div></a>`).join('') || '<div class="empty">Nothing due to open here soon.</div>'}</div></div></section>
+   <div class="soon" id="soon">${soon.map(({ p, when }) => `<a href="${purl(p)}" style="border-top:3px solid ${CC[p.c]}"><span class="mo">${md(when)}</span><b>${esc(p.n)}</b><small class="mut">${CAT[p.c].name}${p.pr != null ? ` · ${p.pr}% complete` : ''}${p.open ? ' · opening announced' : ' · target date'}</small>${p.pr != null ? `<div class="bar"><i style="width:${p.pr}%;background:var(--u)"></i></div>` : ''}</a>`).join('') || '<div class="empty">Nothing due to open here soon.</div>'}</div></div></section>
   <section class="band"><div class="wrap"><div class="hd2"><div><h2>Big projects to watch</h2><p>The marquee builds, with progress, deadlines and sources.</p></div></div><div class="cards">${feat.map(card).join('') || '<div class="empty">No featured projects in this state yet. Try the category pages.</div>'}</div></div></section>
   <section class="band"><div class="wrap"><div class="hd2"><div><h2>Latest updates</h2><p>From official releases and news reports. Each links to its source.</p></div></div>${posts(D.news.items.slice(0, 8))}</div></section>`;
 }
@@ -164,6 +164,34 @@ function catView(c) {
    <div class="atlas"><div class="mapbox" id="map"></div><aside class="legend"><div><span class="note">${st ? 'State total' : 'All-India total'}</span><h3>${esc(st || 'All India')}</h3></div>${toggles(c, o)}${extra}${nat}${c === 'me' && st ? '<p class="note">Zoom in on a city to see each line in its own colour, or open the city\'s page for the whole network.</p>' : ''}<p class="note">Tap a status to show or hide it.</p></aside></div></div></section>
   <section class="band"><div class="wrap two"><div><div class="hd2"><h2>${list.length} ${list.length === 1 ? 'project' : 'projects'}${st ? ' in ' + esc(st) : ''}</h2></div><div class="cards">${list.map(card).join('') || '<div class="empty">No projects match these filters.</div>'}</div></div>
    <div><div class="hd2"><div><h2>State by state</h2><p>${c === 'ai' ? 'Number of airports' : 'Kilometres by status'}. Click a row to zoom.</p></div></div><div class="scroll"><table><thead><tr><th>State</th>${th}</tr></thead><tbody>${srow.map(r => `<tr data-row="${esc(r.n)}" class="${r.n === st ? 'cur' : ''}" tabindex="0"><td>${esc(r.n)}</td>${td(r)}</tr>`).join('')}</tbody></table></div></div></div></section>`;
+}
+
+/* ---------- airports: what's new ---------- */
+// Only new airports and big new terminals are tracked, so the page leads with a list of what changed and when.
+const airShown = () => ALL.filter(p => p.c === 'ai' && inState(p, S.state) && S.show[p.st] && (!S.kind || p.kind === S.kind));
+const AIR_GROUPS = [['b', 'Opened recently', (a, b) => (b.opened || '') < (a.opened || '') ? -1 : 1],
+  ['u', 'Being built', (a, b) => String(a.due || '9999') < String(b.due || '9999') ? -1 : 1],
+  ['p', 'Approved, not started', (a, b) => String(a.due || '9999') < String(b.due || '9999') ? -1 : 1]];
+function airCard(p) {
+  return `<a class="acard" href="${purl(p)}" data-id="${p.id}"><span class="ak ${p.kind}">${p.kind === 'terminal' ? 'New terminal' : 'New airport'} · ${esc(stName(p.at.state))}</span>
+   <h3>${esc(p.short)}</h3><p class="aline"><i class="dot ${p.st}"></i>${esc(airLine(p))}</p>
+   <small>${esc(p.what || '')}${p.what && p.cap ? ' · ' : ''}${p.cap ? `${fmt1(p.cap)} million passengers a year` : ''}</small></a>`;
+}
+function airView() {
+  const st = S.state, all = ALL.filter(p => p.c === 'ai' && inState(p, st)), list = airShown();
+  const n = k => all.filter(p => p.kind === k).length, nb = all.filter(p => p.st === 'b').length, nu = all.filter(p => p.st === 'u').length;
+  const kinds = [['', 'All'], ['new', 'New airports'], ['terminal', 'New terminals']];
+  const sts = ['b', 'u', 'p'].map(s => `<button class="chip" data-tg="${s}" aria-pressed="${!!S.show[s]}"><span class="dot ${s}"></span>${s === 'b' ? 'Opened' : s === 'u' ? 'Being built' : 'Approved'}</button>`).join('');
+  const groups = AIR_GROUPS.map(([s, h, sort]) => { const g = list.filter(p => p.st === s).sort(sort);
+    return g.length ? `<h3 class="agh">${h} <span>${g.length}</span></h3>${g.map(airCard).join('')}` : ''; }).join('');
+  return `<section class="band"><div class="wrap"><div class="hd2"><div><h1>Airports: what's new${st ? ' in ' + esc(st) : ''}</h1>
+   <p>New airports and big new terminals that opened since 2022 or are being built now. Airports that aren't changing are left off, so every pin is news.</p></div>${stateSel('cs')}</div>
+   <div class="kv air-kv"><div><b>${n('new')}</b><span>new airports</span></div><div><b>${n('terminal')}</b><span>new or rebuilt terminals</span></div><div><b>${nb}</b><span>opened since 2022</span></div><div><b>${nu}</b><span>being built now</span></div></div>
+   <div class="airgrid"><div class="mapbox" id="map"></div>
+    <aside class="alist" id="alist-on" aria-label="What's new at each airport"><div class="afil"><div class="cats" role="group" aria-label="Show">${kinds.map(([k, t]) => `<button class="chip" data-kind="${k}" aria-pressed="${S.kind === k}">${t}</button>`).join('')}</div>
+     <div class="cats" role="group" aria-label="Status">${sts}</div></div>
+     <div class="acards">${groups || '<div class="empty">Nothing matches these filters.</div>'}</div></aside></div>
+   <p class="note" style="margin-top:12px">Round pins are new airports, square pins are new terminals at existing airports. Dates are when passengers first used them; each entry links to its sources. Spot something missing? <a href="#method-fix">Tell us</a>.</p></div></section>`;
 }
 
 /* ---------- project ---------- */
@@ -202,6 +230,13 @@ function costHistory(p) {
 function autoTimeline(p) {
   const tl = [];
   if (p.c === 'me') return p.st === 'p' ? [['Now', 'Detailed project report under review', 'next']] : [['Open', `${fmt(p.b)} km and ${p.s} stations in service`, 'done'], ...(p.u ? [['Next', `${fmt(p.u)} km under construction`, 'next']] : []), ...(p.p ? [['Later', `${fmt(p.p)} km approved or proposed`, 'future']] : [])];
+  if (p.c === 'ai') {
+    const what = p.kind === 'terminal' ? 'New terminal' : 'Airport';
+    if (p.opened) tl.push([md(p.opened), what + ' opened to passengers', 'done']);
+    if (p.st === 'u') tl.push(['Now', p.hl && !p.opened ? p.hl : 'Under construction' + (p.pr != null ? `, ${p.pr}% complete` : ''), 'done'], ...(p.due ? [[md(p.due), 'Opening target', 'next']] : []));
+    if (p.st === 'p') tl.push(['Now', 'Approved; land and contracts in progress', 'next'], ...(p.due ? [[md(p.due), 'Opening target', 'future']] : []));
+    return tl;
+  }
   if (p.y && p.y[0]) tl.push([String(p.y[0]), p.st === 'p' ? 'Announced' : 'Approved', 'done']);
   if (p.y && p.y[1] && p.st !== 'p') tl.push([String(p.y[1]), 'Construction began', 'done']);
   if (p.st === 'p') tl.push(['Now', 'Project report and land acquisition', 'next']);
@@ -213,7 +248,7 @@ function autoTimeline(p) {
 function projView(p) {
   const C = CAT[p.c], on = FOL.includes(p.id);
   const facts = p.c === 'me' ? [[fmt(p.b) + ' km', 'in service'], [p.s, 'stations open'], [fmt(p.u) + ' km', 'under construction'], [fmt(p.p) + ' km', 'approved or proposed']]
-    : p.c === 'ai' ? [[p.cap + 'm', 'passengers a year, first phase'], [p.pr + '%', 'complete'], [md(p.due), p.st === 'b' ? 'opened' : 'target opening'], [p.cost || '—', 'project cost']]
+    : p.c === 'ai' ? [[md(p.st === 'b' ? p.opened : p.due), p.st === 'b' ? (p.kind === 'terminal' ? 'new terminal opened' : 'opened to passengers') : p.st === 'u' ? 'opening target' : 'target'], [p.cap ? p.cap + 'm' : '—', 'passengers a year'], ...(p.pr != null && p.st === 'u' ? [[p.pr + '%', 'complete']] : []), [p.cost || '—', 'project cost']]
     : [[fmt(p.km) + ' km', 'length'], [p.st === 'u' && p.kb ? fmt(p.kb) + ' km' : p.pr + '%', p.st === 'u' && p.kb ? 'open so far' : 'complete'], [md(p.open || p.due), p.st === 'b' ? 'fully opened' : p.open ? 'next opening' : 'target'], [p.cost || '—', 'project cost'], [p.ag || '—', 'built by']];
   const tl = p.tl ? p.tl.map(t => [t.date, t.text, t.state]) : autoTimeline(p);
   const rows = p.lines ? p.lines.map(l => `<tr><td>${esc(l.name)}</td><td class="n">${l.built_km || '–'}</td><td class="n">${l.uc_km || '–'}</td><td class="n">${l.proposed_km || '–'}</td><td class="n">${l.stations || '–'}</td></tr>`).join('')
@@ -226,9 +261,9 @@ function projView(p) {
   return `<section class="band"><div class="wrap"><div class="crumb"><a href="#${C.slug}">${C.name}</a> › ${esc(p.states.map(stName).join(', '))}</div>
    <div class="phd"><div><h1>${esc(p.n)}</h1><div style="display:flex;gap:12px;align-items:center;margin-top:12px;flex-wrap:wrap">${pill(p.st)}<span class="note">${esc(p.ag || '')}</span>${chk(p)}</div></div><button class="fol ${on ? 'on' : ''}" id="fol" aria-pressed="${on}">${on ? 'Following ✓' : '+ Follow'}</button></div>
    <div class="facts">${facts.map(([b, s]) => `<div><b>${esc(b)}</b><span>${s}</span></div>`).join('')}</div>
-   ${p.st !== 'p' ? `<div class="bar" style="margin-top:14px;height:10px" role="img" aria-label="${p.pr}% complete"><i style="width:${p.pr}%"></i></div>` : ''}
+   ${p.st !== 'p' && p.pr != null ? `<div class="bar" style="margin-top:14px;height:10px" role="img" aria-label="${p.pr}% complete"><i style="width:${p.pr}%"></i></div>` : ''}
    ${p.note ? `<p class="callout">${esc(p.note)}</p>` : ''}${trustBox(p)}</div></section>
-  ${p.c === 'me' ? metroNet(p) : ''}<section class="band"><div class="wrap two"><div>${p.c === 'me' ? '' : `<h2 style="margin-bottom:14px">${p.segs ? 'Route' : 'Location'}</h2><div class="mapbox sm" id="map"></div><p class="note" style="margin-top:8px">${p.segs ? (RT[p.id]?.some(f => !f.properties.a) ? 'Road shape from OpenStreetMap; faint straight lines mark stretches not mapped there yet. Passes through ' : 'Approximate alignment through ') + esc(places.join(', ')) + '. Lengths by section are scaled to the official total.' : 'Circle sizes show kilometres open, being built and proposed.'}</p>`}</div>
+  ${p.c === 'me' ? metroNet(p) : ''}<section class="band"><div class="wrap two"><div>${p.c === 'me' ? '' : `<h2 style="margin-bottom:14px">${p.segs ? 'Route' : 'Location'}</h2><div class="mapbox sm" id="map"></div><p class="note" style="margin-top:8px">${p.segs ? (RT[p.id]?.some(f => !f.properties.a) ? 'Road shape from OpenStreetMap; faint straight lines mark stretches not mapped there yet. Passes through ' : 'Approximate alignment through ') + esc(places.join(', ')) + '. Lengths by section are scaled to the official total.' : (p.c === 'ai' ? 'The pin marks the airport.' : 'Circle sizes show kilometres open, being built and proposed.')}</p>`}</div>
    <div><h2 style="margin-bottom:14px">Timeline</h2><ol class="tl">${tl.map(([d, t, s]) => `<li class="${s}"><time>${esc(d)}</time><i></i><span>${esc(t)}</span></li>`).join('')}</ol>${costHistory(p)}
    ${rows ? `<h3 style="margin:22px 0 8px">${p.lines ? 'Lines' : 'Sections'}</h3><div class="scroll"><table><thead><tr>${p.lines ? '<th>Line</th><th class="n">Open km</th><th class="n">Building</th><th class="n">Proposed</th><th class="n">Stations</th>' : '<th>Section</th><th class="n">Length</th><th>Status</th>'}</tr></thead><tbody>${rows}</tbody></table></div>` : ''}</div></div></section>
   <section class="band"><div class="wrap two"><div><h2 style="margin-bottom:6px">Updates</h2>${posts(news)}</div>

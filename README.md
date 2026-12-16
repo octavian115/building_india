@@ -1,7 +1,7 @@
 # Building India
 
 A free, independent website that follows India's infrastructure as it is built:
-expressways, metro, freight corridors, rail and airports on one zoomable map, with
+expressways, metro, freight corridors and new airports and terminals on one zoomable map, with
 sourced progress and deadlines, and a scroll story on how that building helps India
 move from lower-middle to upper-middle income.
 
@@ -51,9 +51,15 @@ llms.txt                 a guide for AI agents to the open data ("agent-ready", 
   numbers since 2014, a six-chapter scroll story with a sticky chart, the "when could India
   cross the line?" calculator, the all-India atlas with category filters and search,
   opening soon, big projects and latest updates.
-- **Category pages** (`#expressways`, `#metro`, `#freight`, `#rail`, `#airports`): map for
+- **Category pages** (`#expressways`, `#metro`, `#freight`): map for
   India or one state, built / under construction / proposed toggles with kilometre totals,
   project cards and a state-by-state table.
+- **Airports: what's new** (`#airports`): only new airports and big new or rebuilt terminals,
+  each with a one-line status ("New terminal opened Apr 2025", "Under construction, opening
+  2027") in a list beside the map. Airports that aren't changing are left off. Filters for new
+  airports or terminals, and for opened, being built or approved.
+- The Rail section was removed in Dec 2026 (too big to cover well). Its old project pages
+  forward to the home page (`RETIRED` in `scripts/build_pages.py`).
 - **Project pages** (their own addresses, e.g. `expressways/delhi-mumbai-expressway/`, made by
   `scripts/build_pages.py`; old `#p-<id>` links redirect): facts, progress, note, a "How we know
   this" box (who checked it and when, how many sources are official, where the line on the map
@@ -74,9 +80,9 @@ llms.txt                 a guide for AI agents to the open data ("agent-ready", 
 
 | File | What | How it is updated |
 |---|---|---|
-| `projects.json` | 39 expressways, freight corridors and rail projects. Each has segments through named places with a status, plus timeline, sources, a `verified` date and, optionally, `cost_history` (`[{date: "YYYY-MM", amount, note, source: {label, url}}]`, oldest first) | By hand, prompted by the daily news PR |
+| `projects.json` | Expressways and freight corridors. Each has segments through named places with a status, plus timeline, sources, a `verified` date and, optionally, `cost_history` (`[{date: "YYYY-MM", amount, note, source: {label, url}}]`, oldest first) | By hand, prompted by the daily news PR |
 | `metro.json` | 25 city metro systems, km by status and stations (lines for Mumbai, Bengaluru) | By hand |
-| `airports.json` | 13 greenfield airports | By hand |
+| `airports.json` | New airports (`kind: new`) and big new terminals (`kind: terminal`): `opened`, `due`, optional `headline` for the card's status line, `what`, capacity, sources | By hand |
 | `cities.json` | The six 3D cities: area to cut, opening view, metro system | By hand |
 | `news.json` | Dated updates, each tagged with a project and linked to its source | `scripts/fetch_news.py`, daily |
 | `macro.json` | GNI per person, World Bank thresholds, capex, indicators, multiplier | `scripts/fetch_worldbank.py` monthly; thresholds by hand each July |
@@ -201,7 +207,7 @@ General → Workflow permissions → "Allow GitHub Actions to create and approve
 1. Verify the remaining entries; add `keywords` to projects to improve news matching.
 2. Real, credited photos on project pages (Wikimedia Commons, PIB photos, contributors).
 3. Email alerts for followed projects.
-4. Real shapes for metro lines and rail corridors too; a Mappls or Google base map as an option.
+4. Real shapes for metro lines too; a Mappls or Google base map as an option.
 5. Agent-ready: `llms.txt` is in place; next, a small JSON API and an MCP server so
    assistants can answer "what opened in Maharashtra this month?".
 6. Hindi and other Indian languages.

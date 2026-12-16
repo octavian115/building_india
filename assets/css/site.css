@@ -99,7 +99,6 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 .mapbox{position:relative;isolation:isolate;min-height:560px;background:var(--map);border:1px solid var(--rule);border-radius:14px;overflow:hidden}
 .mapbox.sm{min-height:420px}
 .lm{position:absolute;inset:0;background:var(--map);font:inherit}
-.ai{display:grid;place-items:center;border-radius:50%;border:2px solid #000;color:#000;font-size:12px;line-height:1;box-shadow:0 1px 3px #0008}.ai.b{background:var(--b)}.ai.u{background:var(--u)}.ai.p{background:var(--p)}
 .zoomout{position:absolute;right:12px;top:12px;z-index:5;min-height:40px;padding:0 16px;border-radius:999px;border:0;background:#fff;color:#000;font-weight:600;cursor:pointer}
 .legend{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:14px}
 .legend h3{font-size:26px}
@@ -222,7 +221,21 @@ footer p{max-width:46ch}
 .maplibregl-ctrl.maplibregl-ctrl-attrib{font-size:11px;background:rgba(0,0,0,.75)!important}.maplibregl-ctrl-attrib .maplibregl-ctrl-attrib-inner,.maplibregl-ctrl-attrib .maplibregl-ctrl-attrib-inner a{color:rgba(255,255,255,.7)}
 .maplibregl-ctrl-attrib-button{filter:invert(1);background-color:transparent!important}
 .maplibregl-cooperative-gesture-screen{font:15px/1.4 var(--body);background:rgba(0,0,0,.6)}
-.ai{cursor:pointer}
+/* airports: what's new */
+.air-kv{margin:4px 0 18px;grid-template-columns:repeat(4,minmax(0,1fr))}@media(max-width:700px){.air-kv{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.airgrid{display:grid;grid-template-columns:minmax(0,3fr) minmax(300px,2fr);gap:18px;align-items:start}
+.airgrid .mapbox{min-height:min(640px,calc(100vh - 150px));position:sticky;top:130px}
+.alist{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.afil{display:grid;gap:8px}.afil .chip{min-height:34px;font-size:14px;display:inline-flex;align-items:center;gap:7px}.afil .dot{width:10px;height:10px}
+.acards{display:grid;gap:8px}
+.agh{font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin:10px 0 2px}.agh span{color:var(--ink2);margin-left:4px}
+.acard{display:grid;gap:4px;padding:12px 14px;border:1px solid var(--rule);border-radius:10px;background:var(--card2);text-decoration:none;color:inherit;transition:border-color .15s}
+.acard:hover,.acard:focus-visible{border-color:#fff}
+.acard h3{font-size:19px}
+.ak{font-size:12.5px;color:var(--mut)}.ak.terminal::before,.ak.new::before{content:"";display:inline-block;width:8px;height:8px;margin-right:6px;border:1.5px solid var(--mut);vertical-align:0}.ak.new::before{border-radius:50%}.ak.terminal::before{border-radius:2px}
+.aline{display:flex;align-items:center;gap:8px;margin:0;font-weight:600;color:#fff}.aline .dot{width:9px;height:9px;flex:none;justify-self:auto}
+.acard small{color:var(--mut);font-size:13.5px;line-height:1.4}
+@media(max-width:900px){.airgrid{grid-template-columns:minmax(0,1fr)}.airgrid .mapbox{position:relative;top:0;min-height:440px}}
 
 /* project page: how we know this, cost revisions */
 .trust{margin-top:22px;border:1px solid #23392b;background:#08110b;border-radius:14px;padding:16px 18px;max-width:880px}

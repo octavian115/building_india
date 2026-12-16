@@ -28,19 +28,6 @@
   <url><loc>https://octavian115.github.io/building_india/freight/east-coast-freight-corridor/</loc></url>
   <url><loc>https://octavian115.github.io/building_india/freight/east-west-freight-corridor/</loc></url>
   <url><loc>https://octavian115.github.io/building_india/freight/north-south-freight-corridor/</loc></url>
-  <url><loc>https://octavian115.github.io/building_india/rail/mumbai-ahmedabad-bullet-train/</loc></url>
-  <url><loc>https://octavian115.github.io/building_india/rail/delhi-meerut-namo-bharat/</loc></url>
-  <url><loc>https://octavian115.github.io/building_india/rail/delhi-alwar-namo-bharat/</loc></url>
-  <url><loc>https://octavian115.github.io/building_india/rail/delhi-panipat-namo-bharat/</loc></url>
-  <url><loc>https://octavian115.github.io/building_india/rail/udhampur-srinagar-baramulla-rail-link/</loc></url>
-  <url><loc>https://octavian115.github.io/building_india/rail/sivok-rangpo-rail-line/</loc></url>
-  <url><loc>https://octavian115.github.io/building_india/rail/rishikesh-karnaprayag-rail-line/</loc></url>
-  <url><loc>https://octavian115.github.io/building_india/rail/bairabi-sairang-line/</loc></url>
-  <url><loc>https://octavian115.github.io/building_india/rail/jiribam-imphal-rail-line/</loc></url>
-  <url><loc>https://octavian115.github.io/building_india/rail/dimapur-kohima-rail-line/</loc></url>
-  <url><loc>https://octavian115.github.io/building_india/rail/kerala-semi-high-speed-line/</loc></url>
-  <url><loc>https://octavian115.github.io/building_india/rail/pune-nashik-semi-high-speed-line/</loc></url>
-  <url><loc>https://octavian115.github.io/building_india/rail/delhi-varanasi-high-speed-rail/</loc></url>
   <url><loc>https://octavian115.github.io/building_india/expressways/yamuna-expressway/</loc></url>
   <url><loc>https://octavian115.github.io/building_india/expressways/noida-greater-noida-expressway/</loc></url>
   <url><loc>https://octavian115.github.io/building_india/expressways/ghazipur-ballia-manjhighat-greenfield-highway/</loc></url>
@@ -138,15 +125,25 @@
   <url><loc>https://octavian115.github.io/building_india/airports/navi-mumbai-international-airport/</loc></url>
   <url><loc>https://octavian115.github.io/building_india/airports/noida-international-airport/</loc></url>
   <url><loc>https://octavian115.github.io/building_india/airports/bhogapuram-international-airport/</loc></url>
-  <url><loc>https://octavian115.github.io/building_india/airports/dholera-international-airport/</loc></url>
-  <url><loc>https://octavian115.github.io/building_india/airports/kota-greenfield-airport/</loc></url>
-  <url><loc>https://octavian115.github.io/building_india/airports/rajkot-international-airport/</loc></url>
   <url><loc>https://octavian115.github.io/building_india/airports/manohar-international-airport/</loc></url>
+  <url><loc>https://octavian115.github.io/building_india/airports/rajkot-international-airport/</loc></url>
   <url><loc>https://octavian115.github.io/building_india/airports/maharishi-valmiki-international-airport-ayodhya/</loc></url>
   <url><loc>https://octavian115.github.io/building_india/airports/donyi-polo-airport/</loc></url>
+  <url><loc>https://octavian115.github.io/building_india/airports/dholera-international-airport/</loc></url>
+  <url><loc>https://octavian115.github.io/building_india/airports/kota-greenfield-airport/</loc></url>
   <url><loc>https://octavian115.github.io/building_india/airports/pune-purandar-airport/</loc></url>
-  <url><loc>https://octavian115.github.io/building_india/airports/chennai-parandur-airport/</loc></url>
-  <url><loc>https://octavian115.github.io/building_india/airports/bengaluru-second-airport/</loc></url>
   <url><loc>https://octavian115.github.io/building_india/airports/shree-jagannath-international-airport/</loc></url>
+  <url><loc>https://octavian115.github.io/building_india/airports/delhi-airport-terminal-1-expansion/</loc></url>
+  <url><loc>https://octavian115.github.io/building_india/airports/bengaluru-airport-terminal-2/</loc></url>
+  <url><loc>https://octavian115.github.io/building_india/airports/chennai-airport-new-integrated-terminal/</loc></url>
+  <url><loc>https://octavian115.github.io/building_india/airports/pune-airport-new-terminal/</loc></url>
+  <url><loc>https://octavian115.github.io/building_india/airports/lucknow-airport-terminal-3/</loc></url>
+  <url><loc>https://octavian115.github.io/building_india/airports/guwahati-airport-new-terminal/</loc></url>
+  <url><loc>https://octavian115.github.io/building_india/airports/patna-airport-new-terminal/</loc></url>
+  <url><loc>https://octavian115.github.io/building_india/airports/leh-airport-new-terminal/</loc></url>
+  <url><loc>https://octavian115.github.io/building_india/airports/mumbai-airport-terminal-1-rebuild/</loc></url>
+  <url><loc>https://octavian115.github.io/building_india/airports/varanasi-airport-new-terminal/</loc></url>
+  <url><loc>https://octavian115.github.io/building_india/airports/bagdogra-airport-new-terminal/</loc></url>
+  <url><loc>https://octavian115.github.io/building_india/airports/srinagar-airport-new-terminal/</loc></url>
   <url><loc>https://octavian115.github.io/building_india/llms.txt</loc></url>
 </urlset>
