@@ -135,6 +135,27 @@ def main():
         if not str(n.get("url", "")).startswith("https://"):
             err(w, "url must be https")
 
+    # creator videos on project pages, optional
+    vf = ROOT / "videos.json"
+    if vf.exists():
+        vids = load("videos.json") or {"items": []}
+        seen = set()
+        for i, v in enumerate(vids.get("items", [])):
+            w = f"videos[{i}]"
+            if v.get("project") not in ids:
+                err(w, f"unknown project {v.get('project')}")
+            if not re.fullmatch(r"[A-Za-z0-9_-]{11}", str(v.get("youtube", ""))):
+                err(w, "youtube must be an 11-character video id")
+            if (v.get("project"), v.get("youtube")) in seen:
+                err(w, "duplicate video")
+            seen.add((v.get("project"), v.get("youtube")))
+            if not YMD.match(v.get("date", "")):
+                err(w, "date must be YYYY-MM-DD")
+            if not v.get("title") or not v.get("channel"):
+                err(w, "needs a title and a channel")
+            if not str(v.get("channel_url", "")).startswith("https://www.youtube.com/"):
+                err(w, "channel_url must be a https://www.youtube.com/ link")
+
     t = macro["income"]["thresholds_fy27"]
     if not t["lmic_min"] < t["umic_min"] < t["high_min"]:
         err("macro", "income thresholds out of order")

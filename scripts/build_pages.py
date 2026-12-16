@@ -63,6 +63,10 @@ def projects():
     """Same order and fields the app uses (derive() in assets/js/data.js)."""
     meta, places = load("meta.json"), load("places.json")["places"]
     cats = meta["categories"]
+    vids = {}
+    if (DATA / "videos.json").exists():
+        for v in load("videos.json")["items"]:
+            vids.setdefault(v["project"], []).append(v)
     out = []
     for r in load("projects.json")["projects"]:
         ss = {s["status"] for s in r["segments"]}
@@ -72,7 +76,7 @@ def projects():
                  f"cost {r['cost']}" if r.get("cost") else "", f"built by {r['agency']}" if r.get("agency") else "",
                  f"target {md(r.get('due'))}" if r.get("due") and st != "b" else ""]
         out.append(dict(id=r["id"], c=r["category"], n=r["name"], st=st, note=r.get("note") or "", facts=[f for f in facts if f],
-                        tl=r.get("timeline") or [], src=r.get("sources") or []))
+                        tl=r.get("timeline") or [], src=r.get("sources") or [], vids=vids.get(r["id"], [])))
     for m in load("metro.json")["systems"]:
         if m["city"] not in places:
             continue
@@ -123,9 +127,12 @@ def page(tpl, site, p):
     h = h.replace("<body>", f'<body data-p="{esc(p["id"])}">', 1)
     tl = "".join(f"<li>{esc(t.get('date'))}: {esc(t.get('text'))}</li>" for t in p["tl"])
     src = "".join(f'<li><a href="{esc(s["url"])}">{esc(s["label"])}</a></li>' for s in p["src"])
+    vd = "".join(f'<li><a href="https://www.youtube.com/watch?v={esc(v["youtube"])}">{esc(v["title"])}</a> ({esc(v["channel"])}, {esc(v["date"])})</li>'
+                 for v in p.get("vids", []))
     body = (f'<div class="wrap band"><p class="crumb"><a href="#{p["cat"]}">{esc(p["catname"])}</a></p><h1>{esc(p["n"])}</h1>'
             f'<p>{LBL[p["st"]]} · {esc(" · ".join(p["facts"]))}</p>' + (f'<p>{esc(p["note"])}</p>' if p["note"] else "")
-            + (f"<h2>Timeline</h2><ul>{tl}</ul>" if tl else "") + (f"<h2>Sources</h2><ul>{src}</ul>" if src else "") + "</div>")
+            + (f"<h2>Timeline</h2><ul>{tl}</ul>" if tl else "")
+            + (f"<h2>On the ground</h2><ul>{vd}</ul>" if vd else "") + (f"<h2>Sources</h2><ul>{src}</ul>" if src else "") + "</div>")
     h = re.sub(r'(<main id="main"[^>]*>).*?(</main>)', lambda m: m.group(1) + body + m.group(2), h, count=1, flags=re.S)
     return h
 
