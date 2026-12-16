@@ -296,6 +296,17 @@ function autoTimeline(p) {
   return tl;
 }
 
+// videos by YouTube creators who visit the site (data/videos.json). Only a thumbnail loads at first;
+// the player loads when the reader taps it, from YouTube's privacy-enhanced domain.
+function vidBand(p) {
+  const vs = (D.videos?.items || []).filter(v => v.project === p.id);
+  if (!vs.length) return '';
+  return `<section class="band"><div class="wrap"><h2 style="margin-bottom:6px">On the ground</h2>
+   <p class="note" style="margin-bottom:18px">Site visits by YouTube creators who follow this project, newest first. Views go to the creators.</p>
+   <div class="vids">${vs.map(v => `<figure class="vid"><button class="vplay" data-yt="${esc(v.youtube)}" aria-label="Play: ${esc(v.title)}"><img src="https://i.ytimg.com/vi/${esc(v.youtube)}/hqdefault.jpg" alt="" loading="lazy" width="480" height="360"><span class="vbtn" aria-hidden="true"></span></button>
+    <figcaption><time datetime="${esc(v.date)}">${dmy(v.date)}</time><b>${esc(v.title)}</b>${v.about ? `<span>${esc(v.about)}</span>` : ''}<a href="${esc(v.channel_url)}" target="_blank" rel="noopener">${esc(v.channel)} on YouTube ›</a></figcaption></figure>`).join('')}</div></div></section>`;
+}
+
 function projView(p) {
   const C = CAT[p.c], on = FOL.includes(p.id);
   const facts = p.c === 'me' ? [[fmt(p.b) + ' km', 'in service'], [p.s, 'stations open'], [fmt(p.u) + ' km', 'under construction'], [fmt(p.p) + ' km', 'approved or proposed']]
@@ -317,6 +328,7 @@ function projView(p) {
   ${p.c === 'me' ? metroNet(p) : ''}<section class="band"><div class="wrap two"><div>${p.c === 'me' ? '' : `<h2 style="margin-bottom:14px">${p.segs ? 'Route' : 'Location'}</h2><div class="mapbox sm" id="map"></div><p class="note" style="margin-top:8px">${p.segs ? (RT[p.id]?.some(f => !f.properties.a) ? 'Road shape from OpenStreetMap; faint straight lines mark stretches not mapped there yet. Passes through ' : 'Approximate alignment through ') + esc(places.join(', ')) + '. Lengths by section are scaled to the official total.' : (p.c === 'ai' ? 'The pin marks the airport.' : 'Circle sizes show kilometres open, being built and proposed.')}</p>`}</div>
    <div><h2 style="margin-bottom:14px">Timeline</h2><ol class="tl">${tl.map(([d, t, s]) => `<li class="${s}"><time>${esc(d)}</time><i></i><span>${esc(t)}</span></li>`).join('')}</ol>${costHistory(p)}
    ${rows ? `<h3 style="margin:22px 0 8px">${p.lines ? 'Lines' : 'Sections'}</h3><div class="scroll"><table><thead><tr>${p.lines ? '<th>Line</th><th class="n">Open km</th><th class="n">Building</th><th class="n">Proposed</th><th class="n">Stations</th>' : '<th>Section</th><th class="n">Length</th><th>Status</th>'}</tr></thead><tbody>${rows}</tbody></table></div>` : ''}</div></div></section>
+  ${vidBand(p)}
   <section class="band"><div class="wrap two"><div><h2 style="margin-bottom:6px">Updates</h2>${posts(news)}</div>
    <div><h2 style="margin-bottom:10px">Sources</h2>${p.src.length ? `<ul class="srcs">${p.src.map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a></li>`).join('')}</ul>` : '<p class="note">No source linked yet. This entry is waiting for a check against official documents.</p>'}
     <p class="note" style="margin-top:14px">Spotted something out of date? ${(() => { const f = fixLinks(p.n)[0]; return f ? `<a href="${esc(f.href)}" target="_blank" rel="noopener">Report a correction</a>` : '<a href="#method-fix">Report a correction</a>'; })()}.</p>
@@ -411,6 +423,7 @@ function privacyView() {
   <h2>Visit counts</h2><p>${SITE.cfToken ? 'We use' : 'We may use'} <a href="https://www.cloudflare.com/web-analytics/">Cloudflare Web Analytics</a> to count visits: which pages are read, roughly from which country, and from what kind of device and browser. It sets no cookies, does not use your IP address to identify you, and does not follow you to other sites. We only see totals. <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's privacy policy</a>.</p>
   <h2>Projects you follow</h2><p>When you tap Follow, the list is saved in your own browser (local storage). It never leaves your device, and you can clear it by unfollowing or clearing your browser data.</p>
   <h2>Hosting</h2><p>Like every website, our host (GitHub Pages or Cloudflare Pages) receives technical information such as your IP address when it serves a page, and may keep it briefly in security logs. Fonts and the map software are served from this site, and the street map comes from our own storage on Cloudflare, so no other company is contacted when you load a page${SITE.cfToken ? ', apart from the visit counter above' : ''}.</p>
+  <h2>Videos</h2><p>Some project pages show videos by YouTube creators. The preview pictures load from YouTube's image servers (run by Google). The video player itself only loads when you tap a video, and it uses YouTube's privacy-enhanced mode (youtube-nocookie.com). Once you play a video, <a href="https://policies.google.com/privacy">Google's privacy policy</a> applies to it.</p>
   <h2>When you contact us</h2><p>If you send a correction by email or through the form, we receive your email address (and anything else you include). We use it only to reply and to fix the data, keep it no longer than needed, and never share it. The correction form is run by Google Forms; <a href="https://policies.google.com/privacy">Google's privacy policy</a> applies to it. You can ask us to delete your message at any time.</p>
   <h2>Changes and contact</h2><p>If this changes, for example if we add email alerts or advertising, we will update this page first and change the date above. Questions: ${contactLine()}.</p></div></section>`;
 }

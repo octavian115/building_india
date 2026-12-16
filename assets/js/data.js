@@ -29,6 +29,8 @@ async function loadAll() {
   files.forEach((f, i) => D[f.replace('geo/', '')] = got[i]);
   // real road shapes from OpenStreetMap (scripts/build_routes.py); optional, maps fall back to straight lines
   D.routes = await fetch(DATA_BASE + 'geo/routes.json').then(r => r.ok ? r.json() : null).catch(() => null);
+  // creator videos shown on project pages; optional
+  D.videos = await fetch(DATA_BASE + 'videos.json').then(r => r.ok ? r.json() : null).catch(() => null);
   D.cities = await fetch(DATA_BASE + 'cities.json').then(r => r.ok ? r.json() : null).catch(() => null);
   derive();
 }

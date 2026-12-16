@@ -123,6 +123,9 @@ document.addEventListener('click', e => {
   const f = e.target.closest('#fol');
   if (f) { const id = CUR, i = FOL.indexOf(id); if (i >= 0) { FOL.splice(i, 1); toast('Unfollowed'); } else { FOL.push(id); toast('Following. Find it under Following.'); } saveF();
     const on = FOL.includes(id); f.classList.toggle('on', on); f.textContent = on ? 'Following ✓' : '+ Follow'; f.setAttribute('aria-pressed', on); renderNav(CAT[BY[id].c].slug); return; }
+  const yt = e.target.closest('[data-yt]');
+  if (yt) { const f = document.createElement('iframe'); f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(yt.dataset.yt) + '?autoplay=1&rel=0';
+    f.title = yt.getAttribute('aria-label').replace(/^Play: /, ''); f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.className = 'vframe'; yt.replaceWith(f); return; }
   const sc = e.target.closest('[data-sc]');
   if (sc) { const box = $('soon'); box.scrollBy({ left: +sc.dataset.sc * box.clientWidth * .8, behavior: 'smooth' }); }
 });

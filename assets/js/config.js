@@ -21,7 +21,7 @@ const SITE = {
   cfToken: '',
   // Shown in the footer and on the Terms page.
   since: 2026,
-  updated: '11 December 2026', // date of the last change to the Privacy and Terms pages
+  updated: '16 December 2026', // date of the last change to the Privacy and Terms pages
 };
 
 // Privacy-friendly visit counts: no cookies, no personal data, nothing loads until a token is set.

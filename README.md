@@ -84,6 +84,7 @@ llms.txt                 a guide for AI agents to the open data ("agent-ready", 
 | `metro.json` | 25 city metro systems, km by status and stations (lines for Mumbai, Bengaluru) | By hand |
 | `airports.json` | New airports (`kind: new`) and big new terminals (`kind: terminal`): `opened`, `due`, optional `headline` for the card's status line, `what`, capacity, sources | By hand |
 | `cities.json` | The six 3D cities: area to cut, opening view, metro system | By hand |
+| `videos.json` | YouTube videos by creators who visit the sites, shown on project pages (`project`, `youtube` video id, `title`, `channel`, `channel_url`, `date`, short `about`). Newest first | By hand |
 | `news.json` | Dated updates, each tagged with a project and linked to its source | `scripts/fetch_news.py`, daily |
 | `macro.json` | GNI per person, World Bank thresholds, capex, indicators, multiplier | `scripts/fetch_worldbank.py` monthly; thresholds by hand each July |
 | `places.json` | Towns used to draw routes (lon, lat, state) | By hand when a new route needs one |
