@@ -69,7 +69,8 @@ function render() {
     map = { cats: ['ai'], state: S.state, show: S.show, only: new Set(airShown().map(p => p.id)), onState: n => { S.state = S.state === n ? '' : n; render(); } };
   } else if (R[h]) {
     main.innerHTML = catView(R[h]); listBody(); document.title = CAT[R[h]].name + ' · Building India';
-    map = { cats: [R[h]], state: S.state, show: S.show, lines: R[h] === 'me' && !!S.state, onState: n => { S.state = S.state === n ? '' : n; render(); } };
+    map = R[h] === 'me' ? { cats: ['me'], state: '', show: S.show, lines: true, cityZoom: true } // metro: city by city, no state filter
+      : { cats: [R[h]], state: S.state, show: S.show, onState: n => { S.state = S.state === n ? '' : n; render(); } };
   } else if (h === 'cities' || h.startsWith('city-')) {
     main.innerHTML = citiesView(h.slice(5)); document.title = '3D cities · Building India'; renderNav('cities'); mountCity(h.slice(5)); return;
   } else if (h === 'following') { main.innerHTML = folView(); document.title = 'Following · Building India'; }
@@ -111,6 +112,8 @@ document.addEventListener('click', e => {
   if (c) { const k = c.dataset.cat, i = S.cats.indexOf(k); if (i >= 0 && S.cats.length > 1) S.cats.splice(i, 1); else if (i < 0) S.cats.push(k); refreshAtlas(); return; }
   const pre = e.target.closest('[data-pre]');
   if (pre) { const [g, t] = pre.dataset.pre.split(','); $('g').value = g; $('t').value = t; $('g').oninput(); return; }
+  const go = e.target.closest('[data-go]');
+  if (go && !e.target.closest('a')) { location.href = go.dataset.go; return; }
   const r = e.target.closest('[data-row]');
   if (r) { const y = scrollY; S.state = S.state === r.dataset.row ? '' : r.dataset.row; S.all = false; render(); scrollTo(0, y); return; } // stay at the table; the list below it updates
   const fl = e.target.closest('[data-f]');
@@ -125,7 +128,7 @@ document.addEventListener('click', e => {
 });
 // airports page: hovering a card lights up its pin
 document.addEventListener('mouseover', e => { const a = e.target.closest && e.target.closest('.acard'); if (LMAP && LMAP.hiAirport && $('alist-on')) LMAP.hiAirport(a ? a.dataset.id : ''); });
-document.addEventListener('keydown', e => { const r = e.target.closest && e.target.closest('[data-row]'); if (r && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); r.click(); } });
+document.addEventListener('keydown', e => { const r = e.target.closest && e.target.closest('[data-row],[data-go]'); if (r && e.target === r && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); r.click(); } });
 document.addEventListener('change', e => { if (e.target.id === 'cs') { S.state = e.target.value; render(); } if (e.target.id === 'hs') { S.state = e.target.value; refreshAtlas(); } });
 document.addEventListener('input', e => { if (e.target.id === 'q') results(); if (e.target.id === 'pq') { S.q = e.target.value; listBody(); } if (e.target.id === 'rr') { stopReplay(); setReplay(+e.target.value); } });
 

@@ -50,7 +50,7 @@ function baseStyle(K) {
 const fc = features => ({ type: 'FeatureCollection', features });
 const pt = (lon, lat, properties) => ({ type: 'Feature', properties, geometry: { type: 'Point', coordinates: [lon, lat] } });
 
-// o: {cats, state, show, focus, box, onState}
+// o: {cats, state, show, focus, box, onState, lines, cityZoom}
 function mapInto(fig, o) {
   const K = cssColours(), base = hasBase();
   fig.innerHTML = '<div class="lm"></div>'; const el = fig.firstChild;
@@ -193,7 +193,7 @@ function mapInto(fig, o) {
     map.on('mousemove', e => {
       const f = hit(e);
       map.getCanvas().style.cursor = f && (f.layer.id !== 'st-fill' || o.onState) ? 'pointer' : '';
-      if (!f) { tip.remove(); setHov(null); return; }
+      if (!f || (o.cityZoom && f.layer.id === 'st-fill')) { tip.remove(); setHov(null); if (f) map.getCanvas().style.cursor = ''; return; } // metro page: no state totals
       const st = f.layer.id === 'st-fill';
       setHov(st ? f.properties.st_nm : null);
       tip.setLngLat(e.lngLat).setHTML(st ? stateTip(f.properties.st_nm, o.cats) + (o.onState ? '<br><small>Click to focus this state</small>' : '') : f.properties.tip).addTo(map);
@@ -201,6 +201,7 @@ function mapInto(fig, o) {
     map.getCanvas().addEventListener('mouseleave', () => { tip.remove(); setHov(null); });
     map.on('click', e => {
       const f = hit(e); if (!f) return;
+      if (o.cityZoom && map.getZoom() < 9) { const c = map.queryRenderedFeatures(e.point, { layers: ['me'] })[0]; if (c) { map.flyTo({ center: c.geometry.coordinates, zoom: 10.5 }); return; } } // metro page: zoom in on the city's lines
       if (f.layer.id === 'ml-hit') { if (f.properties.id !== o.focus && BY[f.properties.id]) location.href = purl(BY[f.properties.id]); }
       else if (f.layer.id !== 'st-fill') location.href = purl(BY[f.properties.id]);
       else if (o.onState) o.onState(f.properties.st_nm);
