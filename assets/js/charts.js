@@ -66,7 +66,7 @@ const CH = {
     } else if (p.c === 'me') {
       const t = p.b + p.u + p.p || 1, R = v => 8 + 52 * Math.sqrt(v / t);
       for (const [k, v] of [['p', t], ['u', p.b + p.u], ['b', p.b]]) if (v > 0) s += `<circle cx="${w / 2}" cy="${h / 2}" r="${R(v)}" fill="${col[k]}" opacity="${k === 'b' ? 1 : .55}"/>`;
-      s += `<text x="${w / 2}" y="${h / 2 + 5}" text-anchor="middle" fill="#000" font-size="14" font-weight="600" font-family="IBM Plex Sans, sans-serif">${esc(NM(p.city))}</text>`;
+      s += `<text x="${w / 2}" y="${h / 2 + 5}" text-anchor="middle" fill="#000" font-size="14" font-weight="600" font-family="IBM Plex Sans, sans-serif">${esc(p.cn)}</text>`;
     } else {
       s += `<path d="M40 ${h - 40}L${w - 40} ${h - 70}" stroke="#333" stroke-width="16" stroke-linecap="round"/><path d="M40 ${h - 40}L${w - 40} ${h - 70}" stroke="${col[p.st]}" stroke-width="2" stroke-dasharray="10 8"/>`;
       s += `<text x="${w / 2}" y="${h / 2 - 12}" text-anchor="middle" fill="${col[p.st]}" font-size="34">✈</text>`;
