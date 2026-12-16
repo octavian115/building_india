@@ -2208,6 +2208,48 @@
    "lon": 78.228,
    "lat": 9.978,
    "state": "TN"
+  },
+  "bhabua": {
+   "name": "Bhabua",
+   "lon": 83.61,
+   "lat": 25.04,
+   "state": "BR"
+  },
+  "aurangabad_br": {
+   "name": "Aurangabad (Bihar)",
+   "lon": 84.37,
+   "lat": 24.75,
+   "state": "BR"
+  },
+  "imamganj": {
+   "name": "Imamganj",
+   "lon": 84.58,
+   "lat": 24.55,
+   "state": "BR"
+  },
+  "chatra": {
+   "name": "Chatra",
+   "lon": 84.87,
+   "lat": 24.21,
+   "state": "JH"
+  },
+  "ramgarh": {
+   "name": "Ramgarh",
+   "lon": 85.52,
+   "lat": 23.63,
+   "state": "JH"
+  },
+  "bokaro": {
+   "name": "Bokaro",
+   "lon": 86.15,
+   "lat": 23.67,
+   "state": "JH"
+  },
+  "rohtas_vke": {
+   "name": "Rohtas",
+   "lon": 83.902,
+   "lat": 24.909,
+   "state": "BR"
   }
  }
 }
