@@ -1,4 +1,4 @@
-/* app.js: routing (#home, #expressways, #cities, #following, #method, #terms, #privacy), navigation, ticker and event handling.
+/* app.js: routing (#home, #expressways, #vande-bharat, #cities, #following, #method, #terms, #privacy), navigation, ticker and event handling.
    Project pages live at their own addresses (expressways/<slug>/ ...); there the <body> carries data-p="<id>". */
 'use strict';
 let STORY_IO = null;
@@ -7,7 +7,7 @@ const PAGE = document.body.dataset.p || ''; // set on a project's own page
 let CUR = ''; // the project being shown
 
 function renderNav(cur) {
-  $('nav').innerHTML = [['home', 'Home'], ...Object.values(CAT).map(c => [c.slug, c.name]), ['cities', '3D cities'], ['following', 'Following' + (FOL.length ? ' (' + FOL.length + ')' : '')], ['method', 'Method']]
+  $('nav').innerHTML = [['home', 'Home'], ...Object.values(CAT).map(c => [c.slug, c.name]), ['vande-bharat', 'Vande Bharat'], ['cities', '3D cities'], ['following', 'Following' + (FOL.length ? ' (' + FOL.length + ')' : '')], ['method', 'Method']]
     .map(([h, t]) => `<a href="#${h}" ${h === cur ? 'aria-current="page"' : ''}>${t}</a>`).join('');
 }
 function renderTicker() {
@@ -71,6 +71,8 @@ function render() {
     main.innerHTML = catView(R[h]); listBody(); document.title = CAT[R[h]].name + ' · Building India';
     map = R[h] === 'me' ? { cats: ['me'], state: '', show: S.show, lines: true, cityZoom: true } // metro: city by city, no state filter
       : { cats: [R[h]], state: S.state, show: S.show, onState: n => { S.state = S.state === n ? '' : n; render(); } };
+  } else if (h === 'vande-bharat' || h.startsWith('vb-')) {
+    renderVb(h.startsWith('vb-') ? h.slice(3) : ''); return;
   } else if (h === 'cities' || h.startsWith('city-')) {
     main.innerHTML = citiesView(h.slice(5)); document.title = '3D cities · Building India'; renderNav('cities'); mountCity(h.slice(5)); return;
   } else if (h === 'following') { main.innerHTML = folView(); document.title = 'Following · Building India'; }

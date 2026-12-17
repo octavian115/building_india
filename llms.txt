@@ -8,9 +8,10 @@ All data is plain JSON. Agents can read it directly:
 - [Metro systems by city](data/metro.json): km built, under construction, proposed; stations; lines
 - [Metro lines by colour](data/geo/metro.json): GeoJSON from OpenStreetMap (ODbL); each line feature has sys (metro system id), line, colour, s (status); open stations have kind=station
 - [Airports](data/airports.json): status, capacity (million passengers a year), due date
+- [Vande Bharat routes](data/vande_bharat.json): every Vande Bharat running (chair car and sleeper) with launch date, sources and, per train number, running days and every stop as [station code, arrives, departs, km, day]; station names and positions
 - [Updates](data/news.json): dated headlines linked to official sources, tagged by project id
 - [Economy](data/macro.json): India's GNI per capita, World Bank income thresholds, capital spending, headline indicators
 - [Places](data/places.json) and [meta](data/meta.json): town coordinates and state codes used by the routes
 
 Status codes: b = built (open), u = under construction, p = proposed. A null `verified` means a person has not yet checked the entry against official sources.
-Page addresses: #p-<id> for a project, e.g. #p-dme.
+Page addresses: #p-<id> for a project, e.g. #p-dme; #vande-bharat for Vande Bharat, #vb-<id> for one route.

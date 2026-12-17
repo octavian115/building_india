@@ -58,6 +58,10 @@ llms.txt                 a guide for AI agents to the open data ("agent-ready", 
   each with a one-line status ("New terminal opened Apr 2025", "Under construction, opening
   2027") in a list beside the map. Airports that aren't changing are left off. Filters for new
   airports or terminals, and for opened, being built or approved.
+- **Vande Bharat** (`#vande-bharat`, a route at `#vb-<id>`): every Vande Bharat running today, chair car
+  (blue) and sleeper (gold), drawn through each train's stops. Tap a route on the map or in the list for its
+  timings both ways, every stop, distance, speed and launch date. A year slider and Play button show the network
+  growing since 2019. The list searches by city, station or train number. Code in `assets/js/vande.js`.
 - The Rail section was removed in Dec 2026 (too big to cover well). Its old project pages
   forward to the home page (`RETIRED` in `scripts/build_pages.py`).
 - **Project pages** (their own addresses, e.g. `expressways/delhi-mumbai-expressway/`, made by
@@ -85,6 +89,7 @@ llms.txt                 a guide for AI agents to the open data ("agent-ready", 
 | `airports.json` | New airports (`kind: new`) and big new terminals (`kind: terminal`): `opened`, `due`, optional `headline` for the card's status line, `what`, capacity, sources | By hand |
 | `cities.json` | The six 3D cities: area to cut, opening view, metro system | By hand |
 | `videos.json` | YouTube videos by creators who visit the sites, shown on project pages (`project`, `youtube` video id, `title`, `channel`, `channel_url`, `date`, short `about`). Newest first | By hand |
+| `vande_bharat.json` | Vande Bharat routes running today (chair car and sleeper): launch date, coaches, zone, sources, and per train number the running days and every stop as `[station code, arrives, departs, km, day]`; `stations` holds each station's name and position (OpenStreetMap); `next` lists announced routes; `watch` is written by the checker | By hand, prompted by `scripts/check_vande_bharat.py` in the daily refresh PR |
 | `news.json` | Dated updates, each tagged with a project and linked to its source | `scripts/fetch_news.py`, daily |
 | `macro.json` | GNI per person, World Bank thresholds, capex, indicators, multiplier | `scripts/fetch_worldbank.py` monthly; thresholds by hand each July |
 | `places.json` | Towns used to draw routes (lon, lat, state) | By hand when a new route needs one |
@@ -120,6 +125,13 @@ the official line names and colours and each city's search box. Anything no rule
 drawn grey as "Other lines" and listed in `metro-report.md` (attached to the `osm-metro`
 release). The workflow runs on the 3rd of each month and opens a pull request. The home page
 keeps showing each city as circles.
+
+**Vande Bharat routes** are kept by hand in `data/vande_bharat.json`. New ones start every few months, so the
+daily refresh runs `scripts/check_vande_bharat.py`: it reads Wikipedia's lists of Vande Bharat services and
+writes any service we don't have (or any of ours Wikipedia no longer lists) into the file's `watch` block, which
+shows up in the refresh pull request. Timetables come from the Indian Railways timetable (checked on
+ConfirmTkt's copy, Dec 2026); station positions from OpenStreetMap. On Konkan Railway routes the timetable
+counts a longer fare distance, so those routes carry the real track length in `km`.
 
 ### Check before you publish
 
