@@ -1,4 +1,4 @@
-# Refresh news daily and World Bank income data monthly, then open a pull request.
+# Refresh news daily, check the Vande Bharat route list daily and World Bank income data monthly, then open a pull request.
 # Nothing goes live until a person reviews and merges the PR.
 name: Refresh data
 on:
@@ -24,6 +24,8 @@ jobs:
           else
             echo "Not the 1st of the month; skipping"
           fi
+      - name: Vande Bharat routes against Wikipedia's list (writes only when something changed)
+        run: python3 scripts/check_vande_bharat.py
       - name: Validate
         run: python3 scripts/validate_data.py
       - name: Open a pull request
@@ -39,4 +41,10 @@ jobs:
             - Does it change a status, date or progress figure? If so, update `data/projects.json`
               and set that project's `verified` date.
             Delete any wrong matches before merging.
+
+            If `data/vande_bharat.json` changed, look at its `watch` block:
+            - `new_on_wikipedia`: a Vande Bharat service we don't list yet. Add it to `routes`
+              (timetable from NTES or IRCTC, launch date from PIB), or, if it is not running
+              (an old route or a plan), move its title to `ignore`.
+            - `not_on_wikipedia`: one of our routes Wikipedia no longer links. Check whether it stopped.
           labels: data

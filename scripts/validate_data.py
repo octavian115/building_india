@@ -182,6 +182,69 @@ def main():
                 err(w, "a line must be a LineString or MultiLineString")
 
 
+    # Vande Bharat routes (the #vande-bharat page), optional
+    if (ROOT / "vande_bharat.json").exists():
+        check_vande_bharat(load("vande_bharat.json"))
+
+
+HHMM = re.compile(r"^([01]\d|2[0-3]):[0-5]\d$")
+DAYS = {"Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"}
+
+
+def check_vande_bharat(vb):
+    if not vb:
+        return
+    st, ids, nos = vb.get("stations", {}), set(), set()
+    if not YMD.match(str(vb.get("checked", ""))):
+        err("vande_bharat", "checked must be YYYY-MM-DD")
+    for c, s in st.items():
+        if not s.get("n") or not (6 <= s.get("lat", 0) <= 37.5 and 68 <= s.get("lon", 0) <= 97.5):
+            err(f"vande_bharat.stations.{c}", "needs a name and coordinates inside India")
+    for r in vb.get("routes", []):
+        w = f"vande_bharat.{r.get('id')}"
+        if r.get("id") in ids:
+            err(w, "duplicate id")
+        ids.add(r.get("id"))
+        if r.get("kind") not in ("chair", "sleeper"):
+            err(w, "kind must be chair or sleeper")
+        if r.get("status") != "running":
+            err(w, "status must be running (put announced routes under next)")
+        if not YMD.match(str(r.get("launched", ""))):
+            err(w, "launched must be YYYY-MM-DD")
+        if not r.get("sources"):
+            err(w, "no sources")
+        check_sources(w, r.get("sources"))
+        if not r.get("trains"):
+            err(w, "no trains")
+        for t in r.get("trains", []):
+            wt = f"{w}.{t.get('no')}"
+            if not re.fullmatch(r"\d{5}", str(t.get("no", ""))) or t["no"] in nos:
+                err(wt, "train number must be 5 digits and appear once")
+            nos.add(t.get("no"))
+            if not set(str(t.get("days", "")).split()) <= DAYS or not t.get("days"):
+                err(wt, "days must be like 'Mon Tue Wed Fri Sat Sun'")
+            stops = t.get("stops", [])
+            if len(stops) < 2:
+                err(wt, "needs at least two stops")
+                continue
+            last = (-1, -1)
+            for i, s in enumerate(stops):
+                if len(s) != 5 or s[0] not in st:
+                    err(wt, f"stop {i} must be [known station code, arrives, departs, km, day]: {s}")
+                    continue
+                c, arr, dep, km, day = s
+                if (arr is None) != (i == 0) or (dep is None) != (i == len(stops) - 1):
+                    err(wt, f"only the first stop has no arrival and only the last no departure: {s}")
+                for x in (arr, dep):
+                    if x is not None and not HHMM.match(x):
+                        err(wt, f"time must be HH:MM: {s}")
+                if (km, day) < last:
+                    err(wt, f"km and day must not go backwards: {s}")
+                last = (km, day)
+    for n in vb.get("next", []):
+        check_sources("vande_bharat.next", n.get("sources"))
+
+
 if __name__ == "__main__":
     main()
     if errors:

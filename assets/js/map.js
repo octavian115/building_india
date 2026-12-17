@@ -161,6 +161,7 @@ function mapInto(fig, o) {
     map.addLayer({ id: 'me', type: 'circle', source: 'me', layout: { 'circle-sort-key': ['get', 'z'] },
       paint: { 'circle-radius': ['get', 'r'], 'circle-color': ['get', 'c'], 'circle-opacity': FADE(['get', 'a'], ['get', 'a']), 'circle-stroke-color': K.card, 'circle-stroke-width': 1.5, 'circle-stroke-opacity': FADE(1, 1) } });
     if (o.lines) metroLines(map, o, items.filter(p => p.c === 'me'), mets);
+    if (o.vb && typeof vbLayers === 'function' && VBD) vbLayers(map, o, K); // Vande Bharat routes (vande.js)
 
     // 5. town labels along the routes (the base map adds its own place names as you zoom in)
     map.addSource('lb', { type: 'geojson', data: fc([...labels.values()].map(([lo, la, n]) => pt(lo, la, { n }))) });
@@ -187,13 +188,13 @@ function mapInto(fig, o) {
     // hover and click: routes and metro first, then states
     let hov = null;
     const setHov = n => { if (hov === n) return; if (hov != null) map.setFeatureState({ source: 'st', id: hov }, { hover: false }); hov = n; if (n != null) map.setFeatureState({ source: 'st', id: n }, { hover: true }); };
-    const HIT = ['ai-pin', 'ml-hit', 'rt-hit', 'me', 'st-fill'], seen = id => !!map.getLayer(id);
+    const HIT = ['ai-pin', 'ml-hit', 'vb-hit', 'rt-hit', 'me', 'st-fill'], seen = id => !!map.getLayer(id);
     const hit = e => { const fs = map.queryRenderedFeatures(e.point, { layers: HIT.filter(seen) }).filter(f => f.layer.id !== 'me' || map.getZoom() < 9 || f.properties.ln !== 1);
       return HIT.map(id => fs.find(f => f.layer.id === id)).find(Boolean); };
     map.on('mousemove', e => {
       const f = hit(e);
       map.getCanvas().style.cursor = f && (f.layer.id !== 'st-fill' || o.onState) ? 'pointer' : '';
-      if (!f || (o.cityZoom && f.layer.id === 'st-fill')) { tip.remove(); setHov(null); if (f) map.getCanvas().style.cursor = ''; return; } // metro page: no state totals
+      if (!f || ((o.cityZoom || o.vb) && f.layer.id === 'st-fill')) { tip.remove(); setHov(null); if (f) map.getCanvas().style.cursor = ''; return; } // metro page: no state totals
       const st = f.layer.id === 'st-fill';
       setHov(st ? f.properties.st_nm : null);
       tip.setLngLat(e.lngLat).setHTML(st ? stateTip(f.properties.st_nm, o.cats) + (o.onState ? '<br><small>Click to focus this state</small>' : '') : f.properties.tip).addTo(map);
@@ -202,6 +203,7 @@ function mapInto(fig, o) {
     map.on('click', e => {
       const f = hit(e); if (!f) return;
       if (o.cityZoom && map.getZoom() < 9) { const c = map.queryRenderedFeatures(e.point, { layers: ['me'] })[0]; if (c) { map.flyTo({ center: c.geometry.coordinates, zoom: 10.5 }); return; } } // metro page: zoom in on the city's lines
+      if (f.layer.id === 'vb-hit') { o.onVb && o.onVb(f.properties.id); return; }
       if (f.layer.id === 'ml-hit') { if (f.properties.id !== o.focus && BY[f.properties.id]) location.href = purl(BY[f.properties.id]); }
       else if (f.layer.id !== 'st-fill') location.href = purl(BY[f.properties.id]);
       else if (o.onState) o.onState(f.properties.st_nm);
