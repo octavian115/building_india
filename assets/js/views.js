@@ -265,7 +265,7 @@ function trustBox(p) {
   const fix = fixLinks(p.n)[0];
   const rows = [
     ['Checked', p.ver ? `A person checked this entry against its sources on ${dmy(p.ver)}.` : 'Not yet checked by a person against official sources. Treat the figures as provisional.'],
-    ['Sources', p.src.length ? `${p.src.length} linked below${off ? `, ${off} of them official (PIB, ministries, Parliament, project agencies)` : ''}.` : 'None linked yet.'],
+    ['Sources', p.src.length ? `${p.src.length} listed above${off ? `, ${off} of them official (PIB, ministries, Parliament, project agencies)` : ''}.` : 'None linked yet.'],
     ['Line on the map', lineNote(p)],
     ['Data updated', dmy(upd)],
     ['Spot an error?', fix ? `<a href="${esc(fix.href)}" target="_blank" rel="noopener">Report a correction</a> with a link to your source.` : '<a href="#method-fix">Report a correction</a> with a link to your source.'],
@@ -324,14 +324,14 @@ function projView(p) {
    <div class="phd"><div><h1>${esc(p.n)}</h1><div style="display:flex;gap:12px;align-items:center;margin-top:12px;flex-wrap:wrap">${pill(p.st)}<span class="note">${esc(p.ag || '')}</span>${chk(p)}</div></div><button class="fol ${on ? 'on' : ''}" id="fol" aria-pressed="${on}">${on ? 'Following ✓' : '+ Follow'}</button></div>
    <div class="facts">${facts.map(([b, s]) => `<div><b>${esc(b)}</b><span>${s}</span></div>`).join('')}</div>
    ${p.st !== 'p' && p.pr != null ? `<div class="bar" style="margin-top:14px;height:10px" role="img" aria-label="${p.pr}% complete"><i style="width:${p.pr}%"></i></div>` : ''}
-   ${p.note ? `<p class="callout">${esc(p.note)}</p>` : ''}${trustBox(p)}</div></section>
+   ${p.note ? `<p class="callout">${esc(p.note)}</p>` : ''}</div></section>
   ${p.c === 'me' ? metroNet(p) : ''}<section class="band"><div class="wrap two"><div>${p.c === 'me' ? '' : `<h2 style="margin-bottom:14px">${p.segs ? 'Route' : 'Location'}</h2><div class="mapbox sm" id="map"></div><p class="note" style="margin-top:8px">${p.segs ? (RT[p.id]?.some(f => !f.properties.a) ? 'Road shape from OpenStreetMap; faint straight lines mark stretches not mapped there yet. Passes through ' : 'Approximate alignment through ') + esc(places.join(', ')) + '. Lengths by section are scaled to the official total.' : (p.c === 'ai' ? 'The pin marks the airport.' : 'Circle sizes show kilometres open, being built and proposed.')}</p>`}</div>
    <div><h2 style="margin-bottom:14px">Timeline</h2><ol class="tl">${tl.map(([d, t, s]) => `<li class="${s}"><time>${esc(d)}</time><i></i><span>${esc(t)}</span></li>`).join('')}</ol>${costHistory(p)}
    ${rows ? `<h3 style="margin:22px 0 8px">${p.lines ? 'Lines' : 'Sections'}</h3><div class="scroll"><table><thead><tr>${p.lines ? '<th>Line</th><th class="n">Open km</th><th class="n">Building</th><th class="n">Proposed</th><th class="n">Stations</th>' : '<th>Section</th><th class="n">Length</th><th>Status</th>'}</tr></thead><tbody>${rows}</tbody></table></div>` : ''}</div></div></section>
   ${vidBand(p)}
   <section class="band"><div class="wrap two"><div><h2 style="margin-bottom:6px">Updates</h2>${posts(news)}</div>
    <div><h2 style="margin-bottom:10px">Sources</h2>${p.src.length ? `<ul class="srcs">${p.src.map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a></li>`).join('')}</ul>` : '<p class="note">No source linked yet. This entry is waiting for a check against official documents.</p>'}
-    <p class="note" style="margin-top:14px">Spotted something out of date? ${(() => { const f = fixLinks(p.n)[0]; return f ? `<a href="${esc(f.href)}" target="_blank" rel="noopener">Report a correction</a>` : '<a href="#method-fix">Report a correction</a>'; })()}.</p>
+    ${trustBox(p)}
     <h2 style="margin:28px 0 10px">More ${C.name.toLowerCase()}</h2><div class="mix">${more.map(q => `<a href="${purl(q)}"><b>${esc(q.n)}</b>${pill(q.st)}</a>`).join('')}</div></div></div></section>`;
 }
 
