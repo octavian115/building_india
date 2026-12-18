@@ -145,8 +145,10 @@ push and pull request.
 
 ## Keeping it accurate
 
-1. **Every day (07:00 IST)** GitHub runs `fetch_news.py`, which reads the PIB and
-   News On AIR feeds, matches headlines to projects, and opens a pull request.
+1. **Every day (07:00 IST)** GitHub runs `fetch_news.py`, which reads News On AIR and
+   a few Google News searches (they carry PIB releases and the papers), matches headlines to
+   projects, and opens a pull request. PIB's own RSS feed has returned an error page since
+   Dec 2026, so it isn't read directly. If every feed fails, the run fails, so it shows up in Actions.
 2. **A person reviews the PR**: delete wrong matches; if an item changes a status, date or
    progress figure, edit `projects.json` and set `verified` to today.
 3. **On the 1st of each month** the same job refreshes India's GNI per person from the World Bank API.

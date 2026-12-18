@@ -15,7 +15,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - name: News from PIB and News On AIR
+      - name: News from News On AIR and Google News (PIB and the papers)
         run: python3 scripts/fetch_news.py
       - name: World Bank income (first day of the month)
         run: |
