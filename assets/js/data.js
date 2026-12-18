@@ -2,6 +2,7 @@
    with kilometres split by state and status. Shared helpers live here too. */
 'use strict';
 const DATA_BASE = 'data/';
+const NC = { cache: 'no-cache' }; // check data files with the server on every visit (cheap 304 when unchanged) so updates show at once
 const D = {}; // raw files: meta, places, projects, metro, airports, news, macro, states (geo)
 let ALL = [], BY = {}, RT = {}, STATES = [], SN = {}, CAT = {}, PL = {};
 const CC = { ex: '#f7a873', me: '#6fc9ea', fr: '#f3e67c', ai: '#f590c6' };
@@ -25,13 +26,13 @@ const monthsFromNow = ym => { if (!ym) return Infinity; const [y, m] = ym.split(
 
 async function loadAll() {
   const files = ['meta', 'places', 'projects', 'metro', 'airports', 'news', 'macro', 'geo/states'];
-  const got = await Promise.all(files.map(f => fetch(DATA_BASE + f + '.json').then(r => { if (!r.ok) throw new Error(f + ' ' + r.status); return r.json(); })));
+  const got = await Promise.all(files.map(f => fetch(DATA_BASE + f + '.json', NC).then(r => { if (!r.ok) throw new Error(f + ' ' + r.status); return r.json(); })));
   files.forEach((f, i) => D[f.replace('geo/', '')] = got[i]);
   // real road shapes from OpenStreetMap (scripts/build_routes.py); optional, maps fall back to straight lines
-  D.routes = await fetch(DATA_BASE + 'geo/routes.json').then(r => r.ok ? r.json() : null).catch(() => null);
+  D.routes = await fetch(DATA_BASE + 'geo/routes.json', NC).then(r => r.ok ? r.json() : null).catch(() => null);
   // creator videos shown on project pages; optional
-  D.videos = await fetch(DATA_BASE + 'videos.json').then(r => r.ok ? r.json() : null).catch(() => null);
-  D.cities = await fetch(DATA_BASE + 'cities.json').then(r => r.ok ? r.json() : null).catch(() => null);
+  D.videos = await fetch(DATA_BASE + 'videos.json', NC).then(r => r.ok ? r.json() : null).catch(() => null);
+  D.cities = await fetch(DATA_BASE + 'cities.json', NC).then(r => r.ok ? r.json() : null).catch(() => null);
   derive();
 }
 
@@ -74,7 +75,7 @@ function derive() {
 
 // City metro lines (scripts/build_metro.py), loaded only when a page draws them. null if missing.
 let MGEO = null;
-const metroGeo = () => MGEO || (MGEO = fetch(DATA_BASE + 'geo/metro.json').then(r => r.ok ? r.json() : null).catch(() => null));
+const metroGeo = () => MGEO || (MGEO = fetch(DATA_BASE + 'geo/metro.json', NC).then(r => r.ok ? r.json() : null).catch(() => null));
 
 // Years for the replay map: approval, start of works, and first opening (from the timeline).
 const YR = s => { const m = String(s ?? '').match(/(19|20)\d\d/); return m ? +m[0] : null; };

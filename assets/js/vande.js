@@ -12,7 +12,7 @@ const ZONES = { NR: 'Northern Railway', WR: 'Western Railway', CR: 'Central Rail
 const VS = { kind: { chair: 1, sleeper: 1 }, sel: '', q: '', f: '', all: false, year: 0 }; // f: list filter '' | chair | sleeper
 let VBD = null; // data/vande_bharat.json once loaded, with derived fields
 
-const vbData = () => VBD ? Promise.resolve(VBD) : fetch(DATA_BASE + 'vande_bharat.json').then(r => { if (!r.ok) throw new Error('vande_bharat ' + r.status); return r.json(); }).then(d => (VBD = vbDerive(d)));
+const vbData = () => VBD ? Promise.resolve(VBD) : fetch(DATA_BASE + 'vande_bharat.json', NC).then(r => { if (!r.ok) throw new Error('vande_bharat ' + r.status); return r.json(); }).then(d => (VBD = vbDerive(d)));
 
 const mins = t => { const [h, m] = String(t).split(':').map(Number); return h * 60 + m; };
 const hm = m => `${Math.floor(m / 60)}h ${String(Math.round(m % 60)).padStart(2, '0')}m`;
