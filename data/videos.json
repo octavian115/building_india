@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-16",
- "about": "Videos by YouTube creators who visit the sites. Picked by hand: the best-received and latest video from each creator. Newest first.",
+ "updated": "2026-12-18",
+ "about": "Videos by YouTube creators who visit the sites. Picked by hand: at most 5 per project, the best-received recent videos from the creators who cover it. Newest first.",
  "items": [
   {
    "project": "dme",
@@ -31,33 +31,6 @@
   },
   {
    "project": "dme",
-   "youtube": "SP4l29aMe3I",
-   "title": "Delhi-Mumbai Expressway: DND-KMP Spur OPEN! | NH-148NA",
-   "channel": "Detox Traveller",
-   "channel_url": "https://www.youtube.com/@DetoxTraveller",
-   "date": "2026-08-23",
-   "about": "The Delhi link from DND to Faridabad"
-  },
-  {
-   "project": "dme",
-   "youtube": "LtUWcDWKQ-A",
-   "title": "Delhi Mumbai Expressway Ending Abruptly At Mumbai End | Package-17 Progress",
-   "channel": "Droneman",
-   "channel_url": "https://www.youtube.com/@dronemanYT",
-   "date": "2026-08-04",
-   "about": "Drone view of the Mumbai end, Badlapur to Panvel"
-  },
-  {
-   "project": "dme",
-   "youtube": "ZKc8vFlEeNQ",
-   "title": "Delhi Mumbai Expressway | Mumbai Side Update",
-   "channel": "RS Live",
-   "channel_url": "https://www.youtube.com/@RSLive",
-   "date": "2026-07-22",
-   "about": "A 38-minute look at the Maharashtra section"
-  },
-  {
-   "project": "dme",
    "youtube": "zAm0MPaqAzk",
    "title": "Delhi Mumbai Expressway Kalyan-Badlapur Section Is Almost Ready!",
    "channel": "Jaideep Kane",
@@ -73,6 +46,550 @@
    "channel_url": "https://www.youtube.com/@RSLive",
    "date": "2026-05-16",
    "about": "The 8-lane tunnel near Kota, Rajasthan"
+  },
+  {
+   "project": "dak",
+   "youtube": "aUMPEx4pYks",
+   "title": "Delhi Katra Expressway Package 18 Update Finally",
+   "channel": "Hardeep Rana",
+   "channel_url": "https://www.youtube.com/@hardeepranainfo",
+   "date": "2026-12-04"
+  },
+  {
+   "project": "dak",
+   "youtube": "FGYPKY7ybZU",
+   "title": "Delhi-Katra Expressway | Package 13-16 Ground Report | Kathua, Samba & Jammu",
+   "channel": "Detox Traveller",
+   "channel_url": "https://www.youtube.com/@DetoxTraveller",
+   "date": "2026-12-03"
+  },
+  {
+   "project": "dak",
+   "youtube": "CJh_C2LyOvY",
+   "title": "Delhi Amritsar Katra Expressway Latest Update | Package 15 & 16 | Pathankot–Jammu Section",
+   "channel": "Ghulatis On The Go",
+   "channel_url": "https://www.youtube.com/@GhulatisOnTheGo",
+   "date": "2026-11-06"
+  },
+  {
+   "project": "dak",
+   "youtube": "fHfJ-UAVo_M",
+   "title": "Delhi Amritsar Katra Expressway | KMP Expressway to Malerkotla Update | September 2026 | NHAI",
+   "channel": "OMW Infra",
+   "channel_url": "https://www.youtube.com/@OMWInfra",
+   "date": "2026-09-23"
+  },
+  {
+   "project": "dak",
+   "youtube": "71gFXUJvUas",
+   "title": "Delhi-Katra Expressway : Punjab Section Update | 1.5 साल से काम बंद पड़ा है!",
+   "channel": "Detox Traveller",
+   "channel_url": "https://www.youtube.com/@DetoxTraveller",
+   "date": "2026-05-04"
+  },
+  {
+   "project": "ajm",
+   "youtube": "VZGRoaBvmbE",
+   "title": "Amritsar-Jamnagar Corridor : Amritsar-Bathinda section | Package-3 | November 2026",
+   "channel": "Detox Traveller",
+   "channel_url": "https://www.youtube.com/@DetoxTraveller",
+   "date": "2026-11-28"
+  },
+  {
+   "project": "ajm",
+   "youtube": "Y3nOyMxdsrw",
+   "title": "Amritsar-Jamnagar Corridor : Amritsar-Bathinda section | Package-1 | November 2026",
+   "channel": "Detox Traveller",
+   "channel_url": "https://www.youtube.com/@DetoxTraveller",
+   "date": "2026-11-23"
+  },
+  {
+   "project": "ajm",
+   "youtube": "sCVUQxOU9Us",
+   "title": "Amritsar–Jamnagar Expressway | End-to-End Travel Guide | Santalpur to Bathinda | 800 km in 8 Hours?",
+   "channel": "Ghulatis On The Go",
+   "channel_url": "https://www.youtube.com/@GhulatisOnTheGo",
+   "date": "2026-10-23"
+  },
+  {
+   "project": "ajm",
+   "youtube": "uV7NYueYv20",
+   "title": "Amritsar Jamnagar Expressway Construction update Sultanpur Lodhi to Kala Singhia Lohian Road",
+   "channel": "Ghulatis On The Go",
+   "channel_url": "https://www.youtube.com/@GhulatisOnTheGo",
+   "date": "2026-09-25"
+  },
+  {
+   "project": "bce",
+   "youtube": "HXf5z1W3nuA",
+   "title": "Bengaluru Chennai Expressway | Phase-3 Update In Tamil Nadu",
+   "channel": "Droneman",
+   "channel_url": "https://www.youtube.com/@dronemanYT",
+   "date": "2026-12-15"
+  },
+  {
+   "project": "bce",
+   "youtube": "a_pNgAxwTgQ",
+   "title": "Bengaluru Chennai Expressway | Phase-2 Update",
+   "channel": "Droneman",
+   "channel_url": "https://www.youtube.com/@dronemanYT",
+   "date": "2026-12-03"
+  },
+  {
+   "project": "bce",
+   "youtube": "EQO6uMr2sKc",
+   "title": "Bengaluru-Chittoor-Chennai Expressway status in Andhra Pradesh | April 2026",
+   "channel": "HEY BRO!",
+   "channel_url": "https://www.youtube.com/@heybrotelugu",
+   "date": "2026-04-20"
+  },
+  {
+   "project": "bce",
+   "youtube": "UkqLodcXVs0",
+   "title": "Bengaluru Chennai Expressway NE-7 | In Chittoor, Andhra Pradesh",
+   "channel": "Droneman",
+   "channel_url": "https://www.youtube.com/@dronemanYT",
+   "date": "2025-12-18"
+  },
+  {
+   "project": "sce",
+   "youtube": "_dnxWDdwLd8",
+   "title": "Nashik Chennai Expressway Progress In Karnataka, Telangana and Andhra Pradesh State",
+   "channel": "Droneman",
+   "channel_url": "https://www.youtube.com/@dronemanYT",
+   "date": "2026-11-24"
+  },
+  {
+   "project": "sce",
+   "youtube": "ILVgOT2sofg",
+   "title": "Nashik Chennai Expressway Progress In Karnataka State",
+   "channel": "Droneman",
+   "channel_url": "https://www.youtube.com/@dronemanYT",
+   "date": "2026-11-20"
+  },
+  {
+   "project": "sce",
+   "youtube": "lzhw65WKk34",
+   "title": "Nashik Chennai Expressway Progress In Maharashtra State",
+   "channel": "Droneman",
+   "channel_url": "https://www.youtube.com/@dronemanYT",
+   "date": "2026-11-13"
+  },
+  {
+   "project": "sce",
+   "youtube": "YwOXwzQ6DhQ",
+   "title": "Kurnool Interchange | Surat–Chennai Expressway | NH-44 & NH-150C Latest Update 2026",
+   "channel": "Kiran Tummala",
+   "channel_url": "https://www.youtube.com/@KiranTummala",
+   "date": "2026-09-23"
+  },
+  {
+   "project": "nve",
+   "youtube": "CyUt3i8InJ8",
+   "title": "Khammam to Vijayawada greenfield highway (Telugu)",
+   "channel": "telangana developments",
+   "channel_url": "https://www.youtube.com/@telanganadevelopments",
+   "date": "2026-09-22"
+  },
+  {
+   "project": "nve",
+   "youtube": "HZhqN8xCQ-Q",
+   "title": "Vijayawada–Nagpur Expressway Update | Works At V. Venkatayapalem Construction Status",
+   "channel": "Kiran Tummala",
+   "channel_url": "https://www.youtube.com/@KiranTummala",
+   "date": "2026-08-06"
+  },
+  {
+   "project": "nve",
+   "youtube": "_S1BkaepmXE",
+   "title": "Vijayawada–Nagpur Expressway Update | Package 1 Khammam Construction Status 2026",
+   "channel": "Kiran Tummala",
+   "channel_url": "https://www.youtube.com/@KiranTummala",
+   "date": "2026-05-17"
+  },
+  {
+   "project": "nve",
+   "youtube": "AoPsu61c-C8",
+   "title": "Nagpur to Vijayawada Mega Highway Project Greenfield Packages Explained Latest Update",
+   "channel": "Kiran Tummala",
+   "channel_url": "https://www.youtube.com/@KiranTummala",
+   "date": "2026-02-02"
+  },
+  {
+   "project": "bkv",
+   "youtube": "TiwUx_1-HKA",
+   "title": "Bangalore–Vijayawada Expressway Construction Status 2026 NH-44 Kodikonda Interchange",
+   "channel": "Kiran Tummala",
+   "channel_url": "https://www.youtube.com/@KiranTummala",
+   "date": "2026-10-18"
+  },
+  {
+   "project": "bkv",
+   "youtube": "H_d2tqhcIBs",
+   "title": "Vijayawada-Bengaluru Expressway | Sept 2026",
+   "channel": "HEY BRO!",
+   "channel_url": "https://www.youtube.com/@heybrotelugu",
+   "date": "2026-09-24"
+  },
+  {
+   "project": "bkv",
+   "youtube": "4qW_xS4huc8",
+   "title": "Bangalore–Vijayawada Expressway Tunnel Update | Package 11 Construction Status 2026",
+   "channel": "Kiran Tummala",
+   "channel_url": "https://www.youtube.com/@KiranTummala",
+   "date": "2026-06-22"
+  },
+  {
+   "project": "bkv",
+   "youtube": "1P5kTjIlpsE",
+   "title": "Vijayawada-Bengaluru Expressway status | Package 4 | Pulivendula",
+   "channel": "HEY BRO!",
+   "channel_url": "https://www.youtube.com/@heybrotelugu",
+   "date": "2026-02-16"
+  },
+  {
+   "project": "bkv",
+   "youtube": "-2CCda7HL5o",
+   "title": "4 Guinness World Record Made In Just 6 Days | Bengaluru Vijayawada Expressway",
+   "channel": "Droneman",
+   "channel_url": "https://www.youtube.com/@dronemanYT",
+   "date": "2026-01-20"
+  },
+  {
+   "project": "rvx",
+   "youtube": "ktYqwZxYFYE",
+   "title": "Raipur Visakhapatnam Expressway Package-08 | Odisha | Twin Tunnel & Latest Update",
+   "channel": "Life On Wheels Studios",
+   "channel_url": "https://www.youtube.com/@lifeonwheelsstudios",
+   "date": "2026-11-10"
+  },
+  {
+   "project": "rvx",
+   "youtube": "mCYNn_1Ed0Y",
+   "title": "Beautiful Roads Of India In 4k | Raipur Visakhapatnam Expressway",
+   "channel": "Droneman",
+   "channel_url": "https://www.youtube.com/@dronemanYT",
+   "date": "2026-09-29"
+  },
+  {
+   "project": "rvx",
+   "youtube": "C3cwthG0wns",
+   "title": "Raipur–Visakhapatnam Highway Latest Update May 2026 | Tunnel, Viaduct & Interchange Works",
+   "channel": "Life On Wheels Studios",
+   "channel_url": "https://www.youtube.com/@lifeonwheelsstudios",
+   "date": "2026-05-27"
+  },
+  {
+   "project": "rvx",
+   "youtube": "2nPwkXyXUhw",
+   "title": "Raipur Visakhapatnam Expressway Status | Andhra Pradesh State Progress | Package - 04",
+   "channel": "Droneman",
+   "channel_url": "https://www.youtube.com/@dronemanYT",
+   "date": "2025-10-17"
+  },
+  {
+   "project": "rrd",
+   "youtube": "MnUfX_u9WMI",
+   "title": "Raipur–Dhanbad Economic Corridor | Bilaspur Starting Point Ground Report | Latest Update",
+   "channel": "Life On Wheels Studios",
+   "channel_url": "https://www.youtube.com/@lifeonwheelsstudios",
+   "date": "2026-11-14"
+  },
+  {
+   "project": "rrd",
+   "youtube": "rrjS04KyQ8k",
+   "title": "Raipur–Dhanbad Economic Corridor Update 2026 | Urga–Pathalgaon Section | Massive Progress",
+   "channel": "Life On Wheels Studios",
+   "channel_url": "https://www.youtube.com/@lifeonwheelsstudios",
+   "date": "2026-11-02"
+  },
+  {
+   "project": "rrd",
+   "youtube": "EckQ2jP4_tY",
+   "title": "Massive Hill Cutting & New Interchanges! | Urga–Pathalgaon Highway Update",
+   "channel": "Life On Wheels Studios",
+   "channel_url": "https://www.youtube.com/@lifeonwheelsstudios",
+   "date": "2026-10-26"
+  },
+  {
+   "project": "rrd",
+   "youtube": "DVEnPUDQuOU",
+   "title": "Urga–Pathalgaon Highway Ground Reality | 55% Work Done? | Raipur–Dhanbad Corridor Update",
+   "channel": "Life On Wheels Studios",
+   "channel_url": "https://www.youtube.com/@lifeonwheelsstudios",
+   "date": "2026-01-23"
+  },
+  {
+   "project": "rrd",
+   "youtube": "jQ3g6CrSRD8",
+   "title": "Bilaspur–Urga Economic Corridor Update | 95% Work Completed | Ground Reality & Drive Video",
+   "channel": "Life On Wheels Studios",
+   "channel_url": "https://www.youtube.com/@lifeonwheelsstudios",
+   "date": "2026-01-19"
+  },
+  {
+   "project": "vke",
+   "youtube": "7LnH8ipxlLw",
+   "title": "610KM Varanasi Kolkata Expressway | Package 13 का नया अपडेट देखकर रह जाएंगे हैरान!",
+   "channel": "2KR OFFICIAL",
+   "channel_url": "https://www.youtube.com/@2kr_official1",
+   "date": "2026-12-06"
+  },
+  {
+   "project": "vke",
+   "youtube": "vHXvgO782mY",
+   "title": "Varanasi Kolkata Expressway Package-1 | कितना हुआ निर्माण? मई 2027 तक होगा पूरा?",
+   "channel": "2KR OFFICIAL",
+   "channel_url": "https://www.youtube.com/@2kr_official1",
+   "date": "2026-11-17"
+  },
+  {
+   "project": "vke",
+   "youtube": "0rd44vF51BY",
+   "title": "Varanasi - Kolkata Expressway Big update | काशी से कोलकाता सिर्फ 6 घंटे! बड़ी अड़चन खत्म",
+   "channel": "Rising India",
+   "channel_url": "https://www.youtube.com/@Rising_India_Report",
+   "date": "2026-08-19"
+  },
+  {
+   "project": "vke",
+   "youtube": "mW1fwS__xaw",
+   "title": "Varanasi-Kolkata Expressway | Eastern India का सबसे बड़ा Connectivity Project | June 2026 Update",
+   "channel": "Detox Traveller",
+   "channel_url": "https://www.youtube.com/@DetoxTraveller",
+   "date": "2026-06-13"
+  },
+  {
+   "project": "vke",
+   "youtube": "RHIWVnMD6yM",
+   "title": "Varanasi-Kolkata Expressway | Uttar Pradesh Update | Package-1",
+   "channel": "Detox Traveller",
+   "channel_url": "https://www.youtube.com/@DetoxTraveller",
+   "date": "2025-07-27"
+  },
+  {
+   "project": "punerr",
+   "youtube": "r-PZw6JBQPM",
+   "title": "Pune Ring Road W3 Package Latest Update | Full Overview Drone Video | November 2026",
+   "channel": "Sumit Kadam vlog",
+   "channel_url": "https://www.youtube.com/@SumitKadamVlog",
+   "date": "2026-12-12"
+  },
+  {
+   "project": "punerr",
+   "youtube": "mfOUZjE0Clg",
+   "title": "Pune Ring Road WESTERN SIDE Update | What's REALLY Happening IN 2026",
+   "channel": "Droneman",
+   "channel_url": "https://www.youtube.com/@dronemanYT",
+   "date": "2026-11-06"
+  },
+  {
+   "project": "punerr",
+   "youtube": "Hw87_xEhNmA",
+   "title": "Pune Ring Road EASTERN SIDE Update | What's REALLY Happening IN 2026",
+   "channel": "Droneman",
+   "channel_url": "https://www.youtube.com/@dronemanYT",
+   "date": "2026-11-03"
+  },
+  {
+   "project": "punerr",
+   "youtube": "5I0JZnMEqAs",
+   "title": "PUNE RING ROAD Western Alignment: Massive Construction Progress Update!",
+   "channel": "Jaideep Kane",
+   "channel_url": "https://www.youtube.com/@JaideepKane",
+   "date": "2026-05-27"
+  },
+  {
+   "project": "punerr",
+   "youtube": "Y2vna9IolOU",
+   "title": "PUNE Ring Road Eastern Corridor Construction Progress | Pune's Game Changer Project",
+   "channel": "Jaideep Kane",
+   "channel_url": "https://www.youtube.com/@JaideepKane",
+   "date": "2026-05-22"
+  },
+  {
+   "project": "ganga",
+   "youtube": "3ckWUJiFfiA",
+   "title": "The Longest Expressway Of Uttar Pradesh | Ganga Expressway",
+   "channel": "Droneman",
+   "channel_url": "https://www.youtube.com/@dronemanYT",
+   "date": "2026-04-29"
+  },
+  {
+   "project": "ganga",
+   "youtube": "D0a4lORYV1Y",
+   "title": "Uttar Pradesh का Longest Expressway Now Open | Ganga Expressway Full Details + Route Map",
+   "channel": "Detox Traveller",
+   "channel_url": "https://www.youtube.com/@DetoxTraveller",
+   "date": "2026-04-28"
+  },
+  {
+   "project": "ganga",
+   "youtube": "_IfLWLDdWvE",
+   "title": "Ganga Expressway | गंगा Expressway New Update |",
+   "channel": "RS Live",
+   "channel_url": "https://www.youtube.com/@RSLive",
+   "date": "2025-12-12"
+  },
+  {
+   "project": "ganga",
+   "youtube": "EXRZPL4IvZ0",
+   "title": "Ganga Expressway : Meerut, Hapur & Bulandshahr District Update",
+   "channel": "Detox Traveller",
+   "channel_url": "https://www.youtube.com/@DetoxTraveller",
+   "date": "2025-06-23"
+  },
+  {
+   "project": "samruddhi",
+   "youtube": "lL3k74Cclnw",
+   "title": "The Shocking Condition At Samruddhi Mahamarg | Mumbai End Connectivity",
+   "channel": "Droneman",
+   "channel_url": "https://www.youtube.com/@dronemanYT",
+   "date": "2026-01-23"
+  },
+  {
+   "project": "samruddhi",
+   "youtube": "sE5F8qLdQmg",
+   "title": "Samruddhi Mahamarg Phase-3 Is Finally OPENED | Nagpur Mumbai Expressway 701 km is Opened Now",
+   "channel": "Droneman",
+   "channel_url": "https://www.youtube.com/@dronemanYT",
+   "date": "2025-06-04"
+  },
+  {
+   "project": "samruddhi",
+   "youtube": "8sA5DUCmg5A",
+   "title": "Samruddhi Mahamarg Phase-3 Finally Opening | Nagpur Mumbai Expressway Opening",
+   "channel": "Droneman",
+   "channel_url": "https://www.youtube.com/@dronemanYT",
+   "date": "2025-04-22"
+  },
+  {
+   "project": "dwarka",
+   "youtube": "fczLiQuwlrk",
+   "title": "Dwarka Expressway 2026 | From Nothing to India’s Most Futuristic City at Night",
+   "channel": "Newway Journey",
+   "channel_url": "https://www.youtube.com/@NewwayJourney",
+   "date": "2026-03-24"
+  },
+  {
+   "project": "dwarka",
+   "youtube": "ryIAKakZ94M",
+   "title": "New India: Dwarka Expressway Complete Drive Before Official Launch – Stunning & Beautiful",
+   "channel": "Newway Journey",
+   "channel_url": "https://www.youtube.com/@NewwayJourney",
+   "date": "2025-08-15"
+  },
+  {
+   "project": "dwarka",
+   "youtube": "CAujCtpR44o",
+   "title": "Dwarka Expressway Tunnel Trial Open | Reach Cybercity in Minutes via Gurgaon Underpass!",
+   "channel": "Newway Journey",
+   "channel_url": "https://www.youtube.com/@NewwayJourney",
+   "date": "2025-05-29"
+  },
+  {
+   "project": "m-mumbai",
+   "youtube": "l3cL7pU6rtI",
+   "title": "Mumbai Metro Line 5 Latest Update | Track Work 100% Complete? | Jan 2027 Target",
+   "channel": "InfraUnfiltered",
+   "channel_url": "https://www.youtube.com/@infraunfiltered",
+   "date": "2026-10-12"
+  },
+  {
+   "project": "m-mumbai",
+   "youtube": "7Iy7Wib_P3E",
+   "title": "Mumbai Metro Masterplan: How 14 Lines Will Connect 337 KM of MMR! (Complete Route Map)",
+   "channel": "Infra Insight",
+   "channel_url": "https://www.youtube.com/@InfraInsightytc",
+   "date": "2026-10-11"
+  },
+  {
+   "project": "m-mumbai",
+   "youtube": "w5BkwO3CRYs",
+   "title": "Mumbai Metro Line 12 BIG Update | Kalyan to Taloja Metro On Ground Progress | September 2026",
+   "channel": "Jaideep Kane",
+   "channel_url": "https://www.youtube.com/@JaideepKane",
+   "date": "2026-09-25"
+  },
+  {
+   "project": "m-mumbai",
+   "youtube": "CBCEQ-w8u8I",
+   "title": "Mumbai Metro All Lines In Detail! Mumbai Metro Entire Network UPDATE 2026",
+   "channel": "Jaideep Kane",
+   "channel_url": "https://www.youtube.com/@JaideepKane",
+   "date": "2026-04-22"
+  },
+  {
+   "project": "m-mumbai",
+   "youtube": "7nUIAYdMOSk",
+   "title": "Mumbai Metro Line 9 First Day First Journey | Mumbai Metro Goes Beyond Mumbai! Mira Road Metro",
+   "channel": "Jaideep Kane",
+   "channel_url": "https://www.youtube.com/@JaideepKane",
+   "date": "2026-04-08"
+  },
+  {
+   "project": "m-bengaluru",
+   "youtube": "rAVtz8SkNuc",
+   "title": "Bengaluru Blue Line Metro History | First Drone View of Blue Line Trial Run | Namma Metro",
+   "channel": "Srihari Karanth",
+   "channel_url": "https://www.youtube.com/@srihari_karanth",
+   "date": "2026-11-25"
+  },
+  {
+   "project": "m-bengaluru",
+   "youtube": "bR-nhHKf--s",
+   "title": "Bengaluru Pink Line Metro | Aerial View of All Stations Before Launch | Bangalore in 4K",
+   "channel": "Srihari Karanth",
+   "channel_url": "https://www.youtube.com/@srihari_karanth",
+   "date": "2026-11-12"
+  },
+  {
+   "project": "m-bengaluru",
+   "youtube": "SkpOn588emA",
+   "title": "Bangalore Metro Pink Line EXPLAINED | Opening Date & Latest Updates",
+   "channel": "Metro Rails and Trains",
+   "channel_url": "https://www.youtube.com/@mrt_rails",
+   "date": "2026-04-04"
+  },
+  {
+   "project": "m-bengaluru",
+   "youtube": "zw8yN5mxGAc",
+   "title": "First-ever Aerial View of Pink Line Metro, Bengaluru - with Peak-Hour Traffic below!",
+   "channel": "Srihari Karanth",
+   "channel_url": "https://www.youtube.com/@srihari_karanth",
+   "date": "2026-01-19"
+  },
+  {
+   "project": "nmia",
+   "youtube": "NY78qztqZ4w",
+   "title": "Panvel to Navi Mumbai Airport Connectivity Project | Opening Soon!",
+   "channel": "Jaideep Kane",
+   "channel_url": "https://www.youtube.com/@JaideepKane",
+   "date": "2026-10-16"
+  },
+  {
+   "project": "nmia",
+   "youtube": "VFSsidgCXzk",
+   "title": "Navi Mumbai International Airport Beautiful Interiors | NMIA First Look | Flights From 25th December",
+   "channel": "Jaideep Kane",
+   "channel_url": "https://www.youtube.com/@JaideepKane",
+   "date": "2025-12-21"
+  },
+  {
+   "project": "nmia",
+   "youtube": "98KzOD8FP0s",
+   "title": "Navi Mumbai International Airport Opening Finally | A Timelapse Video",
+   "channel": "Droneman",
+   "channel_url": "https://www.youtube.com/@dronemanYT",
+   "date": "2025-10-07"
+  },
+  {
+   "project": "nmia",
+   "youtube": "knw2LCJsQbY",
+   "title": "Navi Mumbai International Airport | Finally Opening!",
+   "channel": "Droneman",
+   "channel_url": "https://www.youtube.com/@dronemanYT",
+   "date": "2025-09-19"
   }
  ]
 }
