@@ -63,7 +63,7 @@ function render() {
     const p = BY[h.slice(2)];
     if (p.id !== PAGE) { location.replace(purl(p)); return; } // old #p-<id> links move to the project's own page
     CUR = p.id; main.innerHTML = projView(p); cur = CAT[p.c].slug; document.title = p.n + ' · Building India';
-    map = { cats: [p.c], focus: p.id, box: p._box, show: { b: 1, u: 1, p: 1 }, lines: p.c === 'me' };
+    map = { cats: [p.c], focus: p.id, box: p._box, show: { b: 1, u: 1, p: 1 }, lines: p.c === 'me', context: p.c !== 'me' }; // other expressways drawn faintly behind
   } else if (R[h] === 'ai') {
     main.innerHTML = airView(); document.title = "Airports: what's new · Building India";
     map = { cats: ['ai'], state: S.state, show: S.show, only: new Set(airShown().map(p => p.id)), onState: n => { S.state = S.state === n ? '' : n; render(); } };
@@ -101,6 +101,7 @@ function refreshAtlas() {
 function mountMap(o) {
   const fig = $('map'); if (!fig || !o) return;
   mapInto(fig, o);
+  if (o.context && BY[o.focus]) contextKey(fig, BY[o.focus]);
   if (o.state) { const b = document.createElement('button'); b.className = 'zoomout'; b.textContent = '‹ All India'; b.onclick = () => { S.state = ''; onHome() ? refreshAtlas() : render(); }; fig.append(b); }
 }
 const onHome = () => !!$('atlas');
