@@ -109,6 +109,10 @@ function mapInto(fig, o) {
     map.addSource('rt', { type: 'geojson', data: fc(routes) });
     const W = (a, b) => ['interpolate', ['linear'], ['zoom'], 4, a, 11, b];
     const REAL = ['!=', ['get', 'a'], 1], SKETCH = ['==', ['get', 'a'], 1];
+    if (o.context) contextLayers(map, o);
+    // on a project page the project itself gets a soft glow, so it reads as "this one" against the blue network
+    if (o.context) map.addLayer({ id: 'rt-glow', type: 'line', source: 'rt', layout: { 'line-cap': 'round', 'line-join': 'round' },
+      paint: { 'line-color': '#fff', 'line-opacity': .16, 'line-width': W(12, 20), 'line-blur': 5 } });
     if (base) map.addLayer({ id: 'rt-halo', type: 'line', source: 'rt', filter: ['all', REAL, ['!=', ['get', 's'], 'p']], layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#000', 'line-opacity': ['interpolate', ['linear'], ['zoom'], 6, 0, 9, .6], 'line-width': W(6, 10) } });
     // rough straight lines (road not in OpenStreetMap yet): same colours, thinner and faint
     for (const s of ['p', 'u', 'b']) map.addLayer({ id: 'rt-a' + s, type: 'line', source: 'rt', filter: ['all', SKETCH, ['==', ['get', 's'], s]],
@@ -188,18 +192,19 @@ function mapInto(fig, o) {
     // hover and click: routes and metro first, then states
     let hov = null;
     const setHov = n => { if (hov === n) return; if (hov != null) map.setFeatureState({ source: 'st', id: hov }, { hover: false }); hov = n; if (n != null) map.setFeatureState({ source: 'st', id: n }, { hover: true }); };
-    const HIT = ['ai-pin', 'ml-hit', 'vb-hit', 'rt-hit', 'me', 'st-fill'], seen = id => !!map.getLayer(id);
+    const HIT = ['ai-pin', 'ml-hit', 'vb-hit', 'rt-hit', 'cx-hit', 'me', 'st-fill'], seen = id => !!map.getLayer(id);
     const hit = e => { const fs = map.queryRenderedFeatures(e.point, { layers: HIT.filter(seen) }).filter(f => f.layer.id !== 'me' || map.getZoom() < 9 || f.properties.ln !== 1);
       return HIT.map(id => fs.find(f => f.layer.id === id)).find(Boolean); };
     map.on('mousemove', e => {
       const f = hit(e);
+      if (map.hiContext) map.hiContext(f && f.layer.id === 'cx-hit' ? f.properties.id : '');
       map.getCanvas().style.cursor = f && (f.layer.id !== 'st-fill' || o.onState) ? 'pointer' : '';
       if (!f || ((o.cityZoom || o.vb) && f.layer.id === 'st-fill')) { tip.remove(); setHov(null); if (f) map.getCanvas().style.cursor = ''; return; } // metro page: no state totals
       const st = f.layer.id === 'st-fill';
       setHov(st ? f.properties.st_nm : null);
       tip.setLngLat(e.lngLat).setHTML(st ? stateTip(f.properties.st_nm, o.cats) + (o.onState ? '<br><small>Click to focus this state</small>' : '') : f.properties.tip).addTo(map);
     });
-    map.getCanvas().addEventListener('mouseleave', () => { tip.remove(); setHov(null); });
+    map.getCanvas().addEventListener('mouseleave', () => { tip.remove(); setHov(null); if (map.hiContext) map.hiContext(''); });
     map.on('click', e => {
       const f = hit(e); if (!f) return;
       if (o.cityZoom && map.getZoom() < 9) { const c = map.queryRenderedFeatures(e.point, { layers: ['me'] })[0]; if (c) { map.flyTo({ center: c.geometry.coordinates, zoom: 10.5 }); return; } } // metro page: zoom in on the city's lines
@@ -217,6 +222,53 @@ function mapInto(fig, o) {
   });
   const ro = new ResizeObserver(() => map.resize()); ro.observe(el); OBS.push(ro);
   return map;
+}
+
+// Project pages: every other expressway that is open or being built, drawn thin and pale blue behind the project,
+// so you can see what it joins up with. Blue keeps them apart from the base map's grey streets. Open roads solid, roads being built dashed; proposed ones are left out.
+// Hover one to see its name (it lights up); click it to open that expressway's page.
+function contextLayers(map, o) {
+  const out = [];
+  for (const p of ALL) {
+    if (p.c !== 'ex' || p.id === o.focus || !p.segs) continue;
+    const tip = `<b>${esc(p.n)}</b><br>Another expressway · ${p.st === 'b' ? 'open' : p.st === 'u' ? (p.kb ? fmt(p.kb) + ' of ' + fmt(p.km) + ' km open' : 'being built') : 'partly open'}<br><small>Click to open its page</small>`;
+    const add = (geometry, s, a) => { if (s === 'b' || s === 'u') out.push({ type: 'Feature', geometry, properties: { id: p.id, s, a: a ? 1 : 0, n: p.short || p.n, tip } }); };
+    if (RT[p.id]) for (const f of RT[p.id]) add(f.geometry, f.properties.s, f.properties.a);
+    else for (const g of p.segs) add({ type: 'LineString', coordinates: g.pts.map(c => [c.lon, c.lat]) }, g.s, 1);
+  }
+  if (!out.length) return;
+  // one name per road, at the middle of its longest mapped stretch (OSM pieces are too short for names along the line)
+  const best = new Map(), len = c => c.reduce((t, q, i) => i ? t + Math.hypot(q[0] - c[i - 1][0], q[1] - c[i - 1][1]) : 0, 0);
+  for (const f of out) for (const c of f.geometry.type === 'LineString' ? [f.geometry.coordinates] : f.geometry.coordinates) {
+    const L = len(c), b = best.get(f.properties.id); if (!b || L > b.L) best.set(f.properties.id, { L, c: c[Math.floor(c.length / 2)], n: f.properties.n });
+  }
+  map.addSource('cx-n', { type: 'geojson', data: fc([...best.values()].map(b => pt(b.c[0], b.c[1], { n: b.n }))) });
+  map.addSource('cx', { type: 'geojson', data: fc(out), promoteId: 'id' });
+  const HI = ['boolean', ['feature-state', 'hi'], false], GREY = '#7fa3e0';
+  const op = a => ['case', HI, 1, a], HW = (a, b, x, y) => ['interpolate', ['linear'], ['zoom'], 4, ['case', HI, x, a], 11, ['case', HI, y, b]]; // width, wider when lit
+  map.addLayer({ id: 'cx-b', type: 'line', source: 'cx', filter: ['==', ['get', 's'], 'b'], layout: { 'line-cap': 'round', 'line-join': 'round' },
+    paint: { 'line-color': ['case', HI, '#fff', GREY], 'line-opacity': op(['case', ['==', ['get', 'a'], 1], .4, .8]), 'line-width': HW(1.6, 2.8, 2.6, 4.6) } });
+  map.addLayer({ id: 'cx-u', type: 'line', source: 'cx', filter: ['==', ['get', 's'], 'u'], layout: { 'line-join': 'round' },
+    paint: { 'line-color': ['case', HI, '#fff', GREY], 'line-opacity': op(['case', ['==', ['get', 'a'], 1], .4, .8]), 'line-width': HW(1.5, 2.5, 2.4, 4.2), 'line-dasharray': [2.2, 1.6] } });
+  map.addLayer({ id: 'cx-lb', type: 'symbol', source: 'cx-n', minzoom: 6,
+    layout: { 'text-field': ['get', 'n'], 'text-font': ['Noto Sans Regular'], 'text-size': 11.5, 'text-max-width': 9, 'text-padding': 6 },
+    paint: { 'text-color': '#a9c2ec', 'text-halo-color': '#000', 'text-halo-width': 1.6 } });
+  map.addLayer({ id: 'cx-hit', type: 'line', source: 'cx', paint: { 'line-color': '#fff', 'line-opacity': 0, 'line-width': 14 } });
+  let hi = '';
+  map.hiContext = id => { if (id === hi) return; if (hi) map.setFeatureState({ source: 'cx', id: hi }, { hi: false }); hi = id; if (id) map.setFeatureState({ source: 'cx', id }, { hi: true }); };
+  map.showContext = on => { for (const l of ['cx-b', 'cx-u', 'cx-lb', 'cx-hit']) map.setLayoutProperty(l, 'visibility', on ? 'visible' : 'none'); };
+}
+
+// the key under a project page's map: this project in colour, the rest of the network in blue, and a switch to hide it
+function contextKey(fig, p) {
+  const k = document.createElement('div'); k.className = 'cxkey';
+  const sw = p.segs ? `<i class="sw ${p.st}"></i>` : `<i class="sw pin ${p.st}"></i>`;
+  const o = p.c === 'ex' ? 'Other expressways' : 'Expressways';
+  k.innerHTML = `<div>${sw}<b>${esc(p.short || p.n)}</b></div><div><i class="sw cx"></i>${o}, open</div><div><i class="sw cx u"></i>${o}, being built</div>
+    <button type="button" aria-pressed="true">Hide ${o.toLowerCase()}</button>`;
+  const b = k.querySelector('button');
+  b.onclick = () => { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); b.textContent = (on ? 'Hide ' : 'Show ') + o.toLowerCase(); k.classList.toggle('off', !on); LMAP?.showContext?.(on); };
+  fig.after(k); // under the map, so it never covers the route
 }
 
 // A city's metro network, line by line, in each line's own colour (data/geo/metro.json, from OpenStreetMap).
