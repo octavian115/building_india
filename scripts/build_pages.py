@@ -5,13 +5,21 @@ Run:  python3 scripts/build_pages.py
 Writes <category>/<slug>/index.html for every expressway, metro system, freight corridor
 and airport project (e.g. expressways/delhi-mumbai-expressway/), and a sitemap.xml that lists
 them. Pages of sections the site no longer covers (RETIRED) become small pages that send
-visitors to the home page, so old links and shares don't break. Each page is index.html with its own title, description and share tags, a plain
+visitors to the home page, so old links and shares don't break. Each page is index.html with its own title, description and share tags (and card.png, its
+share picture, from build_cards.py), a plain
 text summary for search engines, and data-p="<id>" so the app opens that project.
 The deploy workflow runs this before publishing; the pages are not kept in git.
 The slug rule matches slugify() in assets/js/data.js.
 """
-import html, json, re, shutil, unicodedata
+import html, json, re, shutil, sys, unicodedata
 from pathlib import Path
+
+try:  # share pictures need Pillow + fontTools (pip install pillow fonttools brotli); without them pages use the site picture
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import build_cards
+except ImportError as e:
+    build_cards = None
+    print(f"warning: no project share pictures ({e}); pages will use assets/og-image.png", file=sys.stderr)
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -110,7 +118,7 @@ def describe(p):
     return d
 
 
-def page(tpl, site, p):
+def page(tpl, site, p, card=False):
     url = f"{site}/{p['path']}"
     title = f"{p['n']} · Building India"
     desc = describe(p)
@@ -123,6 +131,10 @@ def page(tpl, site, p):
     h = h.replace('<meta property="og:type" content="website">', '<meta property="og:type" content="article">', 1)
     h = re.sub(r'(<meta property="og:url" content=")[^"]*', lambda m: m.group(1) + esc(url), h, count=1)
     h = re.sub(r'(<link rel="canonical" href=")[^"]*', lambda m: m.group(1) + esc(url), h, count=1)
+    if card:  # this project's own picture (made by build_cards.py), so a shared link shows the project
+        h = re.sub(r'(<meta property="og:image" content=")[^"]*', lambda m: m.group(1) + esc(url + "card.png"), h, count=1)
+        h = re.sub(r'(<meta property="og:image:alt" content=")[^"]*',
+                   lambda m: m.group(1) + esc(f"{p['n']}: {LBL[p['st']].lower()}, on a map"), h, count=1)
     h = re.sub(r'<meta name="claude:search"[^>]*>\n?', "", h, count=1)
     h = h.replace("<body>", f'<body data-p="{esc(p["id"])}">', 1)
     tl = "".join(f"<li>{esc(t.get('date'))}: {esc(t.get('text'))}</li>" for t in p["tl"])
@@ -153,10 +165,18 @@ def main():
     for c in cats | set(RETIRED):  # start clean so renamed projects leave no stale pages
         if (ROOT / c).is_dir():
             shutil.rmtree(ROOT / c)
+    cards = 0
     for p in ps:
         d = ROOT / p["path"]
         d.mkdir(parents=True, exist_ok=True)
-        (d / "index.html").write_text(page(tpl, site, p), encoding="utf-8")
+        ok = False
+        if build_cards:
+            try:
+                build_cards.card(p["id"], site, d / "card.png")
+                ok, cards = True, cards + 1
+            except Exception as e:  # noqa: BLE001  one bad picture should not stop the deploy
+                print(f"warning: no share picture for {p['id']}: {e}", file=sys.stderr)
+        (d / "index.html").write_text(page(tpl, site, p, card=ok), encoding="utf-8")
     for c, slugs in RETIRED.items():
         for sl in slugs:
             d = ROOT / c / sl
@@ -166,7 +186,7 @@ def main():
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<!-- Made by scripts/build_pages.py: the home page, every project page and llms.txt. -->\n'
     sm += '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{esc(u)}</loc></url>\n" for u in urls) + "</urlset>\n"
     (ROOT / "sitemap.xml").write_text(sm, encoding="utf-8")
-    print(f"Wrote {len(ps)} project pages in {', '.join(sorted(cats))}/ and sitemap.xml")
+    print(f"Wrote {len(ps)} project pages ({cards} with their own share picture) in {', '.join(sorted(cats))}/ and sitemap.xml")
 
 
 if __name__ == "__main__":

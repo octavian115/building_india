@@ -1,13 +1,111 @@
 {
  "_about": "Latest updates. Refreshed by scripts/fetch_news.py; each item links to its source.",
- "updated": "2026-12-10",
+ "updated": "2026-12-18",
  "items": [
+  {
+   "date": "2026-12-16",
+   "project": "m-mumbai",
+   "title": "Safety inspection begins on Mumbai Metro 9 phase 2 in Mira-Bhayandar",
+   "url": "https://timesofindia.indiatimes.com/city/mumbai/cmrs-inspection-begins-for-phase-2-of-metro-9-in-mira-bhayandar/articleshow/136794168.cms",
+   "source": "The Times of India"
+  },
+  {
+   "date": "2026-12-15",
+   "project": "blr-t2",
+   "title": "Bengaluru airport's T2 expansion to lift capacity to 8 crore passengers a year",
+   "url": "https://economictimes.indiatimes.com/news/india/bengaluru-airport-to-handle-8-crore-passengers-a-year-after-t-2-expansion/articleshow/136749874.cms",
+   "source": "The Economic Times"
+  },
+  {
+   "date": "2026-12-14",
+   "project": "punerr",
+   "title": "Pune Ring Road: 69 km western stretch to open by March 2028",
+   "url": "https://www.hindustantimes.com/cities/pune-news/pune-outer-ring-road-69-km-western-stretch-to-open-by-march-2028-eastern-corridor-faces-land-hurdles-101797187573588.html",
+   "source": "Hindustan Times"
+  },
+  {
+   "date": "2026-12-13",
+   "project": "madurairr",
+   "title": "NHAI proposes a second phase of the Madurai ring road",
+   "url": "https://www.newindianexpress.com/states/tamil-nadu/2026/Dec/13/traffic-snarls-to-ease-as-nhai-proposes-2nd-phase-of-ring-road-in-madurai",
+   "source": "The New Indian Express"
+  },
+  {
+   "date": "2026-12-12",
+   "project": "jewar",
+   "title": "UP cabinet approves renaming Noida (Jewar) airport after PM Modi",
+   "url": "https://www.indiatoday.in/india/story/noida-international-airport-jewar-renamed-narendra-modi-airport-3060013-2026-12-12",
+   "source": "India Today"
+  },
+  {
+   "date": "2026-12-12",
+   "project": "samruddhi",
+   "title": "Maharashtra plans a rail freight corridor along the Samruddhi Expressway",
+   "url": "https://www.hindustantimes.com/cities/mumbai-news/freight-corridor-to-come-up-along-samruddhi-expressway-101797012377495.html",
+   "source": "Hindustan Times"
+  },
+  {
+   "date": "2026-12-12",
+   "project": "dak",
+   "title": "Delhi–Katra Expressway: travel time to drop from 14 hours to 6",
+   "url": "https://www.ndtv.com/travel/delhi-to-katra-travel-time-to-drop-from-14-hours-to-6-on-new-expressway-12453613",
+   "source": "NDTV"
+  },
+  {
+   "date": "2026-12-11",
+   "project": "m-kolkata",
+   "title": "Kolkata Metro's Beleghata–Sector V stretch unlikely to open this year",
+   "url": "https://www.thestatesman.com/cities/kolkata/beleghata-salt-lake-sector-v-stretch-of-kolkata-metro-unlikely-to-start-ops-this-year-1503673408.html",
+   "source": "The Statesman"
+  },
+  {
+   "date": "2026-12-05",
+   "project": "jammuring",
+   "title": "NHAI: Jammu Ring Road tunnels to open by April 2027",
+   "url": "https://kashmirlife.net/jammu-ring-road-tunnels-to-be-opened-by-april-2027-nhai-464144/",
+   "source": "Kashmir Life"
+  },
+  {
+   "date": "2026-11-28",
+   "project": "m-ahmedabad",
+   "title": "Ahmedabad Metro opens its Sabarmati railway station stop",
+   "url": "https://timesofindia.indiatimes.com/city/ahmedabad/now-board-metro-to-sabarmati-railway-station/articleshow/136232134.cms",
+   "source": "The Times of India"
+  },
+  {
+   "date": "2026-11-26",
+   "project": "vke",
+   "title": "Gadkari announces ₹75,000 crore of national highway projects for West Bengal",
+   "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2342122",
+   "source": "PIB"
+  },
+  {
+   "date": "2026-11-24",
+   "project": "m-bengaluru",
+   "title": "Bengaluru Metro Blue Line trials begin from KR Puram; opening targeted for mid-2027",
+   "url": "https://www.thehindu.com/news/national/karnataka/bengalurus-blue-line-trials-begin-from-kr-puram-public-operations-targeted-for-mid-2027-says-minister/article71739248.ece",
+   "source": "The Hindu"
+  },
+  {
+   "date": "2026-11-14",
+   "project": "m-bengaluru",
+   "title": "Bengaluru Metro's Pink Line opens and the network crosses 100 km",
+   "url": "https://www.newindianexpress.com/states/karnataka/2026/Nov/14/pm-modi-flags-off-pink-line-bengaluru-metro-network-crosses-100km",
+   "source": "The New Indian Express"
+  },
   {
    "date": "2026-11-05",
    "project": "m-mumbai",
    "title": "Metro network now spans 26 cities and nearly 1,200 km, up from 5 cities in 2014",
    "url": "https://newsonair.gov.in/metro-network-now-spans-26-cities-up-from-five-in-2014-pm-modi/",
    "source": "News On AIR"
+  },
+  {
+   "date": "2026-11-04",
+   "project": "m-pune",
+   "title": "Pune Metro Line 3, Hinjewadi to Shivajinagar, opens to passengers",
+   "url": "https://swarajyamag.com/news-brief/punes-hinjewadi-shivajinagar-metro-line-opens-for-passengers-today-after-pm-modis-inauguration",
+   "source": "Swarajya"
   },
   {
    "date": "2026-11-04",
