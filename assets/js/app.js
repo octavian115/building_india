@@ -1,7 +1,6 @@
 /* app.js: routing (#home, #expressways, #vande-bharat, #cities, #following, #method, #terms, #privacy), navigation, ticker and event handling.
    Project pages live at their own addresses (expressways/<slug>/ ...); there the <body> carries data-p="<id>". */
 'use strict';
-let STORY_IO = null;
 const $ = id => document.getElementById(id);
 const PAGE = document.body.dataset.p || ''; // set on a project's own page
 let CUR = ''; // the project being shown
@@ -23,21 +22,10 @@ function results() {
   r.innerHTML = hits.length ? hits.slice(0, 30).map(p => `<a href="${purl(p)}">${pill(p.st)}<span>${esc(p.n)}</span><small>${CAT[p.c].name}</small></a>`).join('') : '<p class="note" style="padding:8px 10px;margin:0">No projects match. Try a city such as Pune or Surat.</p>';
 }
 
-function wireStory() {
-  const sc = $('sc'); if (!sc) return;
-  let cur = -1;
-  const show = i => { if (i === cur) return; cur = i; drawChart(sc, STEPS[i].chart); $('sth').textContent = STEP_META[i][0]; $('ssrc').textContent = STEP_META[i][1]; document.querySelectorAll('.step').forEach(s => s.classList.toggle('on', +s.dataset.step === i)); };
-  show(0);
-  // the step nearest the middle of the screen drives the chart
-  const steps = [...document.querySelectorAll('.step')];
-  let raf = 0;
-  const pick = () => { raf = 0; const mid = innerHeight / 2; let best = 0, bd = Infinity;
-    steps.forEach((s, i) => { const r = s.getBoundingClientRect(), d = r.top <= mid && r.bottom >= mid ? 0 : Math.min(Math.abs(r.top - mid), Math.abs(r.bottom - mid)); if (d < bd) { bd = d; best = i; } });
-    show(best); };
-  const onScroll = () => { if (!raf) raf = requestAnimationFrame(pick); };
-  addEventListener('scroll', onScroll, { passive: true });
-  STORY_IO = { disconnect: () => removeEventListener('scroll', onScroll) };
-  const ro = new ResizeObserver(() => { const i = cur; cur = -1; show(i); }); ro.observe(sc); OBS.push(ro);
+// spending chart on the home page, redrawn when its box changes size
+function wireMoney() {
+  const mc = $('mc'); if (!mc) return;
+  const ro = new ResizeObserver(() => drawChart(mc, 'capex')); ro.observe(mc); OBS.push(ro);
 }
 
 function wireCalc() {
@@ -56,7 +44,7 @@ function wireCalc() {
 }
 
 function render() {
-  stopReplay(); clearMaps(); if (STORY_IO) { STORY_IO.disconnect(); STORY_IO = null; }
+  stopReplay(); clearMaps();
   const h = location.hash.slice(1) || (PAGE ? 'p-' + PAGE : 'home'), main = $('main'), R = SLUG();
   let map = null, cur = h; CUR = '';
   if (h.startsWith('p-') && BY[h.slice(2)]) {
@@ -79,14 +67,17 @@ function render() {
   else if (h.startsWith('method')) { cur = 'method'; main.innerHTML = methodView(); document.title = 'Method and sources · Building India'; if (h === 'method-fix') setTimeout(() => $('fix')?.scrollIntoView(), 0); }
   else if (h === 'terms') { cur = ''; main.innerHTML = termsView(); document.title = 'Terms and disclaimer · Building India'; }
   else if (h === 'privacy') { cur = ''; main.innerHTML = privacyView(); document.title = 'Privacy · Building India'; }
-  else if (h === 'atlas' || h === 'calc') { cur = 'home'; renderHome(); setTimeout(() => $(h)?.scrollIntoView(), 50); return; }
+  else if (HOME_ANCHORS.includes(h)) { cur = 'home'; renderHome(); setTimeout(() => goAnchor(h, 'auto'), 50); return; }
   else { cur = 'home'; renderHome(); return; }
   renderNav(cur); mountMap(map);
   if (CUR && BY[CUR].c === 'me') metroGeo().then(g => { const el = $('mlg'); if (el && CUR) el.innerHTML = metroLegend(BY[CUR], g); });
 }
+// sections of the home page that have their own link; #calc opens the folded calculator
+const HOME_ANCHORS = ['atlas', 'year', 'money', 'why', 'calc'];
+function goAnchor(h, behavior) { const el = $(h); if (!el) return; if (h === 'calc') el.open = true; el.scrollIntoView({ behavior }); }
 function renderHome() {
   $('main').innerHTML = home(); document.title = 'Building India · Track every expressway, metro and new airport';
-  renderNav('home'); results(); wireStory(); wireCalc();
+  renderNav('home'); results(); wireMoney(); wireCalc();
   mountMap({ cats: S.cats, state: S.state, show: S.show, onState: n => { S.state = S.state === n ? '' : n; refreshAtlas(); } });
   const mk = $('mk'); if (mk) requestAnimationFrame(() => requestAnimationFrame(() => { mk.style.left = mk.dataset.to; }));
 }
@@ -157,7 +148,7 @@ document.addEventListener('click', e => {
   RPT = setInterval(() => { y++; if (!$('rr')) return stopReplay(); setReplay(y); if (y >= +r.max) stopReplay(); }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 1400 : 800);
 });
 document.addEventListener('submit', e => { e.preventDefault(); const a = document.querySelector('#res a'); if (a) location.hash = a.getAttribute('href'); });
-addEventListener('hashchange', () => { const h = location.hash.slice(1); S.q = ''; S.f = ''; S.all = false; if ((h === 'atlas' || h === 'calc') && onHome()) { $(h).scrollIntoView({ behavior: 'smooth' }); return; } render(); scrollTo(0, 0); });
+addEventListener('hashchange', () => { const h = location.hash.slice(1); S.q = ''; S.f = ''; S.all = false; if (HOME_ANCHORS.includes(h) && onHome()) { goAnchor(h, 'smooth'); return; } render(); scrollTo(0, 0); });
 
 loadAll().then(() => { renderTicker(); render(); }).catch(e => {
   console.error('init', e && e.stack || e);

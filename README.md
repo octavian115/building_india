@@ -2,8 +2,8 @@
 
 A free, independent website that follows India's infrastructure as it is built:
 expressways, metro, freight corridors and new airports and terminals on one zoomable map, with
-sourced progress and deadlines, and a scroll story on how that building helps India
-move from lower-middle to upper-middle income.
+sourced progress and deadlines, what opened this year, where the money goes, and a short
+section on how that building helps India move from lower-middle to upper-middle income.
 
 It is a static site: HTML, CSS, a little JavaScript and JSON data files. No build
 step, no server, no database. It can be hosted free on GitHub Pages or Cloudflare Pages.
@@ -47,10 +47,12 @@ llms.txt                 a guide for AI agents to the open data ("agent-ready", 
 
 ## Pages
 
-- **Home**: the income ladder ($2,760 now, $4,636 to become upper-middle income), headline
-  numbers since 2014, a six-chapter scroll story with a sticky chart, the "when could India
-  cross the line?" calculator, the all-India atlas with category filters and search,
-  opening soon, big projects and latest updates.
+- **Home**: building first. Headline numbers since 2014, the all-India atlas with category
+  filters, search and year replay, what opened this year (computed from the data) and what opens
+  next, where the money goes (Union capital spending by year, this year's split by ministry from
+  `data/macro.json` `capex.split`, and the published cost of the projects we track), big projects,
+  a short "why it matters" with the income ladder and a folded "when could India cross the line?"
+  calculator, and latest updates.
 - **Category pages** (`#expressways`, `#metro`, `#freight`): map for
   India or one state, built / under construction / proposed toggles with kilometre totals,
   project cards and a state-by-state table.

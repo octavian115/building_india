@@ -27,6 +27,10 @@
   "approx": true,
   "series": [["FY15",1.97],["FY16",2.53],["FY17",2.85],["FY18",2.63],["FY19",3.08],["FY20",3.36],["FY21",4.26],["FY22",5.93],["FY23",7.40],["FY24",9.49],["FY25",10.52],["FY26",11.21],["FY27",12.2]],
   "notes": "FY15–FY25 are approximate actuals; FY26 and FY27 are budget estimates. FY27 = ₹12.2 lakh crore (Union Budget 2026-27).",
+  "split": {"year": "FY27", "approx": true,
+   "note": "Capital spending by ministry, Budget 2026-27 estimates as reported. Railways is gross budgetary support only (total railway capex with internal resources is about ₹2.92 lakh crore). 'Everything else' is the remainder, including capex loans to states.",
+   "rows": [["Roads and highways", 2.94], ["Railways", 2.77], ["Defence", 2.19]],
+   "sources": [{"label":"Business Today (roads)","url":"https://www.businesstoday.in/union-budget/story/budget-2026-roads-ministry-gets-record-rs309-lakh-crore-as-govt-doubles-down-on-infra-push-514108-2026-02-01"},{"label":"Business Standard (railways)","url":"https://www.business-standard.com/budget/news/indian-railways-record-capex-fy27-high-speed-rail-freight-corridor-126020100735_1.html"},{"label":"Business Today (defence)","url":"https://www.businesstoday.in/union-budget/story/union-budget-2026-defence-gets-all-time-high-of-rs-785-lakh-crore-after-15-jump-where-the-money-goes-514048-2026-02-01"}]},
   "sources": [{"label":"Union Budget documents (indiabudget.gov.in)","url":"https://www.indiabudget.gov.in/"},{"label":"Outlook Business on Budget 2026-27","url":"https://www.outlookbusiness.com/budget/budget-2026-fm-sitharaman-raises-capex-for-fy27-to-122-lakh-crore"}]
  },
  "multiplier": {"value": 2.45, "text": "Each rupee the Centre spends on capital assets is estimated to raise output by about ₹2.45, compared with under ₹1 for revenue spending.", "source": {"label":"Bose & Bhanumurthy, Fiscal Multipliers for India (NIPFP WP 125, 2013)","url":"https://nipfp.org.in/publications/working-papers/1685"}}

@@ -47,15 +47,6 @@ function kpis() {
    <small>${i.unit === '%' ? '' : esc(i.unit) + ' · '}${i.to.as_of}, up from ${fmt1(i.from.value)}${i.unit === '%' ? '%' : ''} in ${i.from.year}${i.to.note ? ' · ' + esc(i.to.note) : ''} · <a href="${esc(i.source.url)}">${esc(i.source.label)}</a></small></div>`).join('')}</div>`;
 }
 
-const STEPS = [
-  { k: 'Chapter 1 · The ladder', h: 'The line India wants to cross', p: 'The World Bank sorts countries by income per person. India moved up to lower-middle income in 2009. Its income has more than doubled since, but the line it has to cross keeps moving too.', chart: 'gni' },
-  { k: 'Chapter 2 · The bet', h: 'The government is pouring money into concrete', p: 'Central capital spending rose about six times in twelve years. Research for the Finance Ministry estimates each rupee spent on roads, rail and other assets returns about ₹2.45 in output, while day-to-day spending returns less than one.', chart: 'capex' },
-  { k: 'Chapter 3 · Roads', h: 'Highways are being laid three times faster', p: 'The national highway network has grown by more than half since 2014, and the daily building pace has roughly tripled. Access-controlled expressways now link Delhi with Mumbai, Dehradun and the Ganga plains.', chart: 'roads' },
-  { k: 'Chapter 4 · Cities', h: 'Metro rail went from five cities to twenty-six', p: 'Faster commutes widen the job market each worker can reach. That is one of the most direct links between transport and wages.', chart: 'metro' },
-  { k: 'Chapter 5 · Freight, flights and power', h: 'Moving goods and people more cheaply', p: 'Dedicated freight corridors take goods trains off crowded passenger lines. Almost the whole broad-gauge network now runs on electricity, and the number of working airports has more than doubled.', chart: 'more' },
-  { k: 'Chapter 6 · The road ahead', h: 'When could India cross the line?', p: 'If income per person in dollars keeps growing as it did from 2016 to 2025, India would cross the upper-middle income line in the late 2030s. Faster growth brings that date closer. Try it below.', chart: 'proj' }
-];
-
 function project(g, t, from = 2025, to = 2050) {
   const I = D.macro.income; let v = I.india_gni_pc.value, th = I.thresholds_fy27.umic_min; const a = [[from, v]], b = [[from, th]]; let cross = null;
   for (let y = from + 1; y <= to; y++) { v *= 1 + g / 100; th *= 1 + t / 100; a.push([y, v]); b.push([y, th]); if (!cross && v >= th) cross = y; }
@@ -65,20 +56,8 @@ function project(g, t, from = 2025, to = 2050) {
 function drawChart(el, kind, opt = {}) {
   const w = el.clientWidth || 600, h = el.clientHeight || 360, I = D.macro.income;
   const money = v => '$' + fmt(v);
-  if (kind === 'gni') {
-    el.innerHTML = CH.line({ w, h, x0: 2000, x1: 2025, y0: 0, y1: 5000, yfmt: money, xticks: [2000, 2005, 2010, 2015, 2020, 2025],
-      lines: [{ pts: I.umic_line, color: '#7fe3a5', dash: '6 5', width: 2, label: 'Upper-middle income line' }, { pts: I.series, color: '#fff', width: 3, area: true, label: '' }],
-      marks: [{ x: 2025, y: I.india_gni_pc.value, label: 'India $' + fmt(I.india_gni_pc.value), left: true, dy: -10 }, { x: 2009, y: 1120, label: 'Becomes lower-middle, 2009', dy: -12 }] });
-  } else if (kind === 'capex') {
-    const s = D.macro.capex.series; el.innerHTML = CH.bars({ w, h, data: s, yfmt: v => '₹' + fmt1(v), hi: new Set(s.map(x => x[0])), color: '#ffd27a', top: null })
-      .replace('</svg>', `<text class="big" x="${CH.pad.l + 10}" y="40">₹${s[s.length - 1][1]} lakh crore</text><text x="${CH.pad.l + 10}" y="62">Union capital spending, ${s[s.length - 1][0]} budget</text></svg>`);
-  } else if (kind === 'roads' || kind === 'metro' || kind === 'more') {
-    const ind = Object.fromEntries(D.macro.indicators.map(i => [i.id, i]));
-    const R = (id, label, color, f) => ({ label, from: ind[id].from.value, to: ind[id].to.value, fy: ind[id].from.year, ty: ind[id].to.as_of, color, fmt: f });
-    const rows = kind === 'roads' ? [R('nh', 'National highways, km', '#f7a873'), R('pace', 'Highway building, km a day', '#f7a873', fmt1)]
-      : kind === 'metro' ? [R('metro', 'Metro in service, km', '#6fc9ea'), { label: 'Cities with metro', from: 5, to: 26, fy: 2014, ty: '2026', color: '#6fc9ea' }]
-      : [R('airports', 'Working airports', '#f590c6'), R('dfc', 'Freight corridors, km', '#f3e67c'), R('elec', 'Broad gauge electrified, %', '#a99af5', fmt1)];
-    el.innerHTML = CH.thenNow({ w, h, rows });
+  if (kind === 'capex') {
+    const s = D.macro.capex.series; el.innerHTML = CH.bars({ w, h, data: s, yfmt: v => '₹' + fmt1(v), hi: new Set(s.slice(w < 520 ? -1 : -3).map(x => x[0])), color: '#ffd27a', dim: '#555', top: fmt1 });
   } else if (kind === 'proj') {
     const g = opt.g ?? 5.7, t = opt.t ?? 1.8, P = project(g, t, 2025, 2045), top = Math.max(...P.a.map(x => x[1]), ...P.b.map(x => x[1]));
     el.innerHTML = CH.line({ w, h, x0: 2010, x1: 2045, y0: 0, y1: Math.ceil(top / 2000) * 2000, yfmt: money, xticks: [2010, 2020, 2030, 2040],
@@ -87,28 +66,14 @@ function drawChart(el, kind, opt = {}) {
   }
 }
 
-function story() {
-  return `<section class="band"><div class="wrap story">
-   <div class="stick"><h3 id="sth">India's income per person and the upper-middle income line</h3><div class="chart" id="sc"></div><p class="src" id="ssrc"></p></div>
-   <div class="steps">${STEPS.map((s, i) => `<article class="step" data-step="${i}"><span class="k">${s.k}</span><h2>${s.h}</h2><p>${s.p}</p></article>`).join('')}</div></div></section>`;
-}
-const STEP_META = [
-  ['India\'s income per person and the upper-middle income line, US$', 'World Bank GNI per capita, Atlas method. Values before 2025 are rounded; run scripts/fetch_worldbank.py for exact figures.'],
-  ['Union Government capital spending, ₹ lakh crore', 'Union Budget documents. FY26 and FY27 are budget estimates; earlier years approximate actuals. Multiplier: NIPFP Working Paper 125.'],
-  ['Roads, 2014 compared with now', 'PIB, Ministry of Road Transport and Highways, March 2026.'],
-  ['Metro rail, 2014 compared with now', 'PIB and IBEF factsheet, 2026.'],
-  ['Airports, freight corridors and electrification', 'PIB, IBEF and DFCCIL, 2026.'],
-  ['If dollar income keeps growing 5.7% a year and the line rises 1.8%', 'Projection, not a forecast. Rates from 2016 to 2025 trends.']
-];
-
 function calc() {
-  return `<section class="band" id="calc"><div class="wrap calc">
+  return `<div class="calc">
    <div><span class="note">The road ahead</span><div class="out" id="cy">~2039</div><p class="mut" id="cx" style="margin-top:12px;max-width:44ch"></p>
     <label>India's income growth in US dollars, per year <b id="gv">5.7%</b><input type="range" id="g" min="2" max="12" step=".1" value="5.7"></label>
     <label>Rise in the upper-middle income line, per year <b id="tv">1.8%</b><input type="range" id="t" min="0" max="4" step=".1" value="1.8"></label>
     <div class="presets" role="group" aria-label="Scenarios"><button class="chip" data-pre="4,1.8">Slower, 4%</button><button class="chip" data-pre="5.7,1.8" aria-pressed="true">Recent trend, 5.7%</button><button class="chip" data-pre="8,1.8">Faster, 8%</button><button class="chip" data-pre="10,1.8">Very fast, 10%</button></div>
     <p class="note" style="margin-top:14px">Dollar growth mixes real growth, inflation and the rupee's exchange rate. The World Bank reclassifies each July using the previous year's income. This is arithmetic for exploring, not a forecast.</p></div>
-   <div class="stick" style="position:relative;top:0;height:420px"><h3>Projected income per person and the line to cross, US$</h3><div class="chart" id="cc"></div></div></div></section>`;
+   <div class="stick" style="position:relative;top:0;height:420px"><h3>Projected income per person and the line to cross, US$</h3><div class="chart" id="cc"></div></div></div>`;
 }
 
 function homeAtlas() {
@@ -128,19 +93,72 @@ const replay = () => `<div class="replay"><div class="rh"><b>Replay the build-ou
   <div class="rc"><button class="btn rp" id="rplay" aria-label="Play the years">Play</button><input type="range" id="rr" min="${RY0}" max="${RY1}" value="${RY1}" aria-label="Year"></div>
   <p class="note" id="rk">Drag back in time to watch expressways and freight corridors go from plans to open lines. Dates are per project.</p></div>`;
 
+// Home: building first. Hero + headline numbers, the atlas, what opened this year and what opens next,
+// where the money goes, big projects, then a short "why it matters" on income, and the latest news.
 function home() {
-  const st = S.state, I = D.macro.income;
-  const feat = ALL.filter(p => p.f && inState(p, st)), soon = openingSoon(st);
+  const st = S.state, y = TODAY.getFullYear();
+  const feat = ALL.filter(p => p.f && inState(p, st));
   return `<section class="hero"><div class="wrap"><span class="note">India's infrastructure, tracked</span>
-   <h1>Building the road to upper-middle income</h1>
-   <p class="lede">India is laying highways, metro lines, freight corridors and airports at a pace it has never managed before. Follow every project on one map, and see how it adds up to a richer country.</p>
-   <div class="cta"><a class="btn p" href="#atlas">Explore the map</a><a class="btn" href="#calc">When could India cross the line?</a></div>
-   ${ladder()}${kpis()}</div></section>
-  ${story()}${calc()}${homeAtlas()}
-  <section class="band"><div class="wrap"><div class="hd2"><div><h2>Opening soon</h2><p>Announced openings, and projects under construction that are due within about 15 months${st ? ' in ' + esc(st) : ''}.</p></div><div class="gbtn"><button data-sc="-1" aria-label="Previous">‹</button><button data-sc="1" aria-label="Next">›</button></div></div>
-   <div class="soon" id="soon">${soon.map(({ p, when }) => `<a href="${purl(p)}" style="border-top:3px solid ${CC[p.c]}"><span class="mo">${md(when)}</span><b>${esc(p.n)}</b><small class="mut">${CAT[p.c].name}${p.pr != null ? ` · ${p.pr}% complete` : ''}${p.open ? ' · opening announced' : ' · target date'}</small>${p.pr != null ? `<div class="bar"><i style="width:${p.pr}%;background:var(--u)"></i></div>` : ''}</a>`).join('') || '<div class="empty">Nothing due to open here soon.</div>'}</div></div></section>
+   <h1>India is building faster than ever. Watch it happen.</h1>
+   <p class="lede">Every expressway, metro line, freight corridor and new airport, on one map, with sourced progress and deadlines.</p>
+   <div class="cta"><a class="btn p" href="#atlas">Explore the map</a><a class="btn" href="#year">What opened in ${y}</a></div>
+   ${kpis()}</div></section>
+  ${homeAtlas()}${yearBand(st)}${moneyBand()}
   <section class="band"><div class="wrap"><div class="hd2"><div><h2>Big projects to watch</h2><p>The marquee builds, with progress, deadlines and sources.</p></div></div><div class="cards">${feat.map(card).join('') || '<div class="empty">No featured projects in this state yet. Try the category pages.</div>'}</div></div></section>
-  <section class="band"><div class="wrap"><div class="hd2"><div><h2>Latest updates</h2><p>From official releases and news reports. Each links to its source.</p></div></div>${posts(D.news.items.slice(0, 8))}</div></section>`;
+  ${whyBand()}
+  <section class="band"><div class="wrap"><div class="hd2"><div><h2>Latest updates</h2><p>From official releases and news reports. Each links to its source.</p></div></div>${posts(D.news.items.slice(0, 6))}</div></section>`;
+}
+
+// Projects that opened end to end this year: expressways and freight corridors that are fully built
+// with an opening month this year, and new airports and terminals that took passengers this year.
+const openedWhen = p => p.c === 'ai' ? p.opened : p.due;
+function openedIn(y, st) {
+  return ALL.filter(p => p.st === 'b' && p.c !== 'me' && inState(p, st) && String(openedWhen(p) || '').startsWith(String(y)))
+    .sort((a, b) => openedWhen(a) < openedWhen(b) ? 1 : -1);
+}
+function yearBand(st) {
+  const y = TODAY.getFullYear(), L = openedIn(y, st), soon = openingSoon(st);
+  const ex = L.filter(p => p.c === 'ex'), fr = L.filter(p => p.c === 'fr'), air = L.filter(p => p.c === 'ai');
+  const km = Math.round(ex.reduce((s, p) => s + (p.km || 0), 0)), nNew = air.filter(p => p.kind === 'new').length, nTer = air.length - nNew;
+  const sum = [[ex.length, ex.length === 1 ? 'expressway fully open' : 'expressways fully open'], [fmt(km) + ' km', 'of new expressway'],
+    [fr.length, fr.length === 1 ? 'freight corridor completed' : 'freight corridors completed'], [nNew, nNew === 1 ? 'new airport' : 'new airports'], [nTer, nTer === 1 ? 'new terminal' : 'new terminals']]
+    .filter((r, i) => i < 2 ? ex.length : r[0]);
+  const what = p => p.c === 'ai' ? (p.kind === 'terminal' ? 'New terminal' : 'New airport') + (p.cap ? `, ${fmt1(p.cap)} million passengers a year` : '') : `${CAT[p.c].name} · ${fmt(p.km)} km`;
+  return `<section class="band" id="year"><div class="wrap"><div class="hd2"><div><span class="note">This year</span><h2>What India opened in ${y}${st ? ' in ' + esc(st) : ''}</h2><p>Projects that opened end to end this year. Each links to its page and sources.</p></div></div>
+   ${L.length ? `<div class="yrsum">${sum.map(r => `<div><b>${r[0]}</b><span>${r[1]}</span></div>`).join('')}</div>
+   <div class="yr">${L.map(p => `<a href="${purl(p)}" style="--cat:${CC[p.c]}"><span class="mo">Opened ${md(openedWhen(p))}</span><b>${esc(p.n)}</b><small>${what(p)}</small></a>`).join('')}</div>` : '<div class="empty">Nothing we track opened here this year yet.</div>'}
+   <div class="hd2" style="margin-top:clamp(32px,4vw,48px)"><div><h3 class="h3b">Opening next</h3><p>Announced openings, and projects under construction that are due within about 15 months.</p></div><div class="gbtn"><button data-sc="-1" aria-label="Previous">‹</button><button data-sc="1" aria-label="Next">›</button></div></div>
+   <div class="soon" id="soon">${soon.map(({ p, when }) => `<a href="${purl(p)}" style="border-top:3px solid ${CC[p.c]}"><span class="mo">${md(when)}</span><b>${esc(p.n)}</b><small class="mut">${CAT[p.c].name}${p.pr ? ` · ${p.pr}% complete` : ''}${p.open ? ' · opening announced' : ' · target date'}</small>${p.pr ? `<div class="bar"><i style="width:${p.pr}%;background:var(--u)"></i></div>` : ''}</a>`).join('') || '<div class="empty">Nothing due to open here soon.</div>'}</div></div></section>`;
+}
+
+// Where the money goes: Union capital spending over time, what this year's budget buys, and what the projects we track cost.
+const crore = s => { const m = /([\d,.]+)\s*(lakh crore|cr)/.exec(s || ''); return m ? parseFloat(m[1].replace(/,/g, '')) * (m[2].startsWith('lakh') ? 1e5 : 1) : 0; };
+const SPLIT_C = ['#f7a873', '#6fc9ea', '#8a8a8a', '#3d3d3d'];
+function moneyBand() {
+  const C = D.macro.capex, s = C.series, last = s[s.length - 1], first = s[0], x = Math.round(last[1] / first[1]);
+  const perDay = Math.round(last[1] * 1e5 / 365), sp = C.split;
+  const rows = sp.rows.concat([['Everything else, incl. loans to states', Math.max(0, +(last[1] - sp.rows.reduce((a, r) => a + r[1], 0)).toFixed(2))]]);
+  const t = { b: 0, u: 0, p: 0 }, n = { b: 0, u: 0, p: 0 };
+  for (const p of ALL) { if (p.c !== 'ex' && p.c !== 'fr') continue; const v = crore(p.cost); if (v) { t[p.st] += v; n[p.st]++; } }
+  const lk = v => `₹${fmt1(v / 1e5)}<small> lakh cr</small>`;
+  return `<section class="band" id="money"><div class="wrap"><div class="hd2"><div><span class="note">Where the money goes</span><h2>The biggest building budget India has ever had</h2><p>The Union government's capital spending, the money that pays for new roads, rail lines and other lasting assets, is about ${x} times what it was in ${first[0]}.</p></div></div>
+   <div class="money"><div><div class="mbig">₹${fmt1(last[1])} lakh crore</div><p class="note" style="margin-top:6px">Union capital spending, ${last[0]} budget</p>
+     <p class="mut" style="margin-top:8px">About <b style="color:#fff">₹${fmt(perDay)} crore every day</b>, up from ₹${fmt1(first[1])} lakh crore in ${first[0]}.</p>
+     <div class="chart mchart" id="mc" role="img" aria-label="Union capital spending by year, ${first[0]} to ${last[0]}"></div><p class="src">Union Budget documents. ${last[0]} and the year before are budget estimates; earlier years approximate actuals. <a href="${esc(C.sources[0].url)}">indiabudget.gov.in</a></p></div>
+    <div><div class="mcard"><h3>What the ${sp.year} money buys</h3><p class="note">Capital spending by ministry, ₹ lakh crore</p>
+      <div class="split">${rows.map((r, i) => `<i style="width:${100 * r[1] / last[1]}%;background:${SPLIT_C[i]}" title="${esc(r[0])}"></i>`).join('')}</div>
+      <div class="skey">${rows.map((r, i) => `<div><i style="background:${SPLIT_C[i]}"></i><span>${esc(r[0])}</span><b>${fmt1(r[1])}</b></div>`).join('')}</div>
+      <p class="src">Budget 2026-27 estimates as reported: ${sp.sources.map(q => `<a href="${esc(q.url)}">${esc(q.label)}</a>`).join(', ')}. Railways is budget support only.</p></div>
+     <div class="mcard"><h3>The projects on this map</h3><p class="note">Published cost of the ${n.b + n.u + n.p} expressways and freight corridors we track that list one</p>
+      <div class="tr3"><div><b>${lk(t.b)}</b><span>already open (${n.b})</span></div><div><b>${lk(t.u)}</b><span>being built (${n.u})</span></div><div><b>${lk(t.p)}</b><span>still planned (${n.p})</span></div></div></div>
+     <div class="mcard"><h3>Why spend on concrete</h3><p class="mut">${esc(D.macro.multiplier.text)} <a href="${esc(D.macro.multiplier.source.url)}">NIPFP</a></p></div></div></div></div></section>`;
+}
+
+// Why it matters: the income ladder, kept short, with the calculator folded away.
+function whyBand() {
+  return `<section class="band" id="why"><div class="wrap"><div class="why"><div><span class="note">Why it matters</span><h2>Building the road to upper-middle income</h2>
+    <p class="mut" style="margin-top:10px">Roads, metros, freight lines and airports cut the cost of moving people and goods, and widen the jobs each worker can reach. That is one way this building turns into higher incomes.</p></div>${ladder()}</div>
+   <details class="calcx" id="calc"><summary class="btn">When could India cross the line? Try the calculator</summary>${calc()}</details></div></section>`;
 }
 
 function posts(items) {
@@ -377,7 +395,7 @@ function methodView() {
    <li>Every month a script refreshes World Bank income data.</li>
    <li>A person reviews each proposed change before it goes live, and the project's "Checked" date is updated.</li></ul>
   <h2>Status definitions</h2><ul><li><b style="color:var(--b)">Built</b>: open to traffic or passengers.</li><li><b style="color:var(--u)">Under construction</b>: contracts awarded and work started.</li><li><b style="color:var(--p)">Proposed</b>: announced, surveyed or approved, but not yet being built.</li></ul>
-  <h2>The income story</h2><p>The scroll story and the calculator are explanation, not forecasts. Dollar income per person depends on real growth, inflation and the exchange rate, and the World Bank adjusts its income lines every year. Infrastructure helps growth, but it is one factor among many.</p>
+  <h2>The income story</h2><p>The "Why it matters" section and the calculator are explanation, not forecasts. Dollar income per person depends on real growth, inflation and the exchange rate, and the World Bank adjusts its income lines every year. Infrastructure helps growth, but it is one factor among many.</p>
   <h2 id="fix">Report a correction</h2><p>Found a wrong date, a section that has opened, or a better source? Tell us which project, what is wrong, and if you can, a link to an official source (PIB, a ministry, NHAI, a metro corporation). Corrections are usually live within a few days, and the project's "Checked" date is updated.</p>${fixBox('')}
   <h2>Open data</h2><p>All data is in plain JSON files: <a href="data/projects.json">projects</a>, <a href="data/metro.json">metro</a>, <a href="data/airports.json">airports</a>, <a href="data/news.json">updates</a>, <a href="data/macro.json">economy</a>. Reuse it freely under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: credit "Building India" with a link.</p>
   <p class="note">See also the <a href="#terms">terms and disclaimer</a> and the <a href="#privacy">privacy note</a>.</p></div></section>`;

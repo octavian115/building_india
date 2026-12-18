@@ -63,22 +63,38 @@ nav a:hover{color:#fff;background:#ffffff12}nav a[aria-current]{background:#fff;
 .kpi b{display:block;font-family:var(--disp);font-weight:600;font-size:clamp(28px,3vw,36px);line-height:1.05;white-space:nowrap}
 .kpi span{display:block;color:var(--ink2);font-size:15px}.kpi small{display:block;color:var(--mut);font-size:13px;margin-top:6px}
 .kpi small a{color:inherit}
-/* story */
-.story{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+/* charts */
 .stick{position:sticky;top:130px;height:min(70vh,620px);border:1px solid var(--rule);border-radius:14px;background:var(--card);padding:18px 18px 12px;display:flex;flex-direction:column}
 .stick h3{font-size:18px;color:var(--ink2);font-family:var(--body);font-weight:500}
 .chart{position:relative;flex:1;min-height:220px}.chart>svg{position:absolute;inset:0;width:100%;height:100%}
 .chart text{font:13px var(--body);fill:var(--mut)}.chart .lbl{fill:#fff;font-weight:600}.chart .big{font:600 22px var(--disp);fill:#fff}
 .src{font-size:13px;color:var(--mut);padding-top:8px}.src a{color:inherit}
-.steps{display:grid;gap:0}
-.step{min-height:72vh;display:flex;flex-direction:column;justify-content:center;gap:14px;opacity:.35;transition:opacity .35s}
-.step.on{opacity:1}.step:first-child{min-height:56vh}.step:last-child{min-height:60vh}
-.step .k{font-size:14px;color:var(--gold);font-weight:600}
-.step h2{font-size:clamp(28px,3.4vw,42px)}
-.step p{color:var(--ink2);font-size:18px;max-width:46ch}
-.step .fig{display:flex;gap:10px 22px;flex-wrap:wrap}
-.step .fig div{font-family:var(--disp);font-size:30px;font-weight:600;line-height:1.1}.step .fig small{display:block;font-family:var(--body);font-size:13px;color:var(--mut);font-weight:400}
-@media(max-width:900px){.story{grid-template-columns:minmax(0,1fr)}.stick{top:118px;height:44vh;z-index:2}.step{min-height:80vh;opacity:1;background:linear-gradient(transparent,#000 18%);padding-top:40px}.step:first-child{min-height:70vh}}
+/* home: what opened this year */
+.h3b{font-size:24px}
+.yrsum{display:flex;flex-wrap:wrap;gap:12px 32px;margin-bottom:18px}
+.yrsum b{display:block;font-family:var(--disp);font-size:clamp(30px,3.4vw,44px);font-weight:600;line-height:1}.yrsum span{color:var(--mut);font-size:14px}
+.yr{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15em),1fr));gap:12px}
+.yr a{background:var(--card);border:1px solid var(--rule);border-left:3px solid var(--cat);border-radius:12px;padding:14px 16px;text-decoration:none;display:grid;gap:4px;align-content:start}
+.yr a:hover{border-color:#fff;border-left-color:var(--cat)}.yr .mo{font-size:13px;color:var(--b);font-weight:600}.yr b{font-size:17px;line-height:1.25}.yr small{color:var(--mut);font-size:13px}
+/* home: where the money goes */
+.money{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.mbig{font-family:var(--disp);font-weight:600;font-size:clamp(44px,6vw,72px);line-height:1}
+.mchart{height:320px;flex:none;margin-top:12px}
+.mcard{border:1px solid var(--rule);border-radius:12px;background:var(--card);padding:16px 18px}.mcard+.mcard{margin-top:14px}
+.mcard h3{font-size:17px;margin-bottom:2px}.mcard .mut{font-size:15px}.mcard a{color:inherit}
+.split{display:flex;height:34px;border-radius:8px;overflow:hidden;margin:12px 0 10px;gap:2px}.split i{display:block;height:100%}
+.skey{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px;font-size:14px}
+.skey div{display:flex;gap:8px;align-items:baseline}.skey i{width:10px;height:10px;border-radius:3px;flex:none}.skey b{margin-left:auto;font-variant-numeric:tabular-nums}
+.tr3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.tr3 div{background:var(--card2);border:1px solid var(--rule);border-radius:10px;padding:10px}
+.tr3 b{display:block;font-family:var(--disp);font-size:22px;font-weight:600;white-space:nowrap}.tr3 b small{font:500 12px var(--body);color:var(--mut)}.tr3 span{font-size:12px;color:var(--mut)}
+/* home: why it matters */
+.why{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,3vw,40px);align-items:center}
+.why .ladder{margin-top:0}
+details.calcx{margin-top:22px}details.calcx>summary{display:inline-flex;list-style:none;cursor:pointer}details.calcx>summary::-webkit-details-marker{display:none}
+details.calcx[open]>summary{margin-bottom:22px}
+@media(max-width:860px){.money,.why{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.skey{grid-template-columns:minmax(0,1fr)}}
 /* calculator */
 .calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(20px,4vw,48px);align-items:center}
 .calc .out{font-family:var(--disp);font-weight:600;font-size:clamp(56px,8vw,104px);line-height:.95}
