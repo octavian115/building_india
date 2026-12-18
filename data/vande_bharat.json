@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-17",
+ "checked": "2026-12-18",
  "about": "Vande Bharat trains running in India: day-time chair cars and overnight sleepers. One entry per route; trains lists each train number with its running days and every stop as [station code, arrives, departs, km from start, days after starting]. Times are local (IST).",
  "sources": [
   {
@@ -19,19 +19,7 @@
    "url": "https://www.openstreetmap.org/copyright"
   }
  ],
- "next": [
-  {
-   "name": "Jammu Tawi – Srinagar (third pair, 26407/26408)",
-   "kind": "chair",
-   "note": "approved to run six days a week; the inaugural run was due on 18 December 2026",
-   "sources": [
-    {
-     "label": "HelloRail, 17 Dec 2026",
-     "url": "https://hellorail.in/jammu-srinagar-vande-bharat-flag-off/"
-    }
-   ]
-  }
- ],
+ "next": [],
  "watch": {
   "ignore": [
    "Udaipur City–Asarva Vande Bharat Express"
@@ -3789,7 +3777,7 @@
    "cars": 20,
    "zone": "NR",
    "max_kmh": 110,
-   "note": "Two pairs over the Chenab and Anji Khad bridges. They started from Katra in June 2025 and were extended to Jammu Tawi on 30 April 2026.",
+   "note": "Three pairs over the Chenab and Anji Khad bridges. The first two started from Katra in June 2025 and were extended to Jammu Tawi on 30 April 2026. The third pair (26407/26408) was flagged off on 17 December 2026 and runs regularly from 19 December, with 8 coaches.",
    "sources": [
     {
      "label": "Wikipedia",
@@ -3798,6 +3786,10 @@
     {
      "label": "Timetable 26401 (ConfirmTkt)",
      "url": "https://www.confirmtkt.com/train-schedule/26401"
+    },
+    {
+     "label": "Third pair timetable (ETV Bharat, 17 Dec 2026)",
+     "url": "https://www.etvbharat.com/en/bharat/jk-gets-another-rail-connectivity-boost-as-3rd-vande-bharat-train-departs-from-jammu-towards-srinagar-enn26121703995"
     }
    ],
    "trains": [
@@ -3845,6 +3837,26 @@
       ["SVDK", "14:50", "14:55", 78, 0],
       ["BAHL", "16:40", "16:42", 190, 0],
       ["SINA", "18:05", null, 269, 0]
+     ]
+    },
+    {
+     "no": "26407",
+     "days": "Mon Tue Thu Fri Sat Sun",
+     "stops": [
+      ["JAT", null, "10:30", 0, 0],
+      ["MCTM", "11:34", "11:36", 54, 0],
+      ["SVDK", "12:10", "12:15", 78, 0],
+      ["SINA", "15:10", null, 269, 0]
+     ]
+    },
+    {
+     "no": "26408",
+     "days": "Mon Tue Thu Fri Sat Sun",
+     "stops": [
+      ["SINA", null, "16:00", 0, 0],
+      ["SVDK", "18:55", "19:00", 191, 0],
+      ["MCTM", "19:25", "19:27", 215, 0],
+      ["JAT", "20:40", null, 269, 0]
      ]
     }
    ]
