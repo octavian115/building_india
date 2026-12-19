@@ -1,7 +1,448 @@
 {
  "_about": "Latest updates. Refreshed by scripts/fetch_news.py; each item links to its source.",
- "updated": "2026-12-18",
+ "updated": "2026-12-19",
  "items": [
+  {
+   "date": "2026-12-19",
+   "project": "cpme",
+   "title": "Chennai Port-Maduravoyal Double-Decker Expressway: 20.9-Km Project Gains Momentum, Set for Completion by November 2027,Chennai Port Maduravoyal Expressway, Chennai double decker flyover, 20.9 km elevated corridor, NHAI Chennai project, Che",
+   "url": "https://www.livechennai.com/detailnews.asp?catid=70&newsid=84660&nav=p",
+   "source": "LiveChennai"
+  },
+  {
+   "date": "2026-12-19",
+   "project": "m-delhi",
+   "title": "Russian metro systems exhibition opens at Delhi Metro Museum",
+   "url": "https://dailypioneer.com/delhi/russian-metro-systems-exhibition-opens-at-delhi-metro-museum",
+   "source": "The Pioneer"
+  },
+  {
+   "date": "2026-12-19",
+   "project": "m-delhi",
+   "title": "Russian metro photo show opens at Delhi Metro Museum",
+   "url": "https://www.nyoooz.com/delhi/russian-metro-photo-show-opens-at-delhi-metro-museum-2026-12-19",
+   "source": "NYOOOZ"
+  },
+  {
+   "date": "2026-12-19",
+   "project": "m-delhi",
+   "title": "Photo exhibition on Russian metro systems opens at Delhi Metro Museum",
+   "url": "https://www.millenniumpost.in/delhi/photo-exhibition-on-russian-metro-systems-opens-at-delhi-metro-museum-687550",
+   "source": "MillenniumPost"
+  },
+  {
+   "date": "2026-12-19",
+   "project": "m-delhi",
+   "title": "Delhi Metro museum inaugurates exhibition showcasing Russian metro heritage",
+   "url": "https://timesofindia.indiatimes.com/city/delhi/delhi-metro-museum-inaugurates-exhibition-showcasing-russian-metro-heritage/articleshow/136860072.cms",
+   "source": "The Times of India"
+  },
+  {
+   "date": "2026-12-19",
+   "project": "m-chennai",
+   "title": "Chennai Metro Opens Modernised Restrooms at Thirumangalam Station; November Ridership Crosses 1.02 Crore",
+   "url": "https://www.livechennai.com/detailnews.asp?catid=93&newsid=85175",
+   "source": "LiveChennai"
+  },
+  {
+   "date": "2026-12-19",
+   "project": "m-chennai",
+   "title": "Chennai Metro: KoyambeduÂ - Nandambakkam Trial Run to Begin in November",
+   "url": "https://www.livechennai.com/detailnews.asp?catid=159&newsid=82846&nav=p",
+   "source": "LiveChennai"
+  },
+  {
+   "date": "2026-12-19",
+   "project": "m-lucknow",
+   "title": "Cabinet clears land transfer for Lucknow Metro’s East-West corridor",
+   "url": "https://www.nyoooz.com/lucknow/cabinet-clears-land-transfer-for-lucknow-metros-east-west-2026-12-18",
+   "source": "NYOOOZ"
+  },
+  {
+   "date": "2026-12-19",
+   "project": "m-chennai",
+   "title": "Chennai Metro Phase 2: 14.64 Km Stretch Awaits Inauguration Date",
+   "url": "https://www.livechennai.com/detailnews.asp?catid=183&newsid=83269&nav=p",
+   "source": "LiveChennai"
+  },
+  {
+   "date": "2026-12-19",
+   "project": "bce",
+   "title": "Chennai-Bengaluru Highway Gets Six-Lane Upgrade, 65 Km Service Roads",
+   "url": "https://english.dainikjagranmpcg.com/national/chennai-bengaluru-highway-gets-six-lane-upgrade-65-km-service-roads/article-52425",
+   "source": "Dainik Jagran MP CG"
+  },
+  {
+   "date": "2026-12-18",
+   "project": "yamuna",
+   "title": "Anti-narcotics agencies bust two clandestine laboratories in Greater Noida",
+   "url": "https://newsonair.gov.in/anti-narcotics-agencies-bust-two-clandestine-laboratories-in-greater-noida/",
+   "source": "Newsonair national feed"
+  },
+  {
+   "date": "2026-12-18",
+   "project": "dak",
+   "title": "Northern Railway announces special train between New Delhi & Vaishno Devi Katra for winter holidays",
+   "url": "https://newsonair.gov.in/northern-railway-announces-special-train-between-new-delhi-vaishno-devi-katra-for-winter-holidays/",
+   "source": "Newsonair national feed"
+  },
+  {
+   "date": "2026-12-18",
+   "project": "bce",
+   "title": "Work on Arakkonam-Kancheepuram stretch of Bengaluru-Chennai Expressway to resume soon",
+   "url": "https://www.thehindu.com/news/national/tamil-nadu/work-on-arakkonam-kancheepuram-stretch-of-bengaluru-chennai-expressway-to-resume-soon/article71828483.ece",
+   "source": "The Hindu"
+  },
+  {
+   "date": "2026-12-18",
+   "project": "bce",
+   "title": "Chennai-Bengaluru highway stretch gets six-lane upgrade, over 65 km of service roads",
+   "url": "https://www.financialexpress.com/business/roadways-chennai-bengaluru-highway-stretch-gets-six-lane-upgrade-over-65-km-of-service-roads-4414277/",
+   "source": "The Financial Express"
+  },
+  {
+   "date": "2026-12-18",
+   "project": "samruddhi",
+   "title": "3 killed as tomato-laden truck overturns on Samruddhi Expressway near Igatpuri",
+   "url": "https://timesofindia.indiatimes.com/city/nashik/3-killed-as-tomato-laden-truck-overturns-on-samruddhi-expressway-near-igatpuri/articleshow/136830468.cms",
+   "source": "The Times of India"
+  },
+  {
+   "date": "2026-12-18",
+   "project": "bce",
+   "title": "Rs 618-crore push for Bengaluru-Chennai Expressway, aims to cut travel time by 3 hours",
+   "url": "https://www.financialexpress.com/business/roadways-rs-618-crore-push-for-bengaluru-chennai-expressway-aims-to-cut-travel-time-by-3-hours-4413573/",
+   "source": "The Financial Express"
+  },
+  {
+   "date": "2026-12-18",
+   "project": "dak",
+   "title": "Delhi-Katra Expressway to Cut Travel Time; Full Route and Timeline",
+   "url": "https://www.constructionworld.in/transport-infrastructure/highways-and-roads-infrastructure/delhi-katra-expressway-to-cut-travel-time;-full-route-and-timeline/102140",
+   "source": "Construction World"
+  },
+  {
+   "date": "2026-12-18",
+   "project": "kkx",
+   "title": "Kotputli-Kishangarh Expressway tender process advances",
+   "url": "https://urbanacres.in/rajasthan-advances-nine-expr-ua2439344b0551cbf1/",
+   "source": "Urban Acres"
+  },
+  {
+   "date": "2026-12-18",
+   "project": "m-delhi",
+   "title": "Delhi Metro Museum Hosts Exhibition on Russian Metro Systems",
+   "url": "https://www.psuconnect.in/psu-news/delhi-metro-museum-hosts-exhibition-on-russian-metro-systems/69659",
+   "source": "PSU Connect"
+  },
+  {
+   "date": "2026-12-18",
+   "project": "m-chennai",
+   "title": "Chennai Metro Reduces Poonamallee - Vadapalani Travel Time to Just 30 Minutes",
+   "url": "https://www.livechennai.com/detailnews.asp?catid=10&newsid=84364&nav=p",
+   "source": "LiveChennai"
+  },
+  {
+   "date": "2026-12-18",
+   "project": "m-chennai",
+   "title": "Chennai Metro: KoyambeduÂ - Nandambakkam Service Expected in Six Months",
+   "url": "https://www.livechennai.com/detailnews.asp?catid=94&newsid=83734&nav=p",
+   "source": "LiveChennai"
+  },
+  {
+   "date": "2026-12-18",
+   "project": "m-mumbai",
+   "title": "CM Devendra Fadnavis Approved Mumbai Metro Line 8 & Virar-Alibag Multipurpose Transport Project",
+   "url": "https://metrorailnews.in/cm-fadnavis-mumbai-metro-line-8-virar-alibag/",
+   "source": "Metro Rail News"
+  },
+  {
+   "date": "2026-12-18",
+   "project": "m-kanpur",
+   "title": "Uttar Pradesh approves 8.078 km Kanpur Metro loop line",
+   "url": "https://www.railway.supply/uttar-pradesh-approves-8-078-km-kanpur-metro-loop-line/",
+   "source": "Railway Supply"
+  },
+  {
+   "date": "2026-12-18",
+   "project": "m-lucknow",
+   "title": "Uttar Pradesh cabinet approves Lucknow metro land transfer, ₹2,268 crore Kanpur loop line",
+   "url": "https://government.economictimes.indiatimes.com/news/smart-infra/uttar-pradesh-cabinet-approves-lucknow-metro-land-transfer-2268-crore-kanpur-loop-line/136853015",
+   "source": "ET Government"
+  },
+  {
+   "date": "2026-12-18",
+   "project": "m-mumbai",
+   "title": "Mumbai Metro Gold Line: 20 Stations, 7 interchanges; Line 8 set to ease MMR gridlock",
+   "url": "https://www.financialexpress.com/business/infrastructure-mumbai-metro-gold-line-20-stations-7-interchanges-line-8-set-to-ease-mmr-gridlock-4413745/",
+   "source": "The Financial Express"
+  },
+  {
+   "date": "2026-12-18",
+   "project": "nmia",
+   "title": "CM Fadnavis approves Metro Line 8 plan to link Mumbai, Navi Mumbai airports",
+   "url": "https://www.mid-day.com/mumbai/mumbai-news/article/maharashtra-cabinet-approves-metro-line-8-linking-mumbai-and-navi-mumbai-airports-23664515",
+   "source": "Mid-Day"
+  },
+  {
+   "date": "2026-12-18",
+   "project": "bom-t1",
+   "title": "Maharashtra approves Metro Line 8 linking Mumbai and Navi-Mumbai airports",
+   "url": "https://www.newsbytesapp.com/news/india/maharashtra-approves-metro-line-8-linking-mumbai-and-navi-mumbai-airports/tldr",
+   "source": "NewsBytes"
+  },
+  {
+   "date": "2026-12-18",
+   "project": "m-lucknow",
+   "title": "Uttar Pradesh cabinet approves land transfer for Lucknow metro expansion",
+   "url": "https://realty.economictimes.indiatimes.com/news/infrastructure/uttar-pradesh-cabinet-approves-land-transfer-for-lucknow-metro-expansion/136844634",
+   "source": "ET Realty"
+  },
+  {
+   "date": "2026-12-18",
+   "project": "m-hyderabad",
+   "title": "Hyderabad Metro Phase 2: Telangana seeks Centre’s approval",
+   "url": "https://hyderabadmail.com/hyderabad-metro-phase-2-telangana-seeks-centre-approval/",
+   "source": "Hyderabad Mail"
+  },
+  {
+   "date": "2026-12-18",
+   "project": "m-kanpur",
+   "title": "Cabinet okays Kanpur Metro Corridor-3 Expansion",
+   "url": "https://timesofindia.indiatimes.com/city/kanpur/cabinet-okays-kanpur-metro-corridor-3-expansion/articleshow/136831222.cms",
+   "source": "The Times of India"
+  },
+  {
+   "date": "2026-12-18",
+   "project": "m-lucknow",
+   "title": "UP greenlights Kanpur loop line, land transfer for Lucknow Metro | Hindustan Times",
+   "url": "https://www.hindustantimes.com/cities/lucknow-news/up-greenlights-kanpur-loop-line-land-transfer-for-lucknow-metro-101797529443899.html",
+   "source": "Hindustan Times"
+  },
+  {
+   "date": "2026-12-18",
+   "project": "m-lucknow",
+   "title": "UP Cabinet clears Kanpur loop line, Lucknow Metro land transfer | Tap to know more | Inshorts",
+   "url": "https://inshorts.com/en/news/up-cabinet-clears-kanpur-loop-line--lucknow-metro-land-transfer-1797591721904",
+   "source": "Inshorts"
+  },
+  {
+   "date": "2026-12-18",
+   "project": "m-kanpur",
+   "title": "UP Cabinet Approves 12 Proposals: Chinese Manjha Ban, Free Ration Benefits and Kanpur Metro Expansion",
+   "url": "https://indianmasterminds.com/news/up-cabinet-approves-12-proposals-chinese-manjha-ban-free-ration-kanpur-metro-259030/",
+   "source": "Indian Masterminds"
+  },
+  {
+   "date": "2026-12-18",
+   "project": "nmia",
+   "title": "Metro Line 8 Approval Links Mumbai, Navi Mumbai Airports",
+   "url": "https://urbanacres.in/maharashtra-approves-metro-l-ua4c875d9095ca718a/",
+   "source": "Urban Acres"
+  },
+  {
+   "date": "2026-12-18",
+   "project": "m-kanpur",
+   "title": "Kanpur Metro third corridor gets UP Cabinet approval",
+   "url": "https://urbanacres.in/up-clears-%E2%82%B92268-crore-kanpur-ua6db40fc428fed97f/",
+   "source": "Urban Acres"
+  },
+  {
+   "date": "2026-12-18",
+   "project": "m-delhi",
+   "title": "Delhi Metro expansion: Airport, Kalindi Kunj among areas to get 13 new stations, check routes",
+   "url": "https://m.economictimes.com/news/new-updates/delhi-metro-expansion-airport-kalindi-kunj-among-areas-to-get-13-new-stations-check-routes/articleshow/136857978.cms",
+   "source": "The Economic Times"
+  },
+  {
+   "date": "2026-12-18",
+   "project": "m-delhi",
+   "title": "Japan commits Rs 6,624 crore loan for Delhi Metro project; 3 new corridors to boost airport, Central Vista",
+   "url": "https://m.economictimes.com/industry/transportation/railways/japan-commits-rs-6624-crore-for-delhi-metro-phase-5a-3-new-corridors-to-boost-delhi-airport-central-vista-connectivity-rk-ashram-india-gate-aerocity-route/articleshow/136857367.cms",
+   "source": "The Economic Times"
+  },
+  {
+   "date": "2026-12-18",
+   "project": "blr-t2",
+   "title": "Bengaluru Airport to Add 20 mn Passenger Capacity",
+   "url": "https://www.constructionworld.in/transport-infrastructure/aviation-and-airport-infra/bengaluru-airport-to-add-20-mn-passenger-capacity/102201",
+   "source": "Construction World"
+  },
+  {
+   "date": "2026-12-18",
+   "project": "pnq-nitb",
+   "title": "Mohol directs officials to expedite Pune Airport runway expansion, old terminal clearances | Hindustan Times",
+   "url": "https://www.hindustantimes.com/cities/pune-news/mohol-directs-officials-to-expedite-pune-airport-runway-expansion-old-terminal-clearances-101797533468207.html",
+   "source": "Hindustan Times"
+  },
+  {
+   "date": "2026-12-18",
+   "project": "samruddhi",
+   "title": "Samruddhi Mahamarg Freight Corridor to spark industrial revolution: CM Fadnavis",
+   "url": "https://www.thehitavada.com/Encyc/2026/12/18/samruddhi-mahamarg-freight-corridor-to-spark-industrial-revolution-cm-fadnavis.html",
+   "source": "The Hitavada"
+  },
+  {
+   "date": "2026-12-18",
+   "project": "samruddhi",
+   "title": "Maharashtra Plans ₹85,315-Crore Samruddhi Rail Freight Corridor Linking Nagpur With JNPT, Vadhvan Port",
+   "url": "https://www.logisticsinsider.in/samruddhi-rail-freight-corridor-maharashtra/",
+   "source": "Logistics Insider"
+  },
+  {
+   "date": "2026-12-18",
+   "project": "mthl",
+   "title": "CONCOR starts domestic container movement from Nhava Sheva to Dadri",
+   "url": "https://www.itln.in/railway/concor-starts-domestic-container-movement-from-nhava-sheva-to-dadri-12921552",
+   "source": "Indian Transport & Logistics News"
+  },
+  {
+   "date": "2026-12-18",
+   "project": "samruddhi",
+   "title": "Nagpur-Mumbai Freight Corridor News",
+   "url": "https://www.maritimegateway.com/tag/nagpur-mumbai-freight-corridor/",
+   "source": "Maritime Gateway"
+  },
+  {
+   "date": "2026-12-17",
+   "project": "puneelev",
+   "title": "Building Pune: 31.5-km elevated corridor planned from Hadapsar to Yavat to ease traffic",
+   "url": "https://indianexpress.com/article/cities/pune/msidc-hadapsar-yavat-elevated-corridor-metro-pune-solapur-highway-11010195/",
+   "source": "The Indian Express"
+  },
+  {
+   "date": "2026-12-17",
+   "project": "namoshakti",
+   "title": "Namo Shakti Expressway: Gujarat’s 410-km, Rs 37,572-cr project to benefit 1.5 crore people",
+   "url": "https://www.financialexpress.com/business/roadways/namo-shakti-expressway-gujarats-410-km-rs-37572-cr-project-to-benefit-1-5-crore-people/4413130/",
+   "source": "The Financial Express"
+  },
+  {
+   "date": "2026-12-17",
+   "project": "samruddhi",
+   "title": "Three Killed As Tomato-Laden Truck Overturns After Collision Inside Samruddhi Expressway Tunnel Near Igatpuri",
+   "url": "https://www.freepressjournal.in/mumbai/three-killed-as-tomato-laden-truck-overturns-after-collision-inside-samruddhi-expressway-tunnel-near-igatpuri",
+   "source": "Free Press Journal"
+  },
+  {
+   "date": "2026-12-17",
+   "project": "dak",
+   "title": "Delhi To Katra In 6-7 Hours, Amritsar In 4 Hours: 6-Lane Expressway Set To Halve Travel Time | Check Route, Opening Date",
+   "url": "https://www.thedailyjagran.com/india/news/delhi-to-katra-in-7-hours-amritsar-in-4-hours-delhi-amritsar-katra-expressway-set-to-cut-travel-time-check-route-proposed-opening-date-10340339",
+   "source": "The Daily Jagran"
+  },
+  {
+   "date": "2026-12-17",
+   "project": "bce",
+   "title": "Bengaluru–Chennai Expressway Gets Seven New Bids",
+   "url": "https://urbanacres.in/nhai-gets-seven-bids-to-rest-uaeff69ac84ce00e69/",
+   "source": "urbanacres.in"
+  },
+  {
+   "date": "2026-12-17",
+   "project": "m-mumbai",
+   "title": "Mumbai Metro Lines 5 and 9 Enter Final Safety Inspections, Bringing Thane, Bhiwandi and Mira-Bhayandar Closer to Connectivity",
+   "url": "https://metrorailnews.in/mumbai-metro-lines-5-9-final-safety-inspection/",
+   "source": "Metro Rail News"
+  },
+  {
+   "date": "2026-12-17",
+   "project": "m-bengaluru",
+   "title": "bengaluru metro blue line trial run",
+   "url": "https://www.thestatesman.com/tag/bengaluru-metro-blue-line-trial-run",
+   "source": "The Statesman"
+  },
+  {
+   "date": "2026-12-17",
+   "project": "m-pune",
+   "title": "IN PHOTOS: PM Modi flags off Pune Metro Pink Line, lays foundation stone for Rs 13,500-crore Phase-II projects",
+   "url": "https://www.mid-day.com/news/india-news/photo/in-photos-pm-modi-flags-off-pune-metros-pink-line-lays-foundation-stone-for-rs-13500-crore-phase-ii-projects-113886/6",
+   "source": "Mid-Day"
+  },
+  {
+   "date": "2026-12-17",
+   "project": "m-mumbai",
+   "title": "Four new Mumbai Metro Line 9 stations face safety checks",
+   "url": "https://www.railway.supply/four-new-mumbai-metro-line-9-stations-face-safety-checks/",
+   "source": "Railway Supply"
+  },
+  {
+   "date": "2026-12-17",
+   "project": "m-mumbai",
+   "title": "Mumbai Metro Line 9: CMRS Begins Safety Inspection Of Phase 2 As Mira-Bhayandar Moves Closer to Seamless Connectivity",
+   "url": "https://m.dailyhunt.in/news/india/english/mumbai+live+english-epaper-mliveng/mumbai+metro+line+9+cmrs+begins+safety+inspection+of+phase+2+as+mirabhayandar+moves+closer+to+seamless+connectivity-newsid-n737019052",
+   "source": "Dailyhunt"
+  },
+  {
+   "date": "2026-12-17",
+   "project": "m-chennai",
+   "title": "PM Modi and Tamil Nadu CM Vijay Travel Together on Newly Inaugurated Chennai Metro Corridor",
+   "url": "https://www.livechennai.com/detailnews.asp?catid=26&newsid=83703&nav=n",
+   "source": "LiveChennai"
+  },
+  {
+   "date": "2026-12-17",
+   "project": "m-mumbai",
+   "title": "Mumbai Metro Line 8: 20 stations to link two airports, state clears plan",
+   "url": "https://indianexpress.com/article/cities/mumbai/mumbai-metro-line-8-gold-line-navi-mumbai-airport-virar-alibaug-corridor-11010398/",
+   "source": "The Indian Express"
+  },
+  {
+   "date": "2026-12-17",
+   "project": "nmia",
+   "title": "Devendra Fadnavis approves 34.89 km Metro Line 8 connecting Mumbai and Navi Mumbai airports",
+   "url": "https://www.moneycontrol.com/news/india/devendra-fadnavis-approves-34-89-km-metro-line-8-connecting-mumbai-and-navi-mumbai-airports-14106447.html",
+   "source": "Moneycontrol.com"
+  },
+  {
+   "date": "2026-12-17",
+   "project": "m-lucknow",
+   "title": "UP cabinet approves land transfer for Lucknow Metro expansion, Rs 2,268-crore Kanpur project",
+   "url": "https://theprint.in/india/up-cabinet-approves-land-transfer-for-lucknow-metro-expansion-rs-2268-crore-kanpur-project/3129826/",
+   "source": "ThePrint"
+  },
+  {
+   "date": "2026-12-17",
+   "project": "vamc",
+   "title": "Maharashtra Approves 34.89-Km Metro Line 8 Connecting Two Airports And Revised Virar–Alibaug Multimodal",
+   "url": "https://www.freepressjournal.in/mumbai/maharashtra-approves-3489-km-metro-line-8-connecting-two-airports-and-revised-viraralibaug-multimodal-corridor",
+   "source": "Free Press Journal"
+  },
+  {
+   "date": "2026-12-17",
+   "project": "m-mumbai",
+   "title": "Mumbai Metro Line 8 Gets State Nod: 20 Stations, 7 Interchanges To Connect Two International Airports",
+   "url": "https://www.thedailyjagran.com/india/news/mumbai-metro-line-8-gets-state-nod-20-stations-7-interchanges-to-connect-two-international-airports-10340358",
+   "source": "The Daily Jagran"
+  },
+  {
+   "date": "2026-12-17",
+   "project": "m-chennai",
+   "title": "Chennai Metro: Rs. 4,569.66-Crore Lighthouse to High Court Extension with Four Underground Stations Awaits Centre's Approval,Chennai Metro: Rs. 4,569.66-Crore Lighthouse to High Court Extension with Four Underground Stations Awaits Centreâ€™s Ap",
+   "url": "https://www.livechennai.com/detailnews.asp?catid=16&newsid=85678",
+   "source": "LiveChennai"
+  },
+  {
+   "date": "2026-12-17",
+   "project": "m-kanpur",
+   "title": "Kanpur Metro Loop Line Gets UP Cabinet Clearance",
+   "url": "https://urbanacres.in/up-cabinet-clears-dpr-for-ka-ua5a556a19a3435a16/",
+   "source": "Urban Acres"
+  },
+  {
+   "date": "2026-12-17",
+   "project": "m-lucknow",
+   "title": "UP clears Lucknow Metro land transfer, Kanpur loop plan",
+   "url": "https://urbanacres.in/up-cabinet-clears-land-trans-uaea92d21f02568f6d/",
+   "source": "Urban Acres"
+  },
+  {
+   "date": "2026-12-17",
+   "project": "m-lucknow",
+   "title": "Lucknow Metro Phase 1B Gets 14,592 Sq Metres of Land",
+   "url": "https://urbanacres.in/up-cabinet-clears-free-land-ua489ea56d978f15a2/",
+   "source": "Urban Acres"
+  },
   {
    "date": "2026-12-16",
    "project": "m-mumbai",
@@ -120,41 +561,6 @@
    "title": "Dedicated Freight Corridors complete: final WDFC sections to JNPT dedicated",
    "url": "https://www.businesstoday.in/india/story/from-files-to-final-track-pm-modi-hails-completion-of-indias-2843-km-dedicated-freight-corridor-554075-2026-09-08",
    "source": "Business Today"
-  },
-  {
-   "date": "2026-07-13",
-   "project": "klx",
-   "title": "Lucknow–Kanpur Expressway inaugurated",
-   "url": "https://www.gktoday.in/lucknow-kanpur-expressway-inaugurated-on-july-13/",
-   "source": "GKToday"
-  },
-  {
-   "date": "2026-06-15",
-   "project": "jewar",
-   "title": "Noida International Airport begins commercial flights",
-   "url": "https://newsonair.gov.in/noida-international-airport-in-jewar-begins-commercial-flight-operations-this-morning/",
-   "source": "News On AIR"
-  },
-  {
-   "date": "2026-04-29",
-   "project": "ganga",
-   "title": "594 km Ganga Expressway inaugurated, Meerut to Prayagraj",
-   "url": "https://newsonair.gov.in/pm-modi-inaugurates-594-km-long-ganga-expressway-connecting-meerut-to-prayagraj/",
-   "source": "News On AIR"
-  },
-  {
-   "date": "2026-04-14",
-   "project": "dde",
-   "title": "Delhi–Dehradun corridor opens: 2.5 hours instead of 6",
-   "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2272639",
-   "source": "PIB"
-  },
-  {
-   "date": "2026-04-08",
-   "project": "m-mumbai",
-   "title": "Mumbai Metro Lines 2B and 9 open in part",
-   "url": "https://indianinfrastructure.com/2026/04/08/partial-stretches-of-mumbai-metro-lines-2b-and-line-9-inaugurated/",
-   "source": "Indian Infrastructure"
   }
  ]
 }
