@@ -99,8 +99,10 @@ def projects():
         out.append(dict(id=a["id"], c="ai", n=a["name"], st=a["status"], note=a.get("note") or "", tl=[], src=a.get("sources") or [],
                         facts=[f for f in [air_line(a), f"{a.get('capacity_mppa'):g} million passengers a year" if a.get("capacity_mppa") else "",
                                            f"cost {a['cost']}" if a.get("cost") else ""] if f]))
+    photos = {x["project"]: x for x in load("photos.json")["items"]} if (DATA / "photos.json").exists() else {}
     seen = set()
     for p in out:
+        p["photo"] = photos.get(p["id"])
         cs = cats[p["c"]]["slug"]
         sl = slugify(p["n"]) or p["id"]
         if cs + sl in seen:
@@ -116,6 +118,16 @@ def describe(p):
     if first and len(d) + len(first) < 300:
         d += " " + first
     return d
+
+
+def photo(p):
+    """The project's photo with its credit, for readers and crawlers without JavaScript."""
+    x = p.get("photo")
+    if not x:
+        return ""
+    return (f'<figure class="lead"><img src="assets/photos/{p["id"]}.webp" alt="{esc(p["n"])}: {esc(x["caption"])}" width="1280" height="800">'
+            f'<figcaption>{esc(x["caption"])}. Photo: {esc(x["by"])}. <a href="{esc(x["license_url"])}">{esc(x["license"])}</a>. '
+            f'<a href="{esc(x["source"])}">Source</a></figcaption></figure>')
 
 
 def page(tpl, site, p, card=False):
@@ -141,7 +153,7 @@ def page(tpl, site, p, card=False):
     src = "".join(f'<li><a href="{esc(s["url"])}">{esc(s["label"])}</a></li>' for s in p["src"])
     vd = "".join(f'<li><a href="https://www.youtube.com/watch?v={esc(v["youtube"])}">{esc(v["title"])}</a> ({esc(v["channel"])}, {esc(v["date"])})</li>'
                  for v in p.get("vids", []))
-    body = (f'<div class="wrap band"><p class="crumb"><a href="#{p["cat"]}">{esc(p["catname"])}</a></p><h1>{esc(p["n"])}</h1>'
+    body = (f'<div class="wrap band"><p class="crumb"><a href="#{p["cat"]}">{esc(p["catname"])}</a></p><h1>{esc(p["n"])}</h1>' + photo(p) +
             f'<p>{LBL[p["st"]]} · {esc(" · ".join(p["facts"]))}</p>' + (f'<p>{esc(p["note"])}</p>' if p["note"] else "")
             + (f"<h2>Timeline</h2><ul>{tl}</ul>" if tl else "")
             + (f"<h2>On the ground</h2><ul>{vd}</ul>" if vd else "") + (f"<h2>Sources</h2><ul>{src}</ul>" if src else "") + "</div>")

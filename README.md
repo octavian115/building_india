@@ -74,6 +74,9 @@ llms.txt                 a guide for AI agents to the open data ("agent-ready", 
   this" box (who checked it and when, how many sources are official, where the line on the map
   comes from), route map, timeline, cost revisions when the data has `cost_history`, sections or
   metro lines, updates, sources, Follow. Each page has its own title, description and share tags.
+- **Photos**: a project page opens with a photo of the project where we have one we may reuse (Wikimedia Commons,
+  or a PIB release), with its photographer, terms and source; cards show it too. Projects without one keep the
+  small map. NHAI's own website asks for permission first, so its pictures are not used.
 - **Replay** (home atlas): a year slider and Play button that redraw the lines as they stood in
   each year since 2012. Years come per project from its timeline: approval, start of works, first
   opening. Not yet per section.
@@ -94,6 +97,7 @@ llms.txt                 a guide for AI agents to the open data ("agent-ready", 
 | `airports.json` | New airports (`kind: new`) and big new terminals (`kind: terminal`): `opened`, `due`, optional `headline` for the card's status line, `what`, capacity, sources | By hand |
 | `cities.json` | The six 3D cities: area to cut, opening view, metro system | By hand |
 | `videos.json` | YouTube videos by creators who visit the sites, shown on project pages (`project`, `youtube` video id, `title`, `channel`, `channel_url`, `date`, short `about`). Newest first | By hand |
+| `photos.json` | One photo per project: `caption`, `by`, `license`, `license_url`, `source` page, `original` file, and `date` taken or `released` by PIB. Pictures are in `assets/photos` | By hand: add the entry, then run `scripts/fetch_photos.py` |
 | `vande_bharat.json` | Vande Bharat routes running today (chair car and sleeper): launch date, coaches, zone, sources, and per train number the running days and every stop as `[station code, arrives, departs, km, day]`; `stations` holds each station's name and position (OpenStreetMap); `next` lists announced routes; `watch` is written by the checker | By hand, prompted by `scripts/check_vande_bharat.py` in the daily refresh PR |
 | `news.json` | Dated updates, each tagged with a project and linked to its source | `scripts/fetch_news.py`, daily |
 | `macro.json` | GNI per person, World Bank thresholds, capex, indicators, multiplier | `scripts/fetch_worldbank.py` monthly; thresholds by hand each July |

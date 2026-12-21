@@ -135,6 +135,30 @@ def main():
         if not str(n.get("url", "")).startswith("https://"):
             err(w, "url must be https")
 
+    # project photos, optional
+    pf = ROOT / "photos.json"
+    if pf.exists():
+        seen = set()
+        for i, x in enumerate((load("photos.json") or {}).get("items", [])):
+            w = f"photos[{i}] {x.get('project')}"
+            if x.get("project") not in ids:
+                err(w, "unknown project")
+            if x.get("project") in seen:
+                err(w, "one photo per project")
+            seen.add(x.get("project"))
+            for k in ("caption", "by", "license"):
+                if not x.get(k):
+                    err(w, f"needs {k}")
+            for k in ("license_url", "source", "original"):
+                if not str(x.get(k, "")).startswith("https://"):
+                    err(w, f"{k} must be https")
+            for k in ("date", "released"):
+                if x.get(k) and not re.fullmatch(r"\d{4}-\d{2}", x[k]):
+                    err(w, f"{k} must be YYYY-MM")
+            for n in (f"{x.get('project')}.webp", f"{x.get('project')}-s.webp"):
+                if not (ROOT.parent / "assets/photos" / n).exists():
+                    err(w, f"assets/photos/{n} is missing, run scripts/fetch_photos.py")
+
     # creator videos on project pages, optional
     vf = ROOT / "videos.json"
     if vf.exists():
