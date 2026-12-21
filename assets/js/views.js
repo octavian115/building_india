@@ -91,7 +91,7 @@ function calc() {
 function homeAtlas() {
   const st = S.state;
   return `<section class="hero" id="atlas"><div class="wrap hgrid">
-   <div class="hcopy"><h1>India is building faster than ever. Watch it happen.</h1>
+   <div class="hcopy"><h1>India is building like there’s no tomorrow.</h1><p class="watch">Watch it happen.</p>
     <p class="lede">Every expressway, metro line, freight corridor and new airport on one map, with sourced progress and deadlines.</p></div>
    <div class="hmap"><div class="mapbox" id="map"></div>
     <div class="yrbox${st ? ' st' : ''}" aria-live="off"><b id="ry">${st ? esc(st) : 'Today'}</b><span id="rk">${nowLine()}</span></div>
