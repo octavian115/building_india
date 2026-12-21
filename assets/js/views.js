@@ -175,8 +175,10 @@ function moneyBand() {
 
 // Why it matters: the income ladder, kept short, with the calculator folded away.
 function whyBand() {
+  const W = D.macro.workforce; // when the 20-59 share of the population is projected to peak
   return `<section class="band" id="why"><div class="wrap"><div class="why"><div><h2>Building the road to upper-middle income</h2>
-    <p class="mut" style="margin-top:10px">Roads, metros, freight lines and airports cut the cost of moving people and goods, and widen the jobs each worker can reach. That is one way this building turns into higher incomes.</p></div>${ladder()}</div>
+    <p class="mut" style="margin-top:10px">Roads, metros, freight lines and airports cut the cost of moving people and goods, and widen the jobs each worker can reach. That is one way this building turns into higher incomes.</p>
+    <p class="clock">The share of Indians of working age is expected to peak around ${W.peak_year}, about ${W.peak_year - TODAY.getFullYear()} years from now. What gets built before then shapes how much those workers can do. <a href="${esc(W.source.url)}">${esc(W.source.label)}</a></p></div>${ladder()}</div>
    <details class="calcx" id="calc"><summary class="btn">When could India cross the line? Try the calculator</summary>${calc()}</details></div></section>`;
 }
 
