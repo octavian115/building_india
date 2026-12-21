@@ -43,6 +43,7 @@ nav a:hover{color:#fff;background:#ffffff12}nav a[aria-current]{background:#fff;
 .hgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:"copy map" "ctl map";grid-template-rows:auto 1fr;gap:28px clamp(24px,3vw,48px)}
 .hcopy{grid-area:copy;padding-top:clamp(0px,3vw,44px)}.hctl{grid-area:ctl;display:grid;gap:14px;align-content:start}.hmap{grid-area:map;position:relative}
 .hero h1{font-size:clamp(36px,4.2vw,60px);line-height:1.02}
+.watch{font-family:var(--disp);font-weight:500;font-size:clamp(22px,2.3vw,32px);line-height:1.1;margin-top:12px;color:var(--ink2)}
 .hero .lede{font-size:clamp(17px,1.5vw,20px);color:var(--ink2);max-width:44ch;margin-top:18px}
 /* the map runs into the page: no frame, same black */
 .hmap .mapbox{border:0;border-radius:0;min-height:0;height:clamp(520px,calc(100vh - 210px),760px)}
