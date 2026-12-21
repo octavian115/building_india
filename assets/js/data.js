@@ -5,7 +5,6 @@ const DATA_BASE = 'data/';
 const NC = { cache: 'no-cache' }; // check data files with the server on every visit (cheap 304 when unchanged) so updates show at once
 const D = {}; // raw files: meta, places, projects, metro, airports, news, macro, states (geo)
 let ALL = [], BY = {}, RT = {}, STATES = [], SN = {}, CAT = {}, PL = {};
-const CC = { ex: '#f7a873', me: '#6fc9ea', fr: '#f3e67c', ai: '#f590c6' };
 const LBL = { b: 'Built', u: 'Under construction', p: 'Proposed' };
 const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const TODAY = new Date();
@@ -89,6 +88,14 @@ function years(p) {
 // An airport's one-line status, e.g. "New terminal opened Mar 2025" (same rule as air_line() in scripts/build_pages.py)
 const airLine = p => p.hl || (p.st === 'b' ? (p.kind === 'terminal' ? 'New terminal opened ' : 'Opened ') + md(p.opened)
   : (p.st === 'u' ? 'Under construction' : 'Approved') + (p.due ? ', opening ' + md(p.due) : ''));
+
+// Share of a project that is open, being built and still planned (km), for its bar. Sourced open km wins over the segment estimate.
+function split(p) {
+  if (p.c === 'me') return { b: p.b, u: p.u, p: p.p };
+  if (p.st === 'b') return { b: p.km || 1, u: 0, p: 0 };
+  const planned = p.segs ? p.segs.filter(g => g.s === 'p').reduce((t, g) => t + g.km, 0) : 0;
+  return { b: p.kb || 0, u: Math.max(0, p.km - (p.kb || 0) - planned), p: planned };
+}
 
 const inState = (p, st) => !st || p.states.some(c => stName(c) === st);
 

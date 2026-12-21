@@ -47,12 +47,15 @@ llms.txt                 a guide for AI agents to the open data ("agent-ready", 
 
 ## Pages
 
-- **Home**: building first. Headline numbers since 2014, the all-India atlas with category
-  filters, search and year replay, what opened this year (computed from the data) and what opens
-  next, where the money goes (Union capital spending by year, this year's split by ministry from
+- **Home**: opens on the all-India map itself, with search, status and category filters beside it and
+  the year replay under it. On a first visit the replay plays once, 2012 to today (never with reduced
+  motion). Then headline numbers since 2014, what opened this year (computed from the data) and what
+  opens next, where the money goes (Union capital spending by year, this year's split by ministry from
   `data/macro.json` `capex.split`, and the published cost of the projects we track), big projects,
-  a short "why it matters" with the income ladder and a folded "when could India cross the line?"
-  calculator, and latest updates.
+  a short "why it matters" with the income ladder and a folded calculator, and latest updates.
+- **Colour rule**: mint is open, amber is being built, grey is proposed, everywhere. Categories are
+  marked by icons (`ICON` in `views.js`), not colours; gold is money. Small maps on cards and lists
+  come from `CH.map()` in `charts.js`: real road and metro shapes on the state outlines.
 - **Category pages** (`#expressways`, `#metro`, `#freight`): map for
   India or one state, built / under construction / proposed toggles with kilometre totals,
   project cards and a state-by-state table.

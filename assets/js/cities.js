@@ -22,7 +22,7 @@ function citiesView(id) {
    <div class="cities" role="tablist" aria-label="Choose a city">${cs.map(x => `<a role="tab" href="#city-${x.id}" aria-selected="${x === c}">${esc(x.name)}</a>`).join('')}</div>
    <div class="atlas"><div class="mapbox city" id="map3d"></div><aside class="legend"><div><span class="note">3D city</span><h3>${esc(c.name)}</h3></div>
     <div class="cbtn"><button class="btn" id="spin">Fly around</button><button class="btn" id="flat">Flat view</button></div>
-    <div><span class="note">Projects we track here</span><div class="mix" style="margin-top:8px">${ps.map(p => `<a href="${purl(p)}"><b>${esc(p.n)}</b>${pill(p.st)}</a>`).join('') || '<p class="note">None in this part of the city yet.</p>'}</div></div>
+    <div><span class="note">Projects we track here</span><div class="mix" style="margin-top:8px">${ps.map(p => `<a href="${purl(p)}"><b>${esc(p.n)}</b>${pillOf(p)}</a>`).join('') || '<p class="note">None in this part of the city yet.</p>'}</div></div>
     <p class="note">Buildings: © OpenStreetMap contributors, via Protomaps. Only a small share of buildings in India have a recorded height; the rest are shown at an illustrative 7 to 19 m. Lines: lit is open, dashed is being built.</p></aside></div></div></section>`;
 }
 

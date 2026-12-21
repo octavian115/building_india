@@ -26,7 +26,8 @@ const CH = {
     const P = this.pad, n = data.length, max = Math.max(...data.map(d => d[1])) * 1.12;
     const Y = this.sc(0, max, h - P.b, P.t), bw = (w - P.l - P.r) / n;
     let s = `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img">`;
-    for (let i = 0; i <= 4; i++) { const v = max * i / 4, y = Y(v); s += `<line x1="${P.l}" x2="${w - P.r}" y1="${y}" y2="${y}" stroke="#222"/><text x="${P.l - 8}" y="${y + 4}" text-anchor="end">${yfmt(v)}</text>`; }
+    const step = [1, 2, 3, 5, 10, 20, 50].find(k => max / k <= 5) || max / 4; // round numbers on the axis
+    for (let v = 0; v <= max; v += step) { const y = Y(v); s += `<line x1="${P.l}" x2="${w - P.r}" y1="${y}" y2="${y}" stroke="#222"/><text x="${P.l - 8}" y="${y + 4}" text-anchor="end">${yfmt(v)}</text>`; }
     data.forEach(([k, v], i) => {
       const x = P.l + i * bw + bw * .15, on = hi.has(k);
       s += `<rect class="br" x="${x.toFixed(1)}" y="${Y(v).toFixed(1)}" width="${(bw * .7).toFixed(1)}" height="${(h - P.b - Y(v)).toFixed(1)}" rx="2" fill="${on ? color : dim}" style="--i:${i}"/>`;
@@ -49,28 +50,49 @@ const CH = {
     return s + '</svg>';
   },
 
-  // a project's route drawn on its own, for cards (no basemap)
-  route(p, w = 320, h = 150) {
-    let s = `<svg viewBox="0 0 ${w} ${h}" aria-hidden="true"><rect width="${w}" height="${h}" fill="#06080a"/>`;
-    const grid = []; for (let x = 20; x < w; x += 20) grid.push(`M${x} 0V${h}`); for (let y = 20; y < h; y += 20) grid.push(`M0 ${y}H${w}`);
-    s += `<path d="${grid.join('')}" stroke="#ffffff08"/>`;
-    const col = { b: '#7fe3a5', u: '#ffad5c', p: '#98a2ad' };
+  // A project drawn small on the outline of its states: the road's real shape (RT, from OpenStreetMap), a city's
+  // metro lines in their own colours, or an airport's place in its state. Metro lines load after the page, so
+  // the svg carries data-net and paintNets() swaps in the drawing. thumb: small, no names.
+  map(p, { w = 320, h = 180, thumb = false, net = null } = {}) {
+    const col = { b: '#7fe3a5', u: '#ffad5c', p: '#98a2ad' }, k = thumb ? 1.6 : 1; // k: heavier strokes when small
+    let lines = [], frame = [];
     if (p.segs) {
-      const pts = p.segs.flatMap(g => g.pts), lo = pts.map(q => q.lon), la = pts.map(q => q.lat);
-      const cx = (Math.min(...lo) + Math.max(...lo)) / 2, cy = (Math.min(...la) + Math.max(...la)) / 2, k = Math.cos(cy * D2R);
-      const span = Math.max((Math.max(...lo) - Math.min(...lo)) * k / (w - 70), (Math.max(...la) - Math.min(...la)) / (h - 44), .004);
-      const P = q => [(w / 2 + (q.lon - cx) * k / span).toFixed(1), (h / 2 - (q.lat - cy) / span).toFixed(1)];
-      for (const g of p.segs) s += `<polyline points="${g.pts.map(P).join(' ')}" fill="none" stroke="${col[g.s]}" stroke-width="${g.s === 'p' ? 3 : 4}" stroke-linecap="round" stroke-linejoin="round" ${g.s === 'u' ? 'stroke-dasharray="8 5"' : g.s === 'p' ? 'stroke-dasharray="1.5 6"' : ''}/>`;
-      const ends = [p.segs[0].k[0], p.segs[p.segs.length - 1].k.slice(-1)[0]];
-      ends.forEach((key, i) => { const [x, y] = P(PL[key]); const right = +x < w / 2; s += `<circle cx="${x}" cy="${y}" r="4" fill="#fff"/><text x="${+x + (right ? 8 : -8)}" y="${+y + 4}" text-anchor="${right ? 'start' : 'end'}" fill="#fff" font-size="13" font-weight="600" font-family="IBM Plex Sans, sans-serif" paint-order="stroke" stroke="#06080a" stroke-width="4">${esc(NM(key))}</text>`; });
-    } else if (p.c === 'me') {
-      const t = p.b + p.u + p.p || 1, R = v => 8 + 52 * Math.sqrt(v / t);
-      for (const [k, v] of [['p', t], ['u', p.b + p.u], ['b', p.b]]) if (v > 0) s += `<circle cx="${w / 2}" cy="${h / 2}" r="${R(v)}" fill="${col[k]}" opacity="${k === 'b' ? 1 : .55}"/>`;
-      s += `<text x="${w / 2}" y="${h / 2 + 5}" text-anchor="middle" fill="#000" font-size="14" font-weight="600" font-family="IBM Plex Sans, sans-serif">${esc(p.cn)}</text>`;
-    } else {
-      s += `<path d="M40 ${h - 40}L${w - 40} ${h - 70}" stroke="#333" stroke-width="16" stroke-linecap="round"/><path d="M40 ${h - 40}L${w - 40} ${h - 70}" stroke="${col[p.st]}" stroke-width="2" stroke-dasharray="10 8"/>`;
-      s += `<text x="${w / 2}" y="${h / 2 - 12}" text-anchor="middle" fill="${col[p.st]}" font-size="34">✈</text>`;
+      lines = RT[p.id] ? RT[p.id].flatMap(f => (f.geometry.type === 'LineString' ? [f.geometry.coordinates] : f.geometry.coordinates).map(c => ({ c, s: f.properties.s, rough: f.properties.a })))
+        : p.segs.map(g => ({ c: g.pts.map(q => [q.lon, q.lat]), s: g.s, rough: 1 }));
+      frame = lines.flatMap(l => l.c);
+    } else if (p.c === 'me' && net) {
+      lines = net.filter(f => f.properties.sys === p.id && f.properties.line).flatMap(f => (f.geometry.type === 'LineString' ? [f.geometry.coordinates] : f.geometry.coordinates).map(c => ({ c, s: f.properties.s, colour: f.properties.colour })));
+      frame = lines.flatMap(l => l.c);
     }
+    if (!frame.length) {
+      const f = p.c === 'ai' && D.states.features.find(f => f.properties.st_nm === stName(p.at.state));
+      frame = f ? stBox(f) : [[p.at.lon - .4, p.at.lat - .3], [p.at.lon + .4, p.at.lat + .3]];
+    }
+    let x0 = 180, x1 = -180, y0 = 90, y1 = -90;
+    for (const [x, y] of frame) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+    const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, c = Math.cos(cy * D2R), pad = thumb ? 8 : 26;
+    const span = Math.max((x1 - x0) * c / (w - 2 * pad), (y1 - y0) / (h - 2 * pad), .0012); // degrees per pixel
+    const X = x => w / 2 + (x - cx) * c / span, Y = y => h / 2 - (y - cy) / span;
+    const path = (pts, close) => { // skip points closer than about a pixel, so a card stays a few KB
+      let d = '', lx = 1e9, ly = 1e9;
+      pts.forEach(([a, b], i) => { const x = X(a), y = Y(b); if (i && i < pts.length - 1 && Math.abs(x - lx) + Math.abs(y - ly) < 1.2) return; d += (d ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1); lx = x; ly = y; });
+      return d + (close ? 'Z' : '');
+    };
+    let land = '';
+    for (const f of D.states.features) {
+      const [[a, b], [e, g]] = stBox(f); if (X(e) < 0 || X(a) > w || Y(b) < 0 || Y(g) > h) continue;
+      for (const poly of f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates) land += path(poly[0], true);
+    }
+    let s = `<svg viewBox="0 0 ${w} ${h}" aria-hidden="true"${p.c === 'me' && !net ? ` data-net="${p.id}"` : ''}><rect width="${w}" height="${h}" fill="#000"/><path d="${land}" fill="#17191c" stroke="#34383e" stroke-width="${thumb ? 1 : .8}"/>`;
+    for (const st of ['p', 'u', 'b']) for (const l of lines) if (l.s === st)
+      s += `<path d="${path(l.c)}" fill="none" stroke="${l.colour || col[st]}" stroke-width="${((l.colour ? 2 : st === 'p' ? 2 : 3) * k).toFixed(1)}" stroke-linejoin="round" ${l.rough ? 'opacity=".6"' : ''} ${st === 'u' ? 'stroke-dasharray="6 3.5"' : st === 'p' ? 'stroke-dasharray="1.6 4"' : 'stroke-linecap="round"'}/>`;
+    const name = (x, y, t) => { const right = x < w / 2; return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.5" fill="#fff" stroke="#000"/><text x="${(x + (right ? 9 : -9)).toFixed(1)}" y="${(y + 4.5).toFixed(1)}" text-anchor="${right ? 'start' : 'end'}">${esc(t)}</text>`; };
+    if (p.segs && !thumb) for (const key of new Set([p.segs[0].k[0], p.segs[p.segs.length - 1].k.slice(-1)[0]])) s += name(X(PL[key].lon), Y(PL[key].lat), NM(key));
+    if (p.c === 'ai') { const r = thumb ? 30 : 26; s += `<g transform="translate(${(X(p.at.lon) - r / 2).toFixed(1)} ${(Y(p.at.lat) - r / 2).toFixed(1)}) scale(${r / 24})"><path d="${PLANE}" fill="${col[p.st]}" stroke="#000" stroke-width="2.5" paint-order="stroke"/></g>`; }
     return s + '</svg>';
   }
 };
+// an aeroplane seen from above, in a 24 x 24 box (map pins, cards)
+const PLANE = 'M12 1.5L13.6 4V9.2L22.5 14.6V16.8L13.6 14V18.6L16.2 20.6V22.4L12 21.2L7.8 22.4V20.6L10.4 18.6V14L1.5 16.8V14.6L10.4 9.2V4Z';
+const stBox = f => f._box || (f._box = bboxOf(f.geometry));
+const paintNets = () => { if (document.querySelector('[data-net]')) metroGeo().then(g => { if (g) document.querySelectorAll('[data-net]').forEach(e => { e.outerHTML = CH.map(BY[e.dataset.net], { net: g.features }); }); }); };
