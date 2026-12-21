@@ -112,6 +112,7 @@ nav a:hover{color:#fff;background:#ffffff12}nav a[aria-current]{background:#fff;
 /* home: why it matters */
 .why{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,3vw,40px);align-items:center}
 .why .ladder{margin-top:0}
+.clock{margin-top:14px;font-size:18px;line-height:1.5}.clock a{font-size:14px;color:var(--mut)}
 details.calcx{margin-top:22px}details.calcx>summary{display:inline-flex;list-style:none;cursor:pointer}details.calcx>summary::-webkit-details-marker{display:none}
 details.calcx[open]>summary{margin-bottom:22px}
 @media(max-width:860px){.money,.why{grid-template-columns:minmax(0,1fr)}}
