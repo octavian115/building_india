@@ -152,6 +152,8 @@ def main(pbf):
                 t = ways[ids[i]][0]
                 names = [t[k] for k in NAME_KEYS if k in t] + rel_names.get(ids[i], [])
                 hit = any(p.search(n) for p in pats for n in names) or bool(want_refs & refs_of(t))
+                if hit and c.get("highways") and t.get("highway") not in c["highways"] and kinds[i] == "b":
+                    continue  # e.g. only the motorway-tagged road, not an older road with the same number
                 if hit and (kinds[i] != "b" or t.get("highway") in BIG):
                     matched[i] = kinds[i]
             if c.get("seed_km"):
@@ -171,7 +173,10 @@ def main(pbf):
         by_status = defaultdict(list)
         km = defaultdict(float)
         for i, k in matched.items():
-            k = min(k, cap, key=RANK.get)
+            # by_segment: cap each piece by the status of the nearest stretch, so a road that OSM
+            # shows open is still drawn as being built where our own data says it isn't open yet
+            near_cap = min(hops, key=lambda h: h[1].distance(geoms[i].centroid))[0] if c and c.get("by_segment") else cap
+            k = min(k, near_cap, key=RANK.get)
             by_status[k].append(geoms[i])
             one = ways[ids[i]][0].get("oneway") in ("yes", "1")
             km[k] += geoms[i].length * (0.5 if one else 1)  # count a divided road once
