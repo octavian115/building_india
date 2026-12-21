@@ -114,6 +114,9 @@ function mapInto(fig, o) {
     if (o.context) map.addLayer({ id: 'rt-glow', type: 'line', source: 'rt', layout: { 'line-cap': 'round', 'line-join': 'round' },
       paint: { 'line-color': '#fff', 'line-opacity': .16, 'line-width': W(12, 20), 'line-blur': 5 } });
     if (base) map.addLayer({ id: 'rt-halo', type: 'line', source: 'rt', filter: ['all', REAL, ['!=', ['get', 's'], 'p']], layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#000', 'line-opacity': ['interpolate', ['linear'], ['zoom'], 6, 0, 9, .6], 'line-width': W(6, 10) } });
+    // without streets underneath, open roads are lit: a soft glow, so the network reads at a glance
+    if (!base && !o.context) map.addLayer({ id: 'rt-lit', type: 'line', source: 'rt', filter: ['all', REAL, ['==', ['get', 's'], 'b']], layout: { 'line-cap': 'round', 'line-join': 'round' },
+      paint: { 'line-color': K.b, 'line-opacity': .3, 'line-width': W(11, 20), 'line-blur': W(8, 14) } });
     // rough straight lines (road not in OpenStreetMap yet): same colours, thinner and faint
     for (const s of ['p', 'u', 'b']) map.addLayer({ id: 'rt-a' + s, type: 'line', source: 'rt', filter: ['all', SKETCH, ['==', ['get', 's'], s]],
       layout: { 'line-cap': 'butt', 'line-join': 'round' },
@@ -148,7 +151,7 @@ function mapInto(fig, o) {
     };
 
     // 4. metro systems: nested circles (proposed, + under construction, built); airports collected for pins
-    const big = o.state || o.focus ? 1.5 : 1, mets = [], pins = [];
+    const big = o.state || o.focus ? 1.5 : o.home ? .62 : 1, mets = [], pins = [];
     for (const p of items.filter(p => p.at && o.show[p.st]).sort((a, b) => ((b.b + b.u + b.p) || 0) - ((a.b + a.u + a.p) || 0))) {
       if (p.c === 'me') {
         const tot = p.b + p.u + p.p, R = v => Math.max(4, Math.sqrt(v)) * big;
@@ -175,10 +178,19 @@ function mapInto(fig, o) {
       layout: { 'text-field': ['get', 'n'], 'text-font': ['Noto Sans Medium'], 'text-size': 12.5, 'text-anchor': 'left', 'text-offset': [.6, 0] },
       paint: { 'text-color': '#fff', 'text-halo-color': '#000', 'text-halo-width': 1.6 } });
 
+    // a few big cities to steer by while the whole country is in view
+    if (!o.state && !o.focus && !base && !o.vb && !(o.cats.length === 1 && o.cats[0] === 'ai')) {
+      map.addSource('big', { type: 'geojson', data: fc([['Delhi', 77.2, 28.6, 'l'], ['Mumbai', 72.85, 19.05, 'r'], ['Bengaluru', 77.6, 12.97, 'r'], ['Chennai', 80.25, 13.05, 'l'], ['Kolkata', 88.36, 22.55, 'l'], ['Hyderabad', 78.47, 17.4, 'l']].map(([n, x, y, a]) => pt(x, y, { n, a }))) });
+      for (const a of ['l', 'r']) map.addLayer({ id: 'big-' + a, type: 'symbol', source: 'big', maxzoom: 5.5, filter: ['==', ['get', 'a'], a],
+        layout: { 'text-field': ['get', 'n'], 'text-font': ['Noto Sans Medium'], 'text-size': 12, 'text-anchor': a === 'l' ? 'left' : 'right', 'text-offset': [a === 'l' ? 1.1 : -1.1, 0], 'text-allow-overlap': true },
+        paint: { 'text-color': '#fff', 'text-halo-color': '#000', 'text-halo-width': 1.8 } });
+    }
+
     // 6. airports: pins drawn by the map (round = new airport, square = new terminal), named beside them.
     // Being map symbols, names move around or hide instead of running under another pin.
     for (const st of ['b', 'u', 'p']) for (const k of ['new', 'terminal']) if (!map.hasImage(`ai-${st}-${k}`)) map.addImage(`ai-${st}-${k}`, pinImage(K[st], k === 'terminal'), { pixelRatio: 2 });
-    map.addSource('ai', { type: 'geojson', data: fc(pins.map(p => pt(p.at.lon, p.at.lat, { id: p.id, img: `ai-${p.st}-${p.kind}`, n: inSt(p.at) ? p.short || p.n : '', z: 'bup'.indexOf(p.st),
+    if (o.home) for (const st of ['b', 'u', 'p']) if (!map.hasImage('fly-' + st)) map.addImage('fly-' + st, planeImage(K[st]), { pixelRatio: 2 }); // home: small planes, so pins don't bury the roads
+    map.addSource('ai', { type: 'geojson', data: fc(pins.map(p => pt(p.at.lon, p.at.lat, { id: p.id, img: o.home && !o.state ? 'fly-' + p.st : `ai-${p.st}-${p.kind}`, n: inSt(p.at) ? p.short || p.n : '', z: 'bup'.indexOf(p.st),
       tip: `<b>${esc(p.n)}</b><br>${esc(airLine(p))}` + (p.cap ? `<br>${fmt1(p.cap)} million passengers a year` : '') }))) });
     map.addLayer({ id: 'ai-hi', type: 'circle', source: 'ai', filter: ['==', ['get', 'id'], ''], paint: { 'circle-radius': 19 * Math.min(big, 1.3), 'circle-color': 'rgba(255,255,255,.18)', 'circle-stroke-color': '#fff', 'circle-stroke-width': 2 } });
     // names first in code but below the pins: the map places the top layer first, so names avoid every pin
@@ -186,7 +198,7 @@ function mapInto(fig, o) {
     map.addLayer({ id: 'ai-lb', type: 'symbol', source: 'ai', minzoom: o.cats.length === 1 || o.state || o.focus ? 0 : 5.5, layout: { 'symbol-sort-key': ['get', 'z'], 'text-field': ['get', 'n'], 'text-font': ['Noto Sans Medium'], 'text-size': 12.5,
       'text-variable-anchor': ['left', 'right', 'top', 'bottom', 'top-left', 'bottom-left'], 'text-radial-offset': 1.15 * ps, 'text-justify': 'auto' },
       paint: { 'text-color': '#fff', 'text-halo-color': '#000', 'text-halo-width': 1.6 } });
-    map.addLayer({ id: 'ai-pin', type: 'symbol', source: 'ai', layout: { 'symbol-sort-key': ['get', 'z'], 'icon-image': ['get', 'img'], 'icon-size': ps, 'icon-allow-overlap': true } });
+    map.addLayer({ id: 'ai-pin', type: 'symbol', source: 'ai', layout: { 'symbol-sort-key': ['get', 'z'], 'icon-image': ['get', 'img'], 'icon-size': o.home && !o.state ? ['interpolate', ['linear'], ['zoom'], 3, .8, 7, 1.5] : ps, 'icon-allow-overlap': true } });
     map.hiAirport = id => map.getLayer('ai-hi') && map.setFilter('ai-hi', ['==', ['get', 'id'], id || '']);
 
     // hover and click: routes and metro first, then states
@@ -326,8 +338,14 @@ function pinImage(col, square) {
   const S = 44, c = document.createElement('canvas'); c.width = c.height = S; const x = c.getContext('2d');
   x.beginPath(); if (square) x.roundRect(3, 3, S - 6, S - 6, 9); else x.arc(S / 2, S / 2, S / 2 - 3, 0, 2 * Math.PI);
   x.fillStyle = col; x.fill(); x.lineWidth = 4; x.strokeStyle = '#000'; x.stroke();
-  x.fillStyle = '#000'; x.font = '600 22px system-ui, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('✈', S / 2, S / 2 + 1);
+  x.fillStyle = '#000'; x.translate(10, 10); x.fill(new Path2D(PLANE)); // drawn, not the ✈ character, which phones turn into an emoji
   return x.getImageData(0, 0, S, S);
+}
+
+function planeImage(col) {
+  const c = document.createElement('canvas'); c.width = c.height = 40; const x = c.getContext('2d'), P = new Path2D(PLANE);
+  x.translate(6, 6); x.scale(28 / 24, 28 / 24); x.lineWidth = 5; x.lineJoin = 'round'; x.strokeStyle = '#000'; x.stroke(P); x.fillStyle = col; x.fill(P);
+  return x.getImageData(0, 0, 40, 40);
 }
 
 function bboxOf(g, cb) {

@@ -3,19 +3,24 @@
 const S = { state: '', show: { b: 1, u: 1, p: 1 }, cats: ['ex', 'me', 'fr', 'ai'], kind: '', q: '', f: '', all: false }; // kind: airports page filter, '' | 'new' | 'terminal'; q, f, all: project list search, status and Show all
 const SLUG = () => Object.fromEntries(Object.entries(CAT).map(([k, v]) => [v.slug, k]));
 
+// category marks: shape, not colour, because colour on this site always means status
+const ICON = {
+  ex: '<path d="M8 3L4 21M16 3l4 18M12 4v3M12 10.5v3M12 17v3"/>', me: '<path d="M7 4h10a2 2 0 012 2v9a3 3 0 01-3 3H8a3 3 0 01-3-3V6a2 2 0 012-2zM5 11h14M8 18l-2 3M16 18l2 3M9 14.5h.01M15 14.5h.01"/>',
+  fr: '<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7zM3 16h18M7 19h.01M17 19h.01"/>', ai: '' };
+const icon = c => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${c === 'ai' ? `<path d="${PLANE}" fill="currentColor" stroke="none"/>` : ICON[c]}</svg>`;
 const pill = st => `<span class="pill ${st}">${LBL[st]}</span>`;
+const pillOf = p => p.c === 'me' && p.b > 0 ? '<span class="pill b">Running</span>' : pill(p.st); // a metro system is never finished, so not "Built"
 const chk = p => p.ver ? `<span class="chk ok" title="A person checked this entry against its sources">Checked ${dmy(p.ver)}</span>` : `<span class="chk no" title="Not yet checked by a person against official sources">Not yet verified</span>`;
 const len = p => p.c === 'ai' ? `${p.cap} million passengers a year` : p.c === 'me' ? `${fmt(p.b + p.u + p.p)} km network` : `${fmt(p.km)} km`;
 const stack = o => { const t = o.b + o.u + o.p || 1; return `<div class="stack3">${['b', 'u', 'p'].map(s => `<i class="${s}" style="width:${100 * o[s] / t}%"></i>`).join('')}</div>`; };
 const stateSel = id => `<select class="sel" id="${id}" aria-label="Choose a state"><option value="">All India</option>${STATES.map(n => `<option ${n === S.state ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select>`;
 
 function card(p) {
-  const right = p.c === 'me' ? `<b>${p.s} stations</b> open` : p.c === 'ai' ? esc(airLine(p)) : p.st === 'b' ? `Opened <b>${md(p.due)}</b>` : p.st === 'p' ? 'Proposed' : `Due <b>${md(p.open || p.due)}</b>`;
-  const done = p.c === 'me' ? `${fmt(p.b)} km open` : p.segs && p.st === 'u' && p.kb ? `${fmt(p.kb)} km open` : p.pr != null ? `${p.pr}% done` : '';
-  return `<a class="card" href="${purl(p)}" style="--cat:${CC[p.c]}">${CH.route(p)}<div class="in">${pill(p.st)}<h3>${esc(p.n)}</h3>
-  <div class="meta"><span>${CAT[p.c].name} · ${len(p)}</span><span>${right}</span></div>
-  ${p.st !== 'p' && p.pr != null ? `<div class="bar"><i style="width:${p.pr}%"></i></div>` : ''}
-  <div class="meta"><span>${p.states.map(stName).slice(0, 3).join(', ')}${p.states.length > 3 ? ' +' + (p.states.length - 3) : ''}</span><b>${done}</b></div></div></a>`;
+  const when = p.c === 'me' ? `<b>${p.s}</b> stations open` : p.c === 'ai' ? (p.st === 'b' ? `Opened <b>${md(p.opened)}</b>` : p.due ? `Due <b>${md(p.due)}</b>` : '') : p.st === 'b' ? `Opened <b>${md(p.due)}</b>` : p.st === 'p' || !(p.open || p.due) ? '' : `Due <b>${md(p.open || p.due)}</b>`;
+  const done = p.c === 'ai' ? `${p.cap} million passengers a year` : p.c === 'me' ? `${fmt(p.b)} of ${fmt(p.b + p.u + p.p)} km open` : p.st === 'u' && p.kb ? `${fmt(p.kb)} of ${fmt(p.km)} km open` : `${fmt(p.km)} km`;
+  return `<a class="card" href="${purl(p)}">${CH.map(p)}<div class="in"><div class="meta">${pillOf(p)}<span>${when}</span></div><h3>${esc(p.n)}</h3>
+  ${p.c === 'ai' ? '' : stack(split(p))}
+  <div class="meta"><span>${icon(p.c)}${done}</span></div></div></a>`;
 }
 
 function toggles(cat, o) {
@@ -42,9 +47,14 @@ function ladder() {
    <p class="src">GNI per person, World Bank Atlas method; income groups for FY2027. <a href="${I.sources[0].url}">World Bank</a></p></div>`;
 }
 
+// Headline numbers: now, and how much of it is new since the first year (white = then, mint = added since).
 function kpis() {
-  return `<div class="kpis">${D.macro.indicators.filter(i => i.id !== 'pace').map(i => `<div class="kpi"><span>${esc(i.label)}</span><b>${fmt1(i.to.value)}${i.unit === '%' ? '%' : ''}</b>
-   <small>${i.unit === '%' ? '' : esc(i.unit) + ' · '}${i.to.as_of}, up from ${fmt1(i.from.value)}${i.unit === '%' ? '%' : ''} in ${i.from.year}${i.to.note ? ' · ' + esc(i.to.note) : ''} · <a href="${esc(i.source.url)}">${esc(i.source.label)}</a></small></div>`).join('')}</div>`;
+  return `<div class="kpis">${D.macro.indicators.filter(i => i.id !== 'pace').map(i => {
+    const pc = i.unit === '%', a = i.from.value, b = i.to.value, x = a ? b / a : 0, u = pc ? '%' : '';
+    const grew = pc ? `up from ${fmt1(a)}%` : !a ? 'from zero' : `${fmt1(x)} times the ${i.from.year} figure`;
+    return `<div class="kpi"><span>${esc(i.label)}</span><b>${fmt1(b)}${u}${pc || i.unit === 'airports' ? '' : `<small>${esc(i.unit)}</small>`}</b>
+     <div class="grow" role="img" aria-label="${fmt1(a)}${u} in ${i.from.year}, ${fmt1(b)}${u} now"><i style="width:${100 * a / b * (pc ? b / 100 : 1)}%"></i><i class="new" style="width:${100 * (b - a) / b * (pc ? b / 100 : 1)}%"></i></div>
+     <p><em>${grew}</em><br>${fmt1(a)}${u} in ${i.from.year}, now as of ${i.to.as_of}${i.to.note ? ', ' + esc(i.to.note) : ''}. <a href="${esc(i.source.url)}">${esc(i.source.label)}</a></p></div>`; }).join('')}</div>`;
 }
 
 function project(g, t, from = 2025, to = 2050) {
@@ -76,34 +86,43 @@ function calc() {
    <div class="stick" style="position:relative;top:0;height:420px"><h3>Projected income per person and the line to cross, US$</h3><div class="chart" id="cc"></div></div></div>`;
 }
 
+// The top of the home page is the map itself: headline and controls beside it, the year replay under it.
+// On a first visit it plays the build-out once (autoReplay in app.js). Redrawn whole when a filter changes.
 function homeAtlas() {
   const st = S.state;
-  const rows = Object.keys(CAT).map(c => { const o = stats(c, st); const cv = c === 'ai' ? { b: o.n.b, u: o.n.u, p: o.n.p } : o;
-    return `<a href="#${CAT[c].slug}"><b>${CAT[c].name}</b><span>${c === 'ai' ? `${o.n.b} opened · ${o.n.u} building · ${o.n.p} planned` : `${fmt(o.b)} km built · ${fmt(o.u)} building`}</span>${stack(cv)}</a>`; }).join('');
-  return `<section class="band" id="atlas"><div class="wrap">
-   <div class="hd2"><div><span class="note">The atlas</span><h2>Everything India is building, on one map</h2><p>Lit lines are open, dashed lines are being built, dotted lines are still on paper. Faint lines are rough sketches between towns, where the road isn't on OpenStreetMap yet. Click a state to focus it.</p></div>
-    <form class="find" id="find" role="search" style="min-width:min(100%,460px)"><input id="q" type="search" placeholder="Search a project, city or state" aria-label="Search projects" autocomplete="off">${stateSel('hs')}<div class="res" id="res"></div></form></div>
-   <div class="atlas"><div class="mapbox" id="map"></div><aside class="legend"><div><span class="note">${st ? 'State' : 'Everything we track'}</span><h3>${esc(st || 'All India')}</h3></div>
-    <div class="cats" role="group" aria-label="Show categories">${Object.keys(CAT).map(c => `<button class="chip" data-cat="${c}" style="--cat:${CC[c]}" aria-pressed="${S.cats.includes(c)}"><i></i>${CAT[c].name}</button>`).join('')}</div>
-    ${toggles('ex', stats('ex', st)).replace(/<small>.*?<\/small>/g, '').replace(/<span class="v">.*?<\/span>/g, '')}
-    ${replay()}<div class="mix">${rows}</div></aside></div></div></section>`;
+  return `<section class="hero" id="atlas"><div class="wrap hgrid">
+   <div class="hcopy"><h1>India is building faster than ever. Watch it happen.</h1>
+    <p class="lede">Every expressway, metro line, freight corridor and new airport on one map, with sourced progress and deadlines.</p></div>
+   <div class="hmap"><div class="mapbox" id="map"></div>
+    <div class="yrbox${st ? ' st' : ''}" aria-live="off"><b id="ry">${st ? esc(st) : 'Today'}</b><span id="rk">${nowLine()}</span></div>
+    ${replay()}</div>
+   <div class="hctl"><form class="find" id="find" role="search"><input id="q" type="search" placeholder="Search a project, city or state" aria-label="Search projects" autocomplete="off">${stateSel('hs')}<div class="res" id="res"></div></form>
+    <div class="cats" role="group" aria-label="Show or hide by status">${['b', 'u', 'p'].map(k => `<button class="chip" data-tg="${k}" aria-pressed="${!!S.show[k]}"><span class="sw ${k}"></span>${k === 'b' ? 'Open' : LBL[k]}</button>`).join('')}</div>
+    <div class="cats" role="group" aria-label="Show or hide by kind">${Object.keys(CAT).map(c => `<button class="chip" data-cat="${c}" aria-pressed="${S.cats.includes(c)}">${icon(c)}${CAT[c].name}</button>`).join('')}</div>
+    <p class="note">Tap a state to focus it. Faint lines are rough sketches, where the road isn't on OpenStreetMap yet.</p></div>
+  </div><div class="wrap">${tracked(st)}</div></section>`;
+}
+// the four things we track, with totals for the chosen state or all of India; each opens its page
+const tracked = st => `<div class="mix4">${Object.keys(CAT).map(c => { const o = stats(c, st), ai = c === 'ai', v = ai ? o.n : o;
+  return `<a href="#${CAT[c].slug}">${icon(c)}<b>${CAT[c].name}</b><span class="n">${ai ? o.n.b : fmt(o.b)}<small>${ai ? 'opened' : 'km open'}</small></span>${stack(v)}
+   <small>${ai ? `${o.n.u} being built, ${o.n.p} approved` : `${fmt(o.u)} km being built, ${fmt(o.p)} km proposed`}</small></a>`; }).join('')}</div>`;
+// today's line under the year: the same roads and freight lines the replay counts
+const COUNTS = '<br><small>Expressways and freight lines</small>'; // what the km under the year add up
+function nowLine() {
+  const o = ['ex', 'fr'].filter(c => S.cats.includes(c)).map(c => stats(c, S.state));
+  return o.length ? `${fmt(o.reduce((t, x) => t + x.b, 0))} km open<br>${fmt(o.reduce((t, x) => t + x.u, 0))} km being built${COUNTS}` : '';
 }
 const RY0 = 2012, RY1 = TODAY.getFullYear();
-const replay = () => `<div class="replay"><div class="rh"><b>Replay the build-out</b><span id="ry">Today</span></div>
-  <div class="rc"><button class="btn rp" id="rplay" aria-label="Play the years">Play</button><input type="range" id="rr" min="${RY0}" max="${RY1}" value="${RY1}" aria-label="Year"></div>
-  <p class="note" id="rk">Drag back in time to watch expressways and freight corridors go from plans to open lines. Dates are per project.</p></div>`;
+const replay = () => `<div class="replay"><button class="btn rp" id="rplay" aria-label="Play the years from ${RY0} to today">Play</button><span>${RY0}</span><input type="range" id="rr" min="${RY0}" max="${RY1}" value="${RY1}" style="--v:100%" aria-label="Year"><span>Today</span></div>`;
 
-// Home: building first. Hero + headline numbers, the atlas, what opened this year and what opens next,
-// where the money goes, big projects, then a short "why it matters" on income, and the latest news.
+// Home: the map first, then headline numbers, what opened this year and what opens next,
+// where the money goes, big projects, a short "why it matters" on income, and the latest news.
 function home() {
-  const st = S.state, y = TODAY.getFullYear();
+  const st = S.state;
   const feat = ALL.filter(p => p.f && inState(p, st));
-  return `<section class="hero"><div class="wrap"><span class="note">India's infrastructure, tracked</span>
-   <h1>India is building faster than ever. Watch it happen.</h1>
-   <p class="lede">Every expressway, metro line, freight corridor and new airport, on one map, with sourced progress and deadlines.</p>
-   <div class="cta"><a class="btn p" href="#atlas">Explore the map</a><a class="btn" href="#year">What opened in ${y}</a></div>
-   ${kpis()}</div></section>
-  ${homeAtlas()}${yearBand(st)}${moneyBand()}
+  return `${homeAtlas()}
+  <section class="band"><div class="wrap"><div class="hd2"><div><h2>What changed since 2014</h2><p>White is what India had then. Green is what has been added.</p></div></div>${kpis()}</div></section>
+  ${yearBand(st)}${moneyBand()}
   <section class="band"><div class="wrap"><div class="hd2"><div><h2>Big projects to watch</h2><p>The marquee builds, with progress, deadlines and sources.</p></div></div><div class="cards">${feat.map(card).join('') || '<div class="empty">No featured projects in this state yet. Try the category pages.</div>'}</div></div></section>
   ${whyBand()}
   <section class="band"><div class="wrap"><div class="hd2"><div><h2>Latest updates</h2><p>From official releases and news reports. Each links to its source.</p></div></div>${posts(D.news.items.slice(0, 6))}</div></section>`;
@@ -123,17 +142,17 @@ function yearBand(st) {
   const sum = [[ex.length, ex.length === 1 ? 'expressway fully open' : 'expressways fully open'], [fmt(km) + ' km', 'of new expressway'],
     [fr.length, fr.length === 1 ? 'freight corridor completed' : 'freight corridors completed'], [nNew, nNew === 1 ? 'new airport' : 'new airports'], [nTer, nTer === 1 ? 'new terminal' : 'new terminals']]
     .filter((r, i) => i < 2 ? ex.length : r[0]);
-  const what = p => p.c === 'ai' ? (p.kind === 'terminal' ? 'New terminal' : 'New airport') + (p.cap ? `, ${fmt1(p.cap)} million passengers a year` : '') : `${CAT[p.c].name} · ${fmt(p.km)} km`;
-  return `<section class="band" id="year"><div class="wrap"><div class="hd2"><div><span class="note">This year</span><h2>What India opened in ${y}${st ? ' in ' + esc(st) : ''}</h2><p>Projects that opened end to end this year. Each links to its page and sources.</p></div></div>
+  const what = p => p.c === 'ai' ? (p.kind === 'terminal' ? 'New terminal' : 'New airport') + (p.cap ? `, ${fmt1(p.cap)} million passengers a year` : '') : `${fmt(p.km)} km ${p.c === 'fr' ? 'freight corridor' : 'expressway'}`;
+  return `<section class="band" id="year"><div class="wrap"><div class="hd2"><div><h2>What India opened in ${y}${st ? ' in ' + esc(st) : ''}</h2><p>Projects that opened end to end this year. Each links to its page and sources.</p></div></div>
    ${L.length ? `<div class="yrsum">${sum.map(r => `<div><b>${r[0]}</b><span>${r[1]}</span></div>`).join('')}</div>
-   <div class="yr">${L.map(p => `<a href="${purl(p)}" style="--cat:${CC[p.c]}"><span class="mo">Opened ${md(openedWhen(p))}</span><b>${esc(p.n)}</b><small>${what(p)}</small></a>`).join('')}</div>` : '<div class="empty">Nothing we track opened here this year yet.</div>'}
+   <div class="yr">${L.map(p => `<a href="${purl(p)}">${CH.map(p, { w: 108, h: 84, thumb: true })}<span><span class="mo">${md(openedWhen(p))}</span><b>${esc(p.n)}</b><small>${what(p)}</small></span></a>`).join('')}</div>` : '<div class="empty">Nothing we track opened here this year yet.</div>'}
    <div class="hd2" style="margin-top:clamp(32px,4vw,48px)"><div><h3 class="h3b">Opening next</h3><p>Announced openings, and projects under construction that are due within about 15 months.</p></div><div class="gbtn"><button data-sc="-1" aria-label="Previous">‹</button><button data-sc="1" aria-label="Next">›</button></div></div>
-   <div class="soon" id="soon">${soon.map(({ p, when }) => `<a href="${purl(p)}" style="border-top:3px solid ${CC[p.c]}"><span class="mo">${md(when)}</span><b>${esc(p.n)}</b><small class="mut">${CAT[p.c].name}${p.pr ? ` · ${p.pr}% complete` : ''}${p.open ? ' · opening announced' : ' · target date'}</small>${p.pr ? `<div class="bar"><i style="width:${p.pr}%;background:var(--u)"></i></div>` : ''}</a>`).join('') || '<div class="empty">Nothing due to open here soon.</div>'}</div></div></section>`;
+   <div class="soon" id="soon">${soon.map(({ p, when }) => `<a href="${purl(p)}"><span class="mo">${md(when)}</span><b>${esc(p.n)}</b>${p.c === 'ai' ? '' : stack(split(p))}<small class="mut">${p.kb && p.km ? `${fmt(p.kb)} of ${fmt(p.km)} km open` : p.km ? `${fmt(p.km)} km` : 'Airport'}${p.pr && !p.kb ? `, ${p.pr}% complete` : ''}. ${p.open ? 'Opening announced' : 'Target date'}</small></a>`).join('') || '<div class="empty">Nothing due to open here soon.</div>'}</div></div></section>`;
 }
 
 // Where the money goes: Union capital spending over time, what this year's budget buys, and what the projects we track cost.
 const crore = s => { const m = /([\d,.]+)\s*(lakh crore|cr)/.exec(s || ''); return m ? parseFloat(m[1].replace(/,/g, '')) * (m[2].startsWith('lakh') ? 1e5 : 1) : 0; };
-const SPLIT_C = ['#f7a873', '#6fc9ea', '#8a8a8a', '#3d3d3d'];
+const SPLIT_C = ['#ffd27a', '#c08f3a', '#7a5d2b', '#3d3d3d']; // shades of the gold used for money
 function moneyBand() {
   const C = D.macro.capex, s = C.series, last = s[s.length - 1], first = s[0], x = Math.round(last[1] / first[1]);
   const perDay = Math.round(last[1] * 1e5 / 365), sp = C.split;
@@ -141,7 +160,7 @@ function moneyBand() {
   const t = { b: 0, u: 0, p: 0 }, n = { b: 0, u: 0, p: 0 };
   for (const p of ALL) { if (p.c !== 'ex' && p.c !== 'fr') continue; const v = crore(p.cost); if (v) { t[p.st] += v; n[p.st]++; } }
   const lk = v => `₹${fmt1(v / 1e5)}<small> lakh cr</small>`;
-  return `<section class="band" id="money"><div class="wrap"><div class="hd2"><div><span class="note">Where the money goes</span><h2>The biggest building budget India has ever had</h2><p>The Union government's capital spending, the money that pays for new roads, rail lines and other lasting assets, is about ${x} times what it was in ${first[0]}.</p></div></div>
+  return `<section class="band" id="money"><div class="wrap"><div class="hd2"><div><h2>The biggest building budget India has ever had</h2><p>The Union government's capital spending, the money that pays for new roads, rail lines and other lasting assets, is about ${x} times what it was in ${first[0]}.</p></div></div>
    <div class="money"><div><div class="mbig">₹${fmt1(last[1])} lakh crore</div><p class="note" style="margin-top:6px">Union capital spending, ${last[0]} budget</p>
      <p class="mut" style="margin-top:8px">About <b style="color:#fff">₹${fmt(perDay)} crore every day</b>, up from ₹${fmt1(first[1])} lakh crore in ${first[0]}.</p>
      <div class="chart mchart" id="mc" role="img" aria-label="Union capital spending by year, ${first[0]} to ${last[0]}"></div><p class="src">Union Budget documents. ${last[0]} and the year before are budget estimates; earlier years approximate actuals. <a href="${esc(C.sources[0].url)}">indiabudget.gov.in</a></p></div>
@@ -156,7 +175,7 @@ function moneyBand() {
 
 // Why it matters: the income ladder, kept short, with the calculator folded away.
 function whyBand() {
-  return `<section class="band" id="why"><div class="wrap"><div class="why"><div><span class="note">Why it matters</span><h2>Building the road to upper-middle income</h2>
+  return `<section class="band" id="why"><div class="wrap"><div class="why"><div><h2>Building the road to upper-middle income</h2>
     <p class="mut" style="margin-top:10px">Roads, metros, freight lines and airports cut the cost of moving people and goods, and widen the jobs each worker can reach. That is one way this building turns into higher incomes.</p></div>${ladder()}</div>
    <details class="calcx" id="calc"><summary class="btn">When could India cross the line? Try the calculator</summary>${calc()}</details></div></section>`;
 }
@@ -329,7 +348,7 @@ function projView(p) {
   const C = CAT[p.c], on = FOL.includes(p.id);
   const facts = p.c === 'me' ? [[fmt(p.b) + ' km', 'in service'], [p.s, 'stations open'], [fmt(p.u) + ' km', 'under construction'], [fmt(p.p) + ' km', 'approved or proposed']]
     : p.c === 'ai' ? [[md(p.st === 'b' ? p.opened : p.due), p.st === 'b' ? (p.kind === 'terminal' ? 'new terminal opened' : 'opened to passengers') : p.st === 'u' ? 'opening target' : 'target'], [p.cap ? p.cap + 'm' : '—', 'passengers a year'], ...(p.pr != null && p.st === 'u' ? [[p.pr + '%', 'complete']] : []), [p.cost || '—', 'project cost']]
-    : [[fmt(p.km) + ' km', 'length'], [p.st === 'u' && p.kb ? fmt(p.kb) + ' km' : p.pr + '%', p.st === 'u' && p.kb ? 'open so far' : 'complete'], [md(p.open || p.due), p.st === 'b' ? 'fully opened' : p.open ? 'next opening' : 'target'], [p.cost || '—', 'project cost'], [p.ag || '—', 'built by']];
+    : [[fmt(p.km) + ' km', 'length'], [p.st === 'u' && p.kb ? fmt(p.kb) + ' km' : p.pr + '%', p.st === 'u' && p.kb ? 'open so far' : 'complete'], [md(p.open || p.due), p.st === 'b' ? 'fully opened' : p.open ? 'next opening' : 'target'], [p.cost || '—', 'project cost']];
   const tl = p.tl ? p.tl.map(t => [t.date, t.text, t.state]) : autoTimeline(p);
   const rows = p.lines ? p.lines.map(l => `<tr><td>${esc(l.name)}</td><td class="n">${l.built_km || '–'}</td><td class="n">${l.uc_km || '–'}</td><td class="n">${l.proposed_km || '–'}</td><td class="n">${l.stations || '–'}</td></tr>`).join('')
     : p.segs ? p.segs.map(g => `<tr><td>${g.k.map(NM).join(' → ')}</td><td class="n">${fmt(g.km)} km</td><td>${pill(g.s)}</td></tr>`).join('') : '';
@@ -339,18 +358,18 @@ function projView(p) {
   const places = p.segs ? p.segs.flatMap(g => g.k).filter((v, i, a) => a.indexOf(v) === i).map(NM) : [];
   const more = ALL.filter(q => q.c === p.c && q.id !== p.id && q.states.some(s => p.states.includes(s))).concat(ALL.filter(q => q.c === p.c && q.id !== p.id)).filter((v, i, a) => a.indexOf(v) === i).slice(0, 6);
   return `<section class="band"><div class="wrap"><div class="crumb"><a href="#${C.slug}">${C.name}</a> › ${esc(p.states.map(stName).join(', '))}</div>
-   <div class="phd"><div><h1>${esc(p.n)}</h1><div style="display:flex;gap:12px;align-items:center;margin-top:12px;flex-wrap:wrap">${pill(p.st)}<span class="note">${esc(p.ag || '')}</span>${chk(p)}</div></div><button class="fol ${on ? 'on' : ''}" id="fol" aria-pressed="${on}">${on ? 'Following ✓' : '+ Follow'}</button></div>
+   <div class="phd"><div><h1>${esc(p.n)}</h1><div style="display:flex;gap:12px;align-items:center;margin-top:12px;flex-wrap:wrap">${pillOf(p)}<span class="note">${esc(p.ag || '')}</span>${chk(p)}</div></div><button class="fol ${on ? 'on' : ''}" id="fol" aria-pressed="${on}">${on ? 'Following ✓' : '+ Follow'}</button></div>
    <div class="facts">${facts.map(([b, s]) => `<div><b>${esc(b)}</b><span>${s}</span></div>`).join('')}</div>
-   ${p.st !== 'p' && p.pr != null ? `<div class="bar" style="margin-top:14px;height:10px" role="img" aria-label="${p.pr}% complete"><i style="width:${p.pr}%"></i></div>` : ''}
-   ${p.note ? `<p class="callout">${esc(p.note)}</p>` : ''}</div></section>
-  ${p.c === 'me' ? metroNet(p) : ''}<section class="band"><div class="wrap two"><div>${p.c === 'me' ? '' : `<h2 style="margin-bottom:14px">${p.segs ? 'Route' : 'Location'}</h2><div class="mapbox sm" id="map"></div><p class="note" style="margin-top:8px">${p.segs ? (RT[p.id]?.some(f => !f.properties.a) ? 'Road shape from OpenStreetMap; faint straight lines mark stretches not mapped there yet. Passes through ' : 'Approximate alignment through ') + esc(places.join(', ')) + '. Lengths by section are scaled to the official total. Blue lines are the other expressways that are open or being built, so you can see what this one connects to; click one to open its page.' : (p.c === 'ai' ? 'The pin marks the airport. Blue lines are the expressways nearby that are open or being built.' : 'Circle sizes show kilometres open, being built and proposed.')}</p>`}</div>
-   <div><h2 style="margin-bottom:14px">Timeline</h2><ol class="tl">${tl.map(([d, t, s]) => `<li class="${s}"><time>${esc(d)}</time><i></i><span>${esc(t)}</span></li>`).join('')}</ol>${costHistory(p)}
-   ${rows ? `<h3 style="margin:22px 0 8px">${p.lines ? 'Lines' : 'Sections'}</h3><div class="scroll"><table><thead><tr>${p.lines ? '<th>Line</th><th class="n">Open km</th><th class="n">Building</th><th class="n">Proposed</th><th class="n">Stations</th>' : '<th>Section</th><th class="n">Length</th><th>Status</th>'}</tr></thead><tbody>${rows}</tbody></table></div>` : ''}</div></div></section>
+   ${p.st !== 'p' && p.c !== 'ai' ? `<div class="pbar">${stack(split(p))}</div>` : ''}
+   ${p.c === 'me' ? (p.note ? `<p class="callout">${esc(p.note)}</p>` : '') : `<div class="two pmap"><div><div class="mapbox" id="map"></div></div>
+    <div>${p.note ? `<h2>Where it stands</h2><p class="pnote">${esc(p.note)}</p>` : ''}<p class="note" style="margin-top:8px">${p.segs ? (RT[p.id]?.some(f => !f.properties.a) ? 'Road shape from OpenStreetMap; faint straight lines mark stretches not mapped there yet. Passes through ' : 'Approximate alignment through ') + esc(places.join(', ')) + '. Lengths by section are scaled to the official total. Blue lines are the other expressways that are open or being built, so you can see what this one connects to; click one to open its page.' : 'The pin marks the airport. Blue lines are the expressways nearby that are open or being built.'}</p></div></div>`}</div></section>
+  ${p.c === 'me' ? metroNet(p) : ''}<section class="band"><div class="wrap${rows ? ' two even' : ''}"><div><h2 style="margin-bottom:14px">Timeline</h2><ol class="tl">${tl.map(([d, t, s]) => `<li class="${s}"><time>${esc(d)}</time><i></i><span>${esc(t)}</span></li>`).join('')}</ol>${costHistory(p)}</div>
+   ${rows ? `<div><h2 style="margin-bottom:14px">${p.lines ? 'Lines' : 'Sections'}</h2><div class="scroll"><table><thead><tr>${p.lines ? '<th>Line</th><th class="n">Open km</th><th class="n">Building</th><th class="n">Proposed</th><th class="n">Stations</th>' : '<th>Section</th><th class="n">Length</th><th>Status</th>'}</tr></thead><tbody>${rows}</tbody></table></div></div>` : ''}</div></section>
   ${vidBand(p)}
   <section class="band"><div class="wrap two"><div><h2 style="margin-bottom:6px">Updates</h2>${posts(news)}</div>
    <div><h2 style="margin-bottom:10px">Sources</h2>${p.src.length ? `<ul class="srcs">${p.src.map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a></li>`).join('')}</ul>` : '<p class="note">No source linked yet. This entry is waiting for a check against official documents.</p>'}
     ${trustBox(p)}
-    <h2 style="margin:28px 0 10px">More ${C.name.toLowerCase()}</h2><div class="mix">${more.map(q => `<a href="${purl(q)}"><b>${esc(q.n)}</b>${pill(q.st)}</a>`).join('')}</div></div></div></section>`;
+    <h2 style="margin:28px 0 10px">More ${C.name.toLowerCase()}</h2><div class="mix">${more.map(q => `<a href="${purl(q)}"><b>${esc(q.n)}</b>${pillOf(q)}</a>`).join('')}</div></div></div></section>`;
 }
 
 /* ---------- metro network (on a metro system's page) ---------- */

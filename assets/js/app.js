@@ -8,6 +8,7 @@ let CUR = ''; // the project being shown
 function renderNav(cur) {
   $('nav').innerHTML = [['home', 'Home'], ...Object.values(CAT).map(c => [c.slug, c.name]), ['vande-bharat', 'Vande Bharat'], ['cities', '3D cities'], ['following', 'Following' + (FOL.length ? ' (' + FOL.length + ')' : '')], ['method', 'Method']]
     .map(([h, t]) => `<a href="#${h}" ${h === cur ? 'aria-current="page"' : ''}>${t}</a>`).join('');
+  const n = $('nav'), a = n.querySelector('[aria-current]'); if (a) n.scrollLeft = a.offsetLeft - n.offsetLeft - (n.clientWidth - a.offsetWidth) / 2; // phones: keep the current section in sight
 }
 function renderTicker() {
   const items = D.news.items.slice(0, 10).map(n => `<a href="${BY[n.project] ? purl(BY[n.project]) : esc(n.url)}"><span>${dmy(n.date)}</span>${esc(n.title)}</a>`).join('');
@@ -19,7 +20,7 @@ function results() {
   const q = ($('q')?.value || '').trim().toLowerCase(), r = $('res'); if (!r) return;
   if (!q && !S.state) { r.innerHTML = ''; return; }
   const hits = ALL.filter(p => inState(p, S.state) && (!q || (p.n + ' ' + p.states.map(stName).join(' ') + ' ' + (p.segs ? p.segs.flatMap(g => g.k.map(NM)).join(' ') : NM(p.city || '') + ' ' + (p.area || '')) + ' ' + CAT[p.c].name).toLowerCase().includes(q)));
-  r.innerHTML = hits.length ? hits.slice(0, 30).map(p => `<a href="${purl(p)}">${pill(p.st)}<span>${esc(p.n)}</span><small>${CAT[p.c].name}</small></a>`).join('') : '<p class="note" style="padding:8px 10px;margin:0">No projects match. Try a city such as Pune or Surat.</p>';
+  r.innerHTML = hits.length ? hits.slice(0, 30).map(p => `<a href="${purl(p)}">${pillOf(p)}<span>${esc(p.n)}</span><small>${CAT[p.c].name}</small></a>`).join('') : '<p class="note" style="padding:8px 10px;margin:0">No projects match. Try a city such as Pune or Surat.</p>';
 }
 
 // spending chart on the home page, redrawn when its box changes size
@@ -69,7 +70,7 @@ function render() {
   else if (h === 'privacy') { cur = ''; main.innerHTML = privacyView(); document.title = 'Privacy · Building India'; }
   else if (HOME_ANCHORS.includes(h)) { cur = 'home'; renderHome(); setTimeout(() => goAnchor(h, 'auto'), 50); return; }
   else { cur = 'home'; renderHome(); return; }
-  renderNav(cur); mountMap(map);
+  renderNav(cur); mountMap(map); paintNets();
   if (CUR && BY[CUR].c === 'me') metroGeo().then(g => { const el = $('mlg'); if (el && CUR) el.innerHTML = metroLegend(BY[CUR], g); });
 }
 // sections of the home page that have their own link; #calc opens the folded calculator
@@ -78,7 +79,7 @@ function goAnchor(h, behavior) { const el = $(h); if (!el) return; if (h === 'ca
 function renderHome() {
   $('main').innerHTML = home(); document.title = 'Building India · Track every expressway, metro and new airport';
   renderNav('home'); results(); wireMoney(); wireCalc();
-  mountMap({ cats: S.cats, state: S.state, show: S.show, onState: n => { S.state = S.state === n ? '' : n; refreshAtlas(); } });
+  mountHome(); paintNets(); autoReplay();
   const mk = $('mk'); if (mk) requestAnimationFrame(() => requestAnimationFrame(() => { mk.style.left = mk.dataset.to; }));
 }
 // redraw only the atlas section, so the page does not jump back to the top
@@ -86,9 +87,9 @@ function refreshAtlas() {
   stopReplay();
   const a = $('atlas'); if (!a) return render();
   if (LMAP) { LMAP.remove(); LMAP = null; }
-  a.outerHTML = homeAtlas(); results();
-  mountMap({ cats: S.cats, state: S.state, show: S.show, onState: n => { S.state = S.state === n ? '' : n; refreshAtlas(); } });
+  a.outerHTML = homeAtlas(); results(); mountHome();
 }
+const mountHome = () => mountMap({ cats: S.cats, state: S.state, show: S.show, home: true, onState: n => { S.state = S.state === n ? '' : n; refreshAtlas(); } });
 function mountMap(o) {
   const fig = $('map'); if (!fig || !o) return;
   mapInto(fig, o);
@@ -135,19 +136,28 @@ function setReplay(y) {
   const r = $('rr'); if (!r || !LMAP || !LMAP.biYear) return;
   r.value = y; r.style.setProperty('--v', (100 * (y - r.min) / (r.max - r.min)) + '%');
   const now = y >= +r.max, k = LMAP.biYear(now ? null : y);
-  $('ry').textContent = now ? 'Today' : y;
-  $('rk').textContent = now ? 'Drag back in time to watch expressways and freight corridors go from plans to open lines. Dates are per project.'
-    : `By the end of ${y}: about ${fmt(k.kb)} km open and ${fmt(k.ku)} km being built on the lines shown.`;
+  $('ry').textContent = now ? S.state || 'Today' : y;
+  $('rk').innerHTML = now ? nowLine() : `${fmt(k.kb)} km open<br>${fmt(k.ku)} km being built${COUNTS}`;
+}
+function playReplay(from, ms) {
+  const r = $('rr'); let y = from;
+  $('rplay').textContent = 'Pause'; setReplay(y);
+  RPT = setInterval(() => { y++; if (!$('rr')) return stopReplay(); setReplay(y); if (y >= +r.max) stopReplay(); }, ms);
+}
+// The first time the home page opens, play the build-out once. Not with reduced motion, a deep link or a state chosen.
+let AUTO = false;
+function autoReplay() {
+  if (AUTO || S.state || location.hash.length > 1 && location.hash !== '#home' || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  AUTO = true; const m = LMAP; if (!m) return;
+  m.on('load', () => { if (LMAP === m && scrollY < 200 && !RPT && +$('rr').value === RY1) playReplay(RY0, 420); });
 }
 function stopReplay() { if (RPT) { clearInterval(RPT); RPT = 0; const b = $('rplay'); if (b) b.textContent = 'Play'; } }
 document.addEventListener('click', e => {
   if (!e.target.closest('#rplay')) return;
   if (RPT) return stopReplay();
-  const r = $('rr'); let y = +r.value >= +r.max ? +r.min : +r.value;
-  e.target.closest('#rplay').textContent = 'Pause'; setReplay(y);
-  RPT = setInterval(() => { y++; if (!$('rr')) return stopReplay(); setReplay(y); if (y >= +r.max) stopReplay(); }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 1400 : 800);
+  const r = $('rr'); playReplay(+r.value >= +r.max ? +r.min : +r.value, matchMedia('(prefers-reduced-motion: reduce)').matches ? 1400 : 800);
 });
-document.addEventListener('submit', e => { e.preventDefault(); const a = document.querySelector('#res a'); if (a) location.hash = a.getAttribute('href'); });
+document.addEventListener('submit', e => { e.preventDefault(); const a = document.querySelector('#res a'); if (a) location.href = a.href; });
 addEventListener('hashchange', () => { const h = location.hash.slice(1); S.q = ''; S.f = ''; S.all = false; if (HOME_ANCHORS.includes(h) && onHome()) { goAnchor(h, 'smooth'); return; } render(); scrollTo(0, 0); });
 
 loadAll().then(() => { renderTicker(); render(); }).catch(e => {
