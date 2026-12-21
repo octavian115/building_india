@@ -2250,6 +2250,18 @@
    "lon": 83.902,
    "lat": 24.909,
    "state": "BR"
+  },
+  "mahidpur": {
+   "name": "Mahidpur",
+   "lon": 75.66,
+   "lat": 23.49,
+   "state": "MP"
+  },
+  "shamgarh": {
+   "name": "Shamgarh",
+   "lon": 75.64,
+   "lat": 24.19,
+   "state": "MP"
   }
  }
 }
