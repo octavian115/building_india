@@ -1,6 +1,6 @@
 {
  "_about": "Linear projects: expressways (ex) and freight corridors (fr). Segments run through named places in order. open_km is km open to traffic (null = unknown). progress is physical progress % (null = no sourced figure), due is YYYY-MM. verified is the date a person last checked the entry against its sources (null = not yet checked).",
- "updated": "2026-12-16",
+ "updated": "2026-12-21",
  "projects": [
   {
    "id": "dme",
@@ -5503,6 +5503,102 @@
     }
    ],
    "verified": "2026-12-11"
+  },
+  {
+   "id": "ujgaroth",
+   "category": "ex",
+   "name": "Ujjain–Garoth Corridor",
+   "length_km": 136.1,
+   "open_km": 94,
+   "cost": "₹2,610 cr",
+   "agency": "NHAI",
+   "approved": null,
+   "started": 2022,
+   "due": "2027-03",
+   "opening": null,
+   "progress": null,
+   "featured": false,
+   "segments": [
+    {
+     "status": "u",
+     "via": [
+      "ujjain",
+      "mahidpur"
+     ]
+    },
+    {
+     "status": "b",
+     "via": [
+      "mahidpur",
+      "alot",
+      "shamgarh",
+      "garoth"
+     ]
+    }
+   ],
+   "timeline": [
+    {
+     "date": "Nov 2022",
+     "text": "Construction starts on three HAM packages (GHV, Ravi Infrabuild, MKC Infra)",
+     "state": "done"
+    },
+    {
+     "date": "Oct 2024",
+     "text": "Package II, Kheda Khajuria–Suhagadi (47.8 km), gets provisional completion",
+     "state": "done"
+    },
+    {
+     "date": "Apr 2025",
+     "text": "Kheda Khajuria–Suhagadi–Bardiya Amra section (~94 km, to the DME at Garoth) inaugurated",
+     "state": "done"
+    },
+    {
+     "date": "Sep 2026",
+     "text": "500 m near the Dewas Road rail overbridge in Ujjain sinks a second time and is to be rebuilt",
+     "state": "done"
+    },
+    {
+     "date": "Nov 2026",
+     "text": "Ujjain-end package (Chandesari–Kheda Khajuria, 42 km) still not fully open to traffic",
+     "state": "done"
+    },
+    {
+     "date": "Mar 2027",
+     "text": "NHAI target for traffic on the full corridor",
+     "state": "next"
+    }
+   ],
+   "note": "Greenfield 4-lane corridor (about 136 km, ₹2,609 cr in three hybrid-annuity packages) from Chandesari near Ujjain past Mahidpur, Alot and Shamgarh to the Delhi–Mumbai Expressway at Garoth, built for Simhastha 2028. The two northern packages (~94 km, Kheda Khajuria to Garoth) opened in April 2025. The 42 km Ujjain-end package, built by GHV, was delayed by land acquisition and a road overbridge, and parts of it sank in 2026; as of November 2026 it was not fully open. Road number is given as NH-752D in NHAI and news posts and NH-148NG in the contractor's filing. The Mahidpur split point on the map is approximate (Kheda Khajuria is at km 41).",
+   "keywords": [
+    "ujjain garoth",
+    "garoth ujjain",
+    "ujjain expressway",
+    "nh-752d",
+    "nh-148ng"
+   ],
+   "sources": [
+    {
+     "label": "NHAI on X (Apr 2025)",
+     "url": "https://x.com/NHAI_Official/status/1911018963800109066"
+    },
+    {
+     "label": "Indian Infrastructure, package II completion (Oct 2024)",
+     "url": "https://indianinfrastructure.com/2024/10/07/ravi-infrabuild-receives-pcc-for-package-ii-of-for-ujjain-garoth-four-laning-road-project-in-madhya-pradesh/"
+    },
+    {
+     "label": "Free Press Journal, stretch sinks again (Sep 2026)",
+     "url": "https://www.freepressjournal.in/indore/2600-crore-ujjaingaroth-highway-sinks-for-second-time-in-7-months-500-metre-stretch-to-be-rebuilt"
+    },
+    {
+     "label": "Free Press Journal, package costs and status (Nov 2026)",
+     "url": "https://www.freepressjournal.in/indore/3451-crore-highway-project-under-scanner-as-waterlogged-underpasses-force-villagers-to-risk-lives-at-chandesari-junction-in-mps-ujjain"
+    },
+    {
+     "label": "Gujarat Samachar, route and 136.1 km (Sep 2026)",
+     "url": "https://english.gujaratsamachar.com/news/national/90percent-work-complete-new-ujjain-garoth-corridor-to-direct-traffic-away-from-jhabua-dahod-route-37013117856"
+    }
+   ],
+   "verified": "2026-12-21"
   }
  ]
 }
