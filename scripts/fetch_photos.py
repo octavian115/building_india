@@ -8,6 +8,8 @@ writes assets/photos/<id>.webp (project page, up to 1280 px wide) and assets/pho
     python3 scripts/fetch_photos.py            # only the missing ones
     python3 scripts/fetch_photos.py dme mpe    # these again
 
+Pictures from PIB explainers and magazines sit inside a PDF; those were cut out by hand and are skipped.
+
 One request at a time, with a pause. If a server says "too many requests" the script stops there and
 prints how long to wait; run it again later and it carries on.
 """
@@ -33,6 +35,9 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     failed = 0
     for i, p in enumerate(todo):
+        if p["original"].endswith(".pdf"):
+            print(f"{p['project']}: from a PDF, cut the picture out of the page in 'source' by hand")
+            continue
         if i:
             time.sleep(3)
         try:

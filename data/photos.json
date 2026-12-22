@@ -74,451 +74,53 @@
   },
   {
    "project": "samruddhi",
-   "caption": "The six-lane carriageway in Ahilyanagar district, Maharashtra",
-   "date": "2024-01",
-   "by": "Amitbalani",
-   "license": "CC0",
-   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-   "source": "https://commons.wikimedia.org/wiki/File:Samruddhi_Expressway.jpg",
-   "original": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Samruddhi_Expressway.jpg"
+   "caption": "The expressway from the air, crossing farmland in Maharashtra",
+   "released": "2023-01",
+   "by": "Press Information Bureau",
+   "license": "PIB, free to reuse with credit",
+   "license_url": "https://www.pib.gov.in/content/102_2_Copyright-Policy.aspx",
+   "source": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2023/jan/doc2023112151601.pdf#page=5",
+   "original": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2023/jan/doc2023112151601.pdf"
   },
   {
-   "project": "agralko",
-   "caption": "Looking down the expressway from an overbridge",
-   "date": "2021-02",
-   "by": "HarshY17",
-   "license": "CC BY-SA 4.0",
-   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-   "source": "https://commons.wikimedia.org/wiki/File:Agra-Lucknow_Expressway_00D2E99F-74F0-4EAF-924A-BA7AFD5C1EA9.jpg",
-   "original": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Agra-Lucknow_Expressway_00D2E99F-74F0-4EAF-924A-BA7AFD5C1EA9.jpg"
-  },
-  {
-   "project": "ganga",
-   "caption": "The Prayagraj end, near km 600, a week after the opening",
-   "date": "2026-05",
-   "by": "Angrag1985",
-   "license": "CC0",
-   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-   "source": "https://commons.wikimedia.org/wiki/File:Ganga_Expressway_Image.jpg",
-   "original": "https://upload.wikimedia.org/wikipedia/commons/4/46/Ganga_Expressway_Image.jpg"
-  },
-  {
-   "project": "rvx",
-   "caption": "Interchange being built at Jami village, Vizianagaram district",
-   "date": "2025-03",
-   "by": "Saiphani02",
-   "license": "CC BY-SA 4.0",
-   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-   "source": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_interchange_of_Raipur_Vizag_expressway_at_Jami_village_02.jpg",
-   "original": "https://upload.wikimedia.org/wikipedia/commons/7/71/Aerial_view_of_interchange_of_Raipur_Vizag_expressway_at_Jami_village_02.jpg"
-  },
-  {
-   "project": "wdfc",
-   "caption": "A container train on the corridor",
-   "date": "2023-08",
-   "by": "Dedicated Freight Corridor Corporation of India",
-   "license": "GODL-India",
-   "license_url": "https://data.gov.in/sites/default/files/Gazette_Notification_OGDL.pdf",
-   "source": "https://commons.wikimedia.org/wiki/File:A_freight_train_is_running_on_the_Western_Dedicated_Freight_Corridor.jpg",
-   "original": "https://upload.wikimedia.org/wikipedia/commons/9/9d/A_freight_train_is_running_on_the_Western_Dedicated_Freight_Corridor.jpg"
-  },
-  {
-   "project": "yamuna",
-   "caption": "The concrete carriageway a year after the opening",
-   "date": "2013-08",
-   "by": "shivvir",
-   "license": "CC BY 2.0",
-   "license_url": "https://creativecommons.org/licenses/by/2.0/",
-   "source": "https://commons.wikimedia.org/wiki/File:Yamuna_Expressway_Delhi_Agra_India_August_2013.jpg",
-   "original": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Yamuna_Expressway_Delhi_Agra_India_August_2013.jpg"
-  },
-  {
-   "project": "noidagn",
-   "caption": "Traffic on the expressway at night",
-   "by": "⌡K",
-   "license": "CC BY-SA 2.0",
-   "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
-   "source": "https://commons.wikimedia.org/wiki/File:Greaternoida_expressway_Q2.jpg",
-   "original": "https://upload.wikimedia.org/wikipedia/commons/2/23/Greaternoida_expressway_Q2.jpg"
-  },
-  {
-   "project": "delmeerut",
-   "caption": "The 14-lane stretch in Ghaziabad",
-   "date": "2022-09",
-   "by": "Pinakpani",
-   "license": "CC BY-SA 4.0",
-   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-   "source": "https://commons.wikimedia.org/wiki/File:Delhi%E2%80%93Meerut_Expressway_in_Ghaziabad_05.jpg",
-   "original": "https://upload.wikimedia.org/wikipedia/commons/6/64/Delhi%E2%80%93Meerut_Expressway_in_Ghaziabad_05.jpg"
-  },
-  {
-   "project": "avx",
-   "caption": "The Ahmedabad end at night",
-   "by": "Ridham Nagralawala",
-   "license": "CC0",
-   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-   "source": "https://commons.wikimedia.org/wiki/File:Ahmedabad%E2%80%93Vadodara_Expressway%2C_India_%282015%29.jpg",
-   "original": "https://upload.wikimedia.org/wikipedia/commons/4/46/Ahmedabad%E2%80%93Vadodara_Expressway%2C_India_%282015%29.jpg"
-  },
-  {
-   "project": "mpe",
-   "caption": "The Missing Link's cable-stayed bridge, seen from the Deccan Queen train",
-   "date": "2026-05",
-   "by": "DesiBoy101",
-   "license": "CC BY 4.0",
-   "license_url": "https://creativecommons.org/licenses/by/4.0/",
-   "source": "https://commons.wikimedia.org/wiki/File:Missing_Link_Pune-Mumbai.jpg",
-   "original": "https://upload.wikimedia.org/wikipedia/commons/0/00/Missing_Link_Pune-Mumbai.jpg"
+   "project": "bundelkhand",
+   "caption": "An interchange ramp on the Bundelkhand Expressway",
+   "released": "2022-08",
+   "by": "New India Samachar, Press Information Bureau",
+   "license": "PIB, free to reuse with credit",
+   "license_url": "https://newindiasamachar.pib.gov.in/Documents/CopyrightPolicy.pdf",
+   "source": "https://newindiasamachar.pib.gov.in/WriteReadData/Magazine/2022/Aug/M202208011.pdf#page=50",
+   "original": "https://newindiasamachar.pib.gov.in/WriteReadData/Magazine/2022/Aug/M202208011.pdf"
   },
   {
    "project": "mthl",
-   "caption": "On the sea bridge, a month after it opened",
-   "date": "2024-02",
-   "by": "Amitbalani",
-   "license": "CC0",
-   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-   "source": "https://commons.wikimedia.org/wiki/File:Atal_Setu_-_Trans_Harbour_Link_Mumbai.jpg",
-   "original": "https://upload.wikimedia.org/wikipedia/commons/a/a0/Atal_Setu_-_Trans_Harbour_Link_Mumbai.jpg"
-  },
-  {
-   "project": "mcr",
-   "caption": "The Haji Ali interchange",
-   "date": "2025-11",
-   "by": "Qiw007",
-   "license": "CC BY 4.0",
-   "license_url": "https://creativecommons.org/licenses/by/4.0/",
-   "source": "https://commons.wikimedia.org/wiki/File:Coastal_Road%2C_Mumbai%2C_November_2025.jpg",
-   "original": "https://upload.wikimedia.org/wikipedia/commons/5/59/Coastal_Road%2C_Mumbai%2C_November_2025.jpg"
-  },
-  {
-   "project": "horr",
-   "caption": "An interchange on the south-west side of the ring, from the air",
-   "date": "2021-07",
-   "by": "Saikanth Krishna",
-   "license": "CC BY-SA 4.0",
-   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-   "source": "https://commons.wikimedia.org/wiki/File:Hyderabad_Outer_Ring_Road.jpg",
-   "original": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Hyderabad_Outer_Ring_Road.jpg"
-  },
-  {
-   "project": "chnorr",
-   "caption": "The ring road beside a lake, from the air",
-   "date": "2024-02",
-   "by": "Karthikeyan321",
-   "license": "CC BY 4.0",
-   "license_url": "https://creativecommons.org/licenses/by/4.0/",
-   "source": "https://commons.wikimedia.org/wiki/File:Outer_Ring_Road_Chennai_-_Aerial_View.png",
-   "original": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Outer_Ring_Road_Chennai_-_Aerial_View.png"
-  },
-  {
-   "project": "niceroad",
-   "caption": "A toll plaza on the road, from a helicopter",
-   "date": "2011-12",
-   "by": "Vinu Thomas",
-   "license": "CC BY-SA 2.0",
-   "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
-   "source": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_NICE_Road_toll_booth.jpg",
-   "original": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Aerial_view_of_NICE_Road_toll_booth.jpg"
-  },
-  {
-   "project": "nmia",
-   "caption": "Inside Terminal 1",
-   "date": "2026-05",
-   "by": "Suraj Digrase",
-   "license": "CC0",
-   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-   "source": "https://commons.wikimedia.org/wiki/File:Navi_Mumbai_Airport_%2896252%29.jpg",
-   "original": "https://upload.wikimedia.org/wikipedia/commons/6/62/Navi_Mumbai_Airport_%2896252%29.jpg"
-  },
-  {
-   "project": "jewar",
-   "caption": "Inside the terminal on inauguration day",
-   "date": "2026-03",
-   "by": "Prime Minister's Office, via PIB",
-   "license": "GODL-India",
-   "license_url": "https://data.gov.in/sites/default/files/Gazette_Notification_OGDL.pdf",
-   "source": "https://commons.wikimedia.org/wiki/File:Prime_Minister_of_Bharat%2C_Shri_Narendra_Damodardas_Modi_at_the_inauguration_ceremony_of_the_Noida_International_Airport%2C_Jewar.jpg",
-   "original": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Prime_Minister_of_Bharat%2C_Shri_Narendra_Damodardas_Modi_at_the_inauguration_ceremony_of_the_Noida_International_Airport%2C_Jewar.jpg"
-  },
-  {
-   "project": "bhogapuram",
-   "caption": "The terminal three months before it opened",
-   "date": "2026-05",
-   "by": "Saiphani02",
-   "license": "CC BY-SA 4.0",
-   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-   "source": "https://commons.wikimedia.org/wiki/File:Alluri_Sitarama_Raju_International_Airport_Terminal_Under_Construction_in_May_2026.jpg",
-   "original": "https://upload.wikimedia.org/wikipedia/commons/3/38/Alluri_Sitarama_Raju_International_Airport_Terminal_Under_Construction_in_May_2026.jpg"
-  },
-  {
-   "project": "mopa",
-   "caption": "Outside the terminal",
-   "date": "2023-09",
-   "by": "Arunpnair 787",
-   "license": "CC BY-SA 4.0",
-   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-   "source": "https://commons.wikimedia.org/wiki/File:Mopa_Airport_Goa_Exteriors.jpg",
-   "original": "https://upload.wikimedia.org/wikipedia/commons/f/f2/Mopa_Airport_Goa_Exteriors.jpg"
-  },
-  {
-   "project": "hirasar",
-   "caption": "The new terminal building",
-   "date": "2024-08",
-   "by": "HJMEHTA2110",
-   "license": "CC0",
-   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-   "source": "https://commons.wikimedia.org/wiki/File:Hirasar_New_Terminal_Building.jpg",
-   "original": "https://upload.wikimedia.org/wikipedia/commons/7/70/Hirasar_New_Terminal_Building.jpg"
-  },
-  {
-   "project": "ayodhya",
-   "caption": "The terminal building",
-   "date": "2025-01",
-   "by": "Benison",
-   "license": "CC BY-SA 4.0",
-   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-   "source": "https://commons.wikimedia.org/wiki/File:Ayodhya_International_Airport.jpg",
-   "original": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Ayodhya_International_Airport.jpg"
+   "caption": "Atal Setu lit up at night",
+   "released": "2024-02",
+   "by": "New India Samachar, Press Information Bureau",
+   "license": "PIB, free to reuse with credit",
+   "license_url": "https://newindiasamachar.pib.gov.in/Documents/CopyrightPolicy.pdf",
+   "source": "https://newindiasamachar.pib.gov.in/WriteReadData/Magazine/2024/Feb/M202402011.pdf#page=50",
+   "original": "https://newindiasamachar.pib.gov.in/WriteReadData/Magazine/2024/Feb/M202402011.pdf"
   },
   {
    "project": "hollongi",
-   "caption": "The new terminal building, from the airfield",
-   "date": "2025-08",
-   "by": "SlowPhoton",
-   "license": "CC BY-SA 4.0",
-   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-   "source": "https://commons.wikimedia.org/wiki/File:View_from_airside_of_the_new_terminal_building_of_Donyi_Polo_Airport%2C_Itanagar.jpg",
-   "original": "https://upload.wikimedia.org/wikipedia/commons/0/0a/View_from_airside_of_the_new_terminal_building_of_Donyi_Polo_Airport%2C_Itanagar.jpg"
-  },
-  {
-   "project": "dholera-ai",
-   "caption": "Phase 1 under construction, from the air",
-   "date": "2025-08",
-   "by": "Sarvajanik Puralekh",
-   "license": "CC BY-SA 4.0",
-   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-   "source": "https://commons.wikimedia.org/wiki/File:Dholera_International_Airport_Phase_1_Work-in-Progress_-_Photo_3.jpg",
-   "original": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Dholera_International_Airport_Phase_1_Work-in-Progress_-_Photo_3.jpg"
-  },
-  {
-   "project": "blr-t2",
-   "caption": "International departures inside Terminal 2",
-   "date": "2023-10",
-   "by": "Ananthmohanram18",
-   "license": "CC BY-SA 4.0",
-   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-   "source": "https://commons.wikimedia.org/wiki/File:BLRT2_IntlDep.jpg",
-   "original": "https://upload.wikimedia.org/wikipedia/commons/1/17/BLRT2_IntlDep.jpg"
-  },
-  {
-   "project": "maa-nitb",
-   "caption": "Baggage hall in the new terminal",
-   "date": "2023-07",
-   "by": "Hexatron93",
-   "license": "CC BY-SA 4.0",
-   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-   "source": "https://commons.wikimedia.org/wiki/File:Chennai_International_Airport_T2_Arrival_Pic_1.jpg",
-   "original": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Chennai_International_Airport_T2_Arrival_Pic_1.jpg"
-  },
-  {
-   "project": "pnq-nitb",
-   "caption": "The front of the new terminal",
-   "date": "2025-09",
-   "by": "Sreedit",
-   "license": "CC0",
-   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-   "source": "https://commons.wikimedia.org/wiki/File:Pune_Airport_Front_View2_2025.jpg",
-   "original": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Pune_Airport_Front_View2_2025.jpg"
-  },
-  {
-   "project": "gau-t2",
-   "caption": "Inside the new terminal, with its bamboo ceiling",
-   "date": "2026-06",
-   "by": "BhuyanBhaskar",
-   "license": "CC BY 4.0",
-   "license_url": "https://creativecommons.org/licenses/by/4.0/",
-   "source": "https://commons.wikimedia.org/wiki/File:Lokpriya_Gopinath_Bordoloi_International_Airport%2C_Guwahati%2C_Assam.jpg",
-   "original": "https://upload.wikimedia.org/wikipedia/commons/5/52/Lokpriya_Gopinath_Bordoloi_International_Airport%2C_Guwahati%2C_Assam.jpg"
-  },
-  {
-   "project": "pat-nitb",
-   "caption": "The new terminal building",
-   "date": "2025-06",
-   "by": "Bheemayusharnav",
-   "license": "CC0",
-   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-   "source": "https://commons.wikimedia.org/wiki/File:Patna_Airport_JNPI_New_Terminal.jpg",
-   "original": "https://upload.wikimedia.org/wikipedia/commons/0/04/Patna_Airport_JNPI_New_Terminal.jpg"
-  },
-  {
-   "project": "m-delhi",
-   "caption": "A Magenta Line train",
-   "date": "2018-02",
-   "by": "Fly2Blue",
-   "license": "CC0",
-   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-   "source": "https://commons.wikimedia.org/wiki/File:Delhi_Magenta_Line.jpg",
-   "original": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Delhi_Magenta_Line.jpg"
-  },
-  {
-   "project": "m-mumbai",
-   "caption": "Trains at Gundavali station",
-   "date": "2023-05",
-   "by": "Mumbaimetro",
-   "license": "CC BY-SA 4.0",
-   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-   "source": "https://commons.wikimedia.org/wiki/File:Mumbai_Metro_at_Gundavali_Station.jpg",
-   "original": "https://upload.wikimedia.org/wikipedia/commons/0/09/Mumbai_Metro_at_Gundavali_Station.jpg"
-  },
-  {
-   "project": "m-bengaluru",
-   "caption": "A Yellow Line train in the line's first days",
-   "date": "2025-08",
-   "by": "Sameer2905",
-   "license": "CC BY-SA 4.0",
-   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-   "source": "https://commons.wikimedia.org/wiki/File:Namma_Metro%27s_Yellow_Line_trainset.jpg",
-   "original": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Namma_Metro%27s_Yellow_Line_trainset.jpg"
-  },
-  {
-   "project": "m-kolkata",
-   "caption": "Jai Hind station, at the airport",
-   "date": "2026-04",
-   "by": "Rupturestriker",
-   "license": "CC0",
-   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-   "source": "https://commons.wikimedia.org/wiki/File:Jai_Hind_metro_station_platforms.jpg",
-   "original": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Jai_Hind_metro_station_platforms.jpg"
-  },
-  {
-   "project": "m-hyderabad",
-   "caption": "A Blue Line train crossing Ameerpet",
-   "date": "2019-04",
-   "by": "Nikhil B",
-   "license": "CC BY 3.0",
-   "license_url": "https://creativecommons.org/licenses/by/3.0/",
-   "source": "https://commons.wikimedia.org/wiki/File:Hyderabad_Metro_Blue_Line_14042019.jpg",
-   "original": "https://upload.wikimedia.org/wikipedia/commons/0/04/Hyderabad_Metro_Blue_Line_14042019.jpg"
-  },
-  {
-   "project": "m-ahmedabad",
-   "caption": "A Red Line train at the platform",
-   "date": "2023-04",
-   "by": "Nizil Shah",
-   "license": "CC BY-SA 4.0",
-   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-   "source": "https://commons.wikimedia.org/wiki/File:Ahmedabad_Metro_Red_Line_27.jpg",
-   "original": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Ahmedabad_Metro_Red_Line_27.jpg"
-  },
-  {
-   "project": "m-chennai",
-   "caption": "A Phase 2 train at Poonamallee depot",
-   "date": "2026-08",
-   "by": "TamizhanEditor",
-   "license": "CC BY-SA 4.0",
-   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-   "source": "https://commons.wikimedia.org/wiki/File:Chennai_Metro_Phase2_trainset.jpg",
-   "original": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Chennai_Metro_Phase2_trainset.jpg"
+   "caption": "The entrance gate at Donyi Polo Airport, Hollongi",
+   "released": "2022-12",
+   "by": "New India Samachar, Press Information Bureau",
+   "license": "PIB, free to reuse with credit",
+   "license_url": "https://newindiasamachar.pib.gov.in/Documents/CopyrightPolicy.pdf",
+   "source": "https://newindiasamachar.pib.gov.in/WriteReadData/Magazine/2022/Dec/M202212011.pdf#page=26",
+   "original": "https://newindiasamachar.pib.gov.in/WriteReadData/Magazine/2022/Dec/M202212011.pdf"
   },
   {
    "project": "m-pune",
-   "caption": "Ramwadi station",
-   "date": "2024-03",
-   "by": "DesiBoy101",
-   "license": "CC BY 4.0",
-   "license_url": "https://creativecommons.org/licenses/by/4.0/",
-   "source": "https://commons.wikimedia.org/wiki/File:Ramwadi_Metro_Station%2C_Pune.jpg",
-   "original": "https://upload.wikimedia.org/wikipedia/commons/2/27/Ramwadi_Metro_Station%2C_Pune.jpg"
-  },
-  {
-   "project": "m-nagpur",
-   "caption": "A train on the Wardha Road viaduct",
-   "date": "2022-03",
-   "by": "Heramb2",
-   "license": "CC BY-SA 4.0",
-   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-   "source": "https://commons.wikimedia.org/wiki/File:Nagpur-Metro.webp",
-   "original": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Nagpur-Metro.webp"
-  },
-  {
-   "project": "m-kochi",
-   "caption": "The viaduct at Kadavanthra",
-   "date": "2023-08",
-   "by": "Vis M",
-   "license": "CC BY-SA 4.0",
-   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-   "source": "https://commons.wikimedia.org/wiki/File:Kochi_Metro_Kadavanthra_landscape_03.jpg",
-   "original": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Kochi_Metro_Kadavanthra_landscape_03.jpg"
-  },
-  {
-   "project": "m-lucknow",
-   "caption": "The steel span over Awadh crossing",
-   "date": "2021-03",
-   "by": "SubhanRaj",
-   "license": "CC BY-SA 4.0",
-   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-   "source": "https://commons.wikimedia.org/wiki/File:Lucknow_Metro%27s_Special_Steel_Span_Bridge_at_Awadh_Rotary.jpg",
-   "original": "https://upload.wikimedia.org/wikipedia/commons/3/35/Lucknow_Metro%27s_Special_Steel_Span_Bridge_at_Awadh_Rotary.jpg"
-  },
-  {
-   "project": "m-meerut",
-   "caption": "A train at Meerut South station",
-   "date": "2026-01",
-   "by": "Ravi Dwivedi",
-   "license": "CC BY-SA 4.0",
-   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-   "source": "https://commons.wikimedia.org/wiki/File:Meerut_metro_coaches.jpg",
-   "original": "https://upload.wikimedia.org/wikipedia/commons/2/28/Meerut_metro_coaches.jpg"
-  },
-  {
-   "project": "m-kanpur",
-   "caption": "A train arriving at a station",
-   "date": "2022-08",
-   "by": "Dr Vinamra",
-   "license": "CC BY-SA 4.0",
-   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-   "source": "https://commons.wikimedia.org/wiki/File:Kanpur_MetroTrain_at_a_station_%28cropped%29.jpg",
-   "original": "https://upload.wikimedia.org/wikipedia/commons/0/04/Kanpur_MetroTrain_at_a_station_%28cropped%29.jpg"
-  },
-  {
-   "project": "m-jaipur",
-   "caption": "The viaduct seen from Sindhi Camp station",
-   "date": "2016-03",
-   "by": "A.Savin",
-   "license": "FAL",
-   "license_url": "https://artlibre.org/licence/lal/en/",
-   "source": "https://commons.wikimedia.org/wiki/File:Jaipur_03-2016_35_Jaipur_Metro.jpg",
-   "original": "https://upload.wikimedia.org/wikipedia/commons/2/20/Jaipur_03-2016_35_Jaipur_Metro.jpg"
-  },
-  {
-   "project": "m-bhopal",
-   "caption": "A train on the first open section",
-   "date": "2026-08",
-   "by": "Arjsha99",
-   "license": "CC BY 4.0",
-   "license_url": "https://creativecommons.org/licenses/by/4.0/",
-   "source": "https://commons.wikimedia.org/wiki/File:Bhopal_Metro.jpg",
-   "original": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Bhopal_Metro.jpg"
-  },
-  {
-   "project": "m-agra",
-   "caption": "Fatehabad Road station",
-   "date": "2024-03",
-   "by": "Rangan Datta Wiki",
-   "license": "CC BY-SA 4.0",
-   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-   "source": "https://commons.wikimedia.org/wiki/File:Fatehbad_Road_Metro_4.jpg",
-   "original": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Fatehbad_Road_Metro_4.jpg"
-  },
-  {
-   "project": "m-patna",
-   "caption": "A train at Patliputra Bus Terminal in the first week of service",
-   "date": "2025-10",
-   "by": "Manzooralam.www",
-   "license": "CC BY-SA 4.0",
-   "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-   "source": "https://commons.wikimedia.org/wiki/File:Patna_Metro_at_Patliputra_Bus_Terminal_station.jpg",
-   "original": "https://upload.wikimedia.org/wikipedia/commons/8/87/Patna_Metro_at_Patliputra_Bus_Terminal_station.jpg"
+   "caption": "A Pune Metro train on the elevated track",
+   "released": "2026-12",
+   "by": "New India Samachar, Press Information Bureau",
+   "license": "PIB, free to reuse with credit",
+   "license_url": "https://newindiasamachar.pib.gov.in/Documents/CopyrightPolicy.pdf",
+   "source": "https://newindiasamachar.pib.gov.in/WriteReadData/Magazine/2026/Dec/M202612011.pdf#page=28",
+   "original": "https://newindiasamachar.pib.gov.in/WriteReadData/Magazine/2026/Dec/M202612011.pdf"
   }
  ]
 }
