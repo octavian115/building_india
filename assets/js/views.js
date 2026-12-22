@@ -364,7 +364,9 @@ function projView(p) {
   const tl = p.tl ? p.tl.map(t => [t.date, t.text, t.state]) : autoTimeline(p);
   const rows = p.lines ? p.lines.map(l => `<tr><td>${esc(l.name)}</td><td class="n">${l.built_km || '–'}</td><td class="n">${l.uc_km || '–'}</td><td class="n">${l.proposed_km || '–'}</td><td class="n">${l.stations || '–'}</td></tr>`).join('')
     : p.segs ? p.segs.map(g => `<tr><td>${g.k.map(NM).join(' → ')}</td><td class="n">${fmt(g.km)} km</td><td>${pill(g.s)}</td></tr>`).join('') : '';
-  const box = p.segs ? (() => { const ll = p.segs.flatMap(segLL), la = ll.map(a => a[0]), lo = ll.map(a => a[1]); return [[Math.min(...la) - .7, Math.min(...lo) - .7], [Math.max(...la) + .7, Math.max(...lo) + .7]]; })() : [[p.at.lat - 1.2, p.at.lon - 1.2], [p.at.lat + 1.2, p.at.lon + 1.2]];
+  const box = p.segs ? (() => { const ll = p.segs.flatMap(segLL), la = ll.map(a => a[0]), lo = ll.map(a => a[1]); const y0 = Math.min(...la), y1 = Math.max(...la), x0 = Math.min(...lo), x1 = Math.max(...lo);
+    const pad = Math.min(.7, Math.max(.15, y1 - y0, x1 - x0)); // short projects open closer in, so a bridge isn't a speck
+    return [[y0 - pad, x0 - pad], [y1 + pad, x1 + pad]]; })() : [[p.at.lat - 1.2, p.at.lon - 1.2], [p.at.lat + 1.2, p.at.lon + 1.2]];
   p._box = box;
   const news = D.news.items.filter(n => n.project === p.id);
   const places = p.segs ? p.segs.flatMap(g => g.k).filter((v, i, a) => a.indexOf(v) === i).map(NM) : [];
@@ -456,7 +458,7 @@ function termsView() {
    <li><b>Code:</b> MIT License${SITE.repo ? `, see <a href="${esc(SITE.repo)}">the repository</a>` : ''}.</li>
    <li><b>The Building India name and logo</b> are not covered by these licences. Please don't use them in a way that suggests we endorse you.</li></ul>
   <h2>Credits</h2><ul>
-   <li>Boundaries: <a href="https://github.com/datameet/maps">DataMeet India community</a>, state boundaries (Admin2), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; based on Survey of India maps.</li>
+   <li>Boundaries: <a href="https://github.com/datameet/maps">DataMeet India community</a>, state boundaries (Admin2), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; based on Survey of India maps. Harbours, creeks and lagoons are cut out with water from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> (ODbL).</li>
    <li>Expressway shapes: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, <a href="https://opendatacommons.org/licenses/odbl/">ODbL</a>, from the <a href="https://download.geofabrik.de/asia/india.html">Geofabrik</a> India extract. The file data/geo/routes.json is available under the ODbL.</li>
    <li>Metro lines and stations: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, <a href="https://opendatacommons.org/licenses/odbl/">ODbL</a>, from the same extract. The file data/geo/metro.json is available under the ODbL.</li>
    <li>Base map: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL), via <a href="https://protomaps.com">Protomaps</a>. Borders and country names from OpenStreetMap are not shown; India's boundary comes from DataMeet.</li>

@@ -19,7 +19,9 @@ Third-party data inside this folder keeps its own terms:
 - `geo/metro.json`: city metro lines and stations from OpenStreetMap, © OpenStreetMap contributors,
   ODbL 1.0. Made by `scripts/build_metro.py` from Geofabrik's India extract.
 - `geo/states.json`, `geo/mask.json`: simplified from DataMeet's state boundaries (https://github.com/datameet/maps, States/Admin2),
-  CC BY 4.0. Credit: "Boundaries: DataMeet India community, CC BY 4.0".
+  CC BY 4.0. Credit: "Boundaries: DataMeet India community, CC BY 4.0". In `geo/states.json` the coast, harbours,
+  creeks and lagoons are cut with water from OpenStreetMap, © OpenStreetMap contributors, so that file is available
+  under the ODbL 1.0.
 - `photos.json` and the pictures in `assets/photos`: each photo keeps its own terms, named in its entry with the
   photographer and source (Creative Commons, Free Art License, GODL-India or the Press Information Bureau's
   copyright policy). Ours are resized copies. The CC BY 4.0 licence above does not cover them.

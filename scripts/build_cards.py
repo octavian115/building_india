@@ -54,7 +54,8 @@ def load(name):
 
 @lru_cache(None)
 def geo():
-    states = [ring for f in load("geo/states.json")["features"] for ring in _rings(f["geometry"])]
+    land = [f["geometry"] for f in load("geo/states.json")["features"]]
+    states = [(ring, LAND) for g in land for ring in _rings(g)] + [(ring, BG) for g in land for ring in _lagoons(g)]
     routes = {}
     for f in load("geo/routes.json")["features"]:
         p = f["properties"]
@@ -76,6 +77,11 @@ def _rings(g):
     if g["type"] == "MultiPolygon":
         return [poly[0] for poly in g["coordinates"]]
     return []
+
+
+def _lagoons(g):  # water inside a state, such as Chilika lake
+    polys = [g["coordinates"]] if g["type"] == "Polygon" else g["coordinates"]
+    return [ring for poly in polys for ring in poly[1:]]
 
 
 @lru_cache(None)
@@ -145,10 +151,10 @@ INDIA = (68.0, 6.5, 97.5, 37.2)
 
 
 def draw_land(d, v):
-    for ring in geo()[0]:
+    for ring, fill in geo()[0]:
         pts = [v(*p) for p in ring]
         if len(pts) > 2:
-            d.polygon(pts, fill=LAND, outline=EDGE, width=S)
+            d.polygon(pts, fill=fill, outline=EDGE, width=S)
 
 
 def draw_line(d, pts, colour, width, dashed=False):
@@ -241,7 +247,7 @@ def inset(img, box, avoid=()):
     v = View(INDIA, panel, pad=0.04)
     d = ImageDraw.Draw(img)
     d.rounded_rectangle([c * S for c in panel], radius=10 * S, fill=(0, 0, 0, 215), outline=(60, 63, 68, 255), width=S)
-    for ring in geo()[0]:
+    for ring, _ in geo()[0]:
         pts = [v(*p) for p in ring]
         if len(pts) > 2:
             d.polygon(pts, fill=(70, 74, 80), outline=(70, 74, 80))

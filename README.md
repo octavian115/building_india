@@ -103,7 +103,7 @@ llms.txt                 a guide for AI agents to the open data ("agent-ready", 
 | `macro.json` | GNI per person, World Bank thresholds, capex, indicators, multiplier | `scripts/fetch_worldbank.py` monthly; thresholds by hand each July |
 | `places.json` | Towns used to draw routes (lon, lat, state) | By hand when a new route needs one |
 | `meta.json` | State codes and category names | Rarely |
-| `geo/states.json`, `geo/mask.json` | State outlines and outside-India mask, from DataMeet (CC BY 4.0) | `scripts/build_geo.sh` |
+| `geo/states.json`, `geo/mask.json` | State outlines and outside-India mask, from DataMeet (CC BY 4.0). In `states.json`, harbours, creeks and lagoons are cut out with OpenStreetMap water (ODbL) by `scripts/cut_coast.py` | `scripts/build_geo.sh` |
 | `geo/routes.json` | Real expressway shapes from OpenStreetMap (ODbL), by status | `scripts/build_routes.py`, monthly PR |
 | `geo/metro.json` | City metro lines in their own colours, by status, and open stations, from OpenStreetMap (ODbL) | `scripts/build_metro.py`, monthly PR |
 
@@ -220,8 +220,6 @@ General → Workflow permissions → "Allow GitHub Actions to create and approve
   if their names match `scripts/routes_config.json`.
 - **The 2.45 multiplier is from a 2013 study**; newer RBI work gives similar or higher
   figures. Cite carefully.
-- **Map outline paths in `build_geo.sh`** were not re-tested; check the source repo's file
-  names if it fails.
 - **Name**: "Building India" is the working name. Check domain and trademark before launch.
 - **Licences**: code is MIT (`LICENSE`), data and text CC BY 4.0 (`data/LICENSE.md`), map
   outlines DataMeet (CC BY 4.0), base map OpenStreetMap (ODbL). Credits are on the Terms page.
