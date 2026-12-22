@@ -9,7 +9,10 @@ plus tidal creeks, river mouths and lagoons that join it and are wider than abou
 Only the coast changes. The land borders with other countries stay exactly as DataMeet draws
 them, including where they reach the sea (Sir Creek and the Sundarbans).
 
-    python3 scripts/cut_coast.py water.pmtiles data/geo/states.json
+The outlines are also only good to about 600 m. Around the cities in DETAIL the shore itself is redrawn
+from OpenStreetMap, so roads along it sit on land. That land is opened up in mask.json too.
+
+    python3 scripts/cut_coast.py water.pmtiles data/geo/states.json data/geo/mask.json
 
 Called by scripts/build_geo.sh, which makes water.pmtiles. Run it once per fresh states.json.
 Needs: pip install shapely numpy pmtiles mapbox-vector-tile
@@ -21,7 +24,7 @@ import mapbox_vector_tile
 import numpy as np
 import shapely
 from pmtiles.reader import MmapSource, all_tiles
-from shapely.geometry import box, mapping, shape
+from shapely.geometry import box, shape
 
 INLAND = {"water", "riverbank", "dock", "basin", "lake"}  # Protomaps kinds that can be a creek or lagoon
 REACH = 40       # km inland that a creek or river mouth is followed
@@ -33,6 +36,9 @@ SMOOTH = 0.15    # km: detail of the new coastline
 # right across the border. The Sundarbans: the border with Bangladesh runs down the middle of a river.
 RANN = (67.8, 23.35, 71.6, 24.8)
 SUNDARBANS, BAND = (88.8, 21.4, 89.2, 22.4), 3  # only this many km either side of the outline
+# Cities whose whole shoreline is redrawn: state and area. Keep areas well away from other countries.
+DETAIL = {"Maharashtra": (72.7, 18.87, 73.06, 19.34)}  # Mumbai and its harbour
+FINE_HALF, FINE_SMOOTH, FINE_WATER, FINE_LAND = 0.06, 0.03, 0.5, 0.1  # as HALF, SMOOTH, MIN_WATER and MIN_LAND, inside those areas
 LON0, KX, KY = 82.0, 111.32, 110.8
 
 
@@ -91,7 +97,30 @@ def tidal_water(sea, inland):
     return [shapely.intersection(p, reach) for p in polys(shapely.union_all(near)) if touch.intersects(p)]
 
 
-def main(water_path, states_path):
+def fine_shore(area, water):
+    """Everything in the area that is not water, in finer detail than the rest of the coast."""
+    around = area.buffer(2)
+    near = shapely.union_all([shapely.intersection(g, around) for g in water if around.intersects(g)])
+    land = shapely.difference(area.buffer(1), shapely.union_all([p for p in polys(open_up(near, FINE_HALF)) if p.area >= FINE_WATER]))
+    land = shapely.intersection(shapely.simplify(land, FINE_SMOOTH), area)
+    return shapely.union_all([p for p in polys(land) if p.area >= FINE_LAND])
+
+
+def widen_mask(path, shores):
+    """Let the redrawn shores show through the mask; the rest of the official outline stays as it is."""
+    mask = json.load(open(path))
+    world, *holes = mask["geometry"]["coordinates"]
+    for shore in shores:
+        shore = shapely.transform(shore, to_deg)
+        touching = [h for h in holes if shape({"type": "Polygon", "coordinates": [h]}).intersects(shore)]
+        merged = shapely.union_all([shapely.make_valid(shape({"type": "Polygon", "coordinates": [h]})) for h in touching] + [shore])
+        holes = [h for h in holes if h not in touching]
+        holes += [[[round(x, 4), round(y, 4)] for x, y in p.exterior.coords] for p in polys(merged)]
+    mask["geometry"]["coordinates"] = [world, *holes]
+    json.dump(mask, open(path, "w"), separators=(",", ":"))
+
+
+def main(water_path, states_path, mask_path):
     data = json.load(open(states_path))
     states = [project(shape(f["geometry"])) for f in data["features"]]
     sea, inland = read_water(water_path)
@@ -100,6 +129,7 @@ def main(water_path, states_path):
     border = shapely.intersection(outline, project(box(*SUNDARBANS))).buffer(BAND)
     keep = shapely.union_all([project(shapely.segmentize(box(*RANN), .1)), border])
 
+    shores = []
     for f, land in zip(data["features"], states):
         around = shapely.simplify(land, .5).buffer(2, quad_segs=2)
         shapely.prepare(around)
@@ -117,12 +147,18 @@ def main(water_path, states_path):
         # keep the small islands that were already there, drop crumbs made by the cut
         small = shapely.union_all([p for p in polys(land) if p.area < 2 * MIN_LAND])
         parts = [p for p in polys(left) if p.area >= MIN_LAND or (p.area > 0 and p.intersects(small))]
+        name = f["properties"]["st_nm"]
+        if name in DETAIL:
+            area = project(shapely.segmentize(box(*DETAIL[name]), .02))
+            shores.append(fine_shore(area, [sea, *creeks]))
+            parts = polys(shapely.union_all([shapely.difference(shapely.MultiPolygon(parts), area), shores[-1]]))
         geom = shapely.transform(shapely.MultiPolygon(parts), to_deg)
         geom = shapely.make_valid(shapely.set_precision(geom, 1e-4))
         f["geometry"] = json.loads(shapely.to_geojson(shapely.MultiPolygon(polys(geom))), parse_float=lambda v: round(float(v), 4))
-        print(f"{f['properties']['st_nm']}: {land.area - sum(p.area for p in parts):,.0f} km² of water cut out")
+        print(f"{name}: {land.area - sum(p.area for p in parts):,.0f} km² of water cut out")
+    widen_mask(mask_path, shores)
     json.dump(data, open(states_path, "w"), separators=(",", ":"), ensure_ascii=False)
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:3])
+    main(*sys.argv[1:4])
