@@ -81,9 +81,9 @@ const CH = {
     let land = '';
     for (const f of D.states.features) {
       const [[a, b], [e, g]] = stBox(f); if (X(e) < 0 || X(a) > w || Y(b) < 0 || Y(g) > h) continue;
-      for (const poly of f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates) land += path(poly[0], true);
+      for (const poly of f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates) for (const ring of poly) land += path(ring, true); // inner rings are lagoons
     }
-    let s = `<svg viewBox="0 0 ${w} ${h}" aria-hidden="true"${p.c === 'me' && !net ? ` data-net="${p.id}"` : ''}><rect width="${w}" height="${h}" fill="#000"/><path d="${land}" fill="#17191c" stroke="#34383e" stroke-width="${thumb ? 1 : .8}"/>`;
+    let s = `<svg viewBox="0 0 ${w} ${h}" aria-hidden="true"${p.c === 'me' && !net ? ` data-net="${p.id}"` : ''}><rect width="${w}" height="${h}" fill="#000"/><path d="${land}" fill="#17191c" fill-rule="evenodd" stroke="#34383e" stroke-width="${thumb ? 1 : .8}"/>`;
     for (const st of ['p', 'u', 'b']) for (const l of lines) if (l.s === st)
       s += `<path d="${path(l.c)}" fill="none" stroke="${l.colour || col[st]}" stroke-width="${((l.colour ? 2 : st === 'p' ? 2 : 3) * k).toFixed(1)}" stroke-linejoin="round" ${l.rough ? 'opacity=".6"' : ''} ${st === 'u' ? 'stroke-dasharray="6 3.5"' : st === 'p' ? 'stroke-dasharray="1.6 4"' : 'stroke-linecap="round"'}/>`;
     const name = (x, y, t) => { const right = x < w / 2; return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.5" fill="#fff" stroke="#000"/><text x="${(x + (right ? 9 : -9)).toFixed(1)}" y="${(y + 4.5).toFixed(1)}" text-anchor="${right ? 'start' : 'end'}">${esc(t)}</text>`; };

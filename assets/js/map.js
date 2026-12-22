@@ -58,7 +58,7 @@ function mapInto(fig, o) {
     container: el, style: baseStyle(K), bounds: IND, fitBoundsOptions: { padding: 18 },
     minZoom: 2.5, maxZoom: base ? 17 : o.lines ? 13 : 11, maxBounds: [[45, -12], [121, 50]],
     cooperativeGestures: true, dragRotate: false, pitchWithRotate: false, touchPitch: false,
-    attributionControl: { compact: true, customAttribution: `Boundaries <a href="https://github.com/datameet/maps">DataMeet</a> (Survey of India based) · Routes${o.lines ? ' and metro lines' : ''} © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors · <a href="#terms">Credits</a>` },
+    attributionControl: { compact: true, customAttribution: `Boundaries <a href="https://github.com/datameet/maps">DataMeet</a> (Survey of India based) · Coast${o.lines ? ', routes and metro lines' : ' and routes'} © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors · <a href="#terms">Credits</a>` },
   });
   map.touchZoomRotate.disableRotation();
   LMAP = map;
