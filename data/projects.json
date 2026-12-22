@@ -2741,9 +2741,9 @@
    "agency": "NHAI",
    "approved": null,
    "started": null,
-   "due": null,
-   "opening": null,
-   "progress": null,
+   "due": "2027-01",
+   "opening": "2027-01",
+   "progress": 95,
    "featured": false,
    "segments": [
     {
@@ -2760,10 +2760,41 @@
      "date": "Jan 2026",
      "text": "Construction advancing (ROB, interchanges)",
      "state": "done"
+    },
+    {
+     "date": "Oct 2026",
+     "text": "NHAI says over 95% is built; a short stretch near the Bahadarabad toll plaza remains",
+     "state": "done"
+    },
+    {
+     "date": "15 Dec 2026",
+     "text": "Opening date reported in the press, but the road had not opened a week later",
+     "state": "done"
+    },
+    {
+     "date": "Jan 2027",
+     "text": "Opening expected by early January, according to YouTube creators who visited the road; NHAI has not announced a date",
+     "state": "next"
     }
    ],
-   "note": "Six-lane access-controlled spur from the Delhi–Dehradun Expressway near Halgoya (Saharanpur) bypassing Roorkee to the Haridwar ring road at Bahadarabad; under construction, no target date published.",
+   "note": "Nearly ready but not open yet. This six-lane, access-controlled spur (NH-344BG) leaves the Delhi–Dehradun Expressway near Halgoya (Saharanpur), bypasses Roorkee and ends at Bahadarabad, outside Haridwar. The press reported a 15 December opening, which passed. Creators who drove it in December with special permission found the entry still barricaded and work going on at the Haridwar end, and expect it to open by early January, before the Ardh Kumbh; one says traffic could be let in as early as 25 December. NHAI has not announced a date. Once open, Delhi to Haridwar should take about 2 to 2.5 hours instead of over 4. Interchanges are at Basera (km 8) and Saliyar (km 32), with a toll plaza at Mewad Kalan.",
    "sources": [
+    {
+     "label": "Perfect Passenger, site visit video (22 Dec 2026)",
+     "url": "https://www.youtube.com/watch?v=GUHu0_vrnLg"
+    },
+    {
+     "label": "Times Now Navbharat (7 Dec 2026)",
+     "url": "https://www.timesnowhindi.com/cities/delhi-to-haridwar-in-just-2-5-hours-new-6-lane-saharanpur-haridwar-expressway-set-to-open-on-december-15-article-156627595"
+    },
+    {
+     "label": "Amar Ujala (6 Dec 2026)",
+     "url": "https://www.amarujala.com/uttar-pradesh/saharanpur/up-six-lane-national-highway-ready-journey-from-delhi-to-haridwar-will-take-two-hours-2026-12-06"
+    },
+    {
+     "label": "Khabar Pahad, NHAI engineer on progress (29 Oct 2026)",
+     "url": "https://khabarpahad.com/delhi-haridwar-corridor-opening-december-kumbh-2027/"
+    },
     {
      "label": "Swarajya (Jan 2026)",
      "url": "https://swarajyamag.com/amp/story/infrastructure/rs-1475-crore-haridwar-spur-of-delhi-dehradun-expressway-takes-shape-to-ease-nh-58-gridlock-and-improve-pilgrim-access"

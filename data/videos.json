@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18",
+ "updated": "2026-12-22",
  "about": "Videos by YouTube creators who visit the sites. Picked by hand: at most 5 per project, the best-received recent videos from the creators who cover it. Newest first.",
  "items": [
   {
@@ -590,6 +590,24 @@
    "channel": "Droneman",
    "channel_url": "https://www.youtube.com/@dronemanYT",
    "date": "2025-09-19"
+  },
+  {
+   "project": "haridwarspur",
+   "youtube": "2ZLZPuTh_jc",
+   "title": "Haridwar Spur | Shoot Completed 🤩",
+   "channel": "Unfiltered Mohit (Detox Traveller's vlog channel)",
+   "channel_url": "https://www.youtube.com/@unfiltered.mohitk",
+   "date": "2026-12-20",
+   "about": "Vlog of the December shoot: the barricaded entry near Halgoya, before the road opens"
+  },
+  {
+   "project": "haridwarspur",
+   "youtube": "eUJRbTS0BWc",
+   "title": "HARIDWAR SPUR : Impressive Progress in 4.5 Months 🔥 | July 2026",
+   "channel": "Detox Traveller",
+   "channel_url": "https://www.youtube.com/@DetoxTraveller",
+   "date": "2026-07-20",
+   "about": "Progress along the spur in July 2026"
   }
  ]
 }
