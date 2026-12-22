@@ -1125,8 +1125,8 @@
   },
   "morbe": {
    "name": "Morbe (Panvel)",
-   "lon": 73.17,
-   "lat": 18.97,
+   "lon": 73.18,
+   "lat": 19.065,
    "state": "MH"
   },
   "sangaria": {
@@ -1227,8 +1227,14 @@
   },
   "amane": {
    "name": "Amane (Bhiwandi)",
-   "lon": 73.1,
-   "lat": 19.31,
+   "lon": 73.165,
+   "lat": 19.32,
+   "state": "MH"
+  },
+  "badlapur": {
+   "name": "Badlapur",
+   "lon": 73.27,
+   "lat": 19.155,
    "state": "MH"
   },
   "kanjale": {

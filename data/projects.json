@@ -12,7 +12,7 @@
    "agency": "NHAI",
    "approved": 2018,
    "started": 2019,
-   "due": "2028-03",
+   "due": "2028-06",
    "opening": null,
    "progress": 80,
    "featured": true,
@@ -51,8 +51,16 @@
      "status": "u",
      "via": [
       "kharel",
+      "talasari"
+     ]
+    },
+    {
+     "status": "u",
+     "via": [
       "talasari",
       "virar",
+      "amane",
+      "badlapur",
       "morbe"
      ]
     },
@@ -60,7 +68,7 @@
      "status": "p",
      "via": [
       "morbe",
-      "jnpt"
+      "kalamboli"
      ]
     }
    ],
@@ -122,16 +130,26 @@
     },
     {
      "date": "Dec 2026–Jan 2027",
+     "text": "Badlapur–Panvel twin tunnels to Morbe expected to open; one tube was ready in Nov 2026",
+     "state": "next"
+    },
+    {
+     "date": "Dec 2026–Jan 2027",
      "text": "Package 26 Limkheda–MP border (30 km) expected; completes Delhi–Kharel",
      "state": "next"
     },
     {
-     "date": "Mar 2028",
-     "text": "Gujarat Packages 8–10 (Gandeva–Maharashtra border) due; Talasari–Morbe also pending",
+     "date": "Jun 2028",
+     "text": "Gujarat Packages 8–10 (Gandeva–Maharashtra border) due; two were being re-tendered in Aug 2026",
+     "state": "future"
+    },
+    {
+     "date": "2030",
+     "text": "Target for the planned 13 km Morbe–Kalamboli link towards JNPT; tender planned for Jan 2027",
      "state": "future"
     }
    ],
-   "note": "Delhi to Thandla (MP) and Limkheda to Kharel (Navsari) are open; the last Delhi–Vadodara gap is Package 26 (Limkheda–MP border, ~30 km), expected Dec 2026–Jan 2027. South of Kharel, Gujarat Packages 8–10 (5–43% done) slip to March 2028; the ~156 km Talasari–Morbe stretch in Maharashtra is largely built but unopened, and the JNPA end needs a new 15 km Morbe–Kalamboli link after the MSRDC Virar–Alibaug corridor stalled. The 59 km DND–Faridabad–Sohna (KMP) spur in Delhi NCR is part of this project and is fully open. Lengths: 1,386 km is MoRTH's figure for the expressway; 1,445 km (Rajya Sabha, Mar 2026) is the full sanctioned scope including links.",
+   "note": "Delhi to Thandla (MP) and Limkheda to Kharel (Navsari) are open; the last Delhi–Vadodara gap is Package 26 (Limkheda–MP border, ~30 km), expected Dec 2026–Jan 2027. South of Kharel, Gujarat Packages 8–10 were only 5–36% done in Aug 2026 and are now due in June 2028. In Maharashtra, the ~156 km from Talasari through Amane and Badlapur to Morbe is nearly complete but not open: Package 11 is finished and Packages 12–17 were 90–99.85% done in Aug 2026. The road stops at Morbe because its last package was merged into the delayed Virar–Alibaug corridor. Two replacements have been reported: a 13 km Morbe–Kalamboli link towards JNPT (land being acquired, tender planned for Jan 2027, opening by 2030) and a 9.46 km, eight-lane Morbe–Karanjade link to the Mumbai–Pune Expressway (no dates). It is not clear whether NHAI will build one or both; the map sketches the first as proposed. The 59 km DND–Faridabad–Sohna (KMP) spur in Delhi NCR is part of this project and is fully open. Lengths: 1,386 km is MoRTH's figure for the expressway; 1,445 km (Rajya Sabha, Mar 2026) is the full sanctioned scope including links.",
    "sources": [
     {
      "label": "PIB, MoRTH (Mar 2026)",
@@ -158,7 +176,23 @@
      "url": "https://deshgujarat.com/2026/01/21/delhi-mumbai-expressway-latest-progress-update-on-virar-talasari-section-in-maharashtra/"
     },
     {
-     "label": "Free Press Journal, Dec 2025 (Morbe–JNPA link)",
+     "label": "DeshGujarat, Aug 2026 (Lok Sabha reply, Vadodara–Mumbai packages)",
+     "url": "https://deshgujarat.com/2026/08/07/delhi-mumbai-expressway-latest-package-wise-progress-update-on-vadodara-mumbai-section/"
+    },
+    {
+     "label": "Pudhari, Nov 2026 (Badlapur–Panvel tunnels, Marathi)",
+     "url": "https://pudhari.news/maharashtra/mumbai/panvel-badlapur-delhi-mumbai-expressway-tunnel-opening-update-sb97"
+    },
+    {
+     "label": "Urban Acres, Sep 2026 (Morbe–Kalamboli land acquisition)",
+     "url": "https://urbanacres.in/morbe-kalamboli-highway-land-acquisition-begins-for-13-km-link/"
+    },
+    {
+     "label": "Free Press Journal, May 2026 (Morbe–Mumbai–Pune Expressway link)",
+     "url": "https://www.freepressjournal.in/mumbai/big-infra-boost-for-maharashtra-delhi-mumbai-expressway-link-to-mumbai-pune-expressway-revived"
+    },
+    {
+     "label": "Free Press Journal, Dec 2025 (Morbe–Kalamboli link)",
      "url": "https://www.freepressjournal.in/mumbai/delhi-mumbai-expressway-nears-completion-new-15-km-missing-link-to-cut-morbe-jnpa-travel-time-to-25-minutes"
     },
     {
