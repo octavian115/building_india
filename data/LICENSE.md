@@ -20,6 +20,9 @@ Third-party data inside this folder keeps its own terms:
   ODbL 1.0. Made by `scripts/build_metro.py` from Geofabrik's India extract.
 - `geo/states.json`, `geo/mask.json`: simplified from DataMeet's state boundaries (https://github.com/datameet/maps, States/Admin2),
   CC BY 4.0. Credit: "Boundaries: DataMeet India community, CC BY 4.0".
+- `photos.json` and the pictures in `assets/photos`: each photo keeps its own terms, named in its entry with the
+  photographer and source (Creative Commons, Free Art License, GODL-India or the Press Information Bureau's
+  copyright policy). Ours are resized copies. The CC BY 4.0 licence above does not cover them.
 - The street base map (not in this repository) is © OpenStreetMap contributors, ODbL.
 
 No warranty: figures may be incomplete or out of date. See the site's Terms page.

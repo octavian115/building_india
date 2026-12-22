@@ -15,10 +15,20 @@ const len = p => p.c === 'ai' ? `${p.cap} million passengers a year` : p.c === '
 const stack = o => { const t = o.b + o.u + o.p || 1; return `<div class="stack3">${['b', 'u', 'p'].map(s => `<i class="${s}" style="width:${100 * o[s] / t}%"></i>`).join('')}</div>`; };
 const stateSel = id => `<select class="sel" id="${id}" aria-label="Choose a state"><option value="">All India</option>${STATES.map(n => `<option ${n === S.state ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select>`;
 
+// a project's photo; pages without one keep the map drawing
+const photoCredit = x => `Photo: ${esc(x.by)}${x.released ? `, released ${md(x.released)}` : x.date ? `, ${md(x.date)}` : ''}`;
+const pic = (p, o) => PH[p.id] ? `<img class="pic" src="assets/photos/${p.id}-s.webp" alt="" title="${photoCredit(PH[p.id])}" loading="lazy" width="640" height="360">` : CH.map(p, o);
+function photoFig(p) {
+  const x = PH[p.id];
+  if (!x) return '';
+  return `<figure class="lead"><img src="assets/photos/${p.id}.webp" srcset="assets/photos/${p.id}-s.webp 640w, assets/photos/${p.id}.webp 1280w" sizes="(max-width:900px) 94vw, 600px" alt="${esc(p.n)}: ${esc(x.caption)}" width="1280" height="800">
+   <figcaption>${esc(x.caption)}. <span>${photoCredit(x)}. <a href="${esc(x.license_url)}" target="_blank" rel="noopener">${esc(x.license)}</a>. <a href="${esc(x.source)}" target="_blank" rel="noopener">Source</a></span></figcaption></figure>`;
+}
+
 function card(p) {
   const when = p.c === 'me' ? `<b>${p.s}</b> stations open` : p.c === 'ai' ? (p.st === 'b' ? `Opened <b>${md(p.opened)}</b>` : p.due ? `Due <b>${md(p.due)}</b>` : '') : p.st === 'b' ? `Opened <b>${md(p.due)}</b>` : p.st === 'p' || !(p.open || p.due) ? '' : `Due <b>${md(p.open || p.due)}</b>`;
   const done = p.c === 'ai' ? `${p.cap} million passengers a year` : p.c === 'me' ? `${fmt(p.b)} of ${fmt(p.b + p.u + p.p)} km open` : p.st === 'u' && p.kb ? `${fmt(p.kb)} of ${fmt(p.km)} km open` : `${fmt(p.km)} km`;
-  return `<a class="card" href="${purl(p)}">${CH.map(p)}<div class="in"><div class="meta">${pillOf(p)}<span>${when}</span></div><h3>${esc(p.n)}</h3>
+  return `<a class="card" href="${purl(p)}">${pic(p)}<div class="in"><div class="meta">${pillOf(p)}<span>${when}</span></div><h3>${esc(p.n)}</h3>
   ${p.c === 'ai' ? '' : stack(split(p))}
   <div class="meta"><span>${icon(p.c)}${done}</span></div></div></a>`;
 }
@@ -145,7 +155,7 @@ function yearBand(st) {
   const what = p => p.c === 'ai' ? (p.kind === 'terminal' ? 'New terminal' : 'New airport') + (p.cap ? `, ${fmt1(p.cap)} million passengers a year` : '') : `${fmt(p.km)} km ${p.c === 'fr' ? 'freight corridor' : 'expressway'}`;
   return `<section class="band" id="year"><div class="wrap"><div class="hd2"><div><h2>What India opened in ${y}${st ? ' in ' + esc(st) : ''}</h2><p>Projects that opened end to end this year. Each links to its page and sources.</p></div></div>
    ${L.length ? `<div class="yrsum">${sum.map(r => `<div><b>${r[0]}</b><span>${r[1]}</span></div>`).join('')}</div>
-   <div class="yr">${L.map(p => `<a href="${purl(p)}">${CH.map(p, { w: 108, h: 84, thumb: true })}<span><span class="mo">${md(openedWhen(p))}</span><b>${esc(p.n)}</b><small>${what(p)}</small></span></a>`).join('')}</div>` : '<div class="empty">Nothing we track opened here this year yet.</div>'}
+   <div class="yr">${L.map(p => `<a href="${purl(p)}">${pic(p, { w: 108, h: 84, thumb: true })}<span><span class="mo">${md(openedWhen(p))}</span><b>${esc(p.n)}</b><small>${what(p)}</small></span></a>`).join('')}</div>` : '<div class="empty">Nothing we track opened here this year yet.</div>'}
    <div class="hd2" style="margin-top:clamp(32px,4vw,48px)"><div><h3 class="h3b">Opening next</h3><p>Announced openings, and projects under construction that are due within about 15 months.</p></div><div class="gbtn"><button data-sc="-1" aria-label="Previous">‹</button><button data-sc="1" aria-label="Next">›</button></div></div>
    <div class="soon" id="soon">${soon.map(({ p, when }) => `<a href="${purl(p)}"><span class="mo">${md(when)}</span><b>${esc(p.n)}</b>${p.c === 'ai' ? '' : stack(split(p))}<small class="mut">${p.kb && p.km ? `${fmt(p.kb)} of ${fmt(p.km)} km open` : p.km ? `${fmt(p.km)} km` : 'Airport'}${p.pr && !p.kb ? `, ${p.pr}% complete` : ''}. ${p.open ? 'Opening announced' : 'Target date'}</small></a>`).join('') || '<div class="empty">Nothing due to open here soon.</div>'}</div></div></section>`;
 }
@@ -360,9 +370,10 @@ function projView(p) {
   const places = p.segs ? p.segs.flatMap(g => g.k).filter((v, i, a) => a.indexOf(v) === i).map(NM) : [];
   const more = ALL.filter(q => q.c === p.c && q.id !== p.id && q.states.some(s => p.states.includes(s))).concat(ALL.filter(q => q.c === p.c && q.id !== p.id)).filter((v, i, a) => a.indexOf(v) === i).slice(0, 6);
   return `<section class="band"><div class="wrap"><div class="crumb"><a href="#${C.slug}">${C.name}</a> › ${esc(p.states.map(stName).join(', '))}</div>
-   <div class="phd"><div><h1>${esc(p.n)}</h1><div style="display:flex;gap:12px;align-items:center;margin-top:12px;flex-wrap:wrap">${pillOf(p)}<span class="note">${esc(p.ag || '')}</span>${chk(p)}</div></div><button class="fol ${on ? 'on' : ''}" id="fol" aria-pressed="${on}">${on ? 'Following ✓' : '+ Follow'}</button></div>
-   <div class="facts">${facts.map(([b, s]) => `<div><b>${esc(b)}</b><span>${s}</span></div>`).join('')}</div>
-   ${p.st !== 'p' && p.c !== 'ai' ? `<div class="pbar">${stack(split(p))}</div>` : ''}
+   <div class="${PH[p.id] ? 'ptop' : ''}"><div class="phd"><div><h1>${esc(p.n)}</h1><div style="display:flex;gap:12px;align-items:center;margin-top:12px;flex-wrap:wrap">${pillOf(p)}<span class="note">${esc(p.ag || '')}</span>${chk(p)}</div></div><button class="fol ${on ? 'on' : ''}" id="fol" aria-pressed="${on}">${on ? 'Following ✓' : '+ Follow'}</button></div>
+   ${photoFig(p)}
+   <div class="pfacts"><div class="facts">${facts.map(([b, s]) => `<div><b>${esc(b)}</b><span>${s}</span></div>`).join('')}</div>
+   ${p.st !== 'p' && p.c !== 'ai' ? `<div class="pbar">${stack(split(p))}</div>` : ''}</div></div>
    ${p.c === 'me' ? (p.note ? `<p class="callout">${esc(p.note)}</p>` : '') : `<div class="two pmap"><div><div class="mapbox" id="map"></div></div>
     <div>${p.note ? `<h2>Where it stands</h2><p class="pnote">${esc(p.note)}</p>` : ''}<p class="note" style="margin-top:8px">${p.segs ? (RT[p.id]?.some(f => !f.properties.a) ? 'Road shape from OpenStreetMap; faint straight lines mark stretches not mapped there yet. Passes through ' : 'Approximate alignment through ') + esc(places.join(', ')) + '. Lengths by section are scaled to the official total. Blue lines are the other expressways that are open or being built, so you can see what this one connects to; click one to open its page.' : 'The pin marks the airport. Blue lines are the expressways nearby that are open or being built.'}</p></div></div>`}</div></section>
   ${p.c === 'me' ? metroNet(p) : ''}<section class="band"><div class="wrap${rows ? ' two even' : ''}"><div><h2 style="margin-bottom:14px">Timeline</h2><ol class="tl">${tl.map(([d, t, s]) => `<li class="${s}"><time>${esc(d)}</time><i></i><span>${esc(t)}</span></li>`).join('')}</ol>${costHistory(p)}</div>
@@ -410,6 +421,7 @@ function methodView() {
    <li><b>Project status and dates:</b> Press Information Bureau releases, ministry answers in Parliament, NHAI, MoRTH, Railways, DFCCIL, NHSRCL and state metro corporations. News reports are used only when they cite an official.</li>
    <li><b>Income and income groups:</b> World Bank GNI per capita, Atlas method, and its yearly country classification.</li>
    <li><b>Capital spending:</b> Union Budget documents. The output multiplier comes from NIPFP Working Paper 125 (Bose and Bhanumurthy).</li>
+   <li><b>Photos:</b> each one shows the project itself, comes from Wikimedia Commons or a Press Information Bureau release, and carries its photographer, terms and source on the project page. We have cropped or resized some. Where we have not found a photo we may reuse, the page has none. Got one you took? Send it with a <a href="#method-fix">correction</a>.</li>
    <li><b>Maps:</b> India's official boundary and state boundaries from DataMeet, based on Survey of India maps; streets and place names from OpenStreetMap (see <a href="#terms">credits</a>). Expressway shapes come from OpenStreetMap and are refreshed monthly; where a road isn't mapped there yet, it is drawn as a faint straight line through named towns. Section lengths are scaled to the official length. Metro lines on each city's page are drawn from OpenStreetMap in each line's own colour, also refreshed monthly; a line under construction or proposed appears once mappers have drawn it.</li></ul>
   <h2>How it stays up to date</h2><ul>
    <li>Every day a script collects new PIB and News On AIR releases that mention a tracked project and proposes them as updates.</li>

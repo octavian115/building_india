@@ -1,0 +1,126 @@
+{
+ "updated": "2026-12-21",
+ "about": "One photo per project, each showing the project itself. Only photos whose terms allow reuse: Wikimedia Commons (licence on each entry) and Press Information Bureau releases (free to reuse with credit). date is when it was taken, released is when PIB published it. original is the full-size file scripts/fetch_photos.py downloads.",
+ "items": [
+  {
+   "project": "dme",
+   "caption": "An open stretch, from the air",
+   "released": "2026-06",
+   "by": "Press Information Bureau",
+   "license": "PIB, free to reuse with credit",
+   "license_url": "https://www.pib.gov.in/content/102_2_Copyright-Policy.aspx",
+   "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2272639",
+   "original": "https://static.pib.gov.in/WriteReadData/userfiles/image/image006DPL9.jpg"
+  },
+  {
+   "project": "dwarka",
+   "caption": "An interchange at night, from the air",
+   "released": "2026-06",
+   "by": "Press Information Bureau",
+   "license": "PIB, free to reuse with credit",
+   "license_url": "https://www.pib.gov.in/content/102_2_Copyright-Policy.aspx",
+   "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2272639",
+   "original": "https://static.pib.gov.in/WriteReadData/userfiles/image/image009LP1Q.jpg"
+  },
+  {
+   "project": "bmx",
+   "caption": "The expressway from the air",
+   "released": "2026-06",
+   "by": "Press Information Bureau",
+   "license": "PIB, free to reuse with credit",
+   "license_url": "https://www.pib.gov.in/content/102_2_Copyright-Policy.aspx",
+   "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2272639",
+   "original": "https://static.pib.gov.in/WriteReadData/userfiles/image/image011WWYQ.jpg"
+  },
+  {
+   "project": "dde",
+   "caption": "The elevated road through the forest near Dehradun",
+   "released": "2026-06",
+   "by": "Press Information Bureau",
+   "license": "PIB, free to reuse with credit",
+   "license_url": "https://www.pib.gov.in/content/102_2_Copyright-Policy.aspx",
+   "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2272639",
+   "original": "https://static.pib.gov.in/WriteReadData/userfiles/image/image012KZ6Q.jpg"
+  },
+  {
+   "project": "cpme",
+   "caption": "Reinforcement work for the double-decker corridor",
+   "released": "2026-03",
+   "by": "Press Information Bureau",
+   "license": "PIB, free to reuse with credit",
+   "license_url": "https://www.pib.gov.in/content/102_2_Copyright-Policy.aspx",
+   "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2237878",
+   "original": "https://static.pib.gov.in/WriteReadData/userfiles/image/L1P4WPB0.jpeg"
+  },
+  {
+   "project": "adh",
+   "caption": "The expressway from the air",
+   "released": "2026-02",
+   "by": "Press Information Bureau",
+   "license": "PIB, free to reuse with credit",
+   "license_url": "https://www.pib.gov.in/content/102_2_Copyright-Policy.aspx",
+   "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2233516",
+   "original": "https://static.pib.gov.in/WriteReadData/userfiles/image/image004D38D.png"
+  },
+  {
+   "project": "purvanchal",
+   "caption": "The airstrip built into the expressway at Sultanpur, during an Air Force exercise",
+   "released": "2026-04",
+   "by": "Press Information Bureau",
+   "license": "PIB, free to reuse with credit",
+   "license_url": "https://www.pib.gov.in/content/102_2_Copyright-Policy.aspx",
+   "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2254796",
+   "original": "https://static.pib.gov.in/WriteReadData/userfiles/image/Photo(1)USMX.jpeg"
+  },
+  {
+   "project": "samruddhi",
+   "caption": "The expressway from the air, crossing farmland in Maharashtra",
+   "released": "2023-01",
+   "by": "Press Information Bureau",
+   "license": "PIB, free to reuse with credit",
+   "license_url": "https://www.pib.gov.in/content/102_2_Copyright-Policy.aspx",
+   "source": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2023/jan/doc2023112151601.pdf#page=5",
+   "original": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2023/jan/doc2023112151601.pdf"
+  },
+  {
+   "project": "bundelkhand",
+   "caption": "An interchange ramp on the Bundelkhand Expressway",
+   "released": "2022-08",
+   "by": "New India Samachar, Press Information Bureau",
+   "license": "PIB, free to reuse with credit",
+   "license_url": "https://newindiasamachar.pib.gov.in/Documents/CopyrightPolicy.pdf",
+   "source": "https://newindiasamachar.pib.gov.in/WriteReadData/Magazine/2022/Aug/M202208011.pdf#page=50",
+   "original": "https://newindiasamachar.pib.gov.in/WriteReadData/Magazine/2022/Aug/M202208011.pdf"
+  },
+  {
+   "project": "mthl",
+   "caption": "Atal Setu lit up at night",
+   "released": "2024-02",
+   "by": "New India Samachar, Press Information Bureau",
+   "license": "PIB, free to reuse with credit",
+   "license_url": "https://newindiasamachar.pib.gov.in/Documents/CopyrightPolicy.pdf",
+   "source": "https://newindiasamachar.pib.gov.in/WriteReadData/Magazine/2024/Feb/M202402011.pdf#page=50",
+   "original": "https://newindiasamachar.pib.gov.in/WriteReadData/Magazine/2024/Feb/M202402011.pdf"
+  },
+  {
+   "project": "hollongi",
+   "caption": "The entrance gate at Donyi Polo Airport, Hollongi",
+   "released": "2022-12",
+   "by": "New India Samachar, Press Information Bureau",
+   "license": "PIB, free to reuse with credit",
+   "license_url": "https://newindiasamachar.pib.gov.in/Documents/CopyrightPolicy.pdf",
+   "source": "https://newindiasamachar.pib.gov.in/WriteReadData/Magazine/2022/Dec/M202212011.pdf#page=26",
+   "original": "https://newindiasamachar.pib.gov.in/WriteReadData/Magazine/2022/Dec/M202212011.pdf"
+  },
+  {
+   "project": "m-pune",
+   "caption": "A Pune Metro train on the elevated track",
+   "released": "2026-12",
+   "by": "New India Samachar, Press Information Bureau",
+   "license": "PIB, free to reuse with credit",
+   "license_url": "https://newindiasamachar.pib.gov.in/Documents/CopyrightPolicy.pdf",
+   "source": "https://newindiasamachar.pib.gov.in/WriteReadData/Magazine/2026/Dec/M202612011.pdf#page=28",
+   "original": "https://newindiasamachar.pib.gov.in/WriteReadData/Magazine/2026/Dec/M202612011.pdf"
+  }
+ ]
+}

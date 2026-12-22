@@ -380,3 +380,12 @@ footer p{max-width:46ch}
 .vbatlas{align-items:start}.vbatlas .mapbox{min-height:0;height:min(640px,74vh)}
 #vbside{max-height:min(640px,74vh);overflow:auto}
 @media(max-width:900px){.vbatlas .mapbox{height:min(480px,62vh)}#vbside{max-height:none}}
+
+/* project photos */
+.card>.pic{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#17191c}
+.yr .pic{display:block;width:108px;height:84px;object-fit:cover;border-radius:8px}
+.lead{margin:0}.lead img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:12px;background:#17191c}
+.lead figcaption{margin-top:10px;font-size:15px;color:var(--ink2)}.lead figcaption span{color:var(--mut);font-size:13px}.lead figcaption a{color:inherit}
+@media(min-width:901px){.ptop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,600px);grid-template-rows:auto 1fr;grid-template-areas:"head lead" "facts lead";column-gap:clamp(24px,3vw,44px)}
+.ptop .phd{grid-area:head;grid-template-columns:minmax(0,1fr)}.ptop .phd .fol{justify-self:start}.ptop .lead{grid-area:lead}.ptop .pfacts{grid-area:facts}.ptop .facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.ptop .lead{margin-top:20px}}

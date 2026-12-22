@@ -4,7 +4,7 @@
 const DATA_BASE = 'data/';
 const NC = { cache: 'no-cache' }; // check data files with the server on every visit (cheap 304 when unchanged) so updates show at once
 const D = {}; // raw files: meta, places, projects, metro, airports, news, macro, states (geo)
-let ALL = [], BY = {}, RT = {}, STATES = [], SN = {}, CAT = {}, PL = {};
+let ALL = [], BY = {}, RT = {}, STATES = [], SN = {}, CAT = {}, PL = {}, PH = {}; // PH: project id -> its photo
 const LBL = { b: 'Built', u: 'Under construction', p: 'Proposed' };
 const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const TODAY = new Date();
@@ -31,6 +31,9 @@ async function loadAll() {
   D.routes = await fetch(DATA_BASE + 'geo/routes.json', NC).then(r => r.ok ? r.json() : null).catch(() => null);
   // creator videos shown on project pages; optional
   D.videos = await fetch(DATA_BASE + 'videos.json', NC).then(r => r.ok ? r.json() : null).catch(() => null);
+  // one photo per project (data/photos.json, pictures in assets/photos); optional, cards fall back to the map drawing
+  D.photos = await fetch(DATA_BASE + 'photos.json', NC).then(r => r.ok ? r.json() : null).catch(() => null);
+  PH = Object.fromEntries((D.photos?.items || []).map(x => [x.project, x]));
   D.cities = await fetch(DATA_BASE + 'cities.json', NC).then(r => r.ok ? r.json() : null).catch(() => null);
   derive();
 }
