@@ -129,8 +129,10 @@ def main(pbf):
         # unnamed pieces also join in the middle of a road (a T-junction)
         return out
 
-    def unnamed(i):
+    def unnamed(i, open_too=False):
         t = ways[ids[i]][0]
+        if open_too and kinds[i] == "b":  # finished pieces of a road OSM has not named yet
+            return t.get("highway") == "motorway" and not refs_of(t) and not any(k in t for k in NAME_KEYS)
         return not any(k in t for k in NAME_KEYS) and kinds[i] in ("u", "p") and t.get(t.get("highway"), "") in ("motorway", "trunk", "primary", "")
 
     features, report = [], []
@@ -165,7 +167,7 @@ def main(pbf):
                 while todo:
                     i = todo.pop()
                     for j in touching(i):
-                        if j not in matched and unnamed(j) and geoms[j].intersects(buf):
+                        if j not in matched and unnamed(j, c.get("grow_open")) and geoms[j].intersects(buf):
                             matched[j] = kinds[j]
                             todo.append(j)
 
@@ -187,7 +189,11 @@ def main(pbf):
         for st, h in hops:
             # covered if OSM has at least 60% of the stretch's length close by
             tol = max(5.0, 0.35 * h.length)
-            near = osm_all.intersection(h.buffer(tol)).length if osm_all is not None else 0
+            # by_segment: a planned stretch is only covered by a planned road, not by the built road it joins
+            osm = osm_all
+            if c and c.get("by_segment") and st == "p":
+                osm = unary_union(by_status["p"]) if by_status.get("p") else None
+            near = osm.intersection(h.buffer(tol)).length if osm is not None else 0
             one_way = 0.5 if near > 1.5 * h.length else 1  # divided roads are drawn twice
             if near * one_way < 0.6 * h.length:
                 approx[st].append(h)
