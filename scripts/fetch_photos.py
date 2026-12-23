@@ -25,7 +25,31 @@ from PIL import Image, ImageOps
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "assets/photos"
-UA = "photo-fetch/1.0 (static site; a few openly licensed photos)"
+# Wikimedia's robot policy asks a downloader to say who it is, so this names the public site.
+UA = "BuildingIndiaPhotoFetch/1.0 (https://octavian115.github.io/building_india/)"
+COMMONS = "https://upload.wikimedia.org/wikipedia/commons/"
+
+
+def addresses(original):
+    """Where to get a picture. Commons asks for its standard thumbnail sizes instead of full-size files."""
+    if not original.startswith(COMMONS):
+        return [original]
+    name = original.rsplit("/", 1)[1]
+    thumb = original.replace(COMMONS, COMMONS + "thumb/", 1)
+    return [f"{thumb}/{w}px-{name}" for w in (1280, 960, 500)]
+
+
+def download(original):
+    """The first address that works; a thumbnail wider than the original file doesn't exist (400 or 404)."""
+    for i, url in enumerate(urls := addresses(original)):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": UA})
+            with urllib.request.urlopen(req, timeout=90) as r:
+                return r.read()
+        except urllib.error.HTTPError as e:
+            if e.code not in (400, 404) or i == len(urls) - 1:
+                raise
+            time.sleep(3)
 
 
 def main():
@@ -41,9 +65,7 @@ def main():
         if i:
             time.sleep(3)
         try:
-            req = urllib.request.Request(p["original"], headers={"User-Agent": UA})
-            with urllib.request.urlopen(req, timeout=90) as r:
-                raw = r.read()
+            raw = download(p["original"])
         except urllib.error.HTTPError as e:
             if e.code == 429:
                 print(f"{p['project']}: too many requests, wait {e.headers.get('Retry-After', '?')} s. {len(todo) - i} left.")
