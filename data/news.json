@@ -1,7 +1,14 @@
 {
  "_about": "Latest updates. Refreshed by scripts/fetch_news.py; each item links to its source.",
- "updated": "2026-12-18",
+ "updated": "2026-12-25",
  "items": [
+  {
+   "date": "2026-12-25",
+   "project": "haridwarspur",
+   "title": "Haridwar spur of the Delhi–Dehradun Expressway opens for toll-free trial traffic",
+   "url": "https://www.amarujala.com/uttar-pradesh/saharanpur/saharanpur-the-haridwar-halgoya-highway-has-opened-today-vehicles-are-zipping-along-2026-12-25",
+   "source": "Amar Ujala"
+  },
   {
    "date": "2026-12-16",
    "project": "m-mumbai",

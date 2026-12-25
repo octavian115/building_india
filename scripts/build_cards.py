@@ -399,7 +399,7 @@ def linear_card(r, site, out):
         d = ImageDraw.Draw(img)
     head(d, r["kind"], ", ".join(r.get("_states", [])))
     y = title(d, r["name"], 64, 104, 560)
-    x = chip(d, 64, y + 18, LBL[st], ST[st])
+    x = chip(d, 64, y + 18, r.get("label") or LBL[st], ST["b" if r.get("label") else st])
     if r.get("verified"):
         d.text(((x + 16) * S, (y + 39) * S), "Checked " + _dmy(r["verified"]), font=font("sans400", 20), fill=MUT, anchor="lm")
     y += 92

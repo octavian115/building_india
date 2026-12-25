@@ -171,14 +171,20 @@ def main(pbf):
                             matched[j] = kinds[j]
                             todo.append(j)
 
+        if c and c.get("bbox"):  # leave out another road that joins this one
+            w, s, e, n = c["bbox"]
+            (x0, y0), (x1, y1) = xy(w, s), xy(e, n)
+            matched = {i: k for i, k in matched.items() if x0 <= geoms[i].centroid.x <= x1 and y0 <= geoms[i].centroid.y <= y1}
+
         # status per piece, capped by our own data for the project
         by_status = defaultdict(list)
         km = defaultdict(float)
         for i, k in matched.items():
             # by_segment: cap each piece by the status of the nearest stretch, so a road that OSM
             # shows open is still drawn as being built where our own data says it isn't open yet
-            near_cap = min(hops, key=lambda h: h[1].distance(geoms[i].centroid))[0] if c and c.get("by_segment") else cap
-            k = min(k, near_cap, key=RANK.get)
+            near_cap = min(hops, key=lambda h: h[1].distance(geoms[i].centroid))[0] if c and (c.get("by_segment") or c.get("our_status")) else cap
+            # our_status: the road has just opened and OSM has not caught up, so our status wins
+            k = near_cap if c and c.get("our_status") else min(k, near_cap, key=RANK.get)
             by_status[k].append(geoms[i])
             one = ways[ids[i]][0].get("oneway") in ("yes", "1")
             km[k] += geoms[i].length * (0.5 if one else 1)  # count a divided road once
@@ -193,6 +199,9 @@ def main(pbf):
             osm = osm_all
             if c and c.get("by_segment") and st == "p":
                 osm = unary_union(by_status["p"]) if by_status.get("p") else None
+            # our_status: the open part must not hide a stretch that is still being built
+            if c and c.get("our_status"):
+                osm = unary_union(by_status[st]) if by_status.get(st) else None
             near = osm.intersection(h.buffer(tol)).length if osm is not None else 0
             one_way = 0.5 if near > 1.5 * h.length else 1  # divided roads are drawn twice
             if near * one_way < 0.6 * h.length:

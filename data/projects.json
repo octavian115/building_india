@@ -776,12 +776,12 @@
      "state": "done"
     },
     {
-     "date": "TBD",
-     "text": "50.7 km Haridwar spur under construction (separate entry)",
-     "state": "future"
+     "date": "25 Dec 2026",
+     "text": "Haridwar spur opens for trial traffic, 44 of 50.7 km (separate entry)",
+     "state": "done"
     }
    ],
-   "note": "Opened 14 April 2026 from Akshardham (Delhi) via Baghpat, Baraut, Shamli and Saharanpur to Dehradun; cuts the trip from over 6 hours to about 2.5, with a 12 km elevated wildlife corridor through Rajaji. The 50.7 km Haridwar spur is still under construction.",
+   "note": "Opened 14 April 2026 from Akshardham (Delhi) via Baghpat, Baraut, Shamli and Saharanpur to Dehradun; cuts the trip from over 6 hours to about 2.5, with a 12 km elevated wildlife corridor through Rajaji. The Haridwar spur opened for trial traffic on 25 December 2026, 44 of its 50.7 km.",
    "sources": [
     {
      "label": "PIB, MoRTH (Jun 2026)",
@@ -2770,21 +2770,29 @@
    "category": "ex",
    "name": "Delhi–Dehradun Expressway Haridwar Spur (Halgoya–Roorkee–Bahadarabad)",
    "length_km": 50.7,
-   "open_km": 0,
+   "open_km": 44,
+   "label": "Open on trial",
    "cost": "₹1,475 cr",
    "agency": "NHAI",
    "approved": null,
    "started": null,
-   "due": "2027-01",
-   "opening": "2027-01",
+   "due": null,
+   "opening": null,
    "progress": 95,
    "featured": false,
    "segments": [
     {
-     "status": "u",
+     "status": "b",
      "via": [
       "halgoya",
-      "roorkee",
+      "saliyar",
+      "badheri"
+     ]
+    },
+    {
+     "status": "u",
+     "via": [
+      "badheri",
       "bahadarabad"
      ]
     }
@@ -2801,25 +2809,29 @@
      "state": "done"
     },
     {
-     "date": "15 Dec 2026",
-     "text": "Opening date reported in the press, but the road had not opened a week later",
+     "date": "25 Dec 2026",
+     "text": "44 km from Halgoya to Badheri Rajputan opens for toll-free trial traffic",
      "state": "done"
     },
     {
-     "date": "Jan 2027",
-     "text": "Opening expected by early January, according to YouTube creators who visited the road; NHAI has not announced a date",
+     "date": "TBD",
+     "text": "Last stretch to Bahadarabad (about 7 km), then the formal inauguration",
      "state": "next"
     }
    ],
-   "note": "Nearly ready but not open yet. This six-lane, access-controlled spur (NH-344BG) leaves the Delhi–Dehradun Expressway near Halgoya (Saharanpur), bypasses Roorkee and ends at Bahadarabad, outside Haridwar. The press reported a 15 December opening, which passed. Creators who drove it in December with special permission found the entry still barricaded and work going on at the Haridwar end, and expect it to open by early January, before the Ardh Kumbh; one says traffic could be let in as early as 25 December. NHAI has not announced a date. Once open, Delhi to Haridwar should take about 2 to 2.5 hours instead of over 4. Interchanges are at Basera (km 8) and Saliyar (km 32), with a toll plaza at Mewad Kalan.",
+   "note": "Open on trial since 25 December 2026, toll-free: 44 of 50.7 km, from the Delhi–Dehradun Expressway near Halgoya (Saharanpur) past Roorkee to Badheri Rajputan. Work continues on the last stretch to Bahadarabad, so for now traffic leaves at Badheri Rajputan and takes the old highway for about 20 km into Haridwar. NHAI expects Delhi to Haridwar to take about 2.5 hours, down from 4 to 5, ahead of the Ardh Kumbh that starts on 14 January. The six-lane, access-controlled road (NH-344BG) has interchanges at Basera (km 8) and Saliyar (km 32). The toll plaza at Mewad Kalan is not charging yet, and no date is set for the formal inauguration.",
    "sources": [
     {
-     "label": "Perfect Passenger, site visit video (22 Dec 2026)",
-     "url": "https://www.youtube.com/watch?v=GUHu0_vrnLg"
+     "label": "Amar Ujala, opening day (25 Dec 2026)",
+     "url": "https://www.amarujala.com/uttar-pradesh/saharanpur/saharanpur-the-haridwar-halgoya-highway-has-opened-today-vehicles-are-zipping-along-2026-12-25"
     },
     {
-     "label": "Times Now Navbharat (7 Dec 2026)",
-     "url": "https://www.timesnowhindi.com/cities/delhi-to-haridwar-in-just-2-5-hours-new-6-lane-saharanpur-haridwar-expressway-set-to-open-on-december-15-article-156627595"
+     "label": "Urban Acres (25 Dec 2026)",
+     "url": "https://urbanacres.in/new-haridwar-link-road-opens-ua77c4b899a7f696e6/"
+    },
+    {
+     "label": "Business Today (24 Dec 2026)",
+     "url": "https://www.businesstoday.in/india/story/delhi-to-haridwar-in-just-2-5-hours-new-highway-trial-runs-to-begin-on-december-25-575542-2026-12-24"
     },
     {
      "label": "Amar Ujala (6 Dec 2026)",

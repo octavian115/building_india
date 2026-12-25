@@ -9,7 +9,7 @@ const ICON = {
   fr: '<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7zM3 16h18M7 19h.01M17 19h.01"/>', ai: '' };
 const icon = c => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${c === 'ai' ? `<path d="${PLANE}" fill="currentColor" stroke="none"/>` : ICON[c]}</svg>`;
 const pill = st => `<span class="pill ${st}">${LBL[st]}</span>`;
-const pillOf = p => p.c === 'me' && p.b > 0 ? '<span class="pill b">Running</span>' : pill(p.st); // a metro system is never finished, so not "Built"
+const pillOf = p => p.c === 'me' && p.b > 0 ? '<span class="pill b">Running</span>' : p.lb ? `<span class="pill b">${esc(p.lb)}</span>` : pill(p.st); // a metro system is never finished, so not "Built"
 const chk = p => p.ver ? `<span class="chk ok" title="A person checked this entry against its sources">Checked ${dmy(p.ver)}</span>` : `<span class="chk no" title="Not yet checked by a person against official sources">Not yet verified</span>`;
 const len = p => p.c === 'ai' ? `${p.cap} million passengers a year` : p.c === 'me' ? `${fmt(p.b + p.u + p.p)} km network` : `${fmt(p.km)} km`;
 const stack = o => { const t = o.b + o.u + o.p || 1; return `<div class="stack3">${['b', 'u', 'p'].map(s => `<i class="${s}" style="width:${100 * o[s] / t}%"></i>`).join('')}</div>`; };
@@ -222,7 +222,7 @@ function catView(c) {
 // One slim row per project: status dot, name, length and states, then progress and date.
 function prow(p) {
   const sts = p.states.slice(0, 3).join(' · ') + (p.states.length > 3 ? ' +' + (p.states.length - 3) : '');
-  const when = p.st === 'b' ? `Opened ${md(p.due)}` : p.st === 'p' ? 'Proposed' : (p.open || p.due ? `Due ${md(p.open || p.due)}` : 'Building, no date');
+  const when = p.lb ? p.lb : p.st === 'b' ? `Opened ${md(p.due)}` : p.st === 'p' ? 'Proposed' : (p.open || p.due ? `Due ${md(p.open || p.due)}` : 'Building, no date');
   return `<a class="prow" href="${purl(p)}"><span class="dot ${p.st}" title="${LBL[p.st]}"></span>
     <span class="pn"><b>${esc(p.n)}</b><small>${fmt(p.km)} km · ${esc(sts)}</small></span>
     <span class="pw">${p.st === 'u' && p.pr ? `<b>${p.pr}%</b>` : ''}<small>${when}</small></span></a>`;

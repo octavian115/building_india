@@ -83,7 +83,7 @@ def projects():
         facts = [f"{km:,} km long" if km else "", f"{r['open_km']:,} km open" if r.get("open_km") and st == "u" else "",
                  f"cost {r['cost']}" if r.get("cost") else "", f"built by {r['agency']}" if r.get("agency") else "",
                  f"target {md(r.get('due'))}" if r.get("due") and st != "b" else ""]
-        out.append(dict(id=r["id"], c=r["category"], n=r["name"], st=st, note=r.get("note") or "", facts=[f for f in facts if f],
+        out.append(dict(id=r["id"], c=r["category"], n=r["name"], st=st, lb=r.get("label"), note=r.get("note") or "", facts=[f for f in facts if f],
                         tl=r.get("timeline") or [], src=r.get("sources") or [], vids=vids.get(r["id"], [])))
     for m in load("metro.json")["systems"]:
         if m["city"] not in places:
@@ -114,7 +114,7 @@ def projects():
 
 def describe(p):
     first = re.split(r"(?<=[.!?])\s", p["note"].strip())[0] if p["note"] else ""
-    d = f"{p['n']}: {LBL[p['st']].lower()}, " + ", ".join(p["facts"][:3]) + "."
+    d = f"{p['n']}: {(p.get('lb') or LBL[p['st']]).lower()}, " + ", ".join(p["facts"][:3]) + "."
     if first and len(d) + len(first) < 300:
         d += " " + first
     return d
@@ -146,7 +146,7 @@ def page(tpl, site, p, card=False):
     if card:  # this project's own picture (made by build_cards.py), so a shared link shows the project
         h = re.sub(r'(<meta property="og:image" content=")[^"]*', lambda m: m.group(1) + esc(url + "card.png"), h, count=1)
         h = re.sub(r'(<meta property="og:image:alt" content=")[^"]*',
-                   lambda m: m.group(1) + esc(f"{p['n']}: {LBL[p['st']].lower()}, on a map"), h, count=1)
+                   lambda m: m.group(1) + esc(f"{p['n']}: {(p.get('lb') or LBL[p['st']]).lower()}, on a map"), h, count=1)
     h = re.sub(r'<meta name="claude:search"[^>]*>\n?', "", h, count=1)
     h = h.replace("<body>", f'<body data-p="{esc(p["id"])}">', 1)
     tl = "".join(f"<li>{esc(t.get('date'))}: {esc(t.get('text'))}</li>" for t in p["tl"])
@@ -154,7 +154,7 @@ def page(tpl, site, p, card=False):
     vd = "".join(f'<li><a href="https://www.youtube.com/watch?v={esc(v["youtube"])}">{esc(v["title"])}</a> ({esc(v["channel"])}, {esc(v["date"])})</li>'
                  for v in p.get("vids", []))
     body = (f'<div class="wrap band"><p class="crumb"><a href="#{p["cat"]}">{esc(p["catname"])}</a></p><h1>{esc(p["n"])}</h1>' + photo(p) +
-            f'<p>{LBL[p["st"]]} · {esc(" · ".join(p["facts"]))}</p>' + (f'<p>{esc(p["note"])}</p>' if p["note"] else "")
+            f'<p>{p.get("lb") or LBL[p["st"]]} · {esc(" · ".join(p["facts"]))}</p>' + (f'<p>{esc(p["note"])}</p>' if p["note"] else "")
             + (f"<h2>Timeline</h2><ul>{tl}</ul>" if tl else "")
             + (f"<h2>On the ground</h2><ul>{vd}</ul>" if vd else "") + (f"<h2>Sources</h2><ul>{src}</ul>" if src else "") + "</div>")
     h = re.sub(r'(<main id="main"[^>]*>).*?(</main>)', lambda m: m.group(1) + body + m.group(2), h, count=1, flags=re.S)

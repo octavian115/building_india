@@ -93,7 +93,7 @@ llms.txt                 a guide for AI agents to the open data ("agent-ready", 
 
 | File | What | How it is updated |
 |---|---|---|
-| `projects.json` | Expressways and freight corridors. Each has segments through named places with a status, plus timeline, sources, a `verified` date and, optionally, `cost_history` (`[{date: "YYYY-MM", amount, note, source: {label, url}}]`, oldest first) | By hand, prompted by the daily news PR |
+| `projects.json` | Expressways and freight corridors. Each has segments through named places with a status, plus timeline, sources, a `verified` date and, optionally, `label` (green status text for a road in use before it is finished, e.g. "Open on trial"; needs `open_km`) and `cost_history` (`[{date: "YYYY-MM", amount, note, source: {label, url}}]`, oldest first) | By hand, prompted by the daily news PR |
 | `metro.json` | 25 city metro systems, km by status and stations (lines for Mumbai, Bengaluru) | By hand |
 | `airports.json` | New airports (`kind: new`) and big new terminals (`kind: terminal`): `opened`, `due`, optional `headline` for the card's status line, `what`, capacity, sources | By hand |
 | `cities.json` | The six 3D cities: area to cut, opening view, metro system | By hand |
