@@ -125,7 +125,7 @@ def photo(p):
     x = p.get("photo")
     if not x:
         return ""
-    return (f'<figure class="lead"><img src="assets/photos/{p["id"]}.webp" alt="{esc(p["n"])}: {esc(x["caption"])}" width="1280" height="800">'
+    return (f'<figure class="lead"><img src="assets/photos/{p["id"]}.webp" srcset="assets/photos/{p["id"]}-s.webp 640w, assets/photos/{p["id"]}.webp 1280w" sizes="(max-width:900px) 94vw, 600px" alt="{esc(p["n"])}: {esc(x["caption"])}" width="1280" height="800">'
             f'<figcaption>{esc(x["caption"])}. Photo: {esc(x["by"])}. <a href="{esc(x["license_url"])}">{esc(x["license"])}</a>. '
             f'<a href="{esc(x["source"])}">Source</a></figcaption></figure>')
 

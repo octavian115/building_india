@@ -6,7 +6,7 @@ sourced progress and deadlines, what opened this year, where the money goes, and
 section on how that building helps India move from lower-middle to upper-middle income.
 
 It is a static site: HTML, CSS, a little JavaScript and JSON data files. No build
-step, no server, no database. It can be hosted free on GitHub Pages or Cloudflare Pages.
+step to run it, no server, no database. It can be hosted free on GitHub Pages or Cloudflare Pages.
 
 ## Run it on your computer
 
@@ -22,6 +22,7 @@ To try the project pages and the 3D cities locally, build them first (the deploy
 
 ```bash
 python3 scripts/build_pages.py      # expressways/<slug>/ ... one page per project, and sitemap.xml
+python3 scripts/pack_geo.py         # data/geo/pack/*.json, smaller copies of the map shapes (optional)
 scripts/build_cities.sh             # data/cities/<id>.pmtiles, needs the pmtiles tool
 npx http-server -p 8000             # the 3D maps need a server that answers byte-range requests
 ```
@@ -106,6 +107,13 @@ llms.txt                 a guide for AI agents to the open data ("agent-ready", 
 | `geo/states.json`, `geo/mask.json` | State outlines and outside-India mask, from DataMeet (CC BY 4.0). In `states.json`, harbours, creeks and lagoons are cut out with OpenStreetMap water (ODbL) by `scripts/cut_coast.py` | `scripts/build_geo.sh` |
 | `geo/routes.json` | Real expressway shapes from OpenStreetMap (ODbL), by status | `scripts/build_routes.py`, monthly PR |
 | `geo/metro.json` | City metro lines in their own colours, by status, and open stations, from OpenStreetMap (ODbL) | `scripts/build_metro.py`, monthly PR |
+
+**Loading order.** Words and numbers come first, the map after. `index.html` holds the home headline and
+starts the small data files (`EARLY`); the page draws as soon as they are in. Only then do the map library
+and the shapes in `geo/` load: the shapes are drawn as a still picture (`sketch()` in `map.js`) until the
+live map is ready. So text must never read `D.states` or `RT` without waiting for `geo()`. The deploy
+workflow packs the shapes to under half the download with `scripts/pack_geo.py` (points unchanged). If a
+state name in `geo/states.json` changes, change `all_states` in `meta.json` too (the data check tells you).
 
 Status codes: `b` built, `u` under construction, `p` proposed. Dates are `YYYY-MM`.
 

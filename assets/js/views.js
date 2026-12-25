@@ -98,11 +98,12 @@ function calc() {
 
 // The top of the home page is the map itself: headline and controls beside it, the year replay under it.
 // On a first visit it plays the build-out once (autoReplay in app.js). Redrawn whole when a filter changes.
+// The headline is written in index.html, so it shows before any script or data arrives.
+const HCOPY = document.querySelector('.hcopy')?.outerHTML || '';
 function homeAtlas() {
   const st = S.state;
   return `<section class="hero" id="atlas"><div class="wrap hgrid">
-   <div class="hcopy"><h1>India is building like there’s no tomorrow.</h1><p class="watch">Watch it happen.</p>
-    <p class="lede">Every expressway, metro line, freight corridor and new airport on one map, with sourced progress and deadlines.</p></div>
+   ${HCOPY}
    <div class="hmap"><div class="mapbox" id="map"></div>
     <div class="yrbox${st ? ' st' : ''}" aria-live="off"><b id="ry">${st ? esc(st) : 'Today'}</b><span id="rk">${nowLine()}</span></div>
     ${replay()}</div>
@@ -356,6 +357,9 @@ function vidBand(p) {
     <figcaption><time datetime="${esc(v.date)}">${dmy(v.date)}</time><b>${esc(v.title)}</b>${v.about ? `<span>${esc(v.about)}</span>` : ''}<a href="${esc(v.channel_url)}" target="_blank" rel="noopener">${esc(v.channel)} on YouTube ›</a></figcaption></figure>`).join('')}</div></div></section>`;
 }
 
+// where the drawn road comes from; known once the map shapes are in (app.js fills #shp then)
+const shapeNote = p => !D.states ? 'Passes through' : RT[p.id]?.some(f => !f.properties.a) ? 'Road shape from OpenStreetMap; faint straight lines mark stretches not mapped there yet. Passes through' : 'Approximate alignment through';
+
 function projView(p) {
   const C = CAT[p.c], on = FOL.includes(p.id);
   const facts = p.c === 'me' ? [[fmt(p.b) + ' km', 'in service'], [p.s, 'stations open'], [fmt(p.u) + ' km', 'under construction'], [fmt(p.p) + ' km', 'approved or proposed']]
@@ -377,7 +381,7 @@ function projView(p) {
    <div class="pfacts"><div class="facts">${facts.map(([b, s]) => `<div><b>${esc(b)}</b><span>${s}</span></div>`).join('')}</div>
    ${p.st !== 'p' && p.c !== 'ai' ? `<div class="pbar">${stack(split(p))}</div>` : ''}</div></div>
    ${p.c === 'me' ? (p.note ? `<p class="callout">${esc(p.note)}</p>` : '') : `<div class="two pmap"><div><div class="mapbox" id="map"></div></div>
-    <div>${p.note ? `<h2>Where it stands</h2><p class="pnote">${esc(p.note)}</p>` : ''}<p class="note" style="margin-top:8px">${p.segs ? (RT[p.id]?.some(f => !f.properties.a) ? 'Road shape from OpenStreetMap; faint straight lines mark stretches not mapped there yet. Passes through ' : 'Approximate alignment through ') + esc(places.join(', ')) + '. Lengths by section are scaled to the official total. Blue lines are the other expressways that are open or being built, so you can see what this one connects to; click one to open its page.' : 'The pin marks the airport. Blue lines are the expressways nearby that are open or being built.'}</p></div></div>`}</div></section>
+    <div>${p.note ? `<h2>Where it stands</h2><p class="pnote">${esc(p.note)}</p>` : ''}<p class="note" style="margin-top:8px">${p.segs ? `<span id="shp">${shapeNote(p)}</span> ` + esc(places.join(', ')) + '. Lengths by section are scaled to the official total. Blue lines are the other expressways that are open or being built, so you can see what this one connects to; click one to open its page.' : 'The pin marks the airport. Blue lines are the expressways nearby that are open or being built.'}</p></div></div>`}</div></section>
   ${p.c === 'me' ? metroNet(p) : ''}<section class="band"><div class="wrap${rows ? ' two even' : ''}"><div><h2 style="margin-bottom:14px">Timeline</h2><ol class="tl">${tl.map(([d, t, s]) => `<li class="${s}"><time>${esc(d)}</time><i></i><span>${esc(t)}</span></li>`).join('')}</ol>${costHistory(p)}</div>
    ${rows ? `<div><h2 style="margin-bottom:14px">${p.lines ? 'Lines' : 'Sections'}</h2><div class="scroll"><table><thead><tr>${p.lines ? '<th>Line</th><th class="n">Open km</th><th class="n">Building</th><th class="n">Proposed</th><th class="n">Stations</th>' : '<th>Section</th><th class="n">Length</th><th>Status</th>'}</tr></thead><tbody>${rows}</tbody></table></div></div>` : ''}</div></section>
   ${vidBand(p)}

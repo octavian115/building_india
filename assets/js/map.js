@@ -12,6 +12,13 @@ let LMAP = null, OBS = [], PM_READY = false;
 const segLL = g => g.pts.map(c => [c.lat, c.lon]); // also used by views.js
 const VB = 'assets/vendor/basemaps/';
 const ABS = p => new URL(p, document.baseURI).href; // project pages set <base href="../../">
+// The map library (and, for street maps, the tile reader and street style) is big, so it loads only when a map is wanted.
+// Tags go first in <head>, so the library's stylesheet stays ahead of site.css, which overrides it.
+const addTag = (tag, props) => new Promise((ok, no) => { const e = Object.assign(document.createElement(tag), props); e.onload = ok; e.onerror = () => { e.remove(); no(new Error('could not load ' + (props.src || props.href))); }; document.head.prepend(e); });
+const TAGS = {}, once = (url, tag, props) => TAGS[url] || (TAGS[url] = addTag(tag, props).catch(e => { delete TAGS[url]; throw e; }));
+const script = src => once(src, 'script', { src });
+const mapLib = streets => Promise.all([once('css', 'link', { rel: 'stylesheet', href: 'assets/vendor/maplibre/maplibre-gl.css' }), script('assets/vendor/maplibre/maplibre-gl.js'),
+  ...(streets ? [script('assets/vendor/pmtiles/pmtiles.js'), script(VB + 'basemaps.js')] : [])]);
 const hasBase = () => !!(SITE.tiles && window.pmtiles && window.basemaps);
 
 function cssColours() { // MapLibre needs real colours, so read the CSS variables once
@@ -50,10 +57,45 @@ function baseStyle(K) {
 const fc = features => ({ type: 'FeatureCollection', features });
 const pt = (lon, lat, properties) => ({ type: 'Feature', properties, geometry: { type: 'Point', coordinates: [lon, lat] } });
 
-// o: {cats, state, show, focus, box, onState, lines, cityZoom}
+// Put a map in a box. The library and the shapes download together; whichever way round they arrive, the shapes are
+// first drawn as a still picture in the same place (sketch), and the live map takes over once it is ready.
+// o: {cats, state, show, focus, box, onState, lines, cityZoom, onReady}
 function mapInto(fig, o) {
+  fig.innerHTML = '<div class="lm"></div><div class="sketch"><p class="note">Loading the map…</p></div>';
+  const el = fig.firstChild, cover = el.nextSibling;
+  const drawn = geo().then(() => { if (el.isConnected) sketch(cover, o); });
+  Promise.all([mapLib(!!SITE.tiles), drawn]).then(() => { if (el.isConnected) liveMap(el, cover, o); }).catch(e => {
+    console.error('map', e); if (!el.isConnected) return;
+    const n = document.createElement('p'); n.className = 'mapnote'; n.textContent = 'The live map could not load. Reload the page to try again.';
+    cover.querySelector('p')?.remove(); fig.append(n);
+  });
+}
+
+// the box a map opens on: [[west, south], [east, north]], and the space kept around it
+function frameOf(o) {
+  if (o.box) return { bb: [[o.box[0][1], o.box[0][0]], [o.box[1][1], o.box[1][0]]], pad: 24 };
+  const f = o.state && D.states.features.find(f => f.properties.st_nm === o.state);
+  return f ? { bb: bboxOf(f.geometry), pad: 24 } : { bb: IND, pad: 18 };
+}
+
+// A still picture of the states and routes, placed exactly where the live map will draw them (same Mercator projection and frame).
+function sketch(cover, o) {
+  const w = cover.clientWidth, h = cover.clientHeight, { bb, pad } = frameOf(o); if (!w || !h) return;
+  const mx = lon => lon * D2R, my = lat => -Math.log(Math.tan(Math.PI / 4 + lat * D2R / 2));
+  const x0 = mx(bb[0][0]), x1 = mx(bb[1][0]), y0 = my(bb[1][1]), y1 = my(bb[0][1]), k = Math.min((w - 2 * pad) / (x1 - x0), (h - 2 * pad) / (y1 - y0));
+  const X = lon => w / 2 + (mx(lon) - (x0 + x1) / 2) * k, Y = lat => h / 2 + (my(lat) - (y0 + y1) / 2) * k;
+  const path = pts => { let d = '', lx = 1e9, ly = 1e9; pts.forEach(([a, b], i) => { const x = X(a), y = Y(b); if (i && i < pts.length - 1 && Math.abs(x - lx) + Math.abs(y - ly) < 1.2) return; d += (d ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1); lx = x; ly = y; }); return d; };
+  const parts = g => g.type === 'LineString' ? [g.coordinates] : g.type === 'MultiPolygon' ? g.coordinates.flat() : g.coordinates;
+  let s = D.states.features.map(f => `<path class="${o.state && f.properties.st_nm !== o.state ? 'dim' : 'land'}" d="${parts(f.geometry).map(r => path(r) + 'Z').join('')}"/>`).join('');
+  const ps = ALL.filter(p => p.segs && o.cats.includes(p.c) && (!o.focus || p.id === o.focus));
+  // rough lines (road not in OpenStreetMap yet) first and fainter, as on the live map
+  const lines = (p, st, rough) => RT[p.id] ? RT[p.id].filter(f => f.properties.s === st && !!f.properties.a === rough).flatMap(f => parts(f.geometry)) : rough ? p.segs.filter(g => g.s === st).map(g => g.pts.map(c => [c.lon, c.lat])) : [];
+  for (const rough of [true, false]) for (const st of ['p', 'u', 'b']) if (o.show[st]) s += `<path class="${st}${rough ? ' rough' : ''}" d="${ps.flatMap(p => lines(p, st, rough)).map(path).join('')}"/>`;
+  cover.innerHTML = `<svg viewBox="0 0 ${w} ${h}" aria-hidden="true">${s}</svg>`;
+}
+
+function liveMap(el, cover, o) {
   const K = cssColours(), base = hasBase();
-  fig.innerHTML = '<div class="lm"></div>'; const el = fig.firstChild;
   const map = new maplibregl.Map({
     container: el, style: baseStyle(K), bounds: IND, fitBoundsOptions: { padding: 18 },
     minZoom: 2.5, maxZoom: base ? 17 : o.lines ? 13 : 11, maxBounds: [[45, -12], [121, 50]],
@@ -69,8 +111,10 @@ function mapInto(fig, o) {
     // on phones keep the credits folded behind the ⓘ button so they don't cover the map
     if (el.clientWidth < 640) el.querySelector('.maplibregl-ctrl-attrib')?.classList.remove('maplibregl-compact-show');
     // 1. dim everything outside India's official boundary (hides foreign labels and borders too)
-    map.addSource('mask', { type: 'geojson', data: ABS(DATA_BASE + 'geo/mask.json') });
-    map.addLayer({ id: 'mask', type: 'fill', source: 'mask', paint: { 'fill-color': K.map } });
+    if (base) { // without a base map there is nothing out there to hide
+      map.addSource('mask', { type: 'geojson', data: ABS(DATA_BASE + 'geo/mask.json') });
+      map.addLayer({ id: 'mask', type: 'fill', source: 'mask', paint: { 'fill-color': K.map } });
+    }
 
     // 2. states: solid fills without a base map, a light veil with one; outlines; hover
     map.addSource('st', { type: 'geojson', data: D.states, promoteId: 'st_nm' });
@@ -227,13 +271,14 @@ function mapInto(fig, o) {
     });
 
     // frame the view: a project's route, a chosen state, or all of India
-    let bb = null;
-    if (o.box) bb = [[o.box[0][1], o.box[0][0]], [o.box[1][1], o.box[1][0]]];
-    else if (o.state) { const f = D.states.features.find(f => f.properties.st_nm === o.state); if (f) bb = bboxOf(f.geometry); }
-    if (bb) map.fitBounds(bb, { padding: 24, duration: 0, maxZoom: 11 });
+    const { bb, pad } = frameOf(o);
+    if (bb !== IND) map.fitBounds(bb, { padding: pad, duration: 0, maxZoom: 11 });
+
+    // the live map is on screen: take the still picture away
+    let done = false; const ready = () => { if (done || LMAP !== map) return; done = true; cover.remove(); if (o.onReady) o.onReady(map); };
+    map.once('idle', ready); setTimeout(ready, 4000);
   });
   const ro = new ResizeObserver(() => map.resize()); ro.observe(el); OBS.push(ro);
-  return map;
 }
 
 // Project pages: every other expressway that is open or being built, drawn thin and pale blue behind the project,

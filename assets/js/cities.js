@@ -15,20 +15,28 @@ function cityProjects(c) {
   return out;
 }
 
+// needs the road shapes, so on a first visit the list fills in with the map (mountCity)
+const cityList = c => !D.states ? '<p class="note">Loading…</p>' : cityProjects(c).map(p => `<a href="${purl(p)}"><b>${esc(p.n)}</b>${pillOf(p)}</a>`).join('') || '<p class="note">None in this part of the city yet.</p>';
+
 function citiesView(id) {
   const cs = CITIES(); if (!cs.length) return '<div class="wrap band">The city list could not load.</div>';
-  const c = cs.find(x => x.id === id) || cs[0], ps = cityProjects(c);
+  const c = cs.find(x => x.id === id) || cs[0];
   return `<section class="band"><div class="wrap"><div class="hd2"><div><h1>India's cities in 3D</h1><p>Tilt and turn each city, with the projects we track drawn on top. Right-drag or use two fingers to tilt and turn.</p></div></div>
    <div class="cities" role="tablist" aria-label="Choose a city">${cs.map(x => `<a role="tab" href="#city-${x.id}" aria-selected="${x === c}">${esc(x.name)}</a>`).join('')}</div>
    <div class="atlas"><div class="mapbox city" id="map3d"></div><aside class="legend"><div><span class="note">3D city</span><h3>${esc(c.name)}</h3></div>
     <div class="cbtn"><button class="btn" id="spin">Fly around</button><button class="btn" id="flat">Flat view</button></div>
-    <div><span class="note">Projects we track here</span><div class="mix" style="margin-top:8px">${ps.map(p => `<a href="${purl(p)}"><b>${esc(p.n)}</b>${pillOf(p)}</a>`).join('') || '<p class="note">None in this part of the city yet.</p>'}</div></div>
+    <div><span class="note">Projects we track here</span><div class="mix" id="cprj" style="margin-top:8px">${cityList(c)}</div></div>
     <p class="note">Buildings: © OpenStreetMap contributors, via Protomaps. Only a small share of buildings in India have a recorded height; the rest are shown at an illustrative 7 to 19 m. Lines: lit is open, dashed is being built.</p></aside></div></div></section>`;
 }
 
 function mountCity(id) {
-  const fig = $('map3d'); if (!fig || !window.maplibregl) return;
-  const cs = CITIES(), c = cs.find(x => x.id === id) || cs[0]; if (!c) return;
+  const fig = $('map3d'), cs = CITIES(), c = cs.find(x => x.id === id) || cs[0]; if (!fig || !c) return;
+  geo().catch(() => {}).then(() => { if (fig.isConnected && D.states) $('cprj').innerHTML = cityList(c); });
+  Promise.all([mapLib(true), geo().catch(() => {})]).then(() => { if (fig.isConnected) cityMap(fig, c); }).catch(e => {
+    console.error('3D map', e); if (fig.isConnected) fig.innerHTML = '<p class="mapnote">The 3D map could not load. Reload the page to try again.</p>'; });
+}
+
+function cityMap(fig, c) {
   const K = cssColours(), b = c.bbox, pad = .03;
   if (!PM_READY && window.pmtiles) { maplibregl.addProtocol('pmtiles', new pmtiles.Protocol().tile); PM_READY = true; }
   const style = { version: 8, glyphs: ABS(VB + 'fonts/') + '{fontstack}/{range}.pbf', sprite: ABS(VB + 'sprites/dark'),
