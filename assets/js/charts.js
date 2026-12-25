@@ -54,6 +54,7 @@ const CH = {
   // metro lines in their own colours, or an airport's place in its state. Metro lines load after the page, so
   // the svg carries data-net and paintNets() swaps in the drawing. thumb: small, no names.
   map(p, { w = 320, h = 180, thumb = false, net = null } = {}) {
+    if (!D.states) return `<svg viewBox="0 0 ${w} ${h}" aria-hidden="true" data-card="${p.id}" data-w="${w}" data-h="${h}"${thumb ? ' data-thumb="1"' : ''}><rect width="${w}" height="${h}" fill="#000"/></svg>`; // shapes still loading: paintCards() draws it
     const col = { b: '#7fe3a5', u: '#ffad5c', p: '#98a2ad' }, k = thumb ? 1.6 : 1; // k: heavier strokes when small
     let lines = [], frame = [];
     if (p.segs) {
@@ -95,4 +96,9 @@ const CH = {
 // an aeroplane seen from above, in a 24 x 24 box (map pins, cards)
 const PLANE = 'M12 1.5L13.6 4V9.2L22.5 14.6V16.8L13.6 14V18.6L16.2 20.6V22.4L12 21.2L7.8 22.4V20.6L10.4 18.6V14L1.5 16.8V14.6L10.4 9.2V4Z';
 const stBox = f => f._box || (f._box = bboxOf(f.geometry));
+// draw the cards that were waiting for the map shapes, then the metro ones
+const paintCards = () => {
+  if (!document.querySelector('[data-card]')) return paintNets();
+  geo().then(() => { document.querySelectorAll('[data-card]').forEach(e => { const d = e.dataset; e.outerHTML = CH.map(BY[d.card], { w: +d.w, h: +d.h, thumb: !!d.thumb }); }); paintNets(); }).catch(() => {}); // cards stay plain
+};
 const paintNets = () => { if (document.querySelector('[data-net]')) metroGeo().then(g => { if (g) document.querySelectorAll('[data-net]').forEach(e => { e.outerHTML = CH.map(BY[e.dataset.net], { net: g.features }); }); }); };

@@ -184,6 +184,11 @@ def main():
     if not t["lmic_min"] < t["umic_min"] < t["high_min"]:
         err("macro", "income thresholds out of order")
 
+    # the page lists states from meta.json before the outlines load, so the names must match
+    outlines = json.loads((ROOT / "geo" / "states.json").read_text(encoding="utf-8"))
+    if meta.get("all_states") != sorted(f["properties"]["st_nm"] for f in outlines["features"]):
+        err("meta.all_states", "must be the sorted state names in geo/states.json")
+
     # city metro lines (scripts/build_metro.py), optional
     mg = ROOT / "geo" / "metro.json"
     if mg.exists():

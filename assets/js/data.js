@@ -1,9 +1,11 @@
 /* data.js: load the JSON files in /data and turn them into one list of projects (ALL)
-   with kilometres split by state and status. Shared helpers live here too. */
+   with kilometres split by state and status. Shared helpers live here too.
+   Loading order: the small text files start downloading in the <head> of index.html (EARLY) and are
+   all the words and numbers need. The big map shapes (geo()) come after the page is on screen. */
 'use strict';
 const DATA_BASE = 'data/';
 const NC = { cache: 'no-cache' }; // check data files with the server on every visit (cheap 304 when unchanged) so updates show at once
-const D = {}; // raw files: meta, places, projects, metro, airports, news, macro, states (geo)
+const D = {}; // raw files: meta, places, projects, metro, airports, news, macro; states (geo) once geo() is done
 let ALL = [], BY = {}, RT = {}, STATES = [], SN = {}, CAT = {}, PL = {}, PH = {}; // PH: project id -> its photo
 const LBL = { b: 'Built', u: 'Under construction', p: 'Proposed' };
 const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -24,24 +26,39 @@ const purl = p => CAT[p.c].slug + '/' + p.slug + '/';
 const monthsFromNow = ym => { if (!ym) return Infinity; const [y, m] = ym.split('-').map(Number); return (y - TODAY.getFullYear()) * 12 + (m - 1 - TODAY.getMonth()); };
 
 async function loadAll() {
-  const files = ['meta', 'places', 'projects', 'metro', 'airports', 'news', 'macro', 'geo/states'];
-  const got = await Promise.all(files.map(f => fetch(DATA_BASE + f + '.json', NC).then(r => { if (!r.ok) throw new Error(f + ' ' + r.status); return r.json(); })));
-  files.forEach((f, i) => D[f.replace('geo/', '')] = got[i]);
-  // real road shapes from OpenStreetMap (scripts/build_routes.py); optional, maps fall back to straight lines
-  D.routes = await fetch(DATA_BASE + 'geo/routes.json', NC).then(r => r.ok ? r.json() : null).catch(() => null);
-  // creator videos shown on project pages; optional
-  D.videos = await fetch(DATA_BASE + 'videos.json', NC).then(r => r.ok ? r.json() : null).catch(() => null);
-  // one photo per project (data/photos.json, pictures in assets/photos); optional, cards fall back to the map drawing
-  D.photos = await fetch(DATA_BASE + 'photos.json', NC).then(r => r.ok ? r.json() : null).catch(() => null);
+  const need = ['meta', 'places', 'projects', 'metro', 'airports', 'news', 'macro'];
+  // optional: creator videos on project pages; one photo per project (pictures in assets/photos, cards fall back
+  // to the map drawing); the list of 3D cities
+  const extra = ['videos', 'photos', 'cities'];
+  await Promise.all([...need.map(async f => { D[f] = await EARLY[f]; }), ...extra.map(async f => { D[f] = await EARLY[f].catch(() => null); })]);
   PH = Object.fromEntries((D.photos?.items || []).map(x => [x.project, x]));
-  D.cities = await fetch(DATA_BASE + 'cities.json', NC).then(r => r.ok ? r.json() : null).catch(() => null);
   derive();
 }
+
+// Map shapes. On the live site they come packed (data/geo/pack, made at deploy time by scripts/pack_geo.py, less than
+// half the download): coordinates are whole numbers, each point the step from the one before. Without packs, the plain files.
+async function shapes(name) {
+  let r = await fetch(DATA_BASE + 'geo/pack/' + name + '.json', NC);
+  if (!r.ok) r = await fetch(DATA_BASE + 'geo/' + name + '.json', NC);
+  if (!r.ok) throw new Error(name + ' ' + r.status);
+  const g = await r.json(), k = g.pack; if (!k) return g;
+  const line = a => { const out = []; for (let i = 0, x = 0, y = 0; i < a.length; i += 2) out.push([(x += a[i]) / k, (y += a[i + 1]) / k]); return out; };
+  const walk = c => typeof c[0] === 'number' ? line(c) : c.map(walk);
+  for (const f of g.features) if (f.geometry.type !== 'Point') f.geometry.coordinates = walk(f.geometry.coordinates);
+  return g;
+}
+// state outlines (needed by every map) and the real road shapes from OpenStreetMap (scripts/build_routes.py;
+// optional, maps fall back to straight lines). Loaded once, after the text; a failed try can be repeated.
+let GEO = null;
+const geo = () => GEO || (GEO = Promise.all([shapes('states'), shapes('routes').catch(() => null)]).then(([s, r]) => {
+  for (const f of r?.features || []) (RT[f.properties.id] ||= []).push(f);
+  D.states = s;
+}).catch(e => { GEO = null; throw e; }));
 
 function derive() {
   SN = D.meta.states; PL = D.places.places;
   CAT = {}; for (const [k, v] of Object.entries(D.meta.categories)) CAT[k] = v;
-  STATES = D.states.features.map(f => f.properties.st_nm).sort();
+  STATES = D.meta.all_states;
   ALL = [];
   // linear projects: expressways and freight corridors
   for (const r of D.projects.projects) {
@@ -72,12 +89,11 @@ function derive() {
   }
   BY = {}; const seen = {};
   for (const p of ALL) { BY[p.id] = p; let sl = slugify(p.n) || p.id; if (seen[CAT[p.c].slug + sl]) sl += '-' + p.id; seen[CAT[p.c].slug + sl] = 1; p.slug = sl; }
-  RT = {}; for (const f of D.routes?.features || []) (RT[f.properties.id] ||= []).push(f);
 }
 
 // City metro lines (scripts/build_metro.py), loaded only when a page draws them. null if missing.
 let MGEO = null;
-const metroGeo = () => MGEO || (MGEO = fetch(DATA_BASE + 'geo/metro.json', NC).then(r => r.ok ? r.json() : null).catch(() => null));
+const metroGeo = () => MGEO || (MGEO = shapes('metro').catch(() => null));
 
 // Years for the replay map: approval, start of works, and first opening (from the timeline).
 const YR = s => { const m = String(s ?? '').match(/(19|20)\d\d/); return m ? +m[0] : null; };

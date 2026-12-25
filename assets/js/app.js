@@ -70,7 +70,8 @@ function render() {
   else if (h === 'privacy') { cur = ''; main.innerHTML = privacyView(); document.title = 'Privacy · Building India'; }
   else if (HOME_ANCHORS.includes(h)) { cur = 'home'; renderHome(); setTimeout(() => goAnchor(h, 'auto'), 50); return; }
   else { cur = 'home'; renderHome(); return; }
-  renderNav(cur); mountMap(map); paintNets();
+  renderNav(cur); mountMap(map); paintCards();
+  if (CUR && $('shp') && !D.states) { const id = CUR; geo().then(() => { if (CUR === id) $('shp').textContent = shapeNote(BY[id]); }).catch(() => {}); }
   if (CUR && BY[CUR].c === 'me') metroGeo().then(g => { const el = $('mlg'); if (el && CUR) el.innerHTML = metroLegend(BY[CUR], g); });
 }
 // sections of the home page that have their own link; #calc opens the folded calculator
@@ -79,7 +80,7 @@ function goAnchor(h, behavior) { const el = $(h); if (!el) return; if (h === 'ca
 function renderHome() {
   $('main').innerHTML = home(); document.title = 'Building India · Track every expressway, metro and new airport';
   renderNav('home'); results(); wireMoney(); wireCalc();
-  mountHome(); paintNets(); autoReplay();
+  mountHome(); paintCards();
   const mk = $('mk'); if (mk) requestAnimationFrame(() => requestAnimationFrame(() => { mk.style.left = mk.dataset.to; }));
 }
 // redraw only the atlas section, so the page does not jump back to the top
@@ -89,7 +90,7 @@ function refreshAtlas() {
   if (LMAP) { LMAP.remove(); LMAP = null; }
   a.outerHTML = homeAtlas(); results(); mountHome();
 }
-const mountHome = () => mountMap({ cats: S.cats, state: S.state, show: S.show, home: true, onState: n => { S.state = S.state === n ? '' : n; refreshAtlas(); } });
+const mountHome = () => mountMap({ cats: S.cats, state: S.state, show: S.show, home: true, onReady: startReplay, onState: n => { S.state = S.state === n ? '' : n; refreshAtlas(); } });
 function mountMap(o) {
   const fig = $('map'); if (!fig || !o) return;
   mapInto(fig, o);
@@ -145,17 +146,24 @@ function playReplay(from, ms) {
   RPT = setInterval(() => { y++; if (!$('rr')) return stopReplay(); setReplay(y); if (y >= +r.max) stopReplay(); }, ms);
 }
 // The first time the home page opens, play the build-out once. Not with reduced motion, a deep link or a state chosen.
-let AUTO = false;
-function autoReplay() {
-  if (AUTO || S.state || location.hash.length > 1 && location.hash !== '#home' || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  AUTO = true; const m = LMAP; if (!m) return;
-  m.on('load', () => { if (LMAP === m && scrollY < 200 && !RPT && +$('rr').value === RY1) playReplay(RY0, 420); });
+// Runs when the live map is ready; Play pressed or a year chosen while it was still loading (WANT) takes effect then.
+let AUTO = false, WANT = false;
+function startReplay() {
+  const r = $('rr'); if (!r || RPT) return;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, first = !AUTO; AUTO = true;
+  if (WANT) { WANT = false; pressPlay(); }
+  else if (+r.value < +r.max) setReplay(+r.value);
+  else if (first && !S.state && (location.hash.length < 2 || location.hash === '#home') && !calm && scrollY < 200) playReplay(RY0, 420);
 }
-function stopReplay() { if (RPT) { clearInterval(RPT); RPT = 0; const b = $('rplay'); if (b) b.textContent = 'Play'; } }
+function pressPlay() {
+  const r = $('rr'); playReplay(+r.value >= +r.max ? +r.min : +r.value, matchMedia('(prefers-reduced-motion: reduce)').matches ? 1400 : 800);
+}
+function stopReplay() { if (RPT || WANT) { clearInterval(RPT); RPT = 0; WANT = false; const b = $('rplay'); if (b) b.textContent = 'Play'; } }
 document.addEventListener('click', e => {
   if (!e.target.closest('#rplay')) return;
   if (RPT) return stopReplay();
-  const r = $('rr'); playReplay(+r.value >= +r.max ? +r.min : +r.value, matchMedia('(prefers-reduced-motion: reduce)').matches ? 1400 : 800);
+  if (!LMAP || !LMAP.biYear) { WANT = !WANT; $('rplay').textContent = WANT ? 'Loading…' : 'Play'; return; } // starts by itself once the map is in
+  pressPlay();
 });
 document.addEventListener('submit', e => { e.preventDefault(); const a = document.querySelector('#res a'); if (a) location.href = a.href; });
 addEventListener('hashchange', () => { const h = location.hash.slice(1); S.q = ''; S.f = ''; S.all = false; if (HOME_ANCHORS.includes(h) && onHome()) { goAnchor(h, 'smooth'); return; } render(); scrollTo(0, 0); });
