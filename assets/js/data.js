@@ -62,7 +62,7 @@ function derive() {
   ALL = [];
   // linear projects: expressways and freight corridors
   for (const r of D.projects.projects) {
-    const p = { id: r.id, c: r.category, n: r.name, km: r.length_km, cost: r.cost, ag: r.agency, y: [r.approved, r.started], due: r.due, open: r.opening, pr: r.progress ?? 0, f: r.featured, tl: r.timeline, note: r.note, src: r.sources || [], ver: r.verified, ch: r.cost_history || null };
+    const p = { id: r.id, c: r.category, n: r.name, km: r.length_km, cost: r.cost, ag: r.agency, y: [r.approved, r.started], due: r.due, open: r.opening, pr: r.progress ?? 0, f: r.featured, tl: r.timeline, note: r.note, src: r.sources || [], ver: r.verified, ch: r.cost_history || null, lb: r.label || null };
     let raw = 0;
     p.segs = r.segments.map(s => { const pts = s.via.map(k => PL[k]); let d = 0; for (let i = 1; i < pts.length; i++) d += hav(pts[i - 1], pts[i]); raw += d; return { s: s.status, k: s.via, pts, d }; });
     const f = (p.km || raw) / (raw || 1); if (!p.km) p.km = raw;

@@ -73,6 +73,8 @@ def main():
                 err(w, f"{f} must be YYYY-MM, got {p[f]}")
         if not 0 <= (p.get("progress") or 0) <= 100:
             err(w, "progress must be 0-100")
+        if p.get("label") and not p.get("open_km"):
+            err(w, "label is only for a road that is partly open, so it needs open_km")
         if p.get("verified") and not YMD.match(p["verified"]):
             err(w, "verified must be YYYY-MM-DD")
         if p.get("verified") and not p.get("sources"):

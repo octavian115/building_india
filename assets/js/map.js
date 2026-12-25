@@ -319,7 +319,7 @@ function contextLayers(map, o) {
 // the key under a project page's map: this project in colour, the rest of the network in blue, and a switch to hide it
 function contextKey(fig, p) {
   const k = document.createElement('div'); k.className = 'cxkey';
-  const sw = p.segs ? `<i class="sw ${p.st}"></i>` : `<i class="sw pin ${p.st}"></i>`;
+  const sw = p.segs ? `<i class="sw ${p.lb ? 'b' : p.st}"></i>` : `<i class="sw pin ${p.st}"></i>`;
   const o = p.c === 'ex' ? 'Other expressways' : 'Expressways';
   k.innerHTML = `<div>${sw}<b>${esc(p.short || p.n)}</b></div><div><i class="sw cx"></i>${o}, open</div><div><i class="sw cx u"></i>${o}, being built</div>
     <button type="button" aria-pressed="true">Hide ${o.toLowerCase()}</button>`;
