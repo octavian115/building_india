@@ -29,7 +29,8 @@ if (SITE.cfToken) {
   const s = document.createElement('script');
   s.type = 'module'; // as in Cloudflare's own snippet
   s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
-  // spa: true lets Cloudflare also count moves inside the site, not only full page loads
+  // spa: true also counts moves inside the site (#metro, #p-dme ...), but Cloudflare drops the # part,
+  // so they add to the views of the page the visitor started on
   s.setAttribute('data-cf-beacon', JSON.stringify({ token: SITE.cfToken, spa: true }));
   document.head.append(s);
 }
