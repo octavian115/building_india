@@ -18,18 +18,19 @@ const SITE = {
   // Cloudflare Web Analytics token: dash.cloudflare.com → Analytics & Logs → Web Analytics →
   // Add a site → copy the token from the snippet. Not needed if you host on Cloudflare Pages
   // and switch Web Analytics on there (it is added automatically).
-  cfToken: '',
+  cfToken: 'cc216dd19dbf4ad58fc38af69927f97f',
   // Shown in the footer and on the Terms page.
   since: 2026,
-  updated: '16 December 2026', // date of the last change to the Privacy and Terms pages
+  updated: '26 December 2026', // date of the last change to the Privacy and Terms pages
 };
 
 // Privacy-friendly visit counts: no cookies, no personal data, nothing loads until a token is set.
 if (SITE.cfToken) {
   const s = document.createElement('script');
-  s.defer = true;
+  s.type = 'module'; // as in Cloudflare's own snippet
   s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
-  // spa: true counts every move between pages (#metro, #p-dme ...) as a page view
+  // spa: true also counts moves inside the site (#metro, #p-dme ...), but Cloudflare drops the # part,
+  // so they add to the views of the page the visitor started on
   s.setAttribute('data-cf-beacon', JSON.stringify({ token: SITE.cfToken, spa: true }));
   document.head.append(s);
 }
