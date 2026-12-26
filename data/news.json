@@ -1,13 +1,398 @@
 {
  "_about": "Latest updates. Refreshed by scripts/fetch_news.py; each item links to its source.",
- "updated": "2026-12-25",
+ "updated": "2026-12-26",
  "items": [
+  {
+   "date": "2026-12-26",
+   "project": "haridwarspur",
+   "title": "Delhi-Haridwar travel time to fall to 2.5 hours with 51 km link highway",
+   "url": "https://infra.economictimes.indiatimes.com/news/roads-highways/delhi-haridwar-travel-time-to-fall-to-2-5-hours-with-51-km-link-highway/137054446",
+   "source": "ET Infra"
+  },
+  {
+   "date": "2026-12-26",
+   "project": "jewar",
+   "title": "EPE-Yamuna eway interchange to open faster route to Noida airport from Jan 1",
+   "url": "https://timesofindia.indiatimes.com/city/noida/epe-yamuna-eway-interchange-to-open-faster-route-to-noida-airport-from-jan-1/articleshow/137048697.cms",
+   "source": "The Times of India"
+  },
+  {
+   "date": "2026-12-26",
+   "project": "dme",
+   "title": "'Expressway in Patches': AAP Shares Video of Patchwork On Delhi-Mumbai Expressway",
+   "url": "https://www.lokmattimes.com/mumbai/expressway-in-patches-aap-shares-video-of-patchwork-on-delhi-mumbai-expressway-a517/",
+   "source": "Lokmat Times"
+  },
+  {
+   "date": "2026-12-26",
+   "project": "haridwarspur",
+   "title": "Haridwar Spur opens for trial, cutting Delhi journey time",
+   "url": "https://urbanacres.in/haridwar-spur-opens-for-tria-ua91f21a5655f15a46/",
+   "source": "Urban Acres"
+  },
+  {
+   "date": "2026-12-26",
+   "project": "mpe",
+   "title": "Mumbai-Pune Expressway Accident: 2 Killed, 10 Injured After Bus, Tempo and Car Collide on Pune-Bound Lane",
+   "url": "https://www.lokmattimes.com/mumbai/mumbai-pune-expressway-accident-2-killed-10-injured-after-bus-tempo-and-car-collide-on-pune-bound-lane-a517/",
+   "source": "Lokmat Times"
+  },
+  {
+   "date": "2026-12-26",
+   "project": "samruddhi",
+   "title": "Truck termini plan targets Samruddhi highway safety gaps",
+   "url": "https://urbanacres.in/delayed-truck-termini-plan-t-ua90579c9787686885/",
+   "source": "Urban Acres"
+  },
+  {
+   "date": "2026-12-26",
+   "project": "m-mumbai",
+   "title": "Mumbai Metro Line 4 Trainset: First Driverless Unit Due by Month-End",
+   "url": "https://metrorailnews.in/mumbai-metro-line-4-trainset-arrival/",
+   "source": "Metro Rail News"
+  },
+  {
+   "date": "2026-12-26",
+   "project": "m-chennai",
+   "title": "Chennai Metro To Deploy Four Additional Tunnel Boring Machines Under Rs 140 Crore Agreement With L&T",
+   "url": "https://swarajyamag.com/infrastructure/chennai-metro-to-deploy-four-additional-tunnel-boring-machines-under-rs-140-crore-agreement-with-lt",
+   "source": "Swarajya"
+  },
   {
    "date": "2026-12-25",
    "project": "haridwarspur",
    "title": "Haridwar spur of the Delhi–Dehradun Expressway opens for toll-free trial traffic",
    "url": "https://www.amarujala.com/uttar-pradesh/saharanpur/saharanpur-the-haridwar-halgoya-highway-has-opened-today-vehicles-are-zipping-along-2026-12-25",
    "source": "Amar Ujala"
+  },
+  {
+   "date": "2026-12-25",
+   "project": "haridwarspur",
+   "title": "Delhi to Haridwar in 2.5 hours: How new 51-km Haridwar Spur will cut travel time",
+   "url": "https://indianexpress.com/article/explained/delhi-to-haridwar-spur-highway-reduced-travel-kumbh-mela-11020700/",
+   "source": "The Indian Express"
+  },
+  {
+   "date": "2026-12-25",
+   "project": "dme",
+   "title": "Delhi-Mumbai Expressway: Centre Gives In-Principle Nod For New Interchange To Connect Rajasthan's Dausa-Bandikui Industrial Hub",
+   "url": "https://swarajyamag.com/infrastructure/delhi-mumbai-expressway-centre-gives-in-principle-nod-for-new-interchange-to-connect-rajasthans-dausa-bandikui-industrial-hub",
+   "source": "Swarajya"
+  },
+  {
+   "date": "2026-12-25",
+   "project": "haridwarspur",
+   "title": "Haridwar spur opens for trial traffic, toll-free for now",
+   "url": "https://urbanacres.in/six-lane-haridwar-spur-opens-ua2041d173fbd93dd8/",
+   "source": "Urban Acres"
+  },
+  {
+   "date": "2026-12-25",
+   "project": "dme",
+   "title": "Maharashtra: Vadhavan Port's 32 Km Link To Delhi-Mumbai Expressway And NH-48 Targeted For Completion By April 2029",
+   "url": "https://swarajyamag.com/infrastructure/maharashtra-vadhavan-ports-32-km-link-to-delhi-mumbai-expressway-and-nh-48-targeted-for-completion-by-april-2029",
+   "source": "Swarajya"
+  },
+  {
+   "date": "2026-12-25",
+   "project": "agralko",
+   "title": "Over 15 hurt in sleeper bus accident on Agra-Lucknow expressway",
+   "url": "https://assamtribune.com/national/over-15-hurt-in-sleeper-bus-accident-on-agra-lucknow-expressway-1624366",
+   "source": "The Assam Tribune"
+  },
+  {
+   "date": "2026-12-25",
+   "project": "nsdfc",
+   "title": "Crash involving 2 trailer lorries causes 20km jam on North-South Expressway",
+   "url": "https://www.freemalaysiatoday.com/category/nation/2026/12/25/crash-involving-2-trailer-lorries-causes-20km-jam-on-north-south-expressway",
+   "source": "Free Malaysia Today"
+  },
+  {
+   "date": "2026-12-25",
+   "project": "m-chennai",
+   "title": "Chennai Metro: PM Modi inaugurates Poonamallee-Vadapalani stretch, rides along with TN CM Vijay",
+   "url": "https://ddnews.gov.in/en/chennai-metro-pm-modi-inaugurates-poonamallee-vadapalani-stretch-rides-along-with-tn-cm-vijay/",
+   "source": "DD News"
+  },
+  {
+   "date": "2026-12-25",
+   "project": "m-mumbai",
+   "title": "Mumbai Metro Line 9: Dahisar–Mira-Bhayandar route to open in January 2027; Key details for commuters",
+   "url": "https://www.livemint.com/industry/infrastructure/mumbai-metro-line-9-dahisar-mira-bhayandar-route-to-open-in-january-2027-key-details-for-commuters-11798196588279.html",
+   "source": "Livemint"
+  },
+  {
+   "date": "2026-12-25",
+   "project": "m-mumbai",
+   "title": "Mumbai Metro 4's first of 39 driverless trains rolls out of Alstom's Sri City plant, due in city by Dec-e",
+   "url": "https://timesofindia.indiatimes.com/city/mumbai/mumbai-metro-4s-first-of-39-driverless-trains-rolls-out-of-alstoms-sri-city-plant-due-in-city-by-dec-end-cadbury-junction-gaimukh-stretch-which-is-targeted-for-jan-feb-2027-after-safety-nod-will-run-on-existing-rakes/articleshow/137046397.cms",
+   "source": "The Times of India"
+  },
+  {
+   "date": "2026-12-25",
+   "project": "m-kanpur",
+   "title": "UP Clears Rs. 22.68 bn Kanpur Metro Loop Line",
+   "url": "https://www.constructionworld.in/transport-infrastructure/metro-rail-and-railways-infrastructure/up-clears-rs.-22.68-bn-kanpur-metro-loop-line/102367",
+   "source": "Construction World"
+  },
+  {
+   "date": "2026-12-25",
+   "project": "m-indore",
+   "title": "Indore Metro Priority Corridor-2 inaugurated, network expands to 16 operational stations",
+   "url": "https://ddnews.gov.in/en/indore-metro-priority-corridor-2-inaugurated-network-expands-to-16-operational-stations/",
+   "source": "DD News"
+  },
+  {
+   "date": "2026-12-25",
+   "project": "m-chennai",
+   "title": "Chennai Metro Reduces Poonamallee - Vadapalani Travel Time to Just 30 Minutes",
+   "url": "https://www.livechennai.com/detailnews.asp?catid=133&newsid=84364&nav=p",
+   "source": "LiveChennai"
+  },
+  {
+   "date": "2026-12-25",
+   "project": "m-mumbai",
+   "title": "Mumbai Metro Line 9 Phase 2 Set for January 2027 Opening",
+   "url": "https://urbanacres.in/mumbai-metro-line-9-phase-2-ua9641ba324298f330/",
+   "source": "Urban Acres"
+  },
+  {
+   "date": "2026-12-25",
+   "project": "m-delhi",
+   "title": "Delhi Metro Turns 24 With Special TS01 Train Run",
+   "url": "https://urbanacres.in/delhi-metro-marks-24-years-w-uab6d2c92694b06e16/",
+   "source": "Urban Acres"
+  },
+  {
+   "date": "2026-12-25",
+   "project": "m-vizag",
+   "title": "Andhra CM to embark on two-day visit to Delhi, seek PM’s approval for Vizag Metro, other projects",
+   "url": "https://ddnews.gov.in/en/andhra-cm-to-embark-on-two-day-visit-to-delhi-seek-pms-approval-for-vizag-metro-other-projects/",
+   "source": "DD News"
+  },
+  {
+   "date": "2026-12-25",
+   "project": "m-ahmedabad",
+   "title": "Cabinet approves Ahmedabad Metro extension from GIFT City to Shahpur",
+   "url": "https://ddnews.gov.in/en/cabinet-approves-ahmedabad-metro-extension-from-gift-city-to-shahpur/",
+   "source": "DD News"
+  },
+  {
+   "date": "2026-12-25",
+   "project": "m-hyderabad",
+   "title": "Telangana CM Revanth Reddy urges Centre to approve Hyderabad Metro Phase-2 immediately; requests allocation of funds for urban development",
+   "url": "https://www.indiasnews.net/news/279523036/telangana-cm-revanth-reddy-urges-centre-to-approve-hyderabad-metro-phase-2-immediately-requests-allocation-of-funds-for-urban-development",
+   "source": "India's News.Net"
+  },
+  {
+   "date": "2026-12-25",
+   "project": "bom-t1",
+   "title": "Mumbai Airport To Keep All Its Flights As Adani Group Agrees To Phased Terminal 1 Rebuild, Says Fadnavis",
+   "url": "https://swarajyamag.com/news-brief/mumbai-airport-to-keep-all-its-flights-as-adani-group-agrees-to-phased-terminal-1-rebuild-says-fadnavis",
+   "source": "Swarajya"
+  },
+  {
+   "date": "2026-12-25",
+   "project": "bom-t1",
+   "title": "Foreign airlines' operations to continue at Mumbai Airport",
+   "url": "https://m.economictimes.com/industry/transportation/airlines-/-aviation/foreign-airlines-operations-to-continue-at-mumbai-airport/articleshow/137026547.cms",
+   "source": "The Economic Times"
+  },
+  {
+   "date": "2026-12-25",
+   "project": "bom-t1",
+   "title": "Mumbai airport T1 revamp: Fadnavis rules out shifting international flights to Navi Mumbai",
+   "url": "https://www.moneycontrol.com/news/business/mumbai-airport-t1-revamp-fadnavis-rules-out-shifting-international-flights-to-navi-mumbai-14111314.html",
+   "source": "Moneycontrol.com"
+  },
+  {
+   "date": "2026-12-25",
+   "project": "bom-t1",
+   "title": "Mumbai airport’s T1 to be redeveloped in phases, says CM Devendra Fadnavis; portion of existing terminal",
+   "url": "https://timesofindia.indiatimes.com/city/mumbai/mumbai-airports-t1-to-be-redeveloped-in-phases-says-cm-devendra-fadnavis-portion-of-existing-terminal-to-be-operational-throughout/articleshow/137018739.cms",
+   "source": "The Times of India"
+  },
+  {
+   "date": "2026-12-25",
+   "project": "ganga",
+   "title": "UP govt plans 30-min connectivity between Greater Noida, Ganga Expressway",
+   "url": "https://ddnews.gov.in/en/up-govt-plans-30-min-connectivity-between-greater-noida-ganga-expressway/",
+   "source": "DD News"
+  },
+  {
+   "date": "2026-12-25",
+   "project": "haridwarspur",
+   "title": "Travel time between Delhi & Haridwar cut to 2.5 hrs, NHAI opens 50-km spur from Dehradun Eway",
+   "url": "https://timesofindia.indiatimes.com/india/travel-time-between-delhi-haridwar-cut-to-2-5-hrs-nhai-opens-50-km-spur-from-dehradun-eway/articleshow/137036531.cms",
+   "source": "The Times of India"
+  },
+  {
+   "date": "2026-12-24",
+   "project": "bce",
+   "title": "Bengaluru To Chennai In 3 Hours? Here’s What We Know About The 263 Km Expressway",
+   "url": "https://curlytales.com/india/trending/bengaluru-to-chennai-in-hours-heres-what-we-know-about-the-km-expressway/",
+   "source": "Curly Tales"
+  },
+  {
+   "date": "2026-12-24",
+   "project": "delmeerut",
+   "title": "PM Modi inaugurates India’s first Namo Bharat RRTS, dedicates Delhi-Meerut corridor to nation",
+   "url": "https://ddnews.gov.in/en/pm-modi-inaugurates-indias-first-namo-bharat-rrts-dedicates-delhi-meerut-corridor-to-nation/",
+   "source": "DD News"
+  },
+  {
+   "date": "2026-12-24",
+   "project": "haridwarspur",
+   "title": "Delhi to Haridwar in just 2.5 hours, new 50.7-km expressway link opens for trials tomorrow",
+   "url": "https://www.indiatvnews.com/business/news/delhi-to-haridwar-in-just-2-5-hours-new-50-7-km-expressway-link-opens-for-trials-tomorrow-2026-12-24-1062738",
+   "source": "India TV News"
+  },
+  {
+   "date": "2026-12-24",
+   "project": "sce",
+   "title": "Nashik-Akkalkot expressway tender delayed again",
+   "url": "https://www.lokmattimes.com/nashik/nashik-akkalkot-expressway-tender-delayed-again-a001/",
+   "source": "Lokmat Times"
+  },
+  {
+   "date": "2026-12-24",
+   "project": "ade",
+   "title": "Amas-Darbhanga Expressway Expected To Be Completed By December 2027, Patna To Get 6-Lane Corridor Connecting Seven Bihar Districts",
+   "url": "https://patnapress.com/amas-darbhanga-expressway-completion-2027-patna-six-lane-corridor/",
+   "source": "Patna Press"
+  },
+  {
+   "date": "2026-12-24",
+   "project": "yamuna",
+   "title": "No water or power: 17 years on, YEIDA plot buyers along Yamuna Expressway still wait to build dream homes",
+   "url": "https://www.livemint.com/industry/real-estate/no-water-or-power-17-years-on-yeida-plot-buyers-along-yamuna-expressway-still-wait-to-build-dream-homes-11798119139354.html",
+   "source": "Livemint"
+  },
+  {
+   "date": "2026-12-24",
+   "project": "yamuna",
+   "title": "₹23.75L, 17 years & no home: Army Brigadier's wife still awaits basic amenities at Yamuna Expressway plot; what happened",
+   "url": "https://www.livemint.com/industry/real-estate/2375-lakh-17-years-no-home-army-brigadiers-wife-still-awaits-basic-amenities-at-yamuna-expressway-plot-what-11798129643070.html",
+   "source": "Livemint"
+  },
+  {
+   "date": "2026-12-24",
+   "project": "m-delhi",
+   "title": "Delhi Metro turns 24; Kashmere Gate remains at the heart of its historic journey",
+   "url": "https://www.thestatesman.com/cities/delhi/delhi-metro-turns-24-kashmere-gate-remains-at-the-heart-of-its-historic-journey-1503678248.html",
+   "source": "The Statesman"
+  },
+  {
+   "date": "2026-12-24",
+   "project": "m-mumbai",
+   "title": "Mumbai Metro Line 9 Phase 2: 3.7-km Kashigaon-Mira-Bhayandar Stretch to Open in January 2027, Says Sarnaik",
+   "url": "https://metrorailnews.in/mumbai-metro-line-9-phase-2-january-2027/",
+   "source": "Metro Rail News"
+  },
+  {
+   "date": "2026-12-24",
+   "project": "m-delhi",
+   "title": "Kashmere Gate Metro Station; The Historic Gateway Where Delhi Metro’s Journey Began -",
+   "url": "https://thepublicworld.com/archives/122441",
+   "source": "thepublicworld.com"
+  },
+  {
+   "date": "2026-12-24",
+   "project": "m-delhi",
+   "title": "Delhi Metro network nears 500 km after 24 years",
+   "url": "https://urbanacres.in/delhi-metro-reaches-24-years-uad2cde3a3aadaead7/",
+   "source": "Urban Acres"
+  },
+  {
+   "date": "2026-12-24",
+   "project": "m-jaipur",
+   "title": "Cabinet approves Rs 13,037 crore Jaipur Metro Phase-2 project to boost urban connectivity",
+   "url": "https://ddnews.gov.in/en/cabinet-approves-rs-13037-crore-jaipur-metro-phase-2-project-to-boost-urban-connectivity/",
+   "source": "DD News"
+  },
+  {
+   "date": "2026-12-24",
+   "project": "m-hyderabad",
+   "title": "'Delay Costing Rs 2000 Crore A Year': Telangana CM Revanth Reddy Seeks Early Nod From Centre For Hyderabad Metro Phase-II",
+   "url": "https://www.etvbharat.com/en/bharat/delay-costing-rs-2000-crore-a-year-telangana-cm-revanth-reddy-seeks-early-nod-from-centre-for-hyderabad-metro-phase-ii-enn26122401941",
+   "source": "ETV Bharat"
+  },
+  {
+   "date": "2026-12-24",
+   "project": "blr-t2",
+   "title": "Bengaluru Airport Road Diversions: Night Curbs on City-Bound Traffic Till March 21 for Metro Work",
+   "url": "https://metrorailnews.in/bengaluru-airport-road-diversions-metro/",
+   "source": "Metro Rail News"
+  },
+  {
+   "date": "2026-12-24",
+   "project": "m-hyderabad",
+   "title": "Revanth Reddy Urges Centre to Approve Hyderabad Metro Phase II",
+   "url": "https://indtoday.com/revanth-reddy-urges-centre-to-approve-hyderabad-metro-phase-ii/",
+   "source": "INDToday"
+  },
+  {
+   "date": "2026-12-24",
+   "project": "m-hyderabad",
+   "title": "Hyderabad Metro Phase 2 Approval Delayed, Telangana Flags Rs 2,000 Crore Annual Cost Burden",
+   "url": "https://news.abplive.com/cities/hyderabad-metro-phase-2-approval-delayed-telangana-flags-rs-2000-crore-annual-cost-burden-1881534",
+   "source": "ABP Live English"
+  },
+  {
+   "date": "2026-12-24",
+   "project": "m-ahmedabad",
+   "title": "Ahmedabad Metro Phase 2 Airport and GIFT City Links",
+   "url": "https://urbanacres.in/ahmedabad-metros-airport-and-ua22616d3ae36d1287/",
+   "source": "Urban Acres"
+  },
+  {
+   "date": "2026-12-24",
+   "project": "bom-t1",
+   "title": "Adani blinks on Mumbai airport plan, foreign airlines get to stay during Terminal 1 redevelopment",
+   "url": "https://m.economictimes.com/industry/transportation/airlines-/-aviation/adani-blinks-on-mumbai-airport-plan-foreign-airlines-get-to-stay-during-terminal-1-redevelopment/articleshow/137011321.cms",
+   "source": "The Economic Times"
+  },
+  {
+   "date": "2026-12-24",
+   "project": "bom-t1",
+   "title": "Adani reverses plan to shift 12 foreign airlines from Mumbai airport after Fadnavis intervenes",
+   "url": "https://www.livemint.com/companies/news/adani-reverses-plan-to-shift-12-foreign-airlines-from-mumbai-airport-after-fadnavis-intervenes-11798100227944.html",
+   "source": "Livemint"
+  },
+  {
+   "date": "2026-12-24",
+   "project": "bom-t1",
+   "title": "Mumbai Airport News: Terminal 1 Won’t Be Demolished in One Go, Adani to Rebuild 1B First",
+   "url": "https://aviationjeta.com/mumbai-airport-news-terminal-1-wont-be-demolished-in-one-go-adani-to-rebuild-1b-first/",
+   "source": "Aviation Jeta"
+  },
+  {
+   "date": "2026-12-24",
+   "project": "bom-t1",
+   "title": "Mumbai Airport: No International Flight Shift, T1 Redevelopment in Phases",
+   "url": "https://money.rediff.com/news/market/mumbai-airport-no-international-flight-shift-t1-redevelopment-in-phases/60728420261224",
+   "source": "Rediff Money"
+  },
+  {
+   "date": "2026-12-24",
+   "project": "bom-t1",
+   "title": "IN PHOTOS: EXCLUSIVE | Heartwarming welcome for Captain Smit Machchhar at Mumbai airport",
+   "url": "https://www.mid-day.com/mumbai/mumbai-news/photo/in-photos-exclusive-heartwarming-welcome-for-captain-smit-machchhar-at-mumbai-airport-114450",
+   "source": "Mid-Day"
+  },
+  {
+   "date": "2026-12-24",
+   "project": "bom-t1",
+   "title": "Mumbai Airport Slot Row: Adani Backs Down After Fadnavis Steps In, 12 Foreign Airlines To Stay",
+   "url": "https://www.outlookindia.com/national/mumbai-airport-slot-row-adani-backs-down-after-fadnavis-steps-in-12-foreign-airlines-to-stay",
+   "source": "Outlook India"
+  },
+  {
+   "date": "2026-12-24",
+   "project": "m-kanpur",
+   "title": "Kanpur Metro completes cross-arm installation on Corridor 2 elevated stretch",
+   "url": "https://www.projectstoday.ai/our-news/kanpur-metro-completes-cross-arm-installation-on-corridor-2-elevated-stretch",
+   "source": "Projects Today"
   },
   {
    "date": "2026-12-16",
