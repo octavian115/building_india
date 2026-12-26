@@ -303,10 +303,10 @@ def brand(d, site):
     x, y = 64, 548
     d.rounded_rectangle((x * S, y * S, (x + 40) * S, (y + 40) * S), radius=9 * S, fill=INK)
     d.polygon([((x + a) * S, (y + b) * S) for a, b in ((8, 29), (17, 11), (22, 21), (26, 15), (32, 29))], fill=BG)
-    d.text(((x + 54) * S, (y + 20) * S), "Building India", font=font("cond600", 28), fill=INK, anchor="lm")
+    d.text(((x + 54) * S, (y + 20) * S), "India Under Construction", font=font("cond600", 28), fill=INK, anchor="lm")
     host = re.sub(r"^https?://", "", site or "").rstrip("/")
     if host:
-        tx = x + 54 + d.textlength("Building India", font=font("cond600", 28)) / S + 14
+        tx = x + 54 + d.textlength("India Under Construction", font=font("cond600", 28)) / S + 14
         d.text((tx * S, (y + 21) * S), host, font=font("sans400", 20), fill=MUT, anchor="lm")
 
 
@@ -575,10 +575,11 @@ def site_card(site, out):
     for a in load("airports.json")["airports"]:
         x, y = v(a["lon"], a["lat"])
         d.rectangle((x - 4 * S, y - 4 * S, x + 4 * S, y + 4 * S), fill=CC["ai"], outline=BG, width=S)
-    d.text((64 * S, 96 * S), "Building India", font=font("cond600", 92), fill=INK)
+    for i, l in enumerate(("India Under", "Construction")):
+        d.text((64 * S, (44 + i * 80) * S), l, font=font("cond600", 84), fill=INK)
     body = "Every expressway, metro line, freight corridor and new airport India is building, on one map, with sources."
     for i, l in enumerate(wrap(d, body, font("sans400", 30), 540 * S, 4)):
-        d.text((64 * S, (222 + i * 44) * S), l, font=font("sans400", 30), fill=INK2)
+        d.text((64 * S, (236 + i * 44) * S), l, font=font("sans400", 30), fill=INK2)
     x, y = 64, 410
     for s in "bup":
         d.rounded_rectangle((x * S, (y - 3) * S, (x + 30) * S, (y + 3) * S), radius=3 * S, fill=ST[s])

@@ -1,4 +1,4 @@
-# Building India
+# India Under Construction
 
 A free, independent website that follows India's infrastructure as it is built:
 expressways, metro, freight corridors and new airports and terminals on one zoomable map, with
@@ -228,7 +228,9 @@ General → Workflow permissions → "Allow GitHub Actions to create and approve
   if their names match `scripts/routes_config.json`.
 - **The 2.45 multiplier is from a 2013 study**; newer RBI work gives similar or higher
   figures. Cite carefully.
-- **Name**: "Building India" is the working name. Check domain and trademark before launch.
+- **Name**: the site was called "Building India" until 26 Dec 2026. The repository, the web address and a
+  few internal names (bot user agents, the saved-projects key) still use the old name so links and saved
+  projects keep working. Check the trademark before launch.
 - **Licences**: code is MIT (`LICENSE`), data and text CC BY 4.0 (`data/LICENSE.md`), map
   outlines DataMeet (CC BY 4.0), base map OpenStreetMap (ODbL). Credits are on the Terms page.
 

@@ -172,7 +172,7 @@ function renderVb(id) {
   VS.sel = id && VBD.byId[id] ? id : '';
   const r = VBD.byId[VS.sel];
   $('main').innerHTML = vbView(); vbList();
-  document.title = (r ? r.name + ' Vande Bharat' : 'Vande Bharat routes') + ' · Building India';
+  document.title = (r ? r.name + ' Vande Bharat' : 'Vande Bharat routes') + ' · India Under Construction';
   renderNav('vande-bharat');
   mapInto($('map'), { cats: [], show: S.show, vb: true, onVb: id => vbPick(id) });
   if (VS.year) vbYear(VS.year);

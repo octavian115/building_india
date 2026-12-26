@@ -132,7 +132,7 @@ def photo(p):
 
 def page(tpl, site, p, card=False):
     url = f"{site}/{p['path']}"
-    title = f"{p['n']} · Building India"
+    title = f"{p['n']} · India Under Construction"
     desc = describe(p)
     h = tpl
     h = h.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<base href="../../">', 1)
@@ -164,9 +164,9 @@ def page(tpl, site, p, card=False):
 def forward(site):
     """A page that sends an old address to the home page (no search listing)."""
     return ('<!DOCTYPE html>\n<html lang="en-IN"><head><meta charset="utf-8"><meta name="robots" content="noindex">'
-            f'<title>Moved · Building India</title><link rel="canonical" href="{esc(site)}/">'
+            f'<title>Moved · India Under Construction</title><link rel="canonical" href="{esc(site)}/">'
             '<meta http-equiv="refresh" content="0; url=../../"><script>location.replace("../../")</script></head>'
-            '<body><p>This page has moved. <a href="../../">Go to Building India</a>.</p></body></html>\n')
+            '<body><p>This page has moved. <a href="../../">Go to India Under Construction</a>.</p></body></html>\n')
 
 
 def main():
