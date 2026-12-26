@@ -1,12 +1,12 @@
 # Data licence
 
-The data in this folder (except `geo/`) and the text written for the Building India site are
+The data in this folder (except `geo/`) and the text written for the India Under Construction site are
 licensed under **Creative Commons Attribution 4.0 International (CC BY 4.0)**:
 https://creativecommons.org/licenses/by/4.0/
 
 You may share and adapt it for any purpose, including commercially, as long as you give credit:
 
-> Data: Building India (link to the site), CC BY 4.0
+> Data: India Under Construction (link to the site), CC BY 4.0
 
 Third-party data inside this folder keeps its own terms:
 

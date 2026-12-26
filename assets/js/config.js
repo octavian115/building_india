@@ -2,12 +2,12 @@
    Leave a value as '' until you have it; the site hides or falls back for anything empty. */
 'use strict';
 const SITE = {
-  name: 'Building India',
+  name: 'India Under Construction',
   // Your address once the domain is live, with https:// and no slash at the end.
   // When the domain is live, also swap the github.io address in robots.txt, sitemap.xml and index.html (og:url, og:image, canonical).
   url: 'https://octavian115.github.io/building_india',
-  // The inbox that receives corrections and questions, e.g. 'buildingindia.corrections@gmail.com'.
-  email: '',
+  // The inbox that receives corrections and questions, shown publicly on the Method, Terms and Privacy pages.
+  email: 'indiaunderconstruction2047@gmail.com',
   // The Google Form for corrections: in the form, press Send → link icon → copy the forms.gle link.
   form: '',
   // The GitHub repository, e.g. 'https://github.com/your-name/building-india' (optional).

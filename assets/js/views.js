@@ -422,7 +422,7 @@ function folView() {
 function methodView() {
   const n = ALL.length, v = ALL.filter(p => p.ver).length;
   return `<section class="band"><div class="wrap prose"><h1>Method and sources</h1>
-  <p>Building India is an independent tracker. It is not a government site. We track ${n} projects and systems; a person has checked ${v} of them against official sources, and each project page says when.</p>
+  <p>India Under Construction is an independent tracker. It is not a government site. We track ${n} projects and systems; a person has checked ${v} of them against official sources, and each project page says when.</p>
   <h2>Where the numbers come from</h2><ul>
    <li><b>Project status and dates:</b> Press Information Bureau releases, ministry answers in Parliament, NHAI, MoRTH, Railways, DFCCIL, NHSRCL and state metro corporations. News reports are used only when they cite an official.</li>
    <li><b>Income and income groups:</b> World Bank GNI per capita, Atlas method, and its yearly country classification.</li>
@@ -436,7 +436,7 @@ function methodView() {
   <h2>Status definitions</h2><ul><li><b style="color:var(--b)">Built</b>: open to traffic or passengers.</li><li><b style="color:var(--u)">Under construction</b>: contracts awarded and work started.</li><li><b style="color:var(--p)">Proposed</b>: announced, surveyed or approved, but not yet being built.</li></ul>
   <h2>The income story</h2><p>The "Why it matters" section and the calculator are explanation, not forecasts. Dollar income per person depends on real growth, inflation and the exchange rate, and the World Bank adjusts its income lines every year. Infrastructure helps growth, but it is one factor among many.</p>
   <h2 id="fix">Report a correction</h2><p>Found a wrong date, a section that has opened, or a better source? Tell us which project, what is wrong, and if you can, a link to an official source (PIB, a ministry, NHAI, a metro corporation). Corrections are usually live within a few days, and the project's "Checked" date is updated.</p>${fixBox('')}
-  <h2>Open data</h2><p>All data is in plain JSON files: <a href="data/projects.json">projects</a>, <a href="data/metro.json">metro</a>, <a href="data/airports.json">airports</a>, <a href="data/news.json">updates</a>, <a href="data/macro.json">economy</a>. Reuse it freely under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: credit "Building India" with a link.</p>
+  <h2>Open data</h2><p>All data is in plain JSON files: <a href="data/projects.json">projects</a>, <a href="data/metro.json">metro</a>, <a href="data/airports.json">airports</a>, <a href="data/news.json">updates</a>, <a href="data/macro.json">economy</a>. Reuse it freely under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a>: credit "India Under Construction" with a link.</p>
   <p class="note">See also the <a href="#terms">terms and disclaimer</a> and the <a href="#privacy">privacy note</a>.</p></div></section>`;
 }
 
@@ -453,14 +453,14 @@ function contactLine() {
 function termsView() {
   return `<section class="band"><div class="wrap prose"><h1>Terms of use and disclaimer</h1>
   <p class="note">Last updated ${esc(SITE.updated)}</p>
-  <h2>Not a government website</h2><p>Building India is an independent, non-commercial project. It is not run by, affiliated with or endorsed by the Government of India, any state government, NHAI, Indian Railways, DFCCIL, NHSRCL, any metro rail corporation, the Airports Authority of India or the World Bank. Names of projects and agencies are used only to identify them.</p>
+  <h2>Not a government website</h2><p>India Under Construction is an independent, non-commercial project. It is not run by, affiliated with or endorsed by the Government of India, any state government, NHAI, Indian Railways, DFCCIL, NHSRCL, any metro rail corporation, the Airports Authority of India or the World Bank. Names of projects and agencies are used only to identify them.</p>
   <h2>Accuracy</h2><p>We take care to link every figure to its source and to show when a person last checked it, but infrastructure plans change often. Statuses, lengths, deadlines and progress figures may be incomplete, approximate or out of date, and entries marked "Not yet verified" have not been checked against official sources. Route lines on the maps come from OpenStreetMap or are sketched between towns; they are not survey alignments. The income story and calculator are illustrations, not forecasts or financial advice.</p>
   <p>The site is provided "as is", without any warranty. Do not rely on it for decisions about property, investment, travel, legal or official matters: check the official source, which is linked on each project page. To the extent the law allows, we are not liable for any loss arising from use of this site.</p>
   <h2>Maps</h2><p>India's boundary and state outlines are drawn from DataMeet's boundary data, based on Survey of India maps, and are meant to show India's external boundaries as officially recognised. They are simplified for display and are not authoritative. If you notice an error in a boundary, please tell us and we will fix it promptly.</p>
   <h2>Reusing our content</h2><ul>
-   <li><b>Data</b> (the files in <a href="data/projects.json">data/</a>) and the text written for this site: <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">Creative Commons Attribution 4.0</a> (CC BY 4.0). You may copy and adapt it, including commercially, if you credit "Building India" with a link.</li>
+   <li><b>Data</b> (the files in <a href="data/projects.json">data/</a>) and the text written for this site: <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">Creative Commons Attribution 4.0</a> (CC BY 4.0). You may copy and adapt it, including commercially, if you credit "India Under Construction" with a link.</li>
    <li><b>Code:</b> MIT License${SITE.repo ? `, see <a href="${esc(SITE.repo)}">the repository</a>` : ''}.</li>
-   <li><b>The Building India name and logo</b> are not covered by these licences. Please don't use them in a way that suggests we endorse you.</li></ul>
+   <li><b>The India Under Construction name and logo</b> are not covered by these licences. Please don't use them in a way that suggests we endorse you.</li></ul>
   <h2>Credits</h2><ul>
    <li>Boundaries: <a href="https://github.com/datameet/maps">DataMeet India community</a>, state boundaries (Admin2), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; based on Survey of India maps. Harbours, creeks and lagoons are cut out with water from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> (ODbL).</li>
    <li>Expressway shapes: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, <a href="https://opendatacommons.org/licenses/odbl/">ODbL</a>, from the <a href="https://download.geofabrik.de/asia/india.html">Geofabrik</a> India extract. The file data/geo/routes.json is available under the ODbL.</li>
@@ -471,7 +471,7 @@ function termsView() {
    <li>Map software: <a href="https://maplibre.org/">MapLibre GL JS</a> (BSD 3-Clause), <a href="https://github.com/protomaps">Protomaps</a> PMTiles and basemap styles (BSD 3-Clause), map icons derived from <a href="https://github.com/tangrams/icons">Tangram icons</a> (MIT). Typefaces: <a href="https://github.com/IBM/plex">IBM Plex</a> and Noto Sans (SIL Open Font License).</li></ul>
   <h2>Links to other sites</h2><p>We link to official and news sources so you can check our figures. We are not responsible for their content.</p>
   <h2>Contact</h2><p>Questions, corrections or takedown requests: ${contactLine()}.</p>
-  <p class="note">© ${SITE.since}${new Date().getFullYear() > SITE.since ? '–' + new Date().getFullYear() : ''} Building India. Content licensed as above.</p></div></section>`;
+  <p class="note">© ${SITE.since}${new Date().getFullYear() > SITE.since ? '–' + new Date().getFullYear() : ''} India Under Construction. Content licensed as above.</p></div></section>`;
 }
 function privacyView() {
   return `<section class="band"><div class="wrap prose"><h1>Privacy</h1>

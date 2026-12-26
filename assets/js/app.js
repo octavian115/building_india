@@ -51,23 +51,23 @@ function render() {
   if (h.startsWith('p-') && BY[h.slice(2)]) {
     const p = BY[h.slice(2)];
     if (p.id !== PAGE) { location.replace(purl(p)); return; } // old #p-<id> links move to the project's own page
-    CUR = p.id; main.innerHTML = projView(p); cur = CAT[p.c].slug; document.title = p.n + ' · Building India';
+    CUR = p.id; main.innerHTML = projView(p); cur = CAT[p.c].slug; document.title = p.n + ' · India Under Construction';
     map = { cats: [p.c], focus: p.id, box: p._box, show: { b: 1, u: 1, p: 1 }, lines: p.c === 'me', context: p.c !== 'me' }; // other expressways drawn faintly behind
   } else if (R[h] === 'ai') {
-    main.innerHTML = airView(); document.title = "Airports: what's new · Building India";
+    main.innerHTML = airView(); document.title = "Airports: what's new · India Under Construction";
     map = { cats: ['ai'], state: S.state, show: S.show, only: new Set(airShown().map(p => p.id)), onState: n => { S.state = S.state === n ? '' : n; render(); } };
   } else if (R[h]) {
-    main.innerHTML = catView(R[h]); listBody(); document.title = CAT[R[h]].name + ' · Building India';
+    main.innerHTML = catView(R[h]); listBody(); document.title = CAT[R[h]].name + ' · India Under Construction';
     map = R[h] === 'me' ? { cats: ['me'], state: '', show: S.show, lines: true, cityZoom: true } // metro: city by city, no state filter
       : { cats: [R[h]], state: S.state, show: S.show, onState: n => { S.state = S.state === n ? '' : n; render(); } };
   } else if (h === 'vande-bharat' || h.startsWith('vb-')) {
     renderVb(h.startsWith('vb-') ? h.slice(3) : ''); return;
   } else if (h === 'cities' || h.startsWith('city-')) {
-    main.innerHTML = citiesView(h.slice(5)); document.title = '3D cities · Building India'; renderNav('cities'); mountCity(h.slice(5)); return;
-  } else if (h === 'following') { main.innerHTML = folView(); document.title = 'Following · Building India'; }
-  else if (h.startsWith('method')) { cur = 'method'; main.innerHTML = methodView(); document.title = 'Method and sources · Building India'; if (h === 'method-fix') setTimeout(() => $('fix')?.scrollIntoView(), 0); }
-  else if (h === 'terms') { cur = ''; main.innerHTML = termsView(); document.title = 'Terms and disclaimer · Building India'; }
-  else if (h === 'privacy') { cur = ''; main.innerHTML = privacyView(); document.title = 'Privacy · Building India'; }
+    main.innerHTML = citiesView(h.slice(5)); document.title = '3D cities · India Under Construction'; renderNav('cities'); mountCity(h.slice(5)); return;
+  } else if (h === 'following') { main.innerHTML = folView(); document.title = 'Following · India Under Construction'; }
+  else if (h.startsWith('method')) { cur = 'method'; main.innerHTML = methodView(); document.title = 'Method and sources · India Under Construction'; if (h === 'method-fix') setTimeout(() => $('fix')?.scrollIntoView(), 0); }
+  else if (h === 'terms') { cur = ''; main.innerHTML = termsView(); document.title = 'Terms and disclaimer · India Under Construction'; }
+  else if (h === 'privacy') { cur = ''; main.innerHTML = privacyView(); document.title = 'Privacy · India Under Construction'; }
   else if (HOME_ANCHORS.includes(h)) { cur = 'home'; renderHome(); setTimeout(() => goAnchor(h, 'auto'), 50); return; }
   else { cur = 'home'; renderHome(); return; }
   renderNav(cur); mountMap(map); paintCards();
@@ -78,7 +78,7 @@ function render() {
 const HOME_ANCHORS = ['atlas', 'year', 'money', 'why', 'calc'];
 function goAnchor(h, behavior) { const el = $(h); if (!el) return; if (h === 'calc') el.open = true; el.scrollIntoView({ behavior }); }
 function renderHome() {
-  $('main').innerHTML = home(); document.title = 'Building India · Track every expressway, metro and new airport';
+  $('main').innerHTML = home(); document.title = 'India Under Construction · Track every expressway, metro and new airport';
   renderNav('home'); results(); wireMoney(); wireCalc();
   mountHome(); paintCards();
   const mk = $('mk'); if (mk) requestAnimationFrame(() => requestAnimationFrame(() => { mk.style.left = mk.dataset.to; }));
