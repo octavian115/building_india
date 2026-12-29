@@ -2,11 +2,11 @@
 """Download the project photos listed in data/photos.json and make the two sizes the site shows.
 
 Each entry names its original file and its reuse terms. For every project without a picture yet this
-writes assets/photos/<id>.webp (project page, up to 1280 px wide) and assets/photos/<id>-s.webp (cards,
-640 px). The pictures are kept in git, so the site never loads them from someone else's server.
+writes assets/photos/<id>.webp (project page, up to 1280 px wide) and assets/photos/<id>-s.webp (small
+screens, 640 px). The pictures are kept in git, so the site never loads them from someone else's server.
 
     python3 scripts/fetch_photos.py            # only the missing ones
-    python3 scripts/fetch_photos.py dme mpe    # these again
+    python3 scripts/fetch_photos.py ganga mpe    # these again
 
 Pictures from PIB explainers and magazines sit inside a PDF; those were cut out by hand and are skipped.
 

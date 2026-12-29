@@ -75,9 +75,10 @@ llms.txt                 a guide for AI agents to the open data ("agent-ready", 
   this" box (who checked it and when, how many sources are official, where the line on the map
   comes from), route map, timeline, cost revisions when the data has `cost_history`, sections or
   metro lines, updates, sources, Follow. Each page has its own title, description and share tags.
-- **Photos**: a project page opens with a photo of the project where we have one we may reuse (Wikimedia Commons,
-  or a PIB release), with its photographer, terms and source; cards show it too. Projects without one keep the
-  small map. NHAI's own website asks for permission first, so its pictures are not used.
+- **Photos**: airport pages open with a photo where we have one we may reuse (Wikimedia Commons, or a PIB
+  release), with its photographer, terms and source. Expressway, freight and metro pages open with the map and
+  carry the photo lower down, beside the creator videos. Lists and cards always use the map drawing. Leave out
+  photos that are blurry or could show any project. NHAI's own website asks for permission first, so its pictures are not used.
 - **Replay** (home atlas): a year slider and Play button that redraw the lines as they stood in
   each year since 2012. Years come per project from its timeline: approval, start of works, first
   opening. Not yet per section.
@@ -93,7 +94,7 @@ llms.txt                 a guide for AI agents to the open data ("agent-ready", 
 
 | File | What | How it is updated |
 |---|---|---|
-| `projects.json` | Expressways and freight corridors. Each has segments through named places with a status, plus timeline, sources, a `verified` date and, optionally, `partial` on a segment that is still being built but already takes some traffic (who can use it, e.g. "small vehicles only"; drawn orange and green, not counted as open), `label` (green status text for a road in use before it is finished, e.g. "Open on trial"; needs `open_km`) and `cost_history` (`[{date: "YYYY-MM", amount, note, source: {label, url}}]`, oldest first) | By hand, prompted by the daily news PR |
+| `projects.json` | Expressways and freight corridors. Each has segments through named places with a status, plus timeline, sources, a `verified` date and, optionally, `partial` on a segment that is still being built but already takes some traffic (who can use it, e.g. "small vehicles only"; drawn orange and green, not counted as open), `label` (green status text for a road in use before it is finished, e.g. "Open on trial"; needs `open_km`) and `cost_history` (`[{date: "YYYY-MM", amount, note, source: {label, url}}]`, oldest first). `note` is two or three sentences (at most 400 characters); anything longer goes in `details` (`[{title, text}]`), folded under "Read more" | By hand, prompted by the daily news PR |
 | `metro.json` | 25 city metro systems, km by status and stations (lines for Mumbai, Bengaluru) | By hand |
 | `airports.json` | New airports (`kind: new`) and big new terminals (`kind: terminal`): `opened`, `due`, optional `headline` for the card's status line, `what`, capacity, sources | By hand |
 | `cities.json` | The six 3D cities: area to cut, opening view, metro system | By hand |

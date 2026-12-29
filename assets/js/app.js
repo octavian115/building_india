@@ -71,7 +71,7 @@ function render() {
   else if (HOME_ANCHORS.includes(h)) { cur = 'home'; renderHome(); setTimeout(() => goAnchor(h, 'auto'), 50); return; }
   else { cur = 'home'; renderHome(); return; }
   renderNav(cur); mountMap(map); paintCards();
-  if (CUR && $('shp') && !D.states) { const id = CUR; geo().then(() => { if (CUR === id) $('shp').textContent = shapeNote(BY[id]); }).catch(() => {}); }
+  if (CUR && !D.states) { const id = CUR; geo().then(() => { const el = $('lnote'); if (CUR === id && el) el.textContent = lineNote(BY[id]); }).catch(() => {}); } // where the drawn road comes from is known once the shapes are in
   if (CUR && BY[CUR].c === 'me') metroGeo().then(g => { const el = $('mlg'); if (el && CUR) el.innerHTML = metroLegend(BY[CUR], g); });
 }
 // sections of the home page that have their own link; #calc opens the folded calculator
