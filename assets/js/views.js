@@ -394,18 +394,18 @@ function projView(p) {
 /* ---------- metro lines (on a metro system's page) ---------- */
 // The key under the map at the top of the page: every line in its colour, filled in by metroLegend once data/geo/metro.json loads.
 const metroKey = () => `<div class="mkey"><h2>Lines on the map</h2><div id="mlg" class="mlg"><p class="note">Loading the lines…</p></div>
-   <p class="note">Line shapes and colours: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors (ODbL), refreshed monthly. A line shows only as far as mappers have drawn it, so new and planned stretches can be missing or rough.</p></div>`;
+   <p class="note">Line shapes and colours: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors (ODbL), refreshed monthly. A line shows only as far as mappers have drawn it, so new and planned stretches can be missing or rough. A line marked “rough sketch” is not on OpenStreetMap yet: we drew it through its planned stations.</p></div>`;
 function metroLegend(p, geo) {
   const by = new Map();
   for (const f of geo?.features || []) {
     const q = f.properties; if (q.sys !== p.id || !q.line) continue;
-    const l = by.get(q.line) || { c: q.colour, s: new Set() }; l.s.add(q.s); by.set(q.line, l);
+    const l = by.get(q.line) || { c: q.colour, s: new Set() }; l.s.add(q.s); if (q.a) l.a = 1; by.set(q.line, l);
   }
   if (!by.size) return '<p class="note nomap">This city\'s lines are not mapped in OpenStreetMap yet, so the map shows the size of the network as circles.</p>';
   const say = s => s.has('b') ? (s.has('u') && s.has('p') ? 'Open · more being built and proposed' : s.has('u') ? 'Open · extension being built' : s.has('p') ? 'Open · extension proposed' : 'Open')
     : s.has('u') ? (s.has('p') ? 'Under construction · more proposed' : 'Under construction') : 'Proposed';
   const rank = s => s.has('b') ? 0 : s.has('u') ? 1 : 2;
-  return `<ul>${[...by].sort((a, b) => rank(a[1].s) - rank(b[1].s)).map(([n, l]) => `<li><i class="${l.s.has('b') ? '' : l.s.has('u') ? 'u' : 'p'}" style="--lc:${esc(l.c)}"></i><span><b>${esc(n)}</b><small>${say(l.s)}</small></span></li>`).join('')}</ul>`;
+  return `<ul>${[...by].sort((a, b) => rank(a[1].s) - rank(b[1].s)).map(([n, l]) => `<li><i class="${l.s.has('b') ? '' : l.s.has('u') ? 'u' : 'p'}" style="--lc:${esc(l.c)}"></i><span><b>${esc(n)}</b><small>${say(l.s)}${l.a ? ' · rough sketch' : ''}</small></span></li>`).join('')}</ul>`;
 }
 
 /* ---------- following / method ---------- */

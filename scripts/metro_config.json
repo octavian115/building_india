@@ -1,5 +1,5 @@
 {
- "_about": "Rules for scripts/build_metro.py. Per metro system (id from data/metro.json): bbox [west, south, east, north] is the area searched in OpenStreetMap (default: the city ± 0.4°). lines lists the system's lines in their official colours; match holds words that pick out a line's OSM route relations and railway ways by name, ref or description (case-insensitive, whole words). OSM lines that match no rule keep their own OSM name and colour. s (optional) upgrades stretches OSM calls proposed to under construction, where the works are known to have started. skip drops OSM routes or ways whose name matches (e.g. suburban trains).",
+ "_about": "Rules for scripts/build_metro.py. Per metro system (id from data/metro.json): bbox [west, south, east, north] is the area searched in OpenStreetMap (default: the city ± 0.4°). lines lists the system's lines in their official colours; match holds words that pick out a line's OSM route relations and railway ways by name, ref or description (case-insensitive, whole words). OSM lines that match no rule keep their own OSM name and colour. s (optional) upgrades stretches OSM calls proposed to under construction, where the works are known to have started. sketch (optional) is a list of points along a proposed line that OSM does not have yet: it is drawn as a rough dotted line until mappers add the real one. skip drops OSM routes or ways whose name matches (e.g. suburban trains).",
  "systems": {
   "m-delhi": {
    "bbox": [
@@ -268,6 +268,31 @@
       "Line 11",
       "Mumbai Metro Line 11"
      ]
+    },
+    {
+     "name": "Line 8 (Gold)",
+     "colour": "#d4a017",
+     "match": [
+      "Line 8",
+      "Gold Line"
+     ],
+     "sketch": [{"at": "CSMIA T2", "lon": 72.87447, "lat": 19.10233},
+      {"at": "Phoenix Mall", "lon": 72.889, "lat": 19.0865},
+      {"at": "Kurla", "lon": 72.87938, "lat": 19.06528},
+      {"at": "Lokmanya Tilak Terminus", "lon": 72.89198, "lat": 19.06947},
+      {"at": "Garodia Nagar", "lon": 72.9095, "lat": 19.076},
+      {"at": "Baiganwadi", "lon": 72.927, "lat": 19.062},
+      {"at": "Mankhurd", "lon": 72.93171, "lat": 19.04821},
+      {"at": "Thane Creek bridge, west end", "lon": 72.955, "lat": 19.0535},
+      {"at": "Vashi", "lon": 72.9988, "lat": 19.0632},
+      {"at": "Sanpada", "lon": 73.0096, "lat": 19.066},
+      {"at": "Juinagar", "lon": 73.0178, "lat": 19.056},
+      {"at": "Nerul", "lon": 73.0181, "lat": 19.0336},
+      {"at": "Seawoods", "lon": 73.01916, "lat": 19.02182},
+      {"at": "Apollo Hospital, Belapur", "lon": 73.029, "lat": 19.0205},
+      {"at": "Sagar Sangam", "lon": 73.035, "lat": 19.01},
+      {"at": "Targhar", "lon": 73.03431, "lat": 18.98992},
+      {"at": "NMIA Terminal 2", "lon": 73.067, "lat": 18.992}]
     },
     {
      "name": "Thane Ring Metro",
