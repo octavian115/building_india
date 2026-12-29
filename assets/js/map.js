@@ -342,7 +342,7 @@ function metroLines(map, o, systems, mets) {
     if (!geo || LMAP !== map || !map.getLayer('me')) return;
     const sname = id => BY[id] ? BY[id].n : '';
     const lines = geo.features.filter(f => f.properties.line && ids.has(f.properties.sys) && o.show[f.properties.s])
-      .map(f => ({ ...f, properties: { ...f.properties, id: f.properties.sys, lab: labelColour(f.properties.colour), tip: `<b style="color:${esc(f.properties.colour)}">■</b> <b>${esc(f.properties.line)}</b><br>${esc(sname(f.properties.sys))} · ${LBL[f.properties.s]}` } }));
+      .map(f => ({ ...f, properties: { ...f.properties, id: f.properties.sys, lab: labelColour(f.properties.colour), tip: `<b style="color:${esc(f.properties.colour)}">■</b> <b>${esc(f.properties.line)}</b><br>${esc(sname(f.properties.sys))} · ${LBL[f.properties.s]}${f.properties.a ? ', rough sketch' : ''}` } }));
     const st = geo.features.filter(f => f.properties.kind === 'station' && ids.has(f.properties.sys) && o.show.b);
     const has = new Set(lines.map(f => f.properties.sys));
     if (!has.size) return;

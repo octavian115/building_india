@@ -1,6 +1,6 @@
 {
  "_about": "Metro systems by city. built_km/stations are in service; uc_km under construction; proposed_km approved or proposed. Optional city_name overrides the place name as the city label (e.g. Delhi NCR); optional area lists the towns the network reaches.",
- "updated": "2026-12-10",
+ "updated": "2026-12-29",
  "national": {
   "network_km": 1155,
   "cities": 26,
@@ -120,15 +120,29 @@
      "stations": 0
     },
     {
-     "name": "Line 8 (Airport link)",
+     "name": "Line 8 Gold (Mumbai airport T2–Navi Mumbai airport)",
      "built_km": 0,
      "uc_km": 0,
-     "proposed_km": 35,
+     "proposed_km": 34.9,
      "stations": 0
     }
    ],
    "featured": true,
-   "sources": [],
+   "note": "The planned Line 8 (Gold) will link Mumbai airport with Navi Mumbai airport: 34.9 km and 20 stations. The state's infrastructure committee cleared the revised plan on 17 December 2026. Building has not started, and no opening date was given.",
+  "sources": [
+   {
+    "label": "Swarajya, 18 Dec 2026 (Line 8 cleared by the state)",
+    "url": "https://swarajyamag.com/news-brief/maharashtra-clears-metro-line-8-linking-mumbai-and-navi-mumbai-airports-approves-revised-virar-alibaug-corridor-plan"
+   },
+   {
+    "label": "Metro Rail News, 18 Dec 2026 (Line 8 length and stations)",
+    "url": "https://metrorailnews.in/cm-fadnavis-mumbai-metro-line-8-virar-alibag/"
+   },
+   {
+    "label": "Free Press Journal, Jun 2026 (Line 8 clearances and route)",
+    "url": "https://www.freepressjournal.in/mumbai/cidco-invites-bids-for-statutory-clearances-of-mumbai-navi-mumbai-airport-metro-line-8"
+   }
+  ],
    "verified": null
   },
   {
