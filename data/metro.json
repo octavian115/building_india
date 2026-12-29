@@ -230,13 +230,22 @@
    "id": "m-chennai",
    "city": "chennai",
    "name": "Chennai Metro",
-   "built_km": 64,
-   "stations": 51,
-   "uc_km": 108,
+   "built_km": 69,
+   "stations": 52,
+   "uc_km": 104,
    "proposed_km": 50,
    "lines": null,
    "featured": false,
-   "sources": [],
+   "sources": [
+    {
+     "label": "Railway Supply (Oct 2026, Poonamallee–Vadapalani opens)",
+     "url": "https://www.railway.supply/chennai-metro-opens-11-phase-ii-stations-between-poonamallee-and-vadapalani/"
+    },
+    {
+     "label": "Wikipedia: Chennai Metro",
+     "url": "https://en.wikipedia.org/wiki/Chennai_Metro"
+    }
+   ],
    "verified": null
   },
   {
@@ -347,13 +356,22 @@
    "id": "m-indore",
    "city": "indore",
    "name": "Indore Metro",
-   "built_km": 6,
-   "stations": 5,
-   "uc_km": 25,
+   "built_km": 17,
+   "stations": 16,
+   "uc_km": 15,
    "proposed_km": 0,
    "lines": null,
    "featured": false,
-   "sources": [],
+   "sources": [
+    {
+     "label": "Swarajya (6 Sep 2026)",
+     "url": "https://swarajyamag.com/infrastructure/indore-metro-priority-corridor2-inaugurated-network-expands-to-16-operational-stations-covering-around-17-km"
+    },
+    {
+     "label": "Wikipedia: Indore Metro",
+     "url": "https://en.wikipedia.org/wiki/Indore_Metro"
+    }
+   ],
    "verified": null
   },
   {

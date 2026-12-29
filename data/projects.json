@@ -1,6 +1,6 @@
 {
  "_about": "Linear projects: expressways (ex) and freight corridors (fr). Segments run through named places in order. open_km is km open to traffic (null = unknown). progress is physical progress % (null = no sourced figure), due is YYYY-MM. verified is the date a person last checked the entry against its sources (null = not yet checked).",
- "updated": "2026-12-21",
+ "updated": "2026-12-29",
  "projects": [
   {
    "id": "dme",
@@ -26,13 +26,14 @@
       "kota",
       "garoth",
       "ratlam",
-      "jhabua",
-      "dmempgj"
+      "thandla"
      ]
     },
     {
      "status": "u",
+     "partial": "small vehicles only",
      "via": [
+      "thandla",
       "dmempgj",
       "limkheda"
      ]
@@ -129,13 +130,18 @@
      "state": "done"
     },
     {
+     "date": "Dec 2026",
+     "text": "Package 26 (Limkheda–MP border, ~32 km) partly opens: small vehicles start using it, ahead of the planned 1 January start and without an official opening",
+     "state": "done"
+    },
+    {
      "date": "Dec 2026–Jan 2027",
      "text": "Badlapur–Panvel twin tunnels to Morbe expected to open; one tube was ready in Nov 2026",
      "state": "next"
     },
     {
-     "date": "Dec 2026–Jan 2027",
-     "text": "Package 26 Limkheda–MP border (30 km) expected; completes Delhi–Kharel",
+     "date": "1 Mar 2027",
+     "text": "Package 26 due to open to all vehicles, including trucks (proposed date, not yet confirmed by officials)",
      "state": "next"
     },
     {
@@ -149,8 +155,20 @@
      "state": "future"
     }
    ],
-   "note": "Delhi to Thandla (MP) and Limkheda to Kharel (Navsari) are open; the last Delhi–Vadodara gap is Package 26 (Limkheda–MP border, ~30 km), expected Dec 2026–Jan 2027. South of Kharel, Gujarat Packages 8–10 were only 5–36% done in Aug 2026 and are now due in June 2028. In Maharashtra, the ~156 km from Talasari through Amane and Badlapur to Morbe is nearly complete but not open: Package 11 is finished and Packages 12–17 were 90–99.85% done in Aug 2026. The road stops at Morbe because its last package was merged into the delayed Virar–Alibaug corridor. Two replacements have been reported: a 13 km Morbe–Kalamboli link towards JNPT (land being acquired, tender planned for Jan 2027, opening by 2030) and a 9.46 km, eight-lane Morbe–Karanjade link to the Mumbai–Pune Expressway (no dates). It is not clear whether NHAI will build one or both; the map sketches the first as proposed. The 59 km DND–Faridabad–Sohna (KMP) spur in Delhi NCR is part of this project and is fully open. Lengths: 1,386 km is MoRTH's figure for the expressway; 1,445 km (Rajya Sabha, Mar 2026) is the full sanctioned scope including links.",
+   "note": "Delhi to Kharel (Navsari) can now be driven end to end, but only by small vehicles. The last gap, Package 26 (Limkheda–MP border, ~32 km), partly opened in late December 2026: barriers were cleared and cars began using it before the planned 1 January start, without an official opening. About 1 km at Hathiyavan is still narrow while the hill is cut. Trucks and other large vehicles may have to wait until it opens fully, proposed for 1 March 2027. The map marks the whole stretch from Limkheda to Thandla (about 60 km) as partly open, because the Madhya Pradesh end is only reached through Package 26. None of it is counted in the open length yet. Delhi to Thandla (MP) and Limkheda to Kharel are open to all. South of Kharel, Gujarat Packages 8–10 were only 5–36% done in Aug 2026 and are now due in June 2028. In Maharashtra, the ~156 km from Talasari through Amane and Badlapur to Morbe is nearly complete but not open: Package 11 is finished and Packages 12–17 were 90–99.85% done in Aug 2026. The road stops at Morbe because its last package was merged into the delayed Virar–Alibaug corridor. Two replacements have been reported: a 13 km Morbe–Kalamboli link towards JNPT (land being acquired, tender planned for Jan 2027, opening by 2030) and a 9.46 km, eight-lane Morbe–Karanjade link to the Mumbai–Pune Expressway (no dates). It is not clear whether NHAI will build one or both; the map sketches the first as proposed. The 59 km DND–Faridabad–Sohna (KMP) spur in Delhi NCR is part of this project and is fully open. Lengths: 1,386 km is MoRTH's figure for the expressway; 1,445 km (Rajya Sabha, Mar 2026) is the full sanctioned scope including links.",
    "sources": [
+    {
+     "label": "DeshGujarat, 28 Dec 2026 (Package 26 partly open)",
+     "url": "https://deshgujarat.com/2026/12/28/delhi-mumbai-expressway-dahod-package-26-opened-unofficially-delhi-to-navsari-now-continuous/"
+    },
+    {
+     "label": "News Continuous, 28 Dec 2026 (Package 26, Gujarati)",
+     "url": "https://newscontinuous.com/state/delhimumbai-expressway-package-26-dahod-stretch-opens-unofficially-for-traffic-enabling-continuous-travel-from-delhi-to-navsari/"
+    },
+    {
+     "label": "DeshGujarat, 16 Dec 2026 (1 March 2027 date for all vehicles)",
+     "url": "https://deshgujarat.com/2026/12/16/delhi-mumbai-expressways-pending-gujarat-stretch-may-open-for-trial-run-on-january-1/"
+    },
     {
      "label": "PIB, MoRTH (Mar 2026)",
      "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2272639"
@@ -547,7 +565,7 @@
    "approved": 2020,
    "started": 2021,
    "due": "2027-08",
-   "opening": "2026-12",
+   "opening": "2027-01",
    "progress": null,
    "featured": true,
    "segments": [
@@ -606,8 +624,8 @@
      "state": "done"
     },
     {
-     "date": "Dec 2026",
-     "text": "Pathankot–Dayalachak (~40 km, Punjab–J&K) expected to open",
+     "date": "Around New Year 2027",
+     "text": "Pathankot–Dayalachak (44.6 km, Punjab–J&K) expected to open; about 92% complete in late December",
      "state": "next"
     },
     {
@@ -621,8 +639,12 @@
      "state": "future"
     }
    ],
-   "note": "About 189 km (Packages 1–6, from Jasaur Kheri near Delhi into Punjab) was dedicated on 17 July 2026; the Pathankot–Dayalachak stretch is expected in December 2026. NHAI targets March 2027 for the corridor and August 2027 for the 143 km J&K stretch; Punjab land and Katra-end issues remain.",
+   "note": "About 189 km (Packages 1–6, from Jasaur Kheri near Delhi into Punjab) was dedicated on 17 July 2026; the 44.6 km Pathankot–Dayalachak stretch was about 92% complete in late December 2026 and is expected to open around New Year. NHAI targets March 2027 for the corridor and August 2027 for the 143 km J&K stretch; Punjab land and Katra-end issues remain.",
    "sources": [
+    {
+     "label": "Urban Acres (28 Dec 2026)",
+     "url": "https://urbanacres.in/delhi-katra-expressway-nears-uab81ae870e99bb420/"
+    },
     {
      "label": "Swarajya (Jul 2026)",
      "url": "https://swarajyamag.com/infrastructure/delhi-katra-expressway-advances-as-pm-modi-inaugurates-15792-km-stretch-of-the-corridor"
@@ -1745,9 +1767,14 @@
      "date": "9 Aug 2012",
      "text": "Opened to traffic",
      "state": "done"
+    },
+    {
+     "date": "1 Jan 2027",
+     "text": "Interchange with the Eastern Peripheral Expressway at Jaganpur-Afzalpur (Greater Noida) due to open for trial traffic",
+     "state": "next"
     }
    ],
-   "note": "Six-lane access-controlled expressway, about 165 km from Greater Noida to Agra, open since August 2012. It now also serves Noida International Airport at Jewar.",
+   "note": "Six-lane access-controlled expressway, about 165 km from Greater Noida to Agra, open since August 2012. It now also serves Noida International Airport at Jewar. An interchange with the Eastern Peripheral Expressway near Jaganpur-Afzalpur is due to open for trial traffic on 1 January 2027, cutting about 15 to 25 minutes off trips to Noida airport.",
    "sources": [
     {
      "label": "ThePrint (2026), UP expressways overview",
@@ -1756,6 +1783,10 @@
     {
      "label": "Indian Infrastructure, 6 May 2026",
      "url": "https://indianinfrastructure.com/2026/05/06/critical-links-uttar-pradesh-emerges-as-a-front-runner-in-expressway-expansion/"
+    },
+    {
+     "label": "BW Travel, Dec 2026 (interchange and airport roads)",
+     "url": "https://www.bwtravel.com/industry-insights/epe-yamuna-expressway-interchange-to-open-for-trial-on-january-1-12955791"
     }
    ],
    "verified": null
@@ -2310,7 +2341,7 @@
    "agency": "NHAI",
    "approved": 2022,
    "started": 2022,
-   "due": "2027-04",
+   "due": "2027-12",
    "opening": null,
    "progress": null,
    "featured": false,
@@ -2330,13 +2361,26 @@
      "state": "done"
     },
     {
-     "date": "Apr 2027",
-     "text": "Completion target",
+     "date": "Jan 2027",
+     "text": "Mohna interchange on the Eastern Peripheral Expressway targeted, a first road link from Faridabad",
      "state": "next"
+    },
+    {
+     "date": "Dec 2027",
+     "text": "Full corridor target (was April 2027)",
+     "state": "future"
     }
    ],
-   "note": "Six-lane link from the DND–Faridabad–KMP expressway at Faridabad Sec 65 to the Yamuna Expressway near Noida International Airport, about 11 km of it elevated; under construction with an April 2027 target.",
+   "note": "Six-lane link from the DND–Faridabad–KMP expressway at Faridabad Sec 65 to the Yamuna Expressway near Noida International Airport, about 11 km of it elevated; under construction. The Mohna interchange is targeted for January 2027 and the full corridor for December 2027, later than the earlier April 2027 target.",
    "sources": [
+    {
+     "label": "BW Travel, Dec 2026 (interchange and airport roads)",
+     "url": "https://www.bwtravel.com/industry-insights/epe-yamuna-expressway-interchange-to-open-for-trial-on-january-1-12955791"
+    },
+    {
+     "label": "Millennium Post (8 Dec 2026)",
+     "url": "https://www.millenniumpost.in/delhi/faridabad-to-get-direct-road-link-to-noida-airport-by-january-27-686081"
+    },
     {
      "label": "Wikipedia: DND–KMP Expressway",
      "url": "https://en.wikipedia.org/wiki/DND%E2%80%93KMP_Expressway"
@@ -2429,13 +2473,22 @@
      "date": "27 May 2018",
      "text": "Inaugurated by PM",
      "state": "done"
+    },
+    {
+     "date": "1 Jan 2027",
+     "text": "Interchange with the Yamuna Expressway at Jaganpur-Afzalpur (Greater Noida) due to open for trial traffic",
+     "state": "next"
     }
    ],
-   "note": "Six-lane 135 km eastern half of Delhi's peripheral ring, from Kundli (Sonipat) via Baghpat, Ghaziabad and Greater Noida to Palwal; open since May 2018.",
+   "note": "Six-lane 135 km eastern half of Delhi's peripheral ring, from Kundli (Sonipat) via Baghpat, Ghaziabad and Greater Noida to Palwal; open since May 2018. An interchange with the Yamuna Expressway near Jaganpur-Afzalpur is due to open for trial traffic on 1 January 2027, cutting about 15 to 25 minutes off trips to Noida airport.",
    "sources": [
     {
      "label": "Wikipedia: Eastern Peripheral Expressway",
      "url": "https://en.wikipedia.org/wiki/Eastern_Peripheral_Expressway"
+    },
+    {
+     "label": "BW Travel, Dec 2026 (interchange and airport roads)",
+     "url": "https://www.bwtravel.com/industry-insights/epe-yamuna-expressway-interchange-to-open-for-trial-on-january-1-12955791"
     }
    ],
    "verified": null

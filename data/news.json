@@ -1,7 +1,28 @@
 {
  "_about": "Latest updates. Refreshed by scripts/fetch_news.py; each item links to its source.",
- "updated": "2026-12-25",
+ "updated": "2026-12-29",
  "items": [
+  {
+   "date": "2026-12-28",
+   "project": "dme",
+   "title": "Delhi–Mumbai Expressway: Package 26 near Dahod partly opens, small vehicles can drive Delhi to Navsari",
+   "url": "https://deshgujarat.com/2026/12/28/delhi-mumbai-expressway-dahod-package-26-opened-unofficially-delhi-to-navsari-now-continuous/",
+   "source": "DeshGujarat"
+  },
+  {
+   "date": "2026-12-26",
+   "project": "epe",
+   "title": "Eastern Peripheral–Yamuna Expressway interchange to open for trial traffic on 1 January",
+   "url": "https://www.hindustantimes.com/cities/noida-news/epeyamuna-eway-interchange-to-open-for-trial-run-on-jan-1-101798222236042.html",
+   "source": "Hindustan Times"
+  },
+  {
+   "date": "2026-12-25",
+   "project": "dme",
+   "title": "Centre agrees in principle to a new Delhi–Mumbai Expressway interchange for Dausa–Bandikui",
+   "url": "https://swarajyamag.com/infrastructure/delhi-mumbai-expressway-centre-gives-in-principle-nod-for-new-interchange-to-connect-rajasthans-dausa-bandikui-industrial-hub",
+   "source": "Swarajya"
+  },
   {
    "date": "2026-12-25",
    "project": "haridwarspur",
