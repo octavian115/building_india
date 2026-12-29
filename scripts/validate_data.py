@@ -63,6 +63,8 @@ def main():
         for s in p.get("segments", []):
             if s.get("status") not in STATUS:
                 err(w, f"bad segment status {s.get('status')}")
+            if s.get("partial") and s.get("status") != "u":
+                err(w, "partial (who can use a stretch that is still being built) only goes on a segment with status u")
             if len(s.get("via", [])) < 2:
                 err(w, "a segment needs at least two places")
             for v in s.get("via", []):

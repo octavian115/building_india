@@ -1131,9 +1131,15 @@
   },
   "dmempgj": {
    "name": "MP–Gujarat border",
-   "lon": 74.25,
-   "lat": 22.98,
+   "lon": 74.351,
+   "lat": 23.003,
    "state": "GJ"
+  },
+  "thandla": {
+   "name": "Thandla",
+   "lon": 74.5508,
+   "lat": 23.0707,
+   "state": "MP"
   },
   "morbe": {
    "name": "Morbe (Panvel)",

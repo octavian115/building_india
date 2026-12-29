@@ -8,6 +8,7 @@ const ICON = {
   ex: '<path d="M8 3L4 21M16 3l4 18M12 4v3M12 10.5v3M12 17v3"/>', me: '<path d="M7 4h10a2 2 0 012 2v9a3 3 0 01-3 3H8a3 3 0 01-3-3V6a2 2 0 012-2zM5 11h14M8 18l-2 3M16 18l2 3M9 14.5h.01M15 14.5h.01"/>',
   fr: '<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7zM3 16h18M7 19h.01M17 19h.01"/>', ai: '' };
 const icon = c => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${c === 'ai' ? `<path d="${PLANE}" fill="currentColor" stroke="none"/>` : ICON[c]}</svg>`;
+const partText = p => `Partly open: ${p.segs.find(g => g.pt).pt}`; // a stretch still being built that already takes some traffic, e.g. "small vehicles only"
 const pill = st => `<span class="pill ${st}">${LBL[st]}</span>`;
 const pillOf = p => p.c === 'me' && p.b > 0 ? '<span class="pill b">Running</span>' : p.lb ? `<span class="pill b">${esc(p.lb)}</span>` : pill(p.st); // a metro system is never finished, so not "Built"
 const chk = p => p.ver ? `<span class="chk ok" title="A person checked this entry against its sources">Checked ${dmy(p.ver)}</span>` : `<span class="chk no" title="Not yet checked by a person against official sources">Not yet verified</span>`;
@@ -367,7 +368,7 @@ function projView(p) {
     : [[fmt(p.km) + ' km', 'length'], [p.st === 'u' && p.kb ? fmt(p.kb) + ' km' : p.pr + '%', p.st === 'u' && p.kb ? 'open so far' : 'complete'], [md(p.open || p.due), p.st === 'b' ? 'fully opened' : p.open ? 'next opening' : 'target'], [p.cost || '—', 'project cost']];
   const tl = p.tl ? p.tl.map(t => [t.date, t.text, t.state]) : autoTimeline(p);
   const rows = p.lines ? p.lines.map(l => `<tr><td>${esc(l.name)}</td><td class="n">${l.built_km || '–'}</td><td class="n">${l.uc_km || '–'}</td><td class="n">${l.proposed_km || '–'}</td><td class="n">${l.stations || '–'}</td></tr>`).join('')
-    : p.segs ? p.segs.map(g => `<tr><td>${g.k.map(NM).join(' → ')}</td><td class="n">${fmt(g.km)} km</td><td>${pill(g.s)}</td></tr>`).join('') : '';
+    : p.segs ? p.segs.map(g => `<tr><td>${g.k.map(NM).join(' → ')}</td><td class="n">${fmt(g.km)} km</td><td>${g.pt ? `<span class="pill pt">Partly open: ${esc(g.pt)}</span>` : pill(g.s)}</td></tr>`).join('') : '';
   const box = p.segs ? (() => { const ll = p.segs.flatMap(segLL), la = ll.map(a => a[0]), lo = ll.map(a => a[1]); const y0 = Math.min(...la), y1 = Math.max(...la), x0 = Math.min(...lo), x1 = Math.max(...lo);
     const pad = Math.min(.7, Math.max(.15, y1 - y0, x1 - x0)); // short projects open closer in, so a bridge isn't a speck
     return [[y0 - pad, x0 - pad], [y1 + pad, x1 + pad]]; })() : [[p.at.lat - 1.2, p.at.lon - 1.2], [p.at.lat + 1.2, p.at.lon + 1.2]];
