@@ -18,7 +18,7 @@ const SITE = {
   // Cloudflare Web Analytics token: dash.cloudflare.com → Analytics & Logs → Web Analytics →
   // Add a site → copy the token from the snippet. Not needed if you host on Cloudflare Pages
   // and switch Web Analytics on there (it is added automatically).
-  cfToken: 'cc216dd19dbf4ad58fc38af69927f97f',
+  cfToken: '98d86ea5fbd745c1b6017bd07fe07139',
   // Shown in the footer and on the Terms page.
   since: 2026,
   updated: '26 December 2026', // date of the last change to the Privacy and Terms pages
