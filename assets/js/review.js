@@ -8,7 +8,7 @@ function rvStats() {
   const air = O.filter(e => e.cat === 'ai'), nNew = air.filter(e => BY[e.project].kind === 'new').length, fr = O.find(e => e.cat === 'fr' && e.full);
   const rows = [[fmt(rvSum(e => whole.includes(e))) + ' km', `of expressway: ${whole.length} roads, each opened end to end`],
     [fmt(rvSum(e => me.includes(e))) + ' km', `of new metro line in ${new Set(me.map(e => e.project)).size} cities`],
-    ...(fr ? [[fr.big, 'of freight-only railway, now complete']] : []),
+    ...(fr ? [[fr.big, 'of freight corridors, now complete']] : []),
     [nNew, `new airports, plus ${air.length - nNew} new terminals`]];
   return `<div class="yrsum">${rows.map(r => `<div><b>${r[0]}</b><span>${r[1]}</span></div>`).join('')}</div>`;
 }
@@ -51,7 +51,7 @@ function reviewMap(w) {
   // green only where everything drawn as open on that project opened this year; other part-openings stay grey and are in the list
   const fresh = new Set(RV.openings.filter(e => e.cat === 'ex' && (e.full || ['dak', 'haridwarspur'].includes(e.project))).map(e => e.project));
   const land = D.states.features.map(f => (f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates).flat().map(r => path(r) + 'Z').join('')).join('');
-  let s = `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="Map of India with the expressways, freight lines, metro lines and airports that opened in ${RV.year}"><path class="land" d="${land}"/>`;
+  let s = `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="Map of India with the expressways, freight corridors, metro lines and airports that opened in ${RV.year}"><path class="land" d="${land}"/>`;
   s += `<path class="old" d="${ALL.filter(p => p.c === 'ex' && !fresh.has(p.id)).map(open).join('')}"/>`;
   s += `<path class="new" d="${[...fresh].map(id => open(BY[id])).join('')}"/>`;
   s += `<path class="new rough" d="${RV.openings.flatMap(e => e.line || []).map(path).join('')}"/>`;

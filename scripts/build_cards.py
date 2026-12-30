@@ -636,7 +636,7 @@ def review_card(site, out):
     new = sum(1 for a in air if kinds[a["id"]] == "new")
     freight = next(e["big"] for e in O if e["cat"] == "fr")
     rows = [(f"{num(round(sum(e['km'] for e in whole)))} km", "of expressway"), (f"{num(round(sum(e['km'] for e in metro)))} km", "of metro"),
-            (freight, "freight railway finished"), (str(new), f"new airports, {len(air) - new} new terminals")]
+            (freight, "of freight corridors finished"), (str(new), f"new airports, {len(air) - new} new terminals")]
     for i, (big, small) in enumerate(rows):
         stat(d, 64, 222 + i * 74, big, small, ST["b"])
     brand(d, site)
