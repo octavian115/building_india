@@ -184,12 +184,13 @@ pointers, not as proof.
 
 **Before the first deploy**, fill in `assets/js/config.js` (email, Google Form link, Cloudflare
 analytics token). The site addresses in `index.html`, `robots.txt`, `sitemap.xml` and `config.js`
-point at https://octavian115.github.io/building_india/ for now; swap them when the domain is live. `python3 scripts/validate_data.py` prints a reminder for anything still empty.
+point at https://indiaunderconstruction.work. The domain is registered at Porkbun and set under Settings →
+Pages → Custom domain; GitHub then forwards the old octavian115.github.io/building_india links to it. `python3 scripts/validate_data.py` prints a reminder for anything still empty.
 
 
 **GitHub Pages (free):** create a repository, push this folder, then in the repo settings
 under Pages choose "GitHub Actions" as the source. `.github/workflows/deploy.yml` publishes
-on every push to `main`. Add a custom domain in the same settings page when you have one.
+on every push to `main`. The custom domain is set on the same settings page.
 
 **Cloudflare Pages (free, faster in India):** connect the repo, leave the build command
 empty, set the output folder to `/`.
@@ -229,8 +230,8 @@ General → Workflow permissions → "Allow GitHub Actions to create and approve
   if their names match `scripts/routes_config.json`.
 - **The 2.45 multiplier is from a 2013 study**; newer RBI work gives similar or higher
   figures. Cite carefully.
-- **Name**: the site was called "Building India" until 26 Dec 2026. The repository, the web address and a
-  few internal names (bot user agents, the saved-projects key) still use the old name so links and saved
+- **Name**: the site was called "Building India" until 26 Dec 2026. The repository and a few
+  internal names (bot user agents, the saved-projects key) still use the old name so links and saved
   projects keep working. Check the trademark before launch.
 - **Licences**: code is MIT (`LICENSE`), data and text CC BY 4.0 (`data/LICENSE.md`), map
   outlines DataMeet (CC BY 4.0), base map OpenStreetMap (ODbL). Credits are on the Terms page.
