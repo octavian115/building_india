@@ -13,7 +13,7 @@ Where OSM has nothing near a stretch between two of the project's towns, that st
 drawn as a straight line and flagged approximate ("a": 1).
 
 Output: data/geo/routes.json (GeoJSON, one MultiLineString per project, status and
-approximate flag) and routes-report.md (what matched, for checking).
+approximate flag; "pt": 1 marks a stretch our data calls partly open) and routes-report.md (what matched, for checking).
 
 Run:  python3 scripts/build_routes.py roads.osm.pbf
 Needs: pip install osmium shapely
@@ -144,6 +144,7 @@ def main(pbf):
             pts = [xy(places[k]["lon"], places[k]["lat"]) for k in s["via"]]
             for a, b in zip(pts, pts[1:]):
                 hops.append((s["status"], LineString([a, b])))
+        half = {j for j, sg in enumerate(sg for s in pj["segments"] for sg in [s] * (len(s["via"]) - 1)) if sg.get("partial")}  # hops partly open to traffic
         straight = unary_union([h for _, h in hops])
         matched = {}
         if c:
@@ -178,6 +179,7 @@ def main(pbf):
 
         # status per piece, capped by our own data for the project
         by_status = defaultdict(list)
+        partly = []  # pieces being built that already carry some traffic
         km = defaultdict(float)
         for i, k in matched.items():
             # by_segment: cap each piece by the status of the nearest stretch, so a road that OSM
@@ -186,6 +188,8 @@ def main(pbf):
             # our_status: the road has just opened and OSM has not caught up, so our status wins
             k = near_cap if c and c.get("our_status") else min(k, near_cap, key=RANK.get)
             by_status[k].append(geoms[i])
+            if half and k == "u" and min(range(len(hops)), key=lambda j: hops[j][1].distance(geoms[i].centroid)) in half:
+                partly.append(geoms[i])
             one = ways[ids[i]][0].get("oneway") in ("yes", "1")
             km[k] += geoms[i].length * (0.5 if one else 1)  # count a divided road once
 
@@ -208,12 +212,21 @@ def main(pbf):
                 approx[st].append(h)
 
         for st in "bup":
-            for flag, gs in ((0, by_status.get(st)), (1, approx.get(st))):
+            real = by_status.get(st)
+            if st == "u" and partly:
+                real = [g for g in real if not any(g is q for q in partly)]
+            for flag, gs, pt in ((0, real, 0), (0, partly if st == "u" else None, 1), (1, approx.get(st), 0)):
                 if not gs:
                     continue
                 u = unary_union(gs)
                 merged = linemerge(u) if u.geom_type == "MultiLineString" else u
                 parts = list(merged.geoms) if hasattr(merged, "geoms") else [merged]
+                if pt:  # one carriageway only: two side by side would fill each other's green gaps with orange
+                    kept = []
+                    for ln in sorted(parts, key=lambda g: -g.length):
+                        if not kept or ln.difference(unary_union(kept).buffer(0.2)).length > 0.2 * ln.length:
+                            kept.append(ln)
+                    parts = kept
                 lines = []
                 for ln in parts:
                     ln = ln.simplify(SIMPLIFY * KY)
@@ -222,14 +235,14 @@ def main(pbf):
                     if len(co) >= 2:
                         lines.append(co)
                 if lines:
-                    features.append({"type": "Feature", "properties": {"id": pid, "s": st, "a": flag},
+                    features.append({"type": "Feature", "properties": {"id": pid, "s": st, "a": flag, **({"pt": 1} if pt else {})},
                                      "geometry": {"type": "MultiLineString", "coordinates": lines}})
         nap = sum(len(v) for v in approx.values())
         report.append((pid, pj["name"], pj.get("length_km"), pj.get("open_km"), dict(km), nap, len(hops), bool(c)))
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     doc = {"type": "FeatureCollection",
-           "_about": "Expressway shapes from OpenStreetMap (© OpenStreetMap contributors, ODbL), made by scripts/build_routes.py. s: b built, u under construction, p proposed. a: 1 = straight line between towns, not yet mapped in OSM.",
+           "_about": "Expressway shapes from OpenStreetMap (© OpenStreetMap contributors, ODbL), made by scripts/build_routes.py. s: b built, u under construction, p proposed. a: 1 = straight line between towns, not yet mapped in OSM. pt: 1 = still under construction but partly open to traffic.",
            "features": features}
     OUT.write_text(json.dumps(doc, separators=(",", ":")), encoding="utf-8")
     print(f"wrote {OUT} ({OUT.stat().st_size / 1e6:.2f} MB, {len(features)} features)")

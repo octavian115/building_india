@@ -3,16 +3,6 @@
  "about": "One photo per project, each showing the project itself. Only photos whose terms allow reuse: Wikimedia Commons (licence on each entry) and Press Information Bureau releases (free to reuse with credit). date is when it was taken, released is when PIB published it. original is the full-size file scripts/fetch_photos.py downloads.",
  "items": [
   {
-   "project": "dme",
-   "caption": "An open stretch, from the air",
-   "released": "2026-06",
-   "by": "Press Information Bureau",
-   "license": "PIB, free to reuse with credit",
-   "license_url": "https://www.pib.gov.in/content/102_2_Copyright-Policy.aspx",
-   "source": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2272639",
-   "original": "https://static.pib.gov.in/WriteReadData/userfiles/image/image006DPL9.jpg"
-  },
-  {
    "project": "dwarka",
    "caption": "An interchange at night, from the air",
    "released": "2026-06",

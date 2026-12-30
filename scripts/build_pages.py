@@ -83,7 +83,7 @@ def projects():
         facts = [f"{km:,} km long" if km else "", f"{r['open_km']:,} km open" if r.get("open_km") and st == "u" else "",
                  f"cost {r['cost']}" if r.get("cost") else "", f"built by {r['agency']}" if r.get("agency") else "",
                  f"target {md(r.get('due'))}" if r.get("due") and st != "b" else ""]
-        out.append(dict(id=r["id"], c=r["category"], n=r["name"], st=st, lb=r.get("label"), note=r.get("note") or "", facts=[f for f in facts if f],
+        out.append(dict(id=r["id"], c=r["category"], n=r["name"], st=st, lb=r.get("label"), note=r.get("note") or "", more=r.get("details") or [], facts=[f for f in facts if f],
                         tl=r.get("timeline") or [], src=r.get("sources") or [], vids=vids.get(r["id"], [])))
     for m in load("metro.json")["systems"]:
         if m["city"] not in places:
@@ -153,10 +153,11 @@ def page(tpl, site, p, card=False):
     src = "".join(f'<li><a href="{esc(s["url"])}">{esc(s["label"])}</a></li>' for s in p["src"])
     vd = "".join(f'<li><a href="https://www.youtube.com/watch?v={esc(v["youtube"])}">{esc(v["title"])}</a> ({esc(v["channel"])}, {esc(v["date"])})</li>'
                  for v in p.get("vids", []))
-    body = (f'<div class="wrap band"><p class="crumb"><a href="#{p["cat"]}">{esc(p["catname"])}</a></p><h1>{esc(p["n"])}</h1>' + photo(p) +
+    body = (f'<div class="wrap band"><p class="crumb"><a href="#{p["cat"]}">{esc(p["catname"])}</a></p><h1>{esc(p["n"])}</h1>' + (photo(p) if p["c"] == "ai" else "") +
             f'<p>{p.get("lb") or LBL[p["st"]]} · {esc(" · ".join(p["facts"]))}</p>' + (f'<p>{esc(p["note"])}</p>' if p["note"] else "")
+            + "".join(f'<h3>{esc(d["title"])}</h3><p>{esc(d["text"])}</p>' for d in p.get("more", []))
             + (f"<h2>Timeline</h2><ul>{tl}</ul>" if tl else "")
-            + (f"<h2>On the ground</h2><ul>{vd}</ul>" if vd else "") + (f"<h2>Sources</h2><ul>{src}</ul>" if src else "") + "</div>")
+            + (f"<h2>On the ground</h2><ul>{vd}</ul>" if vd else "") + (photo(p) if p["c"] != "ai" else "") + (f"<h2>Sources</h2><ul>{src}</ul>" if src else "") + "</div>")
     h = re.sub(r'(<main id="main"[^>]*>).*?(</main>)', lambda m: m.group(1) + body + m.group(2), h, count=1, flags=re.S)
     return h
 

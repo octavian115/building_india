@@ -90,6 +90,8 @@ function sketch(cover, o) {
   const ps = ALL.filter(p => p.segs && o.cats.includes(p.c) && (!o.focus || p.id === o.focus));
   // rough lines (road not in OpenStreetMap yet) first and fainter, as on the live map
   const lines = (p, st, rough) => RT[p.id] ? RT[p.id].filter(f => f.properties.s === st && !!f.properties.a === rough).flatMap(f => parts(f.geometry)) : rough ? p.segs.filter(g => g.s === st).map(g => g.pts.map(c => [c.lon, c.lat])) : [];
+  const half = ps.flatMap(p => (RT[p.id] || []).filter(f => f.properties.pt).flatMap(f => parts(f.geometry))); // partly open: green under the orange dashes
+  if (o.show.u && half.length) s += `<path class="b" d="${half.map(path).join('')}"/>`;
   for (const rough of [true, false]) for (const st of ['p', 'u', 'b']) if (o.show[st]) s += `<path class="${st}${rough ? ' rough' : ''}" d="${ps.flatMap(p => lines(p, st, rough)).map(path).join('')}"/>`;
   cover.innerHTML = `<svg viewBox="0 0 ${w} ${h}" aria-hidden="true">${s}</svg>`;
 }
@@ -138,9 +140,9 @@ function liveMap(el, cover, o) {
       const head = `<b>${esc(p.n)}</b><br>` + (p.kb ? `${fmt(p.kb)} of ${fmt(p.km)} km open` : `${fmt(p.km)} km`);
       if (RT[p.id]) { // real shapes from OpenStreetMap, plus straight lines where OSM has nothing yet
         for (const f of RT[p.id]) {
-          const { s, a } = f.properties; if (!o.show[s]) continue;
-          routes.push({ type: 'Feature', geometry: f.geometry, properties: { id: p.id, s, a, ...yy,
-            tip: `${head}<br>This line: ${LBL[s].toLowerCase()}` + (a ? '<br><i>Rough line between towns: road not yet mapped in OpenStreetMap</i>' : '') } });
+          const { s, a, pt } = f.properties; if (!o.show[s]) continue;
+          routes.push({ type: 'Feature', geometry: f.geometry, properties: { id: p.id, s, a, pt: pt ? 1 : 0, ...yy,
+            tip: `${head}<br>This line: ${pt ? partText(p).toLowerCase() : LBL[s].toLowerCase()}` + (a ? '<br><i>Rough line between towns: road not yet mapped in OpenStreetMap</i>' : '') } });
         }
         continue;
       }
@@ -168,6 +170,8 @@ function liveMap(el, cover, o) {
     for (const s of ['p', 'u', 'b']) map.addLayer({ id: 'rt-' + s, type: 'line', source: 'rt', filter: ['all', REAL, ['==', ['get', 's'], s]],
       layout: { 'line-cap': s === 'b' ? 'round' : 'butt', 'line-join': 'round' },
       paint: { 'line-color': K[s], 'line-width': s === 'p' ? W(2, 4) : W(2.6, 6), ...(s === 'u' ? { 'line-dasharray': [2, 1.25] } : s === 'p' ? { 'line-dasharray': [.6, 1.8] } : {}) } });
+    // partly open: green between the orange dashes, so it reads as neither open nor closed
+    map.addLayer({ id: 'rt-pt', type: 'line', source: 'rt', filter: ['all', REAL, ['==', ['get', 'pt'], 1]], layout: { 'line-join': 'round' }, paint: { 'line-color': K.b, 'line-width': W(2.6, 6) } }, 'rt-u');
     map.addLayer({ id: 'rt-hit', type: 'line', source: 'rt', paint: { 'line-color': '#fff', 'line-opacity': 0, 'line-width': 18 } });
 
     // replay by year: lines appear when works start and turn solid in the year the project first opened.
@@ -181,7 +185,7 @@ function liveMap(el, cover, o) {
       for (const f of routes) {
         const { s, y0, y1, yp } = f.properties;
         const e = s === 'b' ? (y1 && y >= y1 ? 'b' : y0 && y >= y0 ? 'u' : null) : s === 'u' ? (y0 && y >= y0 ? 'u' : null) : (yp && y >= yp ? 'p' : null);
-        if (e) out.push({ ...f, properties: { ...f.properties, s: e } });
+        if (e) out.push({ ...f, properties: { ...f.properties, s: e, pt: 0 } });
       }
       map.getSource('rt').setData(fc(out));
       let kb = 0, ku = 0;
@@ -320,8 +324,8 @@ function contextLayers(map, o) {
 function contextKey(fig, p) {
   const k = document.createElement('div'); k.className = 'cxkey';
   const sw = p.segs ? `<i class="sw ${p.lb ? 'b' : p.st}"></i>` : `<i class="sw pin ${p.st}"></i>`;
-  const o = p.c === 'ex' ? 'Other expressways' : 'Expressways';
-  k.innerHTML = `<div>${sw}<b>${esc(p.short || p.n)}</b></div><div><i class="sw cx"></i>${o}, open</div><div><i class="sw cx u"></i>${o}, being built</div>
+  const o = p.c === 'ex' ? 'Other expressways' : 'Expressways', half = p.segs?.some(g => g.pt) ? `<div class="own"><i class="sw pt"></i>${esc(partText(p))}</div>` : '';
+  k.innerHTML = `<div>${sw}<b>${esc(p.short || p.n)}</b></div>${half}<div><i class="sw cx"></i>${o}, open</div><div><i class="sw cx u"></i>${o}, being built</div>
     <button type="button" aria-pressed="true">Hide ${o.toLowerCase()}</button>`;
   const b = k.querySelector('button');
   b.onclick = () => { const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); b.textContent = (on ? 'Hide ' : 'Show ') + o.toLowerCase(); k.classList.toggle('off', !on); LMAP?.showContext?.(on); };
@@ -338,7 +342,7 @@ function metroLines(map, o, systems, mets) {
     if (!geo || LMAP !== map || !map.getLayer('me')) return;
     const sname = id => BY[id] ? BY[id].n : '';
     const lines = geo.features.filter(f => f.properties.line && ids.has(f.properties.sys) && o.show[f.properties.s])
-      .map(f => ({ ...f, properties: { ...f.properties, id: f.properties.sys, lab: labelColour(f.properties.colour), tip: `<b style="color:${esc(f.properties.colour)}">■</b> <b>${esc(f.properties.line)}</b><br>${esc(sname(f.properties.sys))} · ${LBL[f.properties.s]}` } }));
+      .map(f => ({ ...f, properties: { ...f.properties, id: f.properties.sys, lab: labelColour(f.properties.colour), tip: `<b style="color:${esc(f.properties.colour)}">■</b> <b>${esc(f.properties.line)}</b><br>${esc(sname(f.properties.sys))} · ${LBL[f.properties.s]}${f.properties.a ? ', rough sketch' : ''}` } }));
     const st = geo.features.filter(f => f.properties.kind === 'station' && ids.has(f.properties.sys) && o.show.b);
     const has = new Set(lines.map(f => f.properties.sys));
     if (!has.size) return;

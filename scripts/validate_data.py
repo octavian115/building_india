@@ -63,6 +63,8 @@ def main():
         for s in p.get("segments", []):
             if s.get("status") not in STATUS:
                 err(w, f"bad segment status {s.get('status')}")
+            if s.get("partial") and s.get("status") != "u":
+                err(w, "partial (who can use a stretch that is still being built) only goes on a segment with status u")
             if len(s.get("via", [])) < 2:
                 err(w, "a segment needs at least two places")
             for v in s.get("via", []):
@@ -79,6 +81,12 @@ def main():
             err(w, "verified must be YYYY-MM-DD")
         if p.get("verified") and not p.get("sources"):
             err(w, "marked verified but has no sources")
+        # optional longer account, folded under "Read more" on the project page: [{title, text}]
+        for d in p.get("details") or []:
+            if not d.get("title") or not d.get("text"):
+                err(w, "details entries need a title and a text")
+        if len(p.get("note") or "") > 400:
+            err(w, "note is over 400 characters: keep it to two or three sentences and put the rest in details")
         # optional cost revisions, shown on the project page: [{date: YYYY-MM, amount, note, source: {label, url}}]
         for c in p.get("cost_history") or []:
             if not YM.match(str(c.get("date", ""))) and not re.match(r"^\d{4}$", str(c.get("date", ""))):

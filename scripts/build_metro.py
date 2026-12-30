@@ -9,7 +9,7 @@ The input is an OSM extract of the metro cities that keeps railways, metro route
 stations (see .github/workflows/metro.yml, which makes it from Geofabrik's India file).
 Writes data/geo/metro.json, a GeoJSON FeatureCollection:
   lines:    {sys, line, colour, s}  one feature per line and status (b open, u under construction,
-            p proposed), merged and simplified
+            p proposed), merged and simplified; a: 1 marks a rough sketch (see "sketch" in metro_config.json)
   stations: {sys, name, kind: "station"}  open stations only
 and metro-report.md, which lists what was found per city and the stretches no rule claimed.
 
@@ -265,6 +265,14 @@ def build(pbf):
         geom = {"type": "MultiLineString", "coordinates": coords} if len(coords) > 1 else {"type": "LineString", "coordinates": coords[0]}
         feats.append({"type": "Feature", "properties": {"sys": sid, "line": name, "colour": best[(sid, name)], "s": s}, "geometry": geom})
         report[sid][name][s] += sum(km(p) for p in parts)
+
+    # approved lines that OSM does not have yet: a rough line through their stations, marked a: 1
+    drawn = {(sid, name) for sid, name, s in merged}
+    for sid, lines in rules.items():
+        for r in lines:
+            if r.get("sketch") and (sid, r["name"]) not in drawn:
+                feats.append({"type": "Feature", "properties": {"sys": sid, "line": r["name"], "colour": r["colour"], "s": "p", "a": 1},
+                              "geometry": {"type": "LineString", "coordinates": [[q["lon"], q["lat"]] for q in r["sketch"]]}})
 
     seen = set()
     for st in stations:

@@ -27,8 +27,7 @@ const monthsFromNow = ym => { if (!ym) return Infinity; const [y, m] = ym.split(
 
 async function loadAll() {
   const need = ['meta', 'places', 'projects', 'metro', 'airports', 'news', 'macro'];
-  // optional: creator videos on project pages; one photo per project (pictures in assets/photos, cards fall back
-  // to the map drawing); the list of 3D cities
+  // optional: creator videos on project pages; one photo per project (pictures in assets/photos); the list of 3D cities
   const extra = ['videos', 'photos', 'cities'];
   await Promise.all([...need.map(async f => { D[f] = await EARLY[f]; }), ...extra.map(async f => { D[f] = await EARLY[f].catch(() => null); })]);
   PH = Object.fromEntries((D.photos?.items || []).map(x => [x.project, x]));
@@ -62,9 +61,9 @@ function derive() {
   ALL = [];
   // linear projects: expressways and freight corridors
   for (const r of D.projects.projects) {
-    const p = { id: r.id, c: r.category, n: r.name, km: r.length_km, cost: r.cost, ag: r.agency, y: [r.approved, r.started], due: r.due, open: r.opening, pr: r.progress ?? 0, f: r.featured, tl: r.timeline, note: r.note, src: r.sources || [], ver: r.verified, ch: r.cost_history || null, lb: r.label || null };
+    const p = { id: r.id, c: r.category, n: r.name, km: r.length_km, cost: r.cost, ag: r.agency, y: [r.approved, r.started], due: r.due, open: r.opening, pr: r.progress ?? 0, f: r.featured, tl: r.timeline, note: r.note, more: r.details, src: r.sources || [], ver: r.verified, ch: r.cost_history || null, lb: r.label || null };
     let raw = 0;
-    p.segs = r.segments.map(s => { const pts = s.via.map(k => PL[k]); let d = 0; for (let i = 1; i < pts.length; i++) d += hav(pts[i - 1], pts[i]); raw += d; return { s: s.status, k: s.via, pts, d }; });
+    p.segs = r.segments.map(s => { const pts = s.via.map(k => PL[k]); let d = 0; for (let i = 1; i < pts.length; i++) d += hav(pts[i - 1], pts[i]); raw += d; return { s: s.status, pt: s.partial || null, k: s.via, pts, d }; });
     const f = (p.km || raw) / (raw || 1); if (!p.km) p.km = raw;
     p.bs = {}; const add = (st, s, v) => { const o = p.bs[st] || (p.bs[st] = { b: 0, u: 0, p: 0 }); o[s] += v; };
     for (const g of p.segs) { g.km = g.d * f; for (let i = 1; i < g.pts.length; i++) { const a = g.pts[i - 1], b = g.pts[i], v = hav(a, b) * f; if (a.state === b.state) add(a.state, g.s, v); else { add(a.state, g.s, v / 2); add(b.state, g.s, v / 2); } } }

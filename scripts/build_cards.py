@@ -60,7 +60,7 @@ def geo():
     for f in load("geo/routes.json")["features"]:
         p = f["properties"]
         lines = f["geometry"]["coordinates"] if f["geometry"]["type"] == "MultiLineString" else [f["geometry"]["coordinates"]]
-        routes.setdefault(p["id"], []).append((p["s"], p.get("a", 0), lines))
+        routes.setdefault(p["id"], []).append(("h" if p.get("pt") else p["s"], p.get("a", 0), lines))  # h: being built, partly open
     metro = {}
     for f in load("geo/metro.json")["features"]:
         p = f["properties"]
@@ -157,7 +157,7 @@ def draw_land(d, v):
             d.polygon(pts, fill=fill, outline=EDGE, width=S)
 
 
-def draw_line(d, pts, colour, width, dashed=False):
+def draw_line(d, pts, colour, width, dashed=False, dash=(5, 3)):
     if len(pts) < 2:
         return
     if not dashed:
@@ -166,7 +166,7 @@ def draw_line(d, pts, colour, width, dashed=False):
             r = width / 2
             d.ellipse((p[0] - r, p[1] - r, p[0] + r, p[1] + r), fill=colour)
         return
-    on, off, carry, draw = 5 * width, 3 * width, 0.0, True
+    on, off, carry, draw = dash[0] * width, dash[1] * width, 0.0, True
     for (xa, ya), (xb, yb) in zip(pts, pts[1:]):
         seg = math.hypot(xb - xa, yb - ya)
         t = 0.0
@@ -205,7 +205,7 @@ def routes_layer(img, v, focus=None, others=True, glow=True, parts=None):
             if pid == focus:
                 continue
             for s, a, lines in parts:
-                col = OTHER if focus else ST[s]
+                col = OTHER if focus else ST["u" if s == "h" else s]
                 if focus and (s == "p" or a):
                     continue
                 for ln in lines:
@@ -213,7 +213,7 @@ def routes_layer(img, v, focus=None, others=True, glow=True, parts=None):
                               int((2.2 if focus else 2.6) * S), dashed=(s == "p" and not focus))
     if not focus or focus not in routes:
         return
-    parts = sorted(routes[focus], key=lambda x: "pub".index(x[0]))  # built on top
+    parts = sorted(routes[focus], key=lambda x: "puhb".index(x[0]))  # built on top
     if glow:
         g = Image.new("RGBA", img.size, (0, 0, 0, 0))
         gd = ImageDraw.Draw(g)
@@ -226,6 +226,10 @@ def routes_layer(img, v, focus=None, others=True, glow=True, parts=None):
         for ln in lines:
             pts = [v(*p) for p in ln]
             draw_line(d, pts, (0, 0, 0), 9 * S)
+            if s == "h":  # partly open: green showing between orange dashes
+                draw_line(d, pts, ST["b"], 6 * S)
+                draw_line(d, pts, ST["u"], 6 * S, dashed=True, dash=(.9, .7))
+                continue
             draw_line(d, pts, ST[s], 6 * S, dashed=(s == "p"))
 
 
