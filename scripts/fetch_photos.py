@@ -26,7 +26,7 @@ from PIL import Image, ImageOps
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "assets/photos"
 # Wikimedia's robot policy asks a downloader to say who it is, so this names the public site.
-UA = "BuildingIndiaPhotoFetch/1.0 (https://octavian115.github.io/building_india/)"
+UA = "BuildingIndiaPhotoFetch/1.0 (https://indiaunderconstruction.work/)"
 COMMONS = "https://upload.wikimedia.org/wikipedia/commons/"
 
 
