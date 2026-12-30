@@ -2,7 +2,7 @@
  "year": 2026,
  "checked": "2026-12-30",
  "about": "The 2026 in review page (/2026/) and the short version on the home page. openings: one entry per opening, in date order. full: true marks a project finished end to end this year; the page adds up km from those (expressways) and from every metro entry. rank puts an entry among the biggest and gives its number on the map; at is the point it marks and label where the number sits, both [lon, lat]. line draws track the route files don't have.",
- "lede": "Four expressways opened end to end, the freight railways were finished, and Delhi's region and Vizag got new airports.",
+ "lede": "Four expressways opened end to end, the two freight corridors were finished, and Delhi's region and Vizag got new airports.",
  "openings": [
   {
    "date": "2026-01-11",
@@ -362,7 +362,7 @@
    "date": "2026-09-08",
    "cat": "fr",
    "title": "Both freight corridors finished",
-   "text": "The last 326 km, in Gujarat and down to Mumbai's JNPT port, completes a 2,843 km railway built only for goods trains. More than 430 run on it every day.",
+   "text": "The last 326 km, in Gujarat and down to Mumbai's JNPT port, completes the 2,843 km Eastern and Western Dedicated Freight Corridors. More than 430 trains run on them every day.",
    "project": "wdfc",
    "km": 326,
    "full": true,

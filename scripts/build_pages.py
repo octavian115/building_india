@@ -161,7 +161,7 @@ def review_page(tpl, site, rv, card=False):
     """2026/: the year in review, as plain text for search engines; assets/js/review.js draws the full page."""
     y = rv["year"]
     h = head(tpl, f"{site}/{y}/", f"{y} in review: what India opened", f"{rv['lede']} Every opening on one map, month by month, with sources.",
-             f"{y} in review: the expressways, freight lines, metros and airports India opened, on a map" if card else None, "../")
+             f"{y} in review: the expressways, freight corridors, metros and airports India opened, on a map" if card else None, "../")
     h = h.replace("<body>", f'<body data-s="{y}">', 1)
     rows = "".join(f'<li>{_dmy(e["date"])}: <b>{esc(e["title"])}</b>. {esc(e["text"])} ({links(e["sources"])})</li>' for e in rv["openings"])
     late = "".join(f'<li><b>{esc(e["title"])}</b>, promised {esc(e["was"])}, now: {esc(e["now"])}. {esc(e["text"])} ({links(e["sources"])})</li>' for e in rv["late"])

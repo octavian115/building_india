@@ -118,8 +118,8 @@ function homeAtlas() {
 const tracked = st => `<div class="mix4">${Object.keys(CAT).map(c => { const o = stats(c, st), ai = c === 'ai', v = ai ? o.n : o;
   return `<a href="#${CAT[c].slug}">${icon(c)}<b>${CAT[c].name}</b><span class="n">${ai ? o.n.b : fmt(o.b)}<small>${ai ? 'opened' : 'km open'}</small></span>${stack(v)}
    <small>${ai ? `${o.n.u} being built, ${o.n.p} approved` : `${fmt(o.u)} km being built, ${fmt(o.p)} km proposed`}</small></a>`; }).join('')}</div>`;
-// today's line under the year: the same roads and freight lines the replay counts
-const COUNTS = '<br><small>Expressways and freight lines</small>'; // what the km under the year add up
+// today's line under the year: the same roads and freight corridors the replay counts
+const COUNTS = '<br><small>Expressways and freight corridors</small>'; // what the km under the year add up
 function nowLine() {
   const o = ['ex', 'fr'].filter(c => S.cats.includes(c)).map(c => stats(c, S.state));
   return o.length ? `${fmt(o.reduce((t, x) => t + x.b, 0))} km open<br>${fmt(o.reduce((t, x) => t + x.u, 0))} km being built${COUNTS}` : '';
@@ -177,7 +177,7 @@ function moneyBand() {
 function whyBand() {
   const W = D.macro.workforce; // when the 20-59 share of the population is projected to peak
   return `<section class="band" id="why"><div class="wrap"><div class="why"><div><h2>Building the road to upper-middle income</h2>
-    <p class="mut" style="margin-top:10px">Roads, metros, freight lines and airports cut the cost of moving people and goods, and widen the jobs each worker can reach. That is one way this building turns into higher incomes.</p>
+    <p class="mut" style="margin-top:10px">Roads, metros, freight corridors and airports cut the cost of moving people and goods, and widen the jobs each worker can reach. That is one way this building turns into higher incomes.</p>
     <p class="clock">The share of Indians of working age is expected to peak around ${W.peak_year}, about ${W.peak_year - TODAY.getFullYear()} years from now. What gets built before then shapes how much those workers can do. <a href="${esc(W.source.url)}">${esc(W.source.label)}</a></p></div>${ladder()}</div>
    <details class="calcx" id="calc"><summary class="btn">When could India cross the line? Try the calculator</summary>${calc()}</details></div></section>`;
 }
