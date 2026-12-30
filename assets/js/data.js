@@ -6,7 +6,7 @@
 const DATA_BASE = 'data/';
 const NC = { cache: 'no-cache' }; // check data files with the server on every visit (cheap 304 when unchanged) so updates show at once
 const D = {}; // raw files: meta, places, projects, metro, airports, news, macro; states (geo) once geo() is done
-let ALL = [], BY = {}, RT = {}, STATES = [], SN = {}, CAT = {}, PL = {}, PH = {}; // PH: project id -> its photo
+let ALL = [], BY = {}, RT = {}, STATES = [], SN = {}, CAT = {}, PL = {}, PH = {}, RV = null; // PH: project id -> its photo
 const LBL = { b: 'Built', u: 'Under construction', p: 'Proposed' };
 const MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const TODAY = new Date();
@@ -27,10 +27,11 @@ const monthsFromNow = ym => { if (!ym) return Infinity; const [y, m] = ym.split(
 
 async function loadAll() {
   const need = ['meta', 'places', 'projects', 'metro', 'airports', 'news', 'macro'];
-  // optional: creator videos on project pages; one photo per project (pictures in assets/photos); the list of 3D cities
-  const extra = ['videos', 'photos', 'cities'];
+  // optional: creator videos on project pages; one photo per project (pictures in assets/photos); the list of 3D cities; the 2026 in review page
+  const extra = ['videos', 'photos', 'cities', 'review-2026'];
   await Promise.all([...need.map(async f => { D[f] = await EARLY[f]; }), ...extra.map(async f => { D[f] = await EARLY[f].catch(() => null); })]);
   PH = Object.fromEntries((D.photos?.items || []).map(x => [x.project, x]));
+  RV = D['review-2026'];
   derive();
 }
 

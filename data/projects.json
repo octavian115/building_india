@@ -936,7 +936,7 @@
    "agency": "NHAI",
    "approved": 2020,
    "started": 2022,
-   "due": "2026-12",
+   "due": "2027-03",
    "opening": null,
    "progress": null,
    "featured": false,
@@ -963,18 +963,22 @@
      "state": "done"
     },
     {
-     "date": "Apr–Nov 2026",
-     "text": "Chhattisgarh packages (Jhanki–Marangpuri, 125 km) projected for completion",
-     "state": "next"
+     "date": "Nov 2026",
+     "text": "Two of the three Chhattisgarh packages reported complete; the third still has bridges not joined to the road",
+     "state": "done"
     },
     {
-     "date": "Dec 2026",
-     "text": "Stated target for full corridor completion",
+     "date": "Mar 2027",
+     "text": "Latest target for the full corridor (was Dec 2023, then Dec 2026)",
      "state": "next"
     }
    ],
-   "note": "464 km six-lane access-controlled greenfield corridor (125 km in Chhattisgarh) under construction in ~15 packages; PIB (Jan 2026) projected Chhattisgarh packages to finish Apr–Nov 2026 and the whole corridor was targeted for Dec 2026, but no official opening of any section could be confirmed.",
+   "note": "464 km six-lane access-controlled greenfield corridor (125 km in Chhattisgarh) under construction in ~15 packages. The target has moved from December 2026 to March 2027. A November 2026 report found two of the three Chhattisgarh packages complete and the third well short of it.",
    "sources": [
+    {
+     "label": "Swarajya (29 Nov 2026)",
+     "url": "https://swarajyamag.com/news-brief/sinking-bridges-cracked-roads-and-delays-hit-raipur-visakhapatnam-corridor-report-says"
+    },
     {
      "label": "PIB Raipur, MoRTH (28 Jan 2026)",
      "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2219527"

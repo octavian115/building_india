@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Made by scripts/build_pages.py: the home page, every project page and llms.txt. -->
+<!-- Made by scripts/build_pages.py: the home page, the year in review, every project page and llms.txt. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://indiaunderconstruction.work/</loc></url>
+  <url><loc>https://indiaunderconstruction.work/2026/</loc></url>
   <url><loc>https://indiaunderconstruction.work/expressways/delhi-mumbai-expressway/</loc></url>
   <url><loc>https://indiaunderconstruction.work/expressways/samruddhi-mahamarg/</loc></url>
   <url><loc>https://indiaunderconstruction.work/expressways/purvanchal-expressway/</loc></url>

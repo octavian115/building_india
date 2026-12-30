@@ -2,7 +2,7 @@
 """Give every project its own page, so it can be found in search and shared as a link.
 
 Run:  python3 scripts/build_pages.py
-Writes <category>/<slug>/index.html for every expressway, metro system, freight corridor
+Writes 2026/index.html (the year in review, from data/review-2026.json) and <category>/<slug>/index.html for every expressway, metro system, freight corridor
 and airport project (e.g. expressways/delhi-mumbai-expressway/), and a sitemap.xml that lists
 them. Pages of sections the site no longer covers (RETIRED) become small pages that send
 visitors to the home page, so old links and shares don't break. Each page is index.html with its own title, description and share tags (and card.png, its
@@ -130,24 +130,53 @@ def photo(p):
             f'<a href="{esc(x["source"])}">Source</a></figcaption></figure>')
 
 
-def page(tpl, site, p, card=False):
-    url = f"{site}/{p['path']}"
-    title = f"{p['n']} · India Under Construction"
-    desc = describe(p)
+def head(tpl, url, name, desc, alt=None, base="../../"):
+    """index.html with a page's own address, title, description and share tags. alt: words for its card.png, if it has one."""
+    title = f"{name} · India Under Construction"
     h = tpl
-    h = h.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<base href="../../">', 1)
+    h = h.replace('<meta charset="utf-8">', f'<meta charset="utf-8">\n<base href="{base}">', 1)
     h = re.sub(r"<title>.*?</title>", f"<title>{esc(title)}</title>", h, count=1, flags=re.S)
     h = re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m.group(1) + esc(desc), h, count=1)
-    h = re.sub(r'(<meta property="og:title" content=")[^"]*', lambda m: m.group(1) + esc(p["n"]), h, count=1)
+    h = re.sub(r'(<meta property="og:title" content=")[^"]*', lambda m: m.group(1) + esc(name), h, count=1)
     h = re.sub(r'(<meta property="og:description" content=")[^"]*', lambda m: m.group(1) + esc(desc), h, count=1)
     h = h.replace('<meta property="og:type" content="website">', '<meta property="og:type" content="article">', 1)
     h = re.sub(r'(<meta property="og:url" content=")[^"]*', lambda m: m.group(1) + esc(url), h, count=1)
     h = re.sub(r'(<link rel="canonical" href=")[^"]*', lambda m: m.group(1) + esc(url), h, count=1)
-    if card:  # this project's own picture (made by build_cards.py), so a shared link shows the project
+    if alt:  # the page's own picture (made by build_cards.py), so a shared link shows what it is about
         h = re.sub(r'(<meta property="og:image" content=")[^"]*', lambda m: m.group(1) + esc(url + "card.png"), h, count=1)
         h = re.sub(r'(<meta property="og:image:alt" content=")[^"]*',
-                   lambda m: m.group(1) + esc(f"{p['n']}: {(p.get('lb') or LBL[p['st']]).lower()}, on a map"), h, count=1)
-    h = re.sub(r'<meta name="claude:search"[^>]*>\n?', "", h, count=1)
+                   lambda m: m.group(1) + esc(alt), h, count=1)
+    return re.sub(r'<meta name="claude:search"[^>]*>\n?', "", h, count=1)
+
+
+def fill(h, body):
+    return re.sub(r'(<main id="main"[^>]*>).*?(</main>)', lambda m: m.group(1) + body + m.group(2), h, count=1, flags=re.S)
+
+
+def links(sources):
+    return ", ".join(f'<a href="{esc(s["url"])}">{esc(s["label"])}</a>' for s in sources)
+
+
+def review_page(tpl, site, rv, card=False):
+    """2026/: the year in review, as plain text for search engines; assets/js/review.js draws the full page."""
+    y = rv["year"]
+    h = head(tpl, f"{site}/{y}/", f"{y} in review: what India opened", f"{rv['lede']} Every opening on one map, month by month, with sources.",
+             f"{y} in review: the expressways, freight lines, metros and airports India opened, on a map" if card else None, "../")
+    h = h.replace("<body>", f'<body data-s="{y}">', 1)
+    rows = "".join(f'<li>{_dmy(e["date"])}: <b>{esc(e["title"])}</b>. {esc(e["text"])} ({links(e["sources"])})</li>' for e in rv["openings"])
+    late = "".join(f'<li><b>{esc(e["title"])}</b>, promised {esc(e["was"])}, now: {esc(e["now"])}. {esc(e["text"])} ({links(e["sources"])})</li>' for e in rv["late"])
+    nxt = "".join(f'<li>{esc(e["when"])}: <b>{esc(e["title"])}</b>. {esc(e["text"])} ({links(e["sources"])})</li>' for e in rv["next"])
+    return fill(h, f'<div class="wrap band"><h1>{y} in review</h1><p>{esc(rv["lede"])}</p><h2>Month by month</h2><ul>{rows}</ul>'
+                   f"<h2>What didn't open on time</h2><ul>{late}</ul><h2>What to watch in {y + 1}</h2><ul>{nxt}</ul></div>")
+
+
+def _dmy(s):
+    y, m, d = s.split("-")
+    return f"{int(d)} {MON[int(m) - 1]} {y}"
+
+
+def page(tpl, site, p, card=False):
+    h = head(tpl, f"{site}/{p['path']}", p["n"], describe(p), f"{p['n']}: {(p.get('lb') or LBL[p['st']]).lower()}, on a map" if card else None)
     h = h.replace("<body>", f'<body data-p="{esc(p["id"])}">', 1)
     tl = "".join(f"<li>{esc(t.get('date'))}: {esc(t.get('text'))}</li>" for t in p["tl"])
     src = "".join(f'<li><a href="{esc(s["url"])}">{esc(s["label"])}</a></li>' for s in p["src"])
@@ -158,8 +187,7 @@ def page(tpl, site, p, card=False):
             + "".join(f'<h3>{esc(d["title"])}</h3><p>{esc(d["text"])}</p>' for d in p.get("more", []))
             + (f"<h2>Timeline</h2><ul>{tl}</ul>" if tl else "")
             + (f"<h2>On the ground</h2><ul>{vd}</ul>" if vd else "") + (photo(p) if p["c"] != "ai" else "") + (f"<h2>Sources</h2><ul>{src}</ul>" if src else "") + "</div>")
-    h = re.sub(r'(<main id="main"[^>]*>).*?(</main>)', lambda m: m.group(1) + body + m.group(2), h, count=1, flags=re.S)
-    return h
+    return fill(h, body)
 
 
 def forward(site):
@@ -190,13 +218,26 @@ def main():
             except Exception as e:  # noqa: BLE001  one bad picture should not stop the deploy
                 print(f"warning: no share picture for {p['id']}: {e}", file=sys.stderr)
         (d / "index.html").write_text(page(tpl, site, p, card=ok), encoding="utf-8")
+    rv = load("review-2026.json")
+    d = ROOT / str(rv["year"])
+    if d.is_dir():
+        shutil.rmtree(d)
+    d.mkdir()
+    ok = False
+    if build_cards:
+        try:
+            build_cards.review_card(site, d / "card.png")
+            ok = True
+        except Exception as e:  # noqa: BLE001
+            print(f"warning: no share picture for {rv['year']}: {e}", file=sys.stderr)
+    (d / "index.html").write_text(review_page(tpl, site, rv, card=ok), encoding="utf-8")
     for c, slugs in RETIRED.items():
         for sl in slugs:
             d = ROOT / c / sl
             d.mkdir(parents=True, exist_ok=True)
             (d / "index.html").write_text(forward(site), encoding="utf-8")
-    urls = [f"{site}/"] + [f"{site}/{p['path']}" for p in ps] + [f"{site}/llms.txt"]
-    sm = '<?xml version="1.0" encoding="UTF-8"?>\n<!-- Made by scripts/build_pages.py: the home page, every project page and llms.txt. -->\n'
+    urls = [f"{site}/", f"{site}/{rv['year']}/"] + [f"{site}/{p['path']}" for p in ps] + [f"{site}/llms.txt"]
+    sm = '<?xml version="1.0" encoding="UTF-8"?>\n<!-- Made by scripts/build_pages.py: the home page, the year in review, every project page and llms.txt. -->\n'
     sm += '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{esc(u)}</loc></url>\n" for u in urls) + "</urlset>\n"
     (ROOT / "sitemap.xml").write_text(sm, encoding="utf-8")
     print(f"Wrote {len(ps)} project pages ({cards} with their own share picture) in {', '.join(sorted(cats))}/ and sitemap.xml")

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script>
 /* Start the data the words and numbers need straight away, side by side (used by loadAll in assets/js/data.js). */
-var EARLY = {}; ['meta', 'places', 'projects', 'metro', 'airports', 'news', 'macro', 'videos', 'photos', 'cities'].forEach(function (f) {
+var EARLY = {}; ['meta', 'places', 'projects', 'metro', 'airports', 'news', 'macro', 'videos', 'photos', 'cities', 'review-2026'].forEach(function (f) {
   EARLY[f] = fetch('data/' + f + '.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(f + ' ' + r.status); return r.json(); });
   EARLY[f].catch(function () {}); });
 /* The home headline below is part of this page; hide it when the link is to another section. */
@@ -40,7 +40,7 @@ if (location.hash.length > 1 && !/^#(home|atlas|year|money|why|calc)$/.test(loca
 <header>
  <div class="wrap top">
   <a class="logo" href="#home" aria-label="India Under Construction, home"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#fff"/><path d="M6 22 L13 8 L17 16 L20 11 L24 22Z" fill="#000"/><path d="M5 24H25" stroke="#ffad5c" stroke-width="2.5" stroke-dasharray="4 2"/></svg><span>India Under Construction<small>Tracking India’s expressways, metros and airports</small></span></a>
-  <nav id="nav" aria-label="Sections"><a href="#home">Home</a><a href="#expressways">Expressways</a><a href="#metro">Metro</a><a href="#freight">Freight corridors</a><a href="#airports">Airports</a><a href="#vande-bharat">Vande Bharat</a><a href="#cities">3D cities</a><a href="#following">Following</a><a href="#method">Method</a></nav>
+  <nav id="nav" aria-label="Sections"><a href="#home">Home</a><a href="2026/">2026 in review</a><a href="#expressways">Expressways</a><a href="#metro">Metro</a><a href="#freight">Freight corridors</a><a href="#airports">Airports</a><a href="#vande-bharat">Vande Bharat</a><a href="#cities">3D cities</a><a href="#following">Following</a><a href="#method">Method</a></nav>
  </div>
 </header>
 <div class="ticker"><b>Latest</b><div class="tk" id="tk"></div></div>
@@ -52,7 +52,7 @@ if (location.hash.length > 1 && !/^#(home|atlas|year|money|why|calc)$/.test(loca
 <footer>
  <div class="wrap">
   <div><b>India Under Construction</b><p>An independent tracker of India's infrastructure. Projects link to their sources, and each one shows whether and when it was last checked. Free to use.</p></div>
-  <div><b>Explore</b><a href="#expressways">Expressways</a><a href="#metro">Metro</a><a href="#freight">Freight corridors</a><a href="#airports">Airports</a><a href="#vande-bharat">Vande Bharat</a><a href="#cities">3D cities</a></div>
+  <div><b>Explore</b><a href="2026/">2026 in review</a><a href="#expressways">Expressways</a><a href="#metro">Metro</a><a href="#freight">Freight corridors</a><a href="#airports">Airports</a><a href="#vande-bharat">Vande Bharat</a><a href="#cities">3D cities</a></div>
   <div><b>About</b><a href="#method">Method and sources</a><a href="#method-fix">Report a correction</a><a href="#following">Projects you follow</a><a href="data/projects.json">Open data (JSON)</a><a href="https://x.com/indiaunderbuild" target="_blank" rel="noopener me">@indiaunderbuild on X</a></div>
  </div>
  <div class="legal"><div class="wrap">
@@ -66,6 +66,7 @@ if (location.hash.length > 1 && !/^#(home|atlas|year|money|why|calc)$/.test(loca
 <script src="assets/js/charts.js"></script>
 <script src="assets/js/map.js"></script>
 <script src="assets/js/views.js"></script>
+<script src="assets/js/review.js"></script>
 <script src="assets/js/cities.js"></script>
 <script src="assets/js/vande.js"></script>
 <script src="assets/js/app.js"></script>
