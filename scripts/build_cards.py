@@ -601,6 +601,48 @@ def site_card(site, out):
     finish(img, out)
 
 
+def review_card(site, out):
+    """2026/: the year's openings in green over the expressways that were already open (same picture as reviewMap() in review.js)."""
+    rv, recs = load("review-2026.json"), records()
+    O = rv["openings"]
+    whole = [e for e in O if e["cat"] == "ex" and e.get("full")]
+    metro = [e for e in O if e["cat"] == "me"]
+    fresh = {e["project"] for e in whole} | {"dak", "haridwarspur"}
+    img, d = canvas()
+    v = View(INDIA, (MAP[0] - 20, 14, MAP[2] + 10, 616), pad=0.02)
+    draw_land(d, v)
+    for new in (False, True):
+        for pid, parts in geo()[1].items():
+            if (pid in fresh) != new or recs.get(pid, {}).get("kind") != "ex":
+                continue
+            for s, _, lines in parts:
+                for ln in lines if s == "b" else []:
+                    draw_line(d, [v(*p) for p in ln], ST["b"] if new else (93, 99, 107), (5 if new else 2) * S)
+    for e in O:
+        for ln in e.get("line", []):
+            draw_line(d, [v(*p) for p in ln], ST["b"], 5 * S)
+    places = load("places.json")["places"]
+    for pid in {e["project"] for e in metro}:
+        pl = places[recs[pid]["city"]]
+        x, y = v(pl["lon"], pl["lat"])
+        d.ellipse((x - 7 * S, y - 7 * S, x + 7 * S, y + 7 * S), fill=ST["b"], outline=BG, width=2 * S)
+    air = [recs[e["project"]] for e in O if e["cat"] == "ai"]
+    for a in air:
+        x, y = v(a["lon"], a["lat"])
+        d.rectangle((x - 7 * S, y - 7 * S, x + 7 * S, y + 7 * S), fill=INK, outline=BG, width=2 * S)
+    d.text((64 * S, 40 * S), f"{rv['year']} in review", font=font("cond600", 92), fill=INK)
+    d.text((64 * S, 152 * S), "What India opened this year", font=font("sans400", 32), fill=INK2)
+    kinds = {a["id"]: a["kind"] for a in load("airports.json")["airports"]}  # records() replaces kind with the category
+    new = sum(1 for a in air if kinds[a["id"]] == "new")
+    freight = next(e["big"] for e in O if e["cat"] == "fr")
+    rows = [(f"{num(round(sum(e['km'] for e in whole)))} km", "of expressway"), (f"{num(round(sum(e['km'] for e in metro)))} km", "of metro"),
+            (freight, "freight railway finished"), (str(new), f"new airports, {len(air) - new} new terminals")]
+    for i, (big, small) in enumerate(rows):
+        stat(d, 64, 222 + i * 74, big, small, ST["b"])
+    brand(d, site)
+    finish(img, out)
+
+
 def site_url():
     return re.search(r"url:\s*'([^']+)'", (ROOT / "assets/js/config.js").read_text(encoding="utf-8")).group(1).rstrip("/")
 

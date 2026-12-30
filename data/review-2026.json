@@ -1,0 +1,684 @@
+{
+ "year": 2026,
+ "checked": "2026-12-30",
+ "about": "The 2026 in review page (/2026/) and the short version on the home page. openings: one entry per opening, in date order. full: true marks a project finished end to end this year; the page adds up km from those (expressways) and from every metro entry. rank puts an entry among the biggest and gives its number on the map; at is the point it marks and label where the number sits, both [lon, lat]. line draws track the route files don't have.",
+ "lede": "Four expressways opened end to end, the freight railways were finished, and Delhi's region and Vizag got new airports.",
+ "openings": [
+  {
+   "date": "2026-01-11",
+   "cat": "me",
+   "title": "Ahmedabad Metro reaches Mahatma Mandir",
+   "text": "The last 7.8 km of Phase 2, from Sector 10A in Gandhinagar.",
+   "project": "m-ahmedabad",
+   "km": 7.8,
+   "sources": [
+    {
+     "label": "PMIndia",
+     "url": "https://www.pmindia.gov.in/?p=16769481"
+    },
+    {
+     "label": "PropNewsTime",
+     "url": "https://propnewstime.com/latestnewsstories/NDMzNDQ=/metro-rail-in-2026-new-lines-open-in-nine-indian-cities"
+    }
+   ]
+  },
+  {
+   "date": "2026-01-17",
+   "cat": "vb",
+   "title": "First Vande Bharat sleeper",
+   "text": "The overnight version of the train starts between Howrah and Kamakhya (Guwahati).",
+   "href": "#vb-howrah-kamakhya",
+   "sources": [
+    {
+     "label": "News On AIR",
+     "url": "https://www.newsonair.gov.in/pm-modi-to-flag-off-indias-first-vande-bharat-sleeper-train-between-howrah-guwahati-today/"
+    }
+   ]
+  },
+  {
+   "date": "2026-02-22",
+   "cat": "me",
+   "title": "Meerut Metro",
+   "text": "From Meerut South to Modipuram. The full 82 km Delhi–Meerut Namo Bharat line is completed the same day.",
+   "project": "m-meerut",
+   "km": 23.6,
+   "sources": [
+    {
+     "label": "News On AIR",
+     "url": "https://www.newsonair.gov.in/pm-modi-flags-off-meerut-metro-namo-bharat-train-in-uttar-pradesh"
+    },
+    {
+     "label": "PropNewsTime",
+     "url": "https://propnewstime.com/latestnewsstories/NDMzNDQ=/metro-rail-in-2026-new-lines-open-in-nine-indian-cities"
+    }
+   ]
+  },
+  {
+   "date": "2026-02-22",
+   "cat": "ai",
+   "title": "Guwahati's new terminal takes its first flights",
+   "text": "Built for 13.1 million passengers a year.",
+   "project": "gau-t2",
+   "sources": [
+    {
+     "label": "Asianet Newsable",
+     "url": "https://newsable.asianetnews.com/india/guwahati-airports-new-terminal-starts-operations-capacity-at-131m-articleshow-7rc2hd9"
+    }
+   ]
+  },
+  {
+   "date": "2026-03-08",
+   "cat": "me",
+   "title": "Two more Delhi Metro stretches",
+   "text": "Majlis Park to Maujpur-Babarpur (12.3 km) on the Pink Line and Deepali Chowk to Majlis Park (9.9 km) on the Magenta Line.",
+   "project": "m-delhi",
+   "km": 22.2,
+   "sources": [
+    {
+     "label": "News On AIR",
+     "url": "https://www.newsonair.gov.in/pm-modi-launches-multiple-development-projects-worth-rs-33500-cr-including-two-new-corridors-of-delhi-metro"
+    }
+   ]
+  },
+  {
+   "date": "2026-03-31",
+   "cat": "ex",
+   "title": "Ahmedabad–Dholera Expressway",
+   "text": "Four lanes from Ahmedabad to the new industrial city at Dholera. It had been open for testing since February.",
+   "project": "adh",
+   "km": 109,
+   "full": true,
+   "at": [
+    72.3,
+    22.5
+   ],
+   "rank": 6,
+   "label": [
+    70.4,
+    21.6
+   ],
+   "big": "109 km",
+   "sources": [
+    {
+     "label": "PIB",
+     "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2246772&reg=3&lang=1"
+    },
+    {
+     "label": "Wikipedia (length)",
+     "url": "https://en.wikipedia.org/wiki/Ahmedabad%E2%80%93Dholera_Expressway"
+    }
+   ]
+  },
+  {
+   "date": "2026-04-07",
+   "cat": "me",
+   "title": "Mumbai Metro Lines 2B and 9 open in part",
+   "text": "Mandale to Diamond Garden (5.5 km) and Dahisar to Kashigaon (4.7 km). Line 2B's Chembur stop followed on 13 August.",
+   "project": "m-mumbai",
+   "km": 11.1,
+   "sources": [
+    {
+     "label": "Indian Infrastructure",
+     "url": "https://indianinfrastructure.com/2026/04/08/partial-stretches-of-mumbai-metro-lines-2b-and-line-9-inaugurated/"
+    },
+    {
+     "label": "Business Today (Chembur)",
+     "url": "https://www.businesstoday.in/india/story/mumbai-metro-2b-chembur-station-opens-how-it-connects-metro-rail-monorail-549058-2026-08-13"
+    },
+    {
+     "label": "Railway Gazette",
+     "url": "https://www.railwaygazette.com/urban/2026/09/06/urban-rail-opened-and-scheduled-new-infrastructure/"
+    }
+   ]
+  },
+  {
+   "date": "2026-04-14",
+   "cat": "ex",
+   "title": "Delhi–Dehradun Expressway",
+   "text": "About 2.5 hours by road instead of more than 6, with a 12 km raised stretch through Rajaji so wildlife can pass underneath.",
+   "project": "dde",
+   "km": 213,
+   "full": true,
+   "at": [
+    77.6,
+    29.6
+   ],
+   "rank": 3,
+   "label": [
+    79.3,
+    30.6
+   ],
+   "big": "213 km",
+   "sources": [
+    {
+     "label": "PMIndia",
+     "url": "https://www.pmindia.gov.in/en/news_updates/pm-inaugurates-delhi-dehradun-economic-corridor/"
+    },
+    {
+     "label": "PIB",
+     "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2272639"
+    }
+   ]
+  },
+  {
+   "date": "2026-04-29",
+   "cat": "ex",
+   "title": "Ganga Expressway",
+   "text": "Six lanes across Uttar Pradesh, from Meerut to Prayagraj. The drive drops from about 12 hours to about 6.",
+   "project": "ganga",
+   "km": 594,
+   "full": true,
+   "at": [
+    79.9,
+    27.5
+   ],
+   "rank": 1,
+   "label": [
+    81.6,
+    28.6
+   ],
+   "big": "594 km",
+   "sources": [
+    {
+     "label": "News On AIR",
+     "url": "https://newsonair.gov.in/pm-modi-inaugurates-594-km-long-ganga-expressway-connecting-meerut-to-prayagraj/"
+    },
+    {
+     "label": "UPEIDA",
+     "url": "https://upeida.up.gov.in/en/page/ganga-expressway"
+    }
+   ]
+  },
+  {
+   "date": "2026-05-01",
+   "cat": "ex",
+   "title": "Mumbai–Pune Missing Link",
+   "text": "Tunnels and a cable-stayed bridge skip the Khandala ghat and save 20 to 30 minutes. One tunnel is certified as the world's widest. Trucks still take the old road.",
+   "project": "mpe",
+   "km": 13.3,
+   "at": [
+    73.36,
+    18.77
+   ],
+   "rank": 8,
+   "label": [
+    71.6,
+    17.5
+   ],
+   "big": "13.3 km",
+   "sources": [
+    {
+     "label": "News On AIR",
+     "url": "https://newsonair.gov.in/maharashtra-cm-devendra-fadnavis-inaugurates-13-3-km-missing-link-on-mumbai-pune-expressway/"
+    }
+   ]
+  },
+  {
+   "date": "2026-06-15",
+   "cat": "ai",
+   "title": "Noida International Airport, Jewar",
+   "text": "Delhi's region gets its second big airport, with room for 12 million passengers a year to start with.",
+   "project": "jewar",
+   "rank": 4,
+   "label": [
+    75.5,
+    27.3
+   ],
+   "big": "12 million passengers a year",
+   "sources": [
+    {
+     "label": "News On AIR",
+     "url": "https://newsonair.gov.in/noida-international-airport-in-jewar-begins-commercial-flight-operations-this-morning/"
+    }
+   ]
+  },
+  {
+   "date": "2026-06-29",
+   "cat": "ex",
+   "title": "Bengaluru–Chennai Expressway reaches Andhra Pradesh",
+   "text": "Another 25 km opens, from Bethamangala to Baireddipalle. About 96 km can now be driven from the Bengaluru end.",
+   "project": "bce",
+   "km": 25,
+   "sources": [
+    {
+     "label": "The Hans India",
+     "url": "https://www.thehansindia.com/karnataka/100-km-of-bengaluruchennai-expressway-now-open-to-traffic-1091562"
+    }
+   ]
+  },
+  {
+   "date": "2026-07-02",
+   "cat": "me",
+   "title": "Patna Metro adds Malahi Pakri",
+   "text": "One more station, 2.5 km on from Bhootnath.",
+   "project": "m-patna",
+   "km": 2.5,
+   "sources": [
+    {
+     "label": "GKToday",
+     "url": "https://www.gktoday.in/patna-metro-services-extend-to-malahi-pakri/"
+    },
+    {
+     "label": "Railway Gazette",
+     "url": "https://www.railwaygazette.com/urban/2026/09/06/urban-rail-opened-and-scheduled-new-infrastructure/"
+    }
+   ]
+  },
+  {
+   "date": "2026-07-13",
+   "cat": "ex",
+   "title": "Lucknow–Kanpur Expressway",
+   "text": "Six lanes between Uttar Pradesh's two biggest cities, cutting a drive of up to three hours to about 45 minutes.",
+   "project": "klx",
+   "km": 63,
+   "full": true,
+   "at": [
+    80.62,
+    26.6
+   ],
+   "rank": 7,
+   "label": [
+    82.9,
+    27.0
+   ],
+   "big": "63 km",
+   "sources": [
+    {
+     "label": "News On AIR",
+     "url": "https://newsonair.gov.in/lucknow-kanpur-expressway-to-be-inaugurated-today/"
+    },
+    {
+     "label": "Construction World",
+     "url": "https://www.constructionworld.in/amp/transport-infrastructure/highways-and-roads-infrastructure/rajnath-singh-and-nitin-gadkari-inaugurate-lucknow-kanpur-expressway/94906"
+    }
+   ]
+  },
+  {
+   "date": "2026-07-17",
+   "cat": "ex",
+   "title": "First 189 km of the Delhi–Amritsar–Katra Expressway",
+   "text": "Packages 1 to 6, from near Delhi through Haryana into Punjab.",
+   "project": "dak",
+   "km": 189,
+   "sources": [
+    {
+     "label": "Swarajya",
+     "url": "https://swarajyamag.com/infrastructure/delhi-katra-expressway-advances-as-pm-modi-inaugurates-15792-km-stretch-of-the-corridor"
+    },
+    {
+     "label": "NewKerala/IANS",
+     "url": "https://www.newkerala.com/news/a/punjab-pm-modi-inaugurates-lays-foundation-stone-infrastructure-760.htm"
+    }
+   ]
+  },
+  {
+   "date": "2026-08-17",
+   "cat": "ai",
+   "title": "Bhogapuram Airport, Vizag",
+   "text": "The first flights land at north Andhra Pradesh's new airport, which takes over all scheduled flights from the old one in Visakhapatnam.",
+   "project": "bhogapuram",
+   "rank": 5,
+   "label": [
+    85.6,
+    16.9
+   ],
+   "big": "6 million passengers a year",
+   "sources": [
+    {
+     "label": "Telangana Today",
+     "url": "https://telanganatoday.com/commercial-flight-operation-begins-at-bhogapuram-airport"
+    }
+   ]
+  },
+  {
+   "date": "2026-08-22",
+   "cat": "ex",
+   "title": "Delhi–Mumbai Expressway: DND to Jaitpur",
+   "text": "The last 9 km of the Delhi spur opens on trial.",
+   "project": "dme",
+   "km": 9,
+   "sources": [
+    {
+     "label": "Business Standard",
+     "url": "https://www.business-standard.com/india-news/9-km-dnd-flyway-jaitpur-stretch-opens-on-trial-all-you-need-to-know-126082600176_1.html"
+    }
+   ]
+  },
+  {
+   "date": "2026-09-06",
+   "cat": "me",
+   "title": "Indore Metro grows from 6 to 17 km",
+   "text": "About 11 km and 11 stations, from Super Corridor to Malviya Nagar.",
+   "project": "m-indore",
+   "km": 11,
+   "sources": [
+    {
+     "label": "Swarajya",
+     "url": "https://swarajyamag.com/infrastructure/indore-metro-priority-corridor2-inaugurated-network-expands-to-16-operational-stations-covering-around-17-km"
+    }
+   ]
+  },
+  {
+   "date": "2026-09-08",
+   "cat": "fr",
+   "title": "Both freight corridors finished",
+   "text": "The last 326 km, in Gujarat and down to Mumbai's JNPT port, completes a 2,843 km railway built only for goods trains. More than 430 run on it every day.",
+   "project": "wdfc",
+   "km": 326,
+   "full": true,
+   "at": [
+    72.8,
+    19.6
+   ],
+   "rank": 2,
+   "label": [
+    70.6,
+    19.4
+   ],
+   "big": "2,843 km",
+   "line": [
+    [
+     [
+      72.38,
+      22.99
+     ],
+     [
+      73.19,
+      22.25
+     ]
+    ],
+    [
+     [
+      72.75,
+      20.19
+     ],
+     [
+      72.82,
+      19.58
+     ],
+     [
+      72.95,
+      18.95
+     ]
+    ]
+   ],
+   "sources": [
+    {
+     "label": "Business Today",
+     "url": "https://www.businesstoday.in/india/story/from-files-to-final-track-pm-modi-hails-completion-of-indias-2843-km-dedicated-freight-corridor-554075-2026-09-08"
+    }
+   ]
+  },
+  {
+   "date": "2026-10-01",
+   "cat": "ex",
+   "title": "Ghazipur–Ballia highway",
+   "text": "The first 34 km opens on trial, beyond the end of the Purvanchal Expressway.",
+   "project": "gbm",
+   "km": 34,
+   "sources": [
+    {
+     "label": "Swarajya",
+     "url": "https://swarajyamag.com/news-brief/nhai-to-open-34-km-package-i-of-ghazipur-ballia-greenfield-highway-for-trial-run-from-1-october"
+    }
+   ]
+  },
+  {
+   "date": "2026-10-11",
+   "cat": "me",
+   "title": "Chennai Metro Phase 2 begins",
+   "text": "Poonamallee to Vadapalani: 14.6 km and 11 stations.",
+   "project": "m-chennai",
+   "km": 14.6,
+   "sources": [
+    {
+     "label": "Indian Infrastructure",
+     "url": "https://indianinfrastructure.com/2026/10/12/poonamallee-vadapalani-stretch-under-chennai-metro-project-phase-ii-gets-inaugurated/"
+    }
+   ]
+  },
+  {
+   "date": "2026-10-13",
+   "cat": "ex",
+   "title": "Delhi–Mumbai Expressway: Limkheda to Godhra",
+   "text": "55 km in eastern Gujarat formally opens.",
+   "project": "dme",
+   "km": 55,
+   "sources": [
+    {
+     "label": "DeshGujarat",
+     "url": "https://deshgujarat.com/2026/10/13/delhi-mumbai-expressway-limkheda-godhra-section-opens-officially/"
+    }
+   ]
+  },
+  {
+   "date": "2026-10-15",
+   "cat": "ai",
+   "title": "Leh Airport's new terminal inaugurated",
+   "text": "Built for 3.5 million passengers a year.",
+   "project": "ixl-nitb",
+   "sources": [
+    {
+     "label": "Construction World",
+     "url": "https://www.constructionworld.in/transport-infrastructure/aviation-and-airport-infra/pm-modi-inaugurates-leh-airport-terminal-costing-rs.-6.4-bn/99134"
+    }
+   ]
+  },
+  {
+   "date": "2026-11-04",
+   "cat": "me",
+   "title": "Pune Metro Line 3",
+   "text": "23.2 km from the Hinjewadi tech parks to Shivajinagar. It started with 17 of its 23 stations open.",
+   "project": "m-pune",
+   "km": 23.2,
+   "sources": [
+    {
+     "label": "Swarajya",
+     "url": "https://swarajyamag.com/news-brief/punes-hinjewadi-shivajinagar-metro-line-opens-for-passengers-today-after-pm-modis-inauguration"
+    },
+    {
+     "label": "PropNewsTime",
+     "url": "https://propnewstime.com/latestnewsstories/NDMzNDQ=/metro-rail-in-2026-new-lines-open-in-nine-indian-cities"
+    }
+   ]
+  },
+  {
+   "date": "2026-11-14",
+   "cat": "me",
+   "title": "Bengaluru's Pink Line",
+   "text": "The first 7.5 km, Kalena Agrahara to Tavarekere, takes the city's network past 100 km.",
+   "project": "m-bengaluru",
+   "km": 7.5,
+   "sources": [
+    {
+     "label": "New Indian Express",
+     "url": "https://www.newindianexpress.com/states/karnataka/2026/Nov/14/pm-modi-flags-off-pink-line-bengaluru-metro-network-crosses-100km"
+    },
+    {
+     "label": "Railway Gazette",
+     "url": "https://www.railwaygazette.com/urban/2026/09/06/urban-rail-opened-and-scheduled-new-infrastructure/"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-25",
+   "cat": "ex",
+   "title": "Haridwar spur of the Delhi–Dehradun Expressway",
+   "text": "44 of 50.7 km opens on trial, toll-free.",
+   "project": "haridwarspur",
+   "km": 44,
+   "sources": [
+    {
+     "label": "Amar Ujala",
+     "url": "https://www.amarujala.com/uttar-pradesh/saharanpur/saharanpur-the-haridwar-halgoya-highway-has-opened-today-vehicles-are-zipping-along-2026-12-25"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-28",
+   "cat": "ex",
+   "title": "Delhi–Mumbai Expressway: cars get through at Dahod",
+   "text": "Small vehicles start using the last gap between Delhi and Navsari, without an official opening.",
+   "project": "dme",
+   "sources": [
+    {
+     "label": "DeshGujarat",
+     "url": "https://deshgujarat.com/2026/12/28/delhi-mumbai-expressway-dahod-package-26-opened-unofficially-delhi-to-navsari-now-continuous/"
+    }
+   ]
+  }
+ ],
+ "late": [
+  {
+   "project": "dholera-ai",
+   "title": "Dholera International Airport",
+   "was": "Oct 2026",
+   "now": "No new date",
+   "text": "In July the aviation minister said it would open within three months. It hasn't.",
+   "sources": [
+    {
+     "label": "News On AIR",
+     "url": "https://newsonair.gov.in/gujarat-dholera-international-airport-to-be-operational-within-three-months-union-civil-aviation-minister/"
+    }
+   ]
+  },
+  {
+   "project": "rvx",
+   "title": "Raipur–Visakhapatnam corridor",
+   "was": "Dec 2026",
+   "now": "Mar 2027",
+   "text": "First due in 2023. A November report found bridges not yet joined to the road and stretches being dug up and rebuilt.",
+   "sources": [
+    {
+     "label": "Swarajya",
+     "url": "https://swarajyamag.com/news-brief/sinking-bridges-cracked-roads-and-delays-hit-raipur-visakhapatnam-corridor-report-says"
+    }
+   ]
+  },
+  {
+   "project": "bce",
+   "title": "Bengaluru–Chennai Expressway",
+   "was": "Mid-2026",
+   "now": "Early 2028",
+   "text": "A 25 km package in Tamil Nadu stalled in a dispute with its contractor and had to be tendered again.",
+   "sources": [
+    {
+     "label": "ThePrint",
+     "url": "https://theprint.in/india/governance/bengaluru-chennai-e-way-meant-to-cut-travel-time-to-3-hrs-set-to-miss-3rd-deadline-due-to-legal-tangle/2958232/"
+    },
+    {
+     "label": "OneIndia",
+     "url": "https://www.oneindia.com/chennai/chennai-bengaluru-in-3-hours-expressway-may-not-be-fully-ready-before-2028-8200183.html"
+    }
+   ]
+  },
+  {
+   "project": "m-mumbai",
+   "title": "Thane's first metro, Line 4",
+   "was": "Dec 2026",
+   "now": "Awaiting clearance",
+   "text": "Trials between Gaimukh and Cadbury Junction are done. As of 9 December it still needed its final safety approval.",
+   "sources": [
+    {
+     "label": "Mumbai Metro Times",
+     "url": "https://www.mumbaimetrotimes.com/metro-line-4-gaimukh-cadbury-junction-opening-status-december-2026/"
+    },
+    {
+     "label": "Swarajya",
+     "url": "https://swarajyamag.com/news-brief/thane-metro-line-4-first-phase-from-gaimukh-to-cadbury-junction-set-to-open-in-december-2026"
+    }
+   ]
+  },
+  {
+   "project": "m-kolkata",
+   "title": "Kolkata's Orange Line to Sector V",
+   "was": "End of 2026",
+   "now": "Awaiting clearance",
+   "text": "The Beleghata to Sector V stretch began trial runs in October. In late November it was still waiting for safety clearance.",
+   "sources": [
+    {
+     "label": "ThePrint/PTI",
+     "url": "https://theprint.in/india/kolkata-metros-beleghata-sector-v-stretch-likely-to-be-inaugurated-by-year-end/3104284/"
+    },
+    {
+     "label": "The Statesman",
+     "url": "https://www.thestatesman.com/cities/kolkata/beleghata-salt-lake-sector-v-stretch-of-kolkata-metro-unlikely-to-start-ops-this-year-1503673408.html"
+    }
+   ]
+  }
+ ],
+ "next": [
+  {
+   "project": "epe",
+   "when": "1 Jan",
+   "title": "Two Delhi-region expressways join up",
+   "text": "The interchange between the Eastern Peripheral and Yamuna expressways is due to open on trial.",
+   "sources": [
+    {
+     "label": "Hindustan Times",
+     "url": "https://www.hindustantimes.com/cities/noida-news/epeyamuna-eway-interchange-to-open-for-trial-run-on-jan-1-101798222236042.html"
+    }
+   ]
+  },
+  {
+   "project": "dme",
+   "when": "Mar",
+   "title": "Delhi to Navsari for trucks too",
+   "text": "1 March is the proposed date for opening the Dahod stretch of the Delhi–Mumbai Expressway to all vehicles.",
+   "sources": [
+    {
+     "label": "DeshGujarat",
+     "url": "https://deshgujarat.com/2026/12/16/delhi-mumbai-expressways-pending-gujarat-stretch-may-open-for-trial-run-on-january-1/"
+    }
+   ]
+  },
+  {
+   "project": "ixb-nitb",
+   "when": "Mar",
+   "title": "Bagdogra's new terminal",
+   "text": "Room for 10 million passengers a year at the gateway to North Bengal and Sikkim.",
+   "sources": [
+    {
+     "label": "Swarajya",
+     "url": "https://swarajyamag.com/amp/story/news-brief%2Fwest-bengals-bagdogra-airport-to-get-10-times-bigger-new-terminal-rs-1560-crore-project-set-for-march-2027-completion"
+    }
+   ]
+  },
+  {
+   "project": "m-bengaluru",
+   "when": "Mid-year",
+   "title": "Bengaluru's Blue Line",
+   "text": "Trials began in November from KR Puram, on the Outer Ring Road.",
+   "sources": [
+    {
+     "label": "The Hindu",
+     "url": "https://www.thehindu.com/news/national/karnataka/bengalurus-blue-line-trials-begin-from-kr-puram-public-operations-targeted-for-mid-2027-says-minister/article71739248.ece"
+    }
+   ]
+  },
+  {
+   "project": "dak",
+   "when": "Aug",
+   "title": "Delhi to Katra by expressway",
+   "text": "The Jammu and Kashmir stretch is targeted for August. Land in Punjab is still an issue.",
+   "sources": [
+    {
+     "label": "The Tribune, via Newswav",
+     "url": "https://newswav.com/article/143-km-delhi-katra-expressway-stretch-in-j-k-to-be-ready-by-august-2027-A2606_kzWUgI"
+    }
+   ]
+  },
+  {
+   "project": "kota-ai",
+   "when": "Oct",
+   "title": "Kota's new airport",
+   "text": "Rajasthan has set 4 October as the completion date.",
+   "sources": [
+    {
+     "label": "Construction World, Nov 2026",
+     "url": "https://www.constructionworld.in/transport-infrastructure/aviation-and-airport-infra/rajasthan-chief-secretary-reviews-kota-bundi-airport-works/100287"
+    }
+   ]
+  }
+ ]
+}

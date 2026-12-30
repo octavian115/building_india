@@ -127,7 +127,7 @@ function nowLine() {
 const RY0 = 2012, RY1 = TODAY.getFullYear();
 const replay = () => `<div class="replay"><button class="btn rp" id="rplay" aria-label="Play the years from ${RY0} to today">Play</button><span>${RY0}</span><input type="range" id="rr" min="${RY0}" max="${RY1}" value="${RY1}" style="--v:100%" aria-label="Year"><span>Today</span></div>`;
 
-// Home: the map first, then headline numbers, what opened this year and what opens next,
+// Home: the map first, then headline numbers, the year in short and what opens next,
 // where the money goes, big projects, a short "why it matters" on income, and the latest news.
 function home() {
   const st = S.state;
@@ -140,24 +140,12 @@ function home() {
   <section class="band"><div class="wrap"><div class="hd2"><div><h2>Latest updates</h2><p>From official releases and news reports. Each links to its source.</p></div></div>${posts(D.news.items.slice(0, 6))}</div></section>`;
 }
 
-// Projects that opened end to end this year: expressways and freight corridors that are fully built
-// with an opening month this year, and new airports and terminals that took passengers this year.
-const openedWhen = p => p.c === 'ai' ? p.opened : p.due;
-function openedIn(y, st) {
-  return ALL.filter(p => p.st === 'b' && p.c !== 'me' && inState(p, st) && String(openedWhen(p) || '').startsWith(String(y)))
-    .sort((a, b) => openedWhen(a) < openedWhen(b) ? 1 : -1);
-}
+// The year in short, from the same file as the 2026 in review page (review.js), then what opens next.
 function yearBand(st) {
-  const y = TODAY.getFullYear(), L = openedIn(y, st), soon = openingSoon(st);
-  const ex = L.filter(p => p.c === 'ex'), fr = L.filter(p => p.c === 'fr'), air = L.filter(p => p.c === 'ai');
-  const km = Math.round(ex.reduce((s, p) => s + (p.km || 0), 0)), nNew = air.filter(p => p.kind === 'new').length, nTer = air.length - nNew;
-  const sum = [[ex.length, ex.length === 1 ? 'expressway fully open' : 'expressways fully open'], [fmt(km) + ' km', 'of new expressway'],
-    [fr.length, fr.length === 1 ? 'freight corridor completed' : 'freight corridors completed'], [nNew, nNew === 1 ? 'new airport' : 'new airports'], [nTer, nTer === 1 ? 'new terminal' : 'new terminals']]
-    .filter((r, i) => i < 2 ? ex.length : r[0]);
-  const what = p => p.c === 'ai' ? (p.kind === 'terminal' ? 'New terminal' : 'New airport') + (p.cap ? `, ${fmt1(p.cap)} million passengers a year` : '') : `${fmt(p.km)} km ${p.c === 'fr' ? 'freight corridor' : 'expressway'}`;
-  return `<section class="band" id="year"><div class="wrap"><div class="hd2"><div><h2>What India opened in ${y}${st ? ' in ' + esc(st) : ''}</h2><p>Projects that opened end to end this year. Each links to its page and sources.</p></div></div>
-   ${L.length ? `<div class="yrsum">${sum.map(r => `<div><b>${r[0]}</b><span>${r[1]}</span></div>`).join('')}</div>
-   <div class="yr">${L.map(p => `<a href="${purl(p)}">${CH.map(p, { w: 108, h: 84, thumb: true })}<span><span class="mo">${md(openedWhen(p))}</span><b>${esc(p.n)}</b><small>${what(p)}</small></span></a>`).join('')}</div>` : '<div class="empty">Nothing we track opened here this year yet.</div>'}
+  const soon = openingSoon(st);
+  return `<section class="band" id="year"><div class="wrap">${RV ? `<div class="hd2"><div><h2>What India opened in ${RV.year}</h2><p>${esc(RV.lede)}</p></div><a class="btn" href="2026/">See 2026 in review</a></div>
+   ${rvStats()}
+   <div class="yr">${rvBig().slice(0, 4).map(e => `<a href="2026/">${CH.map(BY[e.project], { w: 108, h: 84, thumb: true })}<span><span class="mo">${md(e.date)}</span><b>${esc(e.title)}</b><small>${esc(e.big)}</small></span></a>`).join('')}</div>` : ''}
    <div class="hd2" style="margin-top:clamp(32px,4vw,48px)"><div><h3 class="h3b">Opening next</h3><p>Announced openings, and projects under construction that are due within about 15 months.</p></div><div class="gbtn"><button data-sc="-1" aria-label="Previous">‹</button><button data-sc="1" aria-label="Next">›</button></div></div>
    <div class="soon" id="soon">${soon.map(({ p, when }) => `<a href="${purl(p)}"><span class="mo">${md(when)}</span><b>${esc(p.n)}</b>${p.c === 'ai' ? '' : stack(split(p))}<small class="mut">${p.kb && p.km ? `${fmt(p.kb)} of ${fmt(p.km)} km open` : p.km ? `${fmt(p.km)} km` : 'Airport'}${p.pr && !p.kb ? `, ${p.pr}% complete` : ''}. ${p.open ? 'Opening announced' : 'Target date'}</small></a>`).join('') || '<div class="empty">Nothing due to open here soon.</div>'}</div></div></section>`;
 }

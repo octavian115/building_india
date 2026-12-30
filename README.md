@@ -50,10 +50,14 @@ llms.txt                 a guide for AI agents to the open data ("agent-ready", 
 
 - **Home**: opens on the all-India map itself, with search, status and category filters beside it and
   the year replay under it. On a first visit the replay plays once, 2012 to today (never with reduced
-  motion). Then headline numbers since 2014, what opened this year (computed from the data) and what
+  motion). Then headline numbers since 2014, the year in short (from `data/review-2026.json`) and what
   opens next, where the money goes (Union capital spending by year, this year's split by ministry from
   `data/macro.json` `capex.split`, and the published cost of the projects we track), big projects,
   a short "why it matters" with the income ladder and a folded calculator, and latest updates.
+- **2026 in review** (its own address, `2026/`): the year's biggest openings numbered on a map, then month by
+  month, what didn't open on time and what to watch next year. All of it is in `data/review-2026.json`; totals are
+  added up from the entries (`assets/js/review.js`), and the home page shows a short version. The page and its share
+  picture are made by `scripts/build_pages.py`, so run that before opening `/2026/` locally.
 - **Colour rule**: mint is open, amber is being built, grey is proposed, everywhere. Categories are
   marked by icons (`ICON` in `views.js`), not colours; gold is money. Small maps on cards and lists
   come from `CH.map()` in `charts.js`: real road and metro shapes on the state outlines.

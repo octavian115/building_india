@@ -284,8 +284,39 @@ def check_vande_bharat(vb):
         check_sources("vande_bharat.next", n.get("sources"))
 
 
+def check_review():
+    """data/review-2026.json: every entry points at a project we have, is dated in its year and has a source."""
+    rv, ids = load("review-2026.json"), set()
+    for f, k in (("projects.json", "projects"), ("metro.json", "systems"), ("airports.json", "airports")):
+        ids |= {p["id"] for p in load(f)[k]}
+    if not rv:
+        return
+    for part in ("openings", "late", "next"):
+        for e in rv[part]:
+            w = f"review.{part}.{e.get('title')}"
+            if e.get("project") not in ids and not (part == "openings" and e.get("href")):
+                err(w, f"unknown project {e.get('project')}")
+            if not e.get("sources"):
+                err(w, "no source")
+            check_sources(w, e.get("sources"))
+    for e in rv["openings"]:
+        w = f"review.openings.{e.get('title')}"
+        if not YMD.match(e.get("date", "")) or not e["date"].startswith(str(rv["year"])):
+            err(w, f"date must be YYYY-MM-DD in {rv['year']}")
+        if e.get("cat") not in ("ex", "me", "fr", "ai", "vb"):
+            err(w, f"bad cat {e.get('cat')}")
+        if e.get("cat") in ("ex", "fr", "me") and not e.get("km") and e.get("full"):
+            err(w, "counted in a total but has no km")
+        if e.get("rank") and not (e.get("big") and e.get("label")):
+            err(w, "a ranked entry needs big (its figure) and label (where its number sits on the map)")
+    dates = [e["date"] for e in rv["openings"]]
+    if dates != sorted(dates):
+        err("review.openings", "must be in date order")
+
+
 if __name__ == "__main__":
     main()
+    check_review()
     if errors:
         print(f"{len(errors)} problem(s):")
         for e in errors:

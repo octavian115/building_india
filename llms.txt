@@ -9,6 +9,7 @@ All data is plain JSON. Agents can read it directly:
 - [Metro lines by colour](data/geo/metro.json): GeoJSON from OpenStreetMap (ODbL); each line feature has sys (metro system id), line, colour, s (status); open stations have kind=station
 - [Airports](data/airports.json): status, capacity (million passengers a year), due date
 - [Vande Bharat routes](data/vande_bharat.json): every Vande Bharat running (chair car and sleeper) with launch date, sources and, per train number, running days and every stop as [station code, arrives, departs, km, day]; station names and positions
+- [2026 in review](data/review-2026.json): everything recorded as opened in 2026 with dates, km and sources, what slipped, and what is due in 2027; page at 2026/
 - [Updates](data/news.json): dated headlines linked to official sources, tagged by project id
 - [Economy](data/macro.json): India's GNI per capita, World Bank income thresholds, capital spending, headline indicators
 - [Places](data/places.json) and [meta](data/meta.json): town coordinates and state codes used by the routes
