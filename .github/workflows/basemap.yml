@@ -1,11 +1,13 @@
 # Build the street base map for India and upload it to Cloudflare R2.
 # Cuts India (official outline plus a small margin) out of the free daily Protomaps
-# OpenStreetMap build. Runs on the 1st of every month and whenever you press "Run workflow".
+# OpenStreetMap build. Runs only when you press "Run workflow":
+# the monthly timer is paused until the R2 storage and the secrets below exist (without them the
+# upload fails). To switch it on again, add under "on:"
+#   schedule:
+#     - cron: "0 3 1 * *"   # 1st of the month, 08:30 IST
 # Needs repository secrets: R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, R2_BUCKET.
 name: Base map
 on:
-  schedule:
-    - cron: "0 3 1 * *"   # 1st of the month, 08:30 IST
   workflow_dispatch: {}
 permissions:
   contents: read
