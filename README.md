@@ -260,7 +260,8 @@ General → Workflow permissions → "Allow GitHub Actions to create and approve
 3. In GitHub: Settings → Secrets and variables → Actions → add `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`,
    `R2_SECRET_ACCESS_KEY` and `R2_BUCKET`.
 4. Actions → "Base map" → Run workflow. It cuts India out of the latest Protomaps build and uploads
-   `india.pmtiles` (about 1.8 GB). It also runs on the 1st of each month to pick up new roads.
+   `india.pmtiles` (about 1.8 GB). Once that works, switch the monthly timer back on
+   (the lines to add are at the top of `.github/workflows/basemap.yml`) to pick up new roads.
 5. Set `tiles: 'https://tiles.yourdomain.in/india.pmtiles'` in `assets/js/config.js`.
 
 Change `MAXZOOM` in the workflow to trade detail for size: 12 is about 0.5 GB (cities and highways),
