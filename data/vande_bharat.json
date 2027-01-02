@@ -24,7 +24,14 @@
   "ignore": [
    "Udaipur City–Asarva Vande Bharat Express"
   ],
-  "new_on_wikipedia": [],
+  "new_on_wikipedia": [
+   "Jammu Tawi–Srinagar Vande Bharat Express (26407/26408)",
+   "Mumbai CSMT–SMVT Bengaluru Vande Bharat Sleeper Express",
+   "Srinagar–Jammu Tawi Vande Bharat Express",
+   "Udaipur City–Agra Cantonment Vande Bharat Express",
+   "Udaipur City–Jaipur Vande Bharat Express",
+   "Varanasi–New Delhi Vande Bharat Sleeper Express"
+  ],
   "not_on_wikipedia": []
  },
  "stations": {

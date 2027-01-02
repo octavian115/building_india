@@ -1,7 +1,364 @@
 {
  "_about": "Latest updates. Refreshed by scripts/fetch_news.py; each item links to its source.",
- "updated": "2026-12-29",
+ "updated": "2027-01-02",
  "items": [
+  {
+   "date": "2027-01-02",
+   "project": "dme",
+   "title": "Delhi-Mumbai expressway opens New Dahod stretch, toll-free travel for ten days - Lalluram News",
+   "url": "https://t.co/PYgusAqKrk",
+   "source": "Howl.link"
+  },
+  {
+   "date": "2027-01-02",
+   "project": "dme",
+   "title": "Delhi-Mumbai Expressway Package-26 Opens For Trial Run In Dahod, Toll-Free Travel For 10 Days",
+   "url": "https://www.ndtv.com/india-news/delhi-mumbai-expressway-package-26-opens-for-trial-run-in-dahod-toll-free-travel-for-10-days-12541105",
+   "source": "NDTV"
+  },
+  {
+   "date": "2027-01-02",
+   "project": "yamuna",
+   "title": "EPE-Yamuna Expressway link opens",
+   "url": "https://timesofindia.indiatimes.com/city/noida/epe-yamuna-expressway-link-opens/articleshow/137233323.cms",
+   "source": "The Times of India"
+  },
+  {
+   "date": "2027-01-02",
+   "project": "yamuna",
+   "title": "Yamuna-EPE interchange opens for trial in Greater Noida",
+   "url": "https://urbanacres.in/yamuna-epe-interchange-opens-uab5456e481d5570cc/",
+   "source": "Urban Acres"
+  },
+  {
+   "date": "2027-01-02",
+   "project": "dme",
+   "title": "Delhi-Dehradun, Delhi-Mumbai Expressway set for completion soon",
+   "url": "https://www.projectstoday.ai/our-news/delhi-dehradun-delhi-mumbai-expressway-set-for-completion-soon",
+   "source": "Projects Today"
+  },
+  {
+   "date": "2027-01-02",
+   "project": "bce",
+   "title": "Chittoor’s two major highways near completion, boosting connectivity to Chennai and Bengaluru",
+   "url": "https://www.projectstoday.ai/our-news/chittoors-two-major-highways-near-completion-boosting-connectivity-to-chennai-and-bengaluru",
+   "source": "Projects Today"
+  },
+  {
+   "date": "2027-01-02",
+   "project": "m-mumbai",
+   "title": "Mumbai Metro first line helped the rich first, but it’s the poor who won",
+   "url": "https://indianexpress.com/article/cities/mumbai/mumbai-metro-rich-first-poor-won-11030134/",
+   "source": "The Indian Express"
+  },
+  {
+   "date": "2027-01-02",
+   "project": "m-chennai",
+   "title": "Chennai Metro Eyes June Launch for Panagal Park Link",
+   "url": "https://journalarta.com/en/2027/01/02/chennai-metro-june-opening-panagal-park-vadapalani/",
+   "source": "JournalArta"
+  },
+  {
+   "date": "2027-01-02",
+   "project": "m-chennai",
+   "title": "Chennai Metro Sets June Target for Two Key Red Line Sections",
+   "url": "https://urbanacres.in/chennai-metro-sets-june-targ-uaf1790ddb5f7a6b4c/",
+   "source": "Urban Acres"
+  },
+  {
+   "date": "2027-01-02",
+   "project": "m-delhi",
+   "title": "Technical glitch disrupts Delhi Metro's Yellow Line services between Central Secretariat, Jor Bagh",
+   "url": "https://www.aninews.in/news/national/general-news/technical-glitch-disrupts-delhi-metros-yellow-line-services-between-central-secretariat-jor-bagh20270102094620/",
+   "source": "ANI News"
+  },
+  {
+   "date": "2027-01-02",
+   "project": "m-delhi",
+   "title": "Delhi metro services disrupted for three hours on Yellow Line, commuters face delays",
+   "url": "https://indianexpress.com/article/cities/delhi/delhi-metro-services-disrupted-yellow-line-commuters-11030425/",
+   "source": "The Indian Express"
+  },
+  {
+   "date": "2027-01-02",
+   "project": "m-delhi",
+   "title": "Delhi Metro Yellow Line Disruption: Have Services Returned to Normal? Check Update",
+   "url": "https://www.jagranjosh.com/general-knowledge/delhi-metro-yellow-line-delay-normal-services-resumed-route-stations-timings-1820015474-1",
+   "source": "Jagran Josh"
+  },
+  {
+   "date": "2027-01-02",
+   "project": "m-mumbai",
+   "title": "First driverless Mumbai Metro Lines 4 and 4A trainset rolls out",
+   "url": "https://www.projectstoday.ai/our-news/first-driverless-mumbai-metro-lines-4-and-4a-trainset-rolls-out",
+   "source": "Projects Today"
+  },
+  {
+   "date": "2027-01-02",
+   "project": "m-delhi",
+   "title": "Delhi Metro Chaos: Yellow Line Delay Sparks Rush-Hour Nightmare, Passengers Slam DMRC",
+   "url": "https://www.timesnownews.com/delhi/delhi-metro-chaos-yellow-line-delay-sparks-rush-hour-nightmare-passengers-slam-dmrc-article-156749556",
+   "source": "Times Now"
+  },
+  {
+   "date": "2027-01-02",
+   "project": "m-delhi",
+   "title": "Delhi Metro Yellow Line Services Resume After Technical Glitch",
+   "url": "https://newsarenaindia.com/nation/delhi-metro-yellow-line-services-resume-after-technical-glitch/85930",
+   "source": "News Arena India"
+  },
+  {
+   "date": "2027-01-02",
+   "project": "m-delhi",
+   "title": "Delhi Metro Yellow Line Delay Hits Morning Commuters",
+   "url": "https://urbanacres.in/delhi-metro-yellow-line-dela-ua6654c1038c5515cb/",
+   "source": "Urban Acres"
+  },
+  {
+   "date": "2027-01-02",
+   "project": "m-mumbai",
+   "title": "Mumbai Metro Line 9s 3.7-Km Kashigaon To Shaheed Bhagat Singh Maidan Stretch In Mira-Bhayandar Set To Open In",
+   "url": "https://www.freepressjournal.in/mumbai/mumbai-metro-line-9s-37-km-kashigaon-to-shaheed-bhagat-singh-maidan-stretch-set-to-open-in-january-2027",
+   "source": "Free Press Journal"
+  },
+  {
+   "date": "2027-01-02",
+   "project": "m-delhi",
+   "title": "Delhi Metro Yellow Line Resumes Normal Operations After Technical Glitch",
+   "url": "https://newsable.asianetnews.com/india/delhi-metro-yellow-line-resumes-normal-operations-after-technical-glitch-articleshow-yykfeb2",
+   "source": "Asianet Newsable"
+  },
+  {
+   "date": "2027-01-02",
+   "project": "pnq-nitb",
+   "title": "Delay in reopening Pune Airport’s old terminal draws flak from experts, industrialists",
+   "url": "https://indianexpress.com/article/cities/pune/delay-pune-airports-old-terminal-flak-experts-industrialists-11030497/",
+   "source": "The Indian Express"
+  },
+  {
+   "date": "2027-01-02",
+   "project": "nmia",
+   "title": "Navi Mumbai Home Prices Rise 14% In Year After Airport Opens: Report",
+   "url": "https://www.businessworld.in/article/navi-mumbai-home-prices-rise-14-in-year-after-airport-opens-report-640641",
+   "source": "BW Businessworld"
+  },
+  {
+   "date": "2027-01-02",
+   "project": "del-t1",
+   "title": "Foundation stone laid for terminal building at Delhi airport",
+   "url": "https://www.projectstoday.ai/our-news/foundation-stone-laid-for-terminal-building-at-delhi-airport",
+   "source": "Projects Today"
+  },
+  {
+   "date": "2027-01-02",
+   "project": "lko-t3",
+   "title": "Lucknow Airport (LKO) Guide: Terminals and Transport",
+   "url": "https://theaviationhub.co.uk/lucknow-airport-guide/",
+   "source": "The Aviation Hub"
+  },
+  {
+   "date": "2027-01-01",
+   "project": "puri",
+   "title": "Puri Jagannath Temple witnesses large gathering of devotees on New Year",
+   "url": "https://newsonair.gov.in/puri-jagannath-temple-witnesses-large-gathering-of-devotees-on-new-year/",
+   "source": "Newsonair national feed"
+  },
+  {
+   "date": "2027-01-01",
+   "project": "ganga",
+   "title": "UP Cabinet approves extension of Ganga Expressway up to Haridwar",
+   "url": "https://newsonair.gov.in/up-cabinet-approves-extension-of-ganga-expressway-up-to-haridwar/",
+   "source": "Newsonair national feed"
+  },
+  {
+   "date": "2027-01-01",
+   "project": "dme",
+   "title": "Delhi-Mumbai Expressway: Critical 32.8-Km Gujarat Stretch Opens For Ten-Day Toll-Free Trial",
+   "url": "https://swarajyamag.com/infrastructure/delhi-mumbai-expressway-critical-328-km-gujarat-stretch-opens-for-ten-day-toll-free-trial",
+   "source": "Swarajya"
+  },
+  {
+   "date": "2027-01-01",
+   "project": "samruddhi",
+   "title": "Maharashtra’s Samruddhi Mahamarg gets AI eye across 701 km: Speed cheats have nowhere left to hide",
+   "url": "https://indianexpress.com/article/cities/mumbai/maharashtra-samruddhi-mahamarg-expressway-ai-701-km-speed-cheats-11029189/",
+   "source": "The Indian Express"
+  },
+  {
+   "date": "2027-01-01",
+   "project": "yamuna",
+   "title": "New Year Relief for NCR Commuters: EPE–Yamuna Expressway Interchange Opens for Trial, Cuts Jewar Airport Drive to 10 Minutes!",
+   "url": "https://m.dailyhunt.in/news/india/english/bharat+news+24x7-epaper-bhnewsen/new+year+relief+for+ncr+commuters+epeyamuna+expressway+interchange+opens+for+trial+cuts+jewar+airport+drive+to+10+minutes-newsid-n2001034054",
+   "source": "Dailyhunt"
+  },
+  {
+   "date": "2027-01-01",
+   "project": "dme",
+   "title": "Package-26 Opens on Delhi-Mumbai Expressway in Dahod",
+   "url": "https://urbanacres.in/delhi-mumbai-expressway-pack-ua8263459452d5bd1f/",
+   "source": "Urban Acres"
+  },
+  {
+   "date": "2027-01-01",
+   "project": "ganga",
+   "title": "From UP to Haridwar: What CM Yogi Adityanath’s Approval Means for the Ganga Expressway, check",
+   "url": "https://www.dnpindia.in/states/uttarpradesh/from-up-to-haridwar-what-cm-yogi-adityanaths-approval-means-for-the-ganga-expressway-check/626585/",
+   "source": "DNP India"
+  },
+  {
+   "date": "2027-01-01",
+   "project": "m-delhi",
+   "title": "PM inaugurates first section of Delhi Metro Magenta Line",
+   "url": "https://www.projectstoday.ai/our-news/pm-inaugurates-first-section-of-delhi-metro-magenta-line",
+   "source": "Projects Today"
+  },
+  {
+   "date": "2027-01-01",
+   "project": "m-ahmedabad",
+   "title": "Bullet Train Pilot: Ahmedabad Metro Operator Picked for 508-km HSR",
+   "url": "https://metrorailnews.in/bullet-train-pilot-bilkis-naz-mirza/",
+   "source": "Metro Rail News"
+  },
+  {
+   "date": "2027-01-01",
+   "project": "m-nagpur",
+   "title": "Nagpur Metro Train Sets: 16-Train Order Stuck for 22 Months",
+   "url": "https://metrorailnews.in/nagpur-metro-train-sets-tender-delay/",
+   "source": "Metro Rail News"
+  },
+  {
+   "date": "2027-01-01",
+   "project": "m-jaipur",
+   "title": "Heritage review set for Jaipur Metro Line 2 buffer-zone stretch",
+   "url": "https://rajasthan.economictimes.indiatimes.com/news/infrastructure/heritage-review-set-for-jaipur-metro-line-2-buffer-zone-stretch/137191452",
+   "source": "rajasthan.economictimes.indiatimes.com"
+  },
+  {
+   "date": "2027-01-01",
+   "project": "m-kolkata",
+   "title": "Sunanda K Datta Ray | Silt To Steel: The Unlikely Triumph Of Kolkata Metro",
+   "url": "https://www.asianage.com/opinion/columnists/sunanda-k-datta-ray-silt-to-steel-the-unlikely-triumph-of-kolkata-metro-2019252",
+   "source": "The Asian Age"
+  },
+  {
+   "date": "2027-01-01",
+   "project": "m-hyderabad",
+   "title": "Hyderabad Metro expansion awaits Centre’s approval as tenders advance",
+   "url": "https://www.nyoooz.com/hyderabad/metro-expansion-awaits-centres-approval-as-2027-plans-take-2026-12-31",
+   "source": "NYOOOZ"
+  },
+  {
+   "date": "2027-01-01",
+   "project": "m-nagpur",
+   "title": "22 months on, Nagpur Metro’s 16 new train sets stuck in tendering process",
+   "url": "https://www.thehitavada.com/Encyc/2027/1/1/22-months-on-nagpur-metros-16-new-train-sets-stuck-in-tendering-process.html",
+   "source": "The Hitavada"
+  },
+  {
+   "date": "2027-01-01",
+   "project": "m-kolkata",
+   "title": "Kolkata Metro Orange Line cleared for Sector V stretch",
+   "url": "https://urbanacres.in/kolkata-metro-orange-line-cl-uaac1acaa34dcf88f6/",
+   "source": "Urban Acres"
+  },
+  {
+   "date": "2027-01-01",
+   "project": "mpe",
+   "title": "Pune approves Shivajinagar pedestrian bridges with ₹10.17 crore funding",
+   "url": "https://urbanacres.in/pune-approves-shivajinagar-p-uad5441d2761092529/",
+   "source": "Urban Acres"
+  },
+  {
+   "date": "2027-01-01",
+   "project": "maa-nitb",
+   "title": "CHENNAI AIRPORT EXPANSION ON THE CARDS | The New Indian Express - newspaper",
+   "url": "https://www.magzter.com/stories/newspaper/The-New-Indian-Express/CHENNAI-AIRPORT-EXPANSION-ON-THE-CARDS",
+   "source": "Magzter"
+  },
+  {
+   "date": "2027-01-01",
+   "project": "jewar",
+   "title": "Noida Airport Handles 287,000 Passengers as Navi Mumbai Crosses 1.7 Million",
+   "url": "https://aviationa2z.com/index.php/2027/01/01/noida-airport-handles-287000-passengers-as-navi-mumbai-crosses-1-7-million/",
+   "source": "Aviation A2Z"
+  },
+  {
+   "date": "2027-01-01",
+   "project": "maa-nitb",
+   "title": "Chennai Airport Terminal Link Enters Feasibility Survey",
+   "url": "https://urbanacres.in/chennai-airport-surveys-dedi-ua9c5b11aaa096ab46/",
+   "source": "Urban Acres"
+  },
+  {
+   "date": "2026-12-31",
+   "project": "ganga",
+   "title": "In 2026, Uttar Pradesh saw opening of big infrastructure projects; Ganga Expressway cuts Meerut-Prayagraj",
+   "url": "https://timesofindia.indiatimes.com/business/india-business/in-2026-uttar-pradesh-saw-opening-of-big-infrastructure-projects-ganga-expressway-cuts-meerut-prayagraj-travel-time-from-10-12-hours-to-six-noida-airport-starts-operations-and-lucknow-kanpur-journey-falls-to-40-minutes/articleshow/137174199.cms",
+   "source": "The Times of India"
+  },
+  {
+   "date": "2026-12-31",
+   "project": "yamuna",
+   "title": "EPE-Yamuna Expressway interchange to open by Oct 15",
+   "url": "https://www.projectstoday.ai/our-news/epe-yamuna-expressway-interchange-to-open-by-oct-15",
+   "source": "Projects Today"
+  },
+  {
+   "date": "2026-12-31",
+   "project": "dme",
+   "title": "Delhi-Mumbai Expressway: Delhi HC Upholds 2-year Ban on Contractors over Construction Quality, Tender Eligibility",
+   "url": "https://www.moneylife.in/article/delhimumbai-expressway-delhi-hc-upholds-2year-ban-on-contractors-over-construction-quality-tender-eligibility/82597.html",
+   "source": "Moneylife"
+  },
+  {
+   "date": "2026-12-31",
+   "project": "m-mumbai",
+   "title": "Mumbai Metro Line 9 Phase 2 to Open in January 2027",
+   "url": "https://www.constructionworld.in/transport-infrastructure/metro-rail-and-railways-infrastructure/mumbai-metro-line-9-phase-2-to-open-in-january-2027/102531",
+   "source": "Construction World"
+  },
+  {
+   "date": "2026-12-31",
+   "project": "m-delhi",
+   "title": "Delhi Metro Extends New Year’s Eve Services, Last Trains at 1 am on Most Lines",
+   "url": "https://metrorailnews.in/delhi-metro-new-years-eve-1am/",
+   "source": "Metro Rail News"
+  },
+  {
+   "date": "2026-12-31",
+   "project": "m-jaipur",
+   "title": "Jaipur Metro Phase-II to have 41-km corridor with 36 stations to ease congestion",
+   "url": "https://ddnews.gov.in/en/jaipur-metro-phase-ii-to-have-41-km-corridor-with-36-stations-to-ease-congestion/",
+   "source": "DD News"
+  },
+  {
+   "date": "2026-12-31",
+   "project": "del-t1",
+   "title": "Union Minister Virendra Kumar Inaugurates MITTI Cafe, Samanvaya at Delhi Airport’s Terminal 1, advancing inclusive livelihood opportunities for persons with disabilities",
+   "url": "https://www.aninews.in/news/national/general-news/union-minister-virendra-kumar-inaugurates-mitti-cafe-samanvaya-at-delhi-airport8217s-terminal-1-advancing-inclusive-livelihood-opportunities-for-persons-with-disabilities20261231150827/",
+   "source": "ANI News"
+  },
+  {
+   "date": "2026-12-31",
+   "project": "maa-nitb",
+   "title": "Chennai Airport: Tamil Nadu Initiates Preparatory Work On 5.2-Km Six-Lane Elevated Road To Terminal 5, Eyes Metro Integration",
+   "url": "https://swarajyamag.com/infrastructure/chennai-airport-tamil-nadu-initiates-preparatory-work-on-52-km-six-lane-elevated-road-to-terminal-5-eyes-metro-integration",
+   "source": "Swarajya"
+  },
+  {
+   "date": "2026-12-31",
+   "project": "jewar",
+   "title": "Noida Airport eyes international flights in Q1 2027, bets on long-term aviation demand despite slower traffi..",
+   "url": "https://travel.economictimes.indiatimes.com/news/aviation/domestic/noida-international-airport-eyes-international-flights-in-q1-2027-bets-on-long-term-aviation-demand-despite-slower-traffic-growth/137147464",
+   "source": "ET TravelWorld"
+  },
+  {
+   "date": "2026-12-31",
+   "project": "del-t1",
+   "title": "From Opportunity To Dignity: Mitti Cafe Opens Its 82nd Outlet At Delhi Airport, Alina Alam On Building An Incl",
+   "url": "https://www.timesnownews.com/lifestyle/food/from-opportunity-to-dignity-mitti-cafe-opens-its-82nd-outlet-at-delhi-airport-alina-alam-on-building-an-inclusive-india-article-156744551",
+   "source": "Times Now"
+  },
   {
    "date": "2026-12-28",
    "project": "dme",
